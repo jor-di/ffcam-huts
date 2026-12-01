@@ -1,0 +1,26 @@
+{
+  "_comment": "Huts taken out of the site, kept here to bring them back later. Each one: id, name, archived_at (YYYY-MM-DD), reason, and entry: its full former entry of catalog/manual/manual_huts.json (null for a hut of a booking portal). An archived id is left out of catalog/huts.json by bin/refresh-huts (even if a portal still lists it) and shown on /releves/ (« Refuges archivés »). To bring one back: put `entry` back into manual_huts.json, remove it from here, then bin/refresh-huts, bin/refresh-coordinates, bin/refresh-links. Edit by hand.",
+  "huts": [
+    {
+      "id": "OPRF-73092",
+      "name": "La Loge à Ponard",
+      "archived_at": "2026-12-01",
+      "reason": "Site du refuge hors ligne : lalogeaponard.com ne répond plus (nom de domaine introuvable), plus de page de réservation à proposer",
+      "entry": {
+        "id": "OPRF-73092",
+        "name": "La Loge à Ponard",
+        "short_name": "Loge à Ponard",
+        "type": "refuge",
+        "lat": 46.49432,
+        "lon": 6.05539,
+        "ele": 1182,
+        "site": "https://www.lalogeaponard.com/contact-et-reservations/",
+        "phone": "07 68 47 17 76",
+        "email": "lalogeaponard39@gmail.com",
+        "note": "Bois-d'Amont (Haut-Jura). Open System widget OPRF-73092 on the « Contact et réservations » page. Position and altitude from refuges.info.",
+        "opensystem": true,
+        "website": "https://www.lalogeaponard.com/"
+      }
+    }
+  ]
+}

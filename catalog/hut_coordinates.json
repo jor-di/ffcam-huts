@@ -189,16 +189,6 @@
     "website": null,
     "match": "override"
   },
-  "OPRF-73092": {
-    "name": "La Loge à Ponard",
-    "lat": 46.49432,
-    "lon": 6.05539,
-    "ele": 1182,
-    "osm": null,
-    "osm_name": null,
-    "website": "https://www.lalogeaponard.com/contact-et-reservations/",
-    "match": "manual"
-  },
   "OPRF-38275": {
     "name": "Refuge Agnel",
     "lat": 44.69085,

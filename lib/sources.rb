@@ -21,6 +21,8 @@ module Couchette
   # with optional "guarded" seasons when the widget also sells the unguarded nights (see guarded_on?);
   # the others have no online booking we can read (phone / mail / form).
   MANUAL_HUTS_FILE = File.join(MANUAL_DIR, "manual_huts.json")
+  # Huts taken out of the site (dead website, closed for good...), kept to bring them back later.
+  ARCHIVED_HUTS_FILE = File.join(MANUAL_DIR, "archived_huts.json")
 
   # Normalize a hut name for matching: no accents, case, 'refuge/chalet/de/la...' or 'Non Gardé'.
   def norm(name)
@@ -30,11 +32,18 @@ module Couchette
     name.gsub(/[^a-z0-9]/, "")
   end
 
-  # Fetch the hut lists of the given portals (first portal listing a hut wins).
+  # Fetch the hut lists of the given portals (first portal listing a hut wins), minus the archived huts.
   def fetch_huts(portals = DEFAULT_PORTALS)
     extra = portals.include?("OPENSYSTEM") ? fetch_opensystem_huts : []
     extra += manual_huts if portals.include?("MANUAL")
-    fetch_centrale_huts(portals - %w[OPENSYSTEM MANUAL]) + extra
+    archived = archived_huts.map { |h| h["id"] }
+    (fetch_centrale_huts(portals - %w[OPENSYSTEM MANUAL]) + extra).reject { |h| archived.include?(h["id"]) }
+  end
+
+  # Huts of catalog/manual/archived_huts.json: [{id, name, archived_at, reason, entry}].
+  def archived_huts(path = ARCHIVED_HUTS_FILE)
+    return [] unless File.exist?(path)
+    JSON.parse(File.read(path, encoding: "UTF-8")).fetch("huts", [])
   end
 
   # Huts of catalog/manual/manual_huts.json, shaped like the others.

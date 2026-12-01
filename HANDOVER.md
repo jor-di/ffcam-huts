@@ -4,7 +4,7 @@ _État au 25/11/2026._
 
 Dernière couchette est une carte des places libres dans les refuges de montagne pour le week-end en cours, en ligne sur [dernierecouchette.fr](https://dernierecouchette.fr/) et mise à jour automatiquement par GitHub Actions.
 
-- **Couverture** : 174 refuges, venant de 5 systèmes de réservation (centrale FFCAM, Open System, Refuge Pro, WP Booking System) ou ajoutés à la main ; détail par refuge en [annexe](#annexe--source-de-chaque-refuge).
+- **Couverture** : 173 refuges (+ 1 archivé), venant de 5 systèmes de réservation (centrale FFCAM, Open System, Refuge Pro, WP Booking System) ou ajoutés à la main ; détail par refuge en [annexe](#annexe--source-de-chaque-refuge).
 - **Code** : Ruby, bibliothèque standard seulement (aucune gem), scripts dans `bin/`, modules dans `lib/` + une page HTML Leaflet. Version : `.ruby-version` (4.0.10, utilisée par GitHub Actions) ; le code tourne aussi sur Ruby 3.1 à 3.3 (vérifié avec les tests).
 - **Fréquence** (heure de Paris, lancé par cron-job.org) : de décembre à avril, toutes les heures à la minute 7 sauf de 1 h à 5 h ; de mai à novembre, une fois par jour à 7h07.
 - **Historique** : chaque changement de places est conservé sur la branche `data`, pour de futures analyses (pas encore affiché).
@@ -55,7 +55,7 @@ Rangement : `bin/` (scripts), `lib/` (code partagé), `catalog/` (listes de refu
 
 | Fichier | Contenu | Produit par | Versionné |
 | --- | --- | --- | --- |
-| `catalog/huts.json` | 174 refuges : id, nom, type, portail, site (dont 28 « Non Gardé » FFCAM, fusionnés sur la carte : 151 marqueurs) | `bin/refresh-huts` | oui (main) |
+| `catalog/huts.json` | 173 refuges : id, nom, type, portail, site (dont 28 « Non Gardé » FFCAM, fusionnés sur la carte : 150 marqueurs) | `bin/refresh-huts` | oui (main) |
 | `catalog/hut_coordinates.json` | GPS, altitude, id OSM, site OSM | `bin/refresh-coordinates` | oui (main) |
 | `catalog/manual/coordinates_overrides.json` | 6 corrections GPS faites à la main | à la main | oui (main) |
 | `catalog/manual/manual_huts.json` | refuges ajoutés à la main : position, site, téléphone, email, et `refugepro` (slug du calendrier) ou `wpbs` (pages du calendrier WordPress) s'ils en ont un | à la main | oui (main) |
@@ -65,6 +65,7 @@ Rangement : `bin/` (scripts), `lib/` (code partagé), `catalog/` (listes de refu
 | `templates/releves.html` | page de suivi des relevés | à la main | oui (main) |
 | `catalog/manual/booking_links.json` | liens « Site du refuge » / « Résa » (icône calendrier) qu'on ne peut pas deviner (voir [La carte](#la-carte)) | à la main | oui (main) |
 | `catalog/manual/seasonal_closures.json` | refuges qui ne publient aucun calendrier quand ils sont fermés pour la saison : une réponse vide est alors une remarque sur `/releves/`, pas « À vérifier », et n'ouvre pas d'issue (voir `lib/fetch_log.rb`) | à la main | oui (main) |
+| `catalog/manual/archived_huts.json` | refuges retirés du site (site mort, fermeture définitive…) : date, raison et ancienne entrée complète de `manual_huts.json` pour pouvoir les remettre ; exclus de `catalog/huts.json` par `bin/refresh-huts` (même si un portail les liste encore), affichés sur `/releves/` (« Refuges archivés ») | à la main | oui (main) |
 | `templates/a-propos.html` | page « À propos » pour le grand public (démarche, lecture de la carte, sources avec le nombre de refuges calculé à chaque build, lien GitHub) | à la main | oui (main) |
 | `templates/login.html` | écran de connexion qui enveloppe chaque page publiée (voir [Accès](#accès-prénom--mot-de-passe)) | à la main | oui (main) |
 | `secrets.env` | clé Skitour (et IGN éventuelle) | à la main | **jamais** |
@@ -81,7 +82,7 @@ Les places viennent de quatre systèmes de réservation, lus là où les refuges
 | --- | --- | --- | --- |
 | [Centrale FFCAM](https://centrale.ffcam.fr/index.php) | liste des refuges + places par nuit | sans clé | voir [les requêtes](#1-centrale-ffcam-portails-ffcam-vanoise-neouvielle-boreon) |
 | Portails de la centrale (`apporigin`) | refuges hors liste FFCAM | sans clé | FFCAM (115), VANOISE (+9), NEOUVIELLE (+3), BOREON (+1). Disponibles non utilisés : ENTREPYRPYRENEES (52, Espagne/Andorre), ITFFCAM (tout + Maroc). |
-| Open System (Alliance Réseaux) | 12 refuges du Parc de la Vanoise (Leisse, Fond des Fours…) + 20 refuges ajoutés à la main (Goléon, Glière, Requin, Queyras, Haut-Giffre, Pyrénées… voir [annexe](#open-system-parc-de-la-vanoise-et-ajoutés-à-la-main)) | sans clé | voir [les requêtes](#2-open-system-12-refuges-du-parc-de-la-vanoise-portal--opensystem). **Pas de capacité.** |
+| Open System (Alliance Réseaux) | 12 refuges du Parc de la Vanoise (Leisse, Fond des Fours…) + 19 refuges ajoutés à la main (Goléon, Glière, Requin, Queyras, Haut-Giffre, Pyrénées… voir [annexe](#open-system-parc-de-la-vanoise-et-ajoutés-à-la-main)) | sans clé | voir [les requêtes](#2-open-system-12-refuges-du-parc-de-la-vanoise-portal--opensystem). **Pas de capacité.** |
 | [Refuge Pro](https://refuge-pro.com) | 11 refuges privés (Clarée, Vallée Étroite, Galibier, Maurienne…) : places, capacité, liste d'attente | sans clé | Calendrier « embed » que chaque refuge intègre à son site ; voir [les requêtes](#3-refuge-pro-11-refuges-portal--refugepro). ~1 an de nuits. |
 | WP Booking System | Refuge de la Coire : places par nuit | sans clé | Extension WordPress dont le calendrier est dans la page du site du refuge ; voir [les requêtes](#4-wp-booking-system-refuge-de-la-coire-portal--wpbs). Deux mois (le mois en cours et le suivant). **Pas de capacité.** |
 | OpenStreetMap (Overpass) | GPS, altitude, site web | sans clé | Souvent surchargé : le script essaie 3 serveurs et réessaie (jusqu'à plusieurs minutes). Appariement par site `*.ffcam.fr`, puis par nom, puis corrections manuelles. |
@@ -534,11 +535,18 @@ Hors Vanoise, ajoutés à la main dans `catalog/manual/manual_huts.json` (`"open
 | Refuge de la Cime | `OPRF-38256` | Ceillac, 1822 m. Classé gîte d'étape sur refuges.info. Via [montourduqueyras.fr](https://www.montourduqueyras.fr/fr/il4-refuge_i38256-refuge-de-la-cime.aspx). |
 | Refuge de Basse Rua | `OPRF-38259` | Arvieux, 1760 m. Classé gîte d'étape sur refuges.info. Via [montourduqueyras.fr](https://www.montourduqueyras.fr/fr/il4-refuge_i38259-refuge-de-basse-rua.aspx). |
 | Refuge de la Blanche | `OPRF-38260` | Saint-Véran, 2499 m. Classé gîte d'étape sur refuges.info. Via [montourduqueyras.fr](https://www.montourduqueyras.fr/fr/il4-refuge_i38260-refuge-de-la-blanche.aspx). |
-| La Loge à Ponard | `OPRF-73092` | Haut-Jura, 1182 m. Widget sur la page [« Contact et réservations »](https://www.lalogeaponard.com/contact-et-reservations/). |
 | Refuge du Rulhe | `OPRF-130670` | Ariège, 2185 m. Widget sur la page [« Contact »](https://rulhe.com/contact/). |
 | Refuge d'En Beys | `OPRF-65730` | Orlu (Ariège), 1980 m. Widget sur la page [« Réserver »](https://refuge-enbeys.com/fr/le-refuge-mode-d-emploi/reserver.html). |
 | Refuge des Camporells | `OPRF-101222` | Capcir, 2240 m. Pas de site : [page Open System](https://agrepy-mb-prestataire.for-system.com/f101222_fr-.aspx) du réseau AGREPY ; ouvert l'hiver. |
 | Refuge de Sant Guillem | `OPRF-102187` | Vallespir, 1283 m. Widget sur la page [« Contact »](https://refugesantguillem.com/contact/). |
+
+### Refuges archivés
+
+Retirés du site mais gardés dans `catalog/manual/archived_huts.json` (date, raison, ancienne entrée). Pour en remettre un : recopier son `entry` dans `catalog/manual/manual_huts.json`, le retirer de `archived_huts.json`, puis `bin/refresh-huts`, `bin/refresh-coordinates`, `bin/refresh-links`.
+
+| Refuge | Identifiant | Archivé le | Raison |
+| --- | --- | --- | --- |
+| La Loge à Ponard | `OPRF-73092` | 01/12/2026 | Haut-Jura, 1182 m, Open System. Site [lalogeaponard.com](https://www.lalogeaponard.com/) hors ligne (nom de domaine introuvable) : plus de page de réservation à proposer. |
 
 ### Refuges gardés repérés mais non ajoutés (recherche du 25/11/2026)
 

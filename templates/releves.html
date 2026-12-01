@@ -87,6 +87,8 @@
   .legend { display:flex; flex-wrap:wrap; gap:6px 14px; font:400 11px/1.3 var(--mono); color:var(--ink-2); }
   .legend span { display:inline-flex; align-items:center; gap:5px; }
   .legend i { width:10px; height:10px; border-radius:2px; display:inline-block; }
+  .note { font:400 11px/1.4 var(--mono); color:var(--ink-2); }
+  table.archived { min-width:0; }
   .none { background:var(--paper); border:1px dashed var(--rule); border-radius:8px; padding:24px; text-align:center; color:var(--ink-2); }
 </style>
 </head>
@@ -122,6 +124,18 @@ const when = iso => iso ? new Date(iso).toLocaleString('fr-FR', { weekday:'short
 const short = iso => iso ? new Date(iso).toLocaleString('fr-FR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }).replace(' ', ' ') : '—';
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const app = document.getElementById('app');
+
+// huts taken out of the site (catalog/manual/archived_huts.json), newest first
+function archivedHtml() {
+  const A = LOG.archived || [];
+  if (!A.length) return '';
+  const day = d => new Date(`${d}T12:00:00`).toLocaleDateString('fr-FR', { day:'numeric', month:'short', year:'numeric' });
+  const rows = A.slice().sort((a, b) => b.archived_at.localeCompare(a.archived_at) || a.name.localeCompare(b.name, 'fr'))
+    .map(h => `<tr><td class="num">${day(h.archived_at)}</td><td><b>${esc(h.name)}</b></td><td class="msg">${esc(h.reason)}</td></tr>`).join('');
+  return `<div style="display:grid;gap:8px"><div class="label">Refuges archivés</div>
+    <div class="note">Retirés de la carte et des relevés, gardés de côté pour pouvoir les remettre (catalog/manual/archived_huts.json).</div>
+    <div class="tablewrap"><table class="archived"><thead><tr><th>Archivé le</th><th>Refuge</th><th>Raison</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
 
 // weekly check of the cards' links (bin/check-links → history/links.json)
 function linksHtml() {
@@ -176,7 +190,8 @@ if (!LOG.last_run) {
       <div class="tablewrap"><table><thead><tr><th>État</th><th>Refuge</th><th>Source</th><th>Nuits reçues</th><th>Durée</th><th>Dernier succès</th><th>Détail</th></tr></thead><tbody id="rows"></tbody></table></div>
     </div>
     <div class="legend"><span><i style="background:var(--ok)"></i>relevé sans erreur</span><span><i style="background:var(--low)"></i>à vérifier (réponse vide)</span><span><i style="background:var(--full)"></i>erreur</span><span><i style="background:var(--skip)"></i>non relevé (réservation hors ligne)</span><span><i style="background:#e4e0d6"></i>source absente de ce relevé</span></div>
-    ${linksHtml()}`;
+    ${linksHtml()}
+    ${archivedHtml()}`;
 
   // hut table
   const order = { err:0, warn:1, ok:2, skip:3 };

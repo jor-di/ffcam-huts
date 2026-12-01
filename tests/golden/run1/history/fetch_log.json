@@ -19,7 +19,6 @@
   "BK_STRUCTURE:2": "2026-11-22T18:00:00",
   "BK_STRUCTURE:11": "2026-11-22T18:00:00",
   "BK_STRUCTURE:5e92vrpttey6": "2026-11-22T18:00:00",
-  "OPRF-73092": "2026-11-22T18:00:00",
   "OPRF-38275": "2026-11-22T18:00:00",
   "BK_STRUCTURE:22": "2026-11-22T18:00:00",
   "BK_STRUCTURE:xxx5u87ub79d": "2026-11-22T18:00:00",
@@ -177,7 +176,7 @@
   "at": "2026-11-22T18:00:00",
   "seconds": 0.0,
   "trigger": "local",
-  "requests": 172,
+  "requests": 171,
   "sources": {
    "FFCAM": {
     "total": 115,
@@ -212,8 +211,8 @@
     "seconds": 0.0
    },
    "OPENSYSTEM": {
-    "total": 32,
-    "ok": 32,
+    "total": 31,
+    "ok": 31,
     "warn": 0,
     "err": 0,
     "skip": 0,
@@ -377,13 +376,6 @@
     "nights": 61,
     "seconds": 0.0,
     "msg": "Pas de calendrier d'ouverture publié sur la période (refuge fermé ?)"
-   },
-   {
-    "id": "OPRF-73092",
-    "state": "ok",
-    "nights": 30,
-    "seconds": 0.0,
-    "msg": ""
    },
    {
     "id": "OPRF-38275",
@@ -1470,7 +1462,7 @@
    "at": "2026-11-22T18:00:00",
    "seconds": 0.0,
    "trigger": "local",
-   "requests": 172,
+   "requests": 171,
    "sources": {
     "FFCAM": {
      "total": 115,
@@ -1505,8 +1497,8 @@
      "seconds": 0.0
     },
     "OPENSYSTEM": {
-     "total": 32,
-     "ok": 32,
+     "total": 31,
+     "ok": 31,
      "warn": 0,
      "err": 0,
      "skip": 0,

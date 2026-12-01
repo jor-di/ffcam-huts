@@ -98,6 +98,7 @@ def build_log_page(args, map_template)
   links = File.exist?(links_file) ? JSON.parse(File.read(links_file, encoding: "UTF-8")) : nil
   data = { "last_run" => log["last_run"], "runs" => log.fetch("runs", []), "last_success" => log.fetch("last_success", {}), "huts" => names }
   data["links"] = links if links
+  data["archived"] = Couchette.archived_huts.map { |h| h.slice("id", "name", "archived_at", "reason") }
   favicon = map_template.match(%r{<link rel="icon" type="image/svg\+xml" href="([^"]+)"})
   page = File.read(File.join(Couchette::TEMPLATES_DIR, "releves.html"), encoding: "UTF-8")
   page = page.gsub("__FAVICON__") { favicon ? favicon[1] : "" }

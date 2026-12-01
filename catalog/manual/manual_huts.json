@@ -458,21 +458,6 @@
       "website": "https://www.refugedelablanche.com/"
     },
     {
-      "id": "OPRF-73092",
-      "name": "La Loge à Ponard",
-      "short_name": "Loge à Ponard",
-      "type": "refuge",
-      "lat": 46.49432,
-      "lon": 6.05539,
-      "ele": 1182,
-      "site": "https://www.lalogeaponard.com/contact-et-reservations/",
-      "phone": "07 68 47 17 76",
-      "email": "lalogeaponard39@gmail.com",
-      "note": "Bois-d'Amont (Haut-Jura). Open System widget OPRF-73092 on the « Contact et réservations » page. Position and altitude from refuges.info.",
-      "opensystem": true,
-      "website": "https://www.lalogeaponard.com/"
-    },
-    {
       "id": "OPRF-130670",
       "name": "Refuge du Rulhe",
       "short_name": "Rulhe",
