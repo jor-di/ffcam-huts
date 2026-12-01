@@ -44,21 +44,22 @@
   .pill.skip { background:#ebe8f3; color:#4f437f; }
   .pill.info { background:#eef1ee; color:#4d5a53; }
 
-  .sources { display:grid; grid-template-columns:repeat(auto-fill, minmax(208px, 1fr)); gap:10px; margin-top:8px; }
+  .sources { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 214px), 1fr)); gap:8px; margin-top:8px; } /* 4 per row at full width */
   .src { display:grid; grid-template-columns:1fr auto; background:var(--paper); border:1px solid var(--rule); border-radius:8px; position:relative; min-width:0; }
   .src.bad { border-color:var(--full); }
   .src.meh { border-color:var(--low); }
-  .src .main { padding:10px 11px 9px; border-right:2px dashed var(--perf); min-width:0; display:grid; gap:4px; }
-  .src .nm { font:700 15px/1.15 var(--display); }
-  .src .sys { font:400 10.5px/1.3 var(--mono); color:var(--ink-2); }
-  .src .spark { display:flex; gap:2px; margin-top:2px; }
-  .src .spark i { width:5px; height:12px; border-radius:1.5px; background:var(--ok); }
+  .src .main { padding:9px 8px 8px 10px; border-right:2px dashed var(--perf); min-width:0; display:grid; gap:4px; }
+  .src .nm { font:700 14px/1.15 var(--display); }
+  .src .sys { font:400 10.5px/1.3 var(--mono); color:var(--ink-2); overflow-wrap:anywhere; }
+  .src .spark { display:flex; gap:2px; margin-top:2px; min-width:0; }
+  .src .spark i { flex:0 1 5px; min-width:2px; height:12px; border-radius:1.5px; background:var(--ok); } /* shrink rather than run under the stub */
   .src .spark i.e { background:var(--full); } .src .spark i.w { background:var(--low); } .src .spark i.s { background:var(--skip); } .src .spark i.n { background:#e4e0d6; }
   .src .meta { font:400 10px/1.3 var(--mono); color:var(--ink-2); }
-  .src .stub { display:grid; place-content:center; text-align:center; padding:8px 4px; width:84px; }
-  .src .stub b { font:600 17px/1 var(--mono); font-variant-numeric:tabular-nums; }
+  .src .stub { display:grid; place-content:center; text-align:center; padding:8px 2px; width:64px; }
+  .src .stub b { font:600 15px/1 var(--mono); font-variant-numeric:tabular-nums; }
+  .src .stub b span { font-size:12px; }
   .src .stub small { font:500 9px/1.2 var(--mono); text-transform:uppercase; letter-spacing:.06em; color:var(--ink-2); }
-  .src::before, .src::after { content:""; position:absolute; right:79px; width:10px; height:10px; border-radius:50%; background:var(--ground); border:1px solid var(--rule); }
+  .src::before, .src::after { content:""; position:absolute; right:59px; width:10px; height:10px; border-radius:50%; background:var(--ground); border:1px solid var(--rule); }
   .src::before { top:-6px; } .src::after { bottom:-6px; }
 
   .filters { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
@@ -113,7 +114,7 @@ const SOURCES = {
   OPENSYSTEM: ['Open System', 'Parc de la Vanoise · etape-rest'],
   REFUGEPRO: ['Refuge Pro', 'calendriers embed · refuge-pro.com'],
   WPBS: ['WP Booking System', 'calendrier WordPress · refugedelacoire.fr'],
-  MANUAL: ['Sur demande', 'catalog/manual/manual_huts.json · pas de requête'],
+  MANUAL: ['Sur demande', 'liste à la main · pas de requête'],
 };
 const ST = { ok:['ok', 'OK'], warn:['warn', 'À vérifier'], err:['err', 'Erreur'], skip:['skip', 'Non relevé'] };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -160,9 +161,9 @@ if (!LOG.last_run) {
     const good = s.total - s.err - s.warn - s.skip;
     const stub = s.skip === s.total ? `<b style="color:var(--req)">${s.skip}</b><small>non<br>relevés</small>`
       : `<b style="color:${s.err ? 'var(--full)' : s.warn ? 'var(--low)' : 'var(--ok)'}">${good}<span style="color:var(--ink-2);font-weight:400">/${s.total}</span></b><small>sans<br>erreur</small>`;
-    const meta = s.skip === s.total ? 'réservation hors ligne' : `${s.seconds.toFixed(1)} s cumulées · dernier succès ${short(lastGood(key))}`;
+    const meta = s.skip === s.total ? 'réservation hors ligne' : `${s.seconds.toFixed(1)} s · dernier succès ${short(lastGood(key))}`;
     return `<div class="src ${cls}"><div class="main"><div class="nm">${esc(name)}</div><div class="sys">${esc(sys)}</div>
-      <div class="spark" title="${Math.min(24, runs.length)} derniers relevés, le plus récent à droite">${spark(key)}</div><div class="meta">${meta}</div></div>
+      <div class="spark" title="${Math.min(24, runs.length)} derniers relevés, le plus récent à droite">${spark(key)}</div><div class="meta" title="${s.skip === s.total ? '' : 'durée cumulée des requêtes de cette source · dernier relevé sans erreur'}">${meta}</div></div>
       <div class="stub">${stub}</div></div>`;
   }).join('');
 
