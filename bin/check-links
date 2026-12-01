@@ -12,7 +12,8 @@
 # Per link: ok; warn (answers, but the page doesn't name this hut: booking page without the
 # centrale widget, closed for works...; or 401 / 403 / 429: the site refuses robots, as some do
 # with GitHub Actions' addresses); err (no answer, other HTTP error, an unknown <name>.ffcam.fr
-# site sent to www.ffcam.fr). Only errors go into the issue.
+# site sent to www.ffcam.fr); info (a 401 / 403 / 429 from a site of catalog/manual/link_exceptions.json,
+# checked by hand in a browser, until its `until` date). Only errors go into the issue.
 
 require "fileutils"
 require "json"
@@ -26,6 +27,13 @@ module LinkCheck
   module_function
 
   FILE = File.join(Couchette::ROOT, "history", "links.json")
+  EXCEPTIONS_FILE = File.join(Couchette::MANUAL_DIR, "link_exceptions.json")
+
+  # {host => {checked, until, note}}: sites known to refuse robots, checked by hand
+  def exceptions(path = EXCEPTIONS_FILE)
+    return {} unless File.exist?(path)
+    JSON.parse(File.read(path, encoding: "UTF-8")).fetch("hosts", {})
+  end
 
   # [{id, name, kind ("site" / "booking"), url}] for every hut of catalog/huts.json
   def targets(huts, coords, overrides = MapData.load_booking_links)
@@ -64,13 +72,20 @@ module LinkCheck
   end
 
   # [state, message] for a link that didn't answer. 401 / 403 / 429: the site refuses robots
-  # (often GitHub Actions' datacenter addresses), the page itself may be fine: only « à vérifier ».
-  def failure(error)
-    return ["warn", "le site refuse les robots (#{error[/HTTP Error \d+/]}) : à vérifier dans un navigateur"] if error.match?(/HTTP Error (401|403|429)\b/)
-    ["err", error[0, 200]]
+  # (often GitHub Actions' datacenter addresses), the page itself may be fine: only « à vérifier »,
+  # or a remark when the site is in link_exceptions.json and was checked by hand recently enough.
+  def failure(error, url = nil, excs = {}, today = Couchette.local_now.to_date.iso8601)
+    return ["err", error[0, 200]] unless error.match?(/HTTP Error (401|403|429)\b/)
+    code = error[/HTTP Error \d+/]
+    exc = url && excs[URI(url).host.to_s.delete_prefix("www.")]
+    if exc && today <= exc["until"]
+      return ["info", "le site refuse les robots (#{code}), lien vérifié à la main le #{Date.iso8601(exc['checked']).strftime('%d/%m/%Y')} (exception jusqu'au #{Date.iso8601(exc['until']).strftime('%d/%m/%Y')})"]
+    end
+    return ["warn", "le site refuse les robots (#{code}) : exception expirée le #{Date.iso8601(exc['until']).strftime('%d/%m/%Y')}, à revérifier dans un navigateur"] if exc
+    ["warn", "le site refuse les robots (#{code}) : à vérifier dans un navigateur"]
   end
 
-  def check(targets)
+  def check(targets, excs = exceptions)
     urls = targets.map { |t| t["url"] }.uniq
     answers = Couchette.pool_map(urls, 6) do |u|
       final, body = Couchette.polite(u) { Couchette.fetch(u, nil, Couchette::HEADERS, 20) }
@@ -80,13 +95,13 @@ module LinkCheck
     end.then { |list| urls.zip(list).to_h }
     targets.map do |t|
       a = answers[t["url"]]
-      state, msg = a.is_a?(String) ? failure(a) : verdict(t, *a)
+      state, msg = a.is_a?(String) ? failure(a, t["url"], excs) : verdict(t, *a)
       t.merge("state" => state, "msg" => msg)
     end
   end
 
   def summary(results, at)
-    counts = %w[ok warn err].to_h { |s| [s, results.count { |r| r["state"] == s }] }
+    counts = %w[ok info warn err].to_h { |s| [s, results.count { |r| r["state"] == s }] }
     { "at" => at, "checked" => results.size, "counts" => counts, "problems" => results.reject { |r| r["state"] == "ok" } }
   end
 

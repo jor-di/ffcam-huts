@@ -37,6 +37,15 @@ class TestAlerts < Minitest::Test
     assert_equal "warn", LinkCheck.failure("HTTPError: HTTP Error 429: Too Many Requests")[0]
     assert_equal "err", LinkCheck.failure("HTTPError: HTTP Error 404: Not Found")[0]
     assert_equal "err", LinkCheck.failure("URLError: <urlopen error [Errno -2] Name or service not known>")[0]
+    # a site checked by hand (catalog/manual/link_exceptions.json): a remark until the exception runs out
+    excs = { "refuges.fr" => { "checked" => "2026-12-01", "until" => "2027-03-01" } }
+    e403 = "HTTPError: HTTP Error 403: Forbidden"
+    assert_equal ["info", "le site refuse les robots (HTTP Error 403), lien vérifié à la main le 01/12/2026 (exception jusqu'au 01/03/2027)"],
+                 LinkCheck.failure(e403, "https://www.refuges.fr/a/b", excs, "2027-03-01")
+    assert_equal "warn", LinkCheck.failure(e403, "https://refuges.fr/", excs, "2027-03-02")[0] # expired
+    assert_includes LinkCheck.failure(e403, "https://refuges.fr/", excs, "2027-03-02")[1], "exception expirée le 01/03/2027"
+    assert_equal "warn", LinkCheck.failure(e403, "https://autre.fr/", excs, "2027-01-01")[0]
+    assert_equal "err", LinkCheck.failure("HTTPError: HTTP Error 404: Not Found", "https://refuges.fr/", excs, "2027-01-01")[0] # only refusals are excused
   end
 
   def test_link_targets
