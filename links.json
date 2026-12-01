@@ -1,19 +1,59 @@
 {
- "at": "2026-11-23T23:26:43",
- "checked": 300,
+ "at": "2026-12-01T18:13:29",
+ "checked": 346,
  "counts": {
-  "ok": 294,
-  "warn": 2,
-  "err": 4
+  "ok": 336,
+  "warn": 8,
+  "err": 2
  },
  "problems": [
+  {
+   "id": "OPRF-73092",
+   "name": "La Loge à Ponard",
+   "kind": "site",
+   "url": "https://www.lalogeaponard.com/",
+   "state": "err",
+   "msg": "URLError: <urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+   "id": "OPRF-73092",
+   "name": "La Loge à Ponard",
+   "kind": "booking",
+   "url": "https://www.lalogeaponard.com/contact-et-reservations/",
+   "state": "err",
+   "msg": "URLError: <urlopen error [Errno -2] Name or service not known>"
+  },
   {
    "id": "RP-refuge-buffere",
    "name": "Refuge Buffère",
    "kind": "site",
    "url": "https://refugesclareethabor.com/",
-   "state": "err",
-   "msg": "HTTPError: HTTP Error 403: Forbidden"
+   "state": "warn",
+   "msg": "le site refuse les robots (HTTP Error 403) : à vérifier dans un navigateur"
+  },
+  {
+   "id": "OPRF-128664",
+   "name": "Refuge de Bostan",
+   "kind": "site",
+   "url": "https://www.refugedebostan.fr/",
+   "state": "warn",
+   "msg": "le site refuse les robots (HTTP Error 403) : à vérifier dans un navigateur"
+  },
+  {
+   "id": "OPRF-102187",
+   "name": "Refuge de Sant Guillem",
+   "kind": "site",
+   "url": "https://refugesantguillem.com/",
+   "state": "warn",
+   "msg": "le site refuse les robots (HTTP Error 403) : à vérifier dans un navigateur"
+  },
+  {
+   "id": "OPRF-102187",
+   "name": "Refuge de Sant Guillem",
+   "kind": "booking",
+   "url": "https://refugesantguillem.com/contact/",
+   "state": "warn",
+   "msg": "le site refuse les robots (HTTP Error 403) : à vérifier dans un navigateur"
   },
   {
    "id": "BK_STRUCTURE:126",
@@ -36,24 +76,16 @@
    "name": "Refuge des Marches",
    "kind": "site",
    "url": "https://refugesclareethabor.com/refuges/refuge-des-marches",
-   "state": "err",
-   "msg": "HTTPError: HTTP Error 403: Forbidden"
+   "state": "warn",
+   "msg": "le site refuse les robots (HTTP Error 403) : à vérifier dans un navigateur"
   },
   {
    "id": "RP-chardonnet",
    "name": "Refuge du Chardonnet",
    "kind": "site",
    "url": "https://refugesclareethabor.com/refuges/refuge-du-chardonnet",
-   "state": "err",
-   "msg": "HTTPError: HTTP Error 403: Forbidden"
-  },
-  {
-   "id": "RP-rifugio-guido-rey",
-   "name": "Rifugio Guido Rey",
-   "kind": "site",
-   "url": "https://www.rifugioguidorey.it/",
-   "state": "err",
-   "msg": "URLError: <urlopen error [Errno -2] Name or service not known>"
+   "state": "warn",
+   "msg": "le site refuse les robots (HTTP Error 403) : à vérifier dans un navigateur"
   }
  ]
 }
