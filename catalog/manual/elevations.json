@@ -1,0 +1,103 @@
+{
+  "_comment": "Altitude (m) of the huts for which neither OSM, catalog/manual/coordinates_overrides.json nor catalog/manual/manual_huts.json gives one: used by bin/refresh-coordinates only when the hut has no other altitude. Keyed by hut id. source: the OSM ele tag of an object the override does not read, or the terrain at the hut position (Copernicus DEM GLO-90 through api.open-meteo.com/v1/elevation, about 30 m off at most against OSM values). Filled on 01/12/2026 for the altitude filter of the map. Edit by hand.",
+  "BK_STRUCTURE:100": {
+    "name": "Chalet de la Maline - Verdon",
+    "ele": 903,
+    "source": "relief (Copernicus DEM, Open-Meteo)"
+  },
+  "BK_STRUCTURE:11": {
+    "name": "Chalet-refuge du Ratou",
+    "ele": 1210,
+    "source": "OSM node/10901439850"
+  },
+  "BK_STRUCTURE:5e92vrpttey6": {
+    "name": "Gîte du Boréon",
+    "ele": 1553,
+    "source": "relief (Copernicus DEM, Open-Meteo)"
+  },
+  "BK_STRUCTURE:5h5skpilec4l": {
+    "name": "Refuge Entre-Deux-Eaux",
+    "ele": 2126,
+    "source": "relief (Copernicus DEM, Open-Meteo)"
+  },
+  "RP-terzo-alpini": {
+    "name": "Refuge Terzo Alpini",
+    "ele": 1775,
+    "source": "relief (Copernicus DEM, Open-Meteo)"
+  },
+  "BK_STRUCTURE:53": {
+    "name": "Refuge d'Averole",
+    "ele": 2210,
+    "source": "OSM way/55693707"
+  },
+  "BK_STRUCTURE:xxxl0tm6umg": {
+    "name": "Refuge d'Averole Non Gardé",
+    "ele": 2210,
+    "source": "OSM way/55693707"
+  },
+  "BK_STRUCTURE:iyuctdomm9k": {
+    "name": "Refuge d'Orédon",
+    "ele": 1845,
+    "source": "relief (Copernicus DEM, Open-Meteo)"
+  },
+  "OPRF-93151": {
+    "name": "Refuge de Plaisance",
+    "ele": 2176,
+    "source": "relief (Copernicus DEM, Open-Meteo)"
+  },
+  "BK_STRUCTURE:5a1mymmzijik": {
+    "name": "Refuge de Plan Sec",
+    "ele": 2320,
+    "source": "relief (Copernicus DEM, Open-Meteo)"
+  },
+  "OPRF-92949": {
+    "name": "Refuge de Plan du Lac",
+    "ele": 2361,
+    "source": "relief (Copernicus DEM, Open-Meteo)"
+  },
+  "OPRF-93145": {
+    "name": "Refuge de Turia",
+    "ele": 2388,
+    "source": "relief (Copernicus DEM, Open-Meteo)"
+  },
+  "OPRF-92996": {
+    "name": "Refuge de Vallonbrun",
+    "ele": 2270,
+    "source": "relief (Copernicus DEM, Open-Meteo)"
+  },
+  "OPRF-93146": {
+    "name": "Refuge de la Martin",
+    "ele": 2168,
+    "source": "relief (Copernicus DEM, Open-Meteo)"
+  },
+  "RP-marches": {
+    "name": "Refuge des Marches",
+    "ele": 2205,
+    "source": "relief (Copernicus DEM, Open-Meteo)"
+  },
+  "OPRF-93150": {
+    "name": "Refuge du Bois",
+    "ele": 1472,
+    "source": "relief (Copernicus DEM, Open-Meteo)"
+  },
+  "OPRF-93148": {
+    "name": "Refuge du Col du Palet",
+    "ele": 2582,
+    "source": "relief (Copernicus DEM, Open-Meteo)"
+  },
+  "RP-galibier": {
+    "name": "Refuge du Galibier",
+    "ele": 2580,
+    "source": "relief (Copernicus DEM, Open-Meteo)"
+  },
+  "BK_STRUCTURE:xxx5xjr51ovb": {
+    "name": "Refuge l' Auberge de Bellecombe",
+    "ele": 2349,
+    "source": "relief (Copernicus DEM, Open-Meteo)"
+  },
+  "RP-rifugio-guido-rey": {
+    "name": "Rifugio Guido Rey",
+    "ele": 1789,
+    "source": "relief (Copernicus DEM, Open-Meteo)"
+  }
+}

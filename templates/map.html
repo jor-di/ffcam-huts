@@ -102,6 +102,21 @@
   .tchip i { font:600 11px/1 var(--mono); font-style:normal; opacity:.7; }
   .tchip:hover { border-color:var(--pine); color:var(--ink); }
   .tchip[aria-pressed=true] { background:var(--paper); border-color:var(--pine); color:var(--ink); }
+  /* altitude: two thumbs on one rail (two range inputs on top of each other, only their thumbs catch the pointer) */
+  .rangehead { display:flex; justify-content:space-between; align-items:baseline; }
+  .rangehead output { font:600 11.5px/1 var(--mono); letter-spacing:0; text-transform:none; color:var(--ink); }
+  .range2 { position:relative; height:24px; margin:0 9px; }
+  .range2 .rail { position:absolute; left:0; right:0; top:10px; height:4px; border-radius:4px; background:var(--rule); }
+  .range2 .fill { position:absolute; top:0; bottom:0; border-radius:4px; background:var(--pine); }
+  .range2 input { position:absolute; left:-9px; top:0; width:calc(100% + 18px); height:24px; margin:0; background:none; pointer-events:none; -webkit-appearance:none; appearance:none; }
+  .range2 input::-webkit-slider-runnable-track { background:none; }
+  .range2 input::-moz-range-track { background:none; }
+  .range2 input::-webkit-slider-thumb { -webkit-appearance:none; pointer-events:auto; width:18px; height:18px; border-radius:50%; background:var(--paper); border:2px solid var(--pine); cursor:grab; box-shadow:0 1px 2px rgba(0,0,0,.2); }
+  .range2 input::-moz-range-thumb { pointer-events:auto; width:14px; height:14px; border-radius:50%; background:var(--paper); border:2px solid var(--pine); cursor:grab; box-shadow:0 1px 2px rgba(0,0,0,.2); }
+  .range2 input:focus-visible::-webkit-slider-thumb { outline:2px solid var(--glow); outline-offset:2px; }
+  .range2 input:focus-visible::-moz-range-thumb { outline:2px solid var(--glow); outline-offset:2px; }
+  .range-note { font-size:11.5px; color:var(--ink-2); margin-top:4px; }
+  .range-note[hidden] { display:none; }
   .search { width:100%; border:1px solid var(--rule); background:var(--paper); color:var(--ink); border-radius:8px; padding:8px 10px; font:inherit; }
   .search:focus, .tchip:focus-visible, .track button:focus-visible, .stepper button:focus-visible, .switch input:focus-visible, ul.huts li:focus-visible {
     outline:2px solid var(--glow); outline-offset:2px; }
@@ -267,6 +282,13 @@
         <div class="label">Type</div>
         <div class="chipset" id="types"></div>
       </div>
+      <div>
+        <div class="label rangehead">Altitude <output id="eleOut" for="eleLo eleHi"></output></div>
+        <div class="range2"><div class="rail"><div class="fill" id="eleFill"></div></div>
+          <input type="range" id="eleLo" step="100" aria-label="Altitude minimum">
+          <input type="range" id="eleHi" step="100" aria-label="Altitude maximum"></div>
+        <div class="range-note" id="eleNote" hidden></div>
+      </div>
       <input class="search" id="search" type="search" placeholder="Chercher un refuge…" autocomplete="off" aria-label="Chercher un refuge">
       </div>
     </div>
@@ -351,7 +373,13 @@ const WEEKENDS = Object.values(DATA.dates.reduce((acc, d) => ((acc[fridayOf(d)] 
 const weekendDates = mode => (mode === 'penultimate' && WEEKENDS[1]) || WEEKENDS[0] || [];
 const defaultNightOf = dates => dates.find(d => new Date(d + 'T12:00:00').getDay() === 6) || dates[0];
 const startMode = location.hash === '#avant-derniere' && WEEKENDS[1] ? 'penultimate' : 'last';
-const state = { mode: startMode, night: defaultNightOf(weekendDates(startMode)), minFree: 1, dim: false, types: new Set(Object.keys(TYPE_CHIPS)), q: '', active: null };
+// altitude filter: the whole span of the huts' altitudes, in steps of 100 m
+const ELES = DATA.huts.map(h => h.ele).filter(Boolean);
+const ELE_MIN = Math.floor(Math.min(...ELES) / 100) * 100, ELE_MAX = Math.ceil(Math.max(...ELES) / 100) * 100;
+const state = { mode: startMode, night: defaultNightOf(weekendDates(startMode)), minFree: 1, dim: false, types: new Set(Object.keys(TYPE_CHIPS)), q: '', active: null, ele: [ELE_MIN, ELE_MAX] };
+const eleActive = () => state.ele[0] > ELE_MIN || state.ele[1] < ELE_MAX;
+// a narrowed span hides the huts whose altitude is unknown (catalog/hut_coordinates.json without "ele")
+const eleOk = h => !eleActive() || (h.ele && h.ele >= state.ele[0] && h.ele <= state.ele[1]);
 
 /* ---------- map ---------- */
 const layers = {
@@ -525,7 +553,7 @@ function render() {
   const q = norm(state.q);
   const rows = DATA.huts
     .map(h => { const n = night(h, state.night), s = status(n); return { h, n, s, ds: shown(s, n) }; })
-    .filter(({ h, n }) => state.types.has(chipOf(h, n)) && (!q || norm(h.name).includes(q)));
+    .filter(({ h, n }) => state.types.has(chipOf(h, n)) && eleOk(h) && (!q || norm(h.name).includes(q)));
 
   state.rows = rows;
 
@@ -622,6 +650,27 @@ function toggle(set, value, all, defaults = all) {
   if (!set.size) defaults.forEach(v => set.add(v));
   render();
 }
+const eleLo = document.getElementById('eleLo'), eleHi = document.getElementById('eleHi');
+[eleLo, eleHi].forEach(i => { i.min = ELE_MIN; i.max = ELE_MAX; });
+eleLo.value = ELE_MIN; eleHi.value = ELE_MAX;
+function eleUi() {
+  const [a, b] = state.ele, pct = v => `${(v - ELE_MIN) / (ELE_MAX - ELE_MIN) * 100}%`;
+  const fill = document.getElementById('eleFill');
+  fill.style.left = pct(a); fill.style.right = `calc(100% - ${pct(b)})`;
+  document.getElementById('eleOut').textContent = eleActive() ? `${a} – ${b} m` : 'toutes';
+  // the low thumb on top once past the middle: two thumbs stacked at either end can still be pulled apart
+  eleLo.style.zIndex = a > (ELE_MIN + ELE_MAX) / 2 ? 2 : 1;
+  const unknown = DATA.huts.filter(h => !h.ele).length, note = document.getElementById('eleNote');
+  note.hidden = !eleActive() || !unknown;
+  note.textContent = `${unknown} refuge${unknown > 1 ? 's' : ''} sans altitude connue masqué${unknown > 1 ? 's' : ''}`;
+}
+[eleLo, eleHi].forEach(i => i.oninput = () => {
+  let a = +eleLo.value, b = +eleHi.value;
+  if (a > b) { if (i === eleLo) eleLo.value = a = b; else eleHi.value = b = a; } // the thumbs don't cross
+  state.ele = [a, b];
+  eleUi(); render();
+});
+eleUi();
 document.getElementById('dimFull').onchange = e => { state.dim = !e.target.checked; render(); };
 document.getElementById('search').oninput = e => { state.q = e.target.value; render(); };
 const sheetEl = document.getElementById('sheet'), heroEl = document.getElementById('hero');
@@ -668,7 +717,7 @@ document.getElementById('filtersToggle').onclick = () => {
   document.getElementById('filtersToggle').setAttribute('aria-expanded', open);
 };
 function updateFiltersLabel() {
-  const n = (state.minFree > 1) + (state.dim && !document.getElementById('dimSwitch').hidden) + (state.types.size < Object.keys(TYPE_CHIPS).length) + (state.q.trim() !== '');
+  const n = (state.minFree > 1) + (state.dim && !document.getElementById('dimSwitch').hidden) + (state.types.size < Object.keys(TYPE_CHIPS).length) + eleActive() + (state.q.trim() !== '');
   document.getElementById('filtersLabel').textContent = n ? `Filtres · ${n} actif${n > 1 ? 's' : ''}` : 'Filtres';
   document.getElementById('filtersToggle').classList.toggle('active', n > 0);
 }

@@ -8,6 +8,9 @@
 #   3. name      same normalized name ("Non Gardé" winter rooms use their hut's name)
 #   4. fuzzy     close name, only among huts operated by the Club Alpin in OSM
 #
+# A hut still without altitude gets the one of catalog/manual/elevations.json (OSM ele of an
+# overridden object, or the terrain at its position), when listed there.
+#
 # Writes catalog/hut_coordinates.json. Re-run after bin/refresh-huts when huts are added.
 
 require "optparse"
@@ -16,6 +19,7 @@ require_relative "../lib/difflib"
 
 OUTPUT = File.join(Couchette::CATALOG_DIR, "hut_coordinates.json")
 OVERRIDES = File.join(Couchette::MANUAL_DIR, "coordinates_overrides.json")
+ELEVATIONS = File.join(Couchette::MANUAL_DIR, "elevations.json")
 OVERPASS_URLS = [
   "https://overpass-api.de/api/interpreter",
   "https://overpass.kumi.systems/api/interpreter",
@@ -69,6 +73,7 @@ def main
   Couchette.parse_args(OptionParser.new("Usage: bin/refresh-coordinates (no option)")) # --help only
   huts = Couchette.load_huts["huts"]
   overrides = JSON.parse(File.read(OVERRIDES, encoding: "UTF-8")).reject { |k, _| k.start_with?("_") }
+  elevations = File.exist?(ELEVATIONS) ? JSON.parse(File.read(ELEVATIONS, encoding: "UTF-8")).reject { |k, _| k.start_with?("_") } : {}
 
   warn "Downloading OSM huts (can take a minute)..."
   osm = fetch_osm.select { |e| Py.truthy?(e.fetch("tags", {})["name"]) && (Py.truthy?(e["center"]) || e.key?("lat")) }
@@ -122,10 +127,14 @@ def main
     unmatched.delete(hut)
   end
 
+  # last resort for the altitude (map filter): catalog/manual/elevations.json
+  result.each { |hid, c| c["ele"] = elevations[hid]["ele"] if c["ele"].nil? && elevations.key?(hid) }
+
   File.write(OUTPUT, Py.dumps(result, ensure_ascii: false, indent: 2) + "\n")
   counts = result.values.map { |c| c["match"] }.tally
   warn "Wrote #{result.size}/#{huts.size} hut coordinates to #{OUTPUT} #{Py.repr(counts)}"
   result.each_value do |c|
+    warn "  no altitude: #{c['name']} (add it to #{File.basename(ELEVATIONS)})" if c["ele"].nil?
     warn "  check fuzzy match: #{c['name']} -> #{c['osm_name']}" if c["match"] == "fuzzy"
   end
   unmatched.each do |hut|
