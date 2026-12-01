@@ -2,7 +2,9 @@
 #
 # For every run, each hut gets a state:
 #   ok    the source answered with nights
-#   warn  the source answered, but with no night at all (often a format change on the source side)
+#   warn  the source answered, but with no night at all (often a format change on the source side);
+#         ok with a remark instead for the huts of catalog/manual/seasonal_closures.json, known to
+#         publish no calendar while closed for the season
 #   err   the request failed (timeout, HTTP error, page without data...)
 #   skip  not fetched: hut without online booking we can read (portal MANUAL)
 #
@@ -21,15 +23,25 @@ module FetchLog
 
   LOG_FILE = File.join(Couchette::ROOT, "history", "fetch_log.json")
   MAX_RUNS = 48
+  SEASONAL_CLOSURES_FILE = File.join(Couchette::MANUAL_DIR, "seasonal_closures.json")
   SOURCE_ORDER = %w[FFCAM VANOISE NEOUVIELLE BOREON OPENSYSTEM REFUGEPRO WPBS MANUAL].freeze
 
+  # Ids of the huts that publish no calendar while closed for the season (empty answer expected).
+  def seasonal_closures(path = SEASONAL_CLOSURES_FILE)
+    return [] unless File.exist?(path)
+    JSON.parse(File.read(path, encoding: "UTF-8")).fetch("huts", {}).keys
+  end
+
   # -> [state, nights received, message]
-  def classify(hut, data, err)
+  def classify(hut, data, err, closed_ids = seasonal_closures)
     return ["skip", nil, "Non relevé : réservation hors ligne (téléphone, email, formulaire)"] if hut["portal"] == "MANUAL"
     return ["err", 0, err[0, 300]] if err
     data ||= {}
     days = Py.either(data["opening"], {}).keys | Py.either(data["free"], {}).keys
-    return ["warn", 0, "Réponse vide : aucune nuit dans la réponse"] if days.empty?
+    if days.empty?
+      return ["ok", 0, "Fermé pour la saison : pas de calendrier publié (connu, voir seasonal_closures.json)"] if closed_ids.include?(hut["id"])
+      return ["warn", 0, "Réponse vide : aucune nuit dans la réponse"]
+    end
     known = data["opening"].values.select { |v| Py.truthy?(v) && v != "UNKNOW" }
     if known.empty? # normal for a hut closed for the season: informational only
       return ["ok", days.size, "Pas de calendrier d'ouverture publié sur la période (refuge fermé ?)"]
@@ -49,8 +61,9 @@ module FetchLog
   def record(results, timings, fetched_at, seconds, path = LOG_FILE)
     log = File.exist?(path) ? JSON.parse(File.read(path, encoding: "UTF-8")) : {}
     huts, sources, problems = [], {}, []
+    closed_ids = seasonal_closures
     results.each do |hut, data, err|
-      state, nights, msg = classify(hut, data, err)
+      state, nights, msg = classify(hut, data, err, closed_ids)
       src = hut.fetch("portal", "FFCAM")
       s = sources[src] ||= { "total" => 0, "ok" => 0, "warn" => 0, "err" => 0, "skip" => 0, "seconds" => 0.0 }
       s["total"] += 1

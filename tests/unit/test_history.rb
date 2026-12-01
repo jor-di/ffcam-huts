@@ -68,6 +68,10 @@ class TestHistory < Minitest::Test
     assert_equal ["err", 0, "x" * 300], FetchLog.classify(HUT, nil, "x" * 400)
     assert_equal ["warn", 0, "Réponse vide : aucune nuit dans la réponse"], FetchLog.classify(HUT, data({}, {}), nil)
     assert_equal "warn", FetchLog.classify(HUT, nil, nil)[0]
+    # a hut known to publish no calendar while closed for the season: a remark, not a problem
+    assert_equal ["ok", 0, "Fermé pour la saison : pas de calendrier publié (connu, voir seasonal_closures.json)"],
+                 FetchLog.classify(HUT, data({}, {}), nil, [HUT["id"]])
+    assert_equal "warn", FetchLog.classify(HUT, data({}, {}), nil, ["other"])[0]
     closed = data({ "2026-11-22" => "UNKNOW", "2026-11-23" => nil }, { "2026-11-24" => 0 })
     assert_equal ["ok", 3, "Pas de calendrier d'ouverture publié sur la période (refuge fermé ?)"], FetchLog.classify(HUT, closed, nil)
     assert_equal ["ok", 2, ""], FetchLog.classify(HUT, data({ "2026-11-22" => "OPEN" }, { "2026-11-23" => 1 }), nil)

@@ -64,6 +64,7 @@ Rangement : `bin/` (scripts), `lib/` (code partagé), `catalog/` (listes de refu
 | `history/` | historique des places + `fetch_log.json` (journal des relevés) | `bin/fetch-availability --history` | oui (branche `data`) |
 | `templates/releves.html` | page de suivi des relevés | à la main | oui (main) |
 | `catalog/manual/booking_links.json` | liens « Site du refuge » / « Résa » (icône calendrier) qu'on ne peut pas deviner (voir [La carte](#la-carte)) | à la main | oui (main) |
+| `catalog/manual/seasonal_closures.json` | refuges qui ne publient aucun calendrier quand ils sont fermés pour la saison : une réponse vide est alors une remarque sur `/releves/`, pas « À vérifier », et n'ouvre pas d'issue (voir `lib/fetch_log.rb`) | à la main | oui (main) |
 | `templates/a-propos.html` | page « À propos » pour le grand public (démarche, lecture de la carte, sources avec le nombre de refuges calculé à chaque build, lien GitHub) | à la main | oui (main) |
 | `templates/login.html` | écran de connexion qui enveloppe chaque page publiée (voir [Accès](#accès-prénom--mot-de-passe)) | à la main | oui (main) |
 | `secrets.env` | clé Skitour (et IGN éventuelle) | à la main | **jamais** |
