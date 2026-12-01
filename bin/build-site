@@ -82,6 +82,8 @@ def build_about_page(args, map_template, data)
   favicon = map_template.match(%r{<link rel="icon" type="image/svg\+xml" href="([^"]+)"})
   page = File.read(File.join(Couchette::TEMPLATES_DIR, "a-propos.html"), encoding: "UTF-8")
   page = page.gsub("__FAVICON__") { favicon ? favicon[1] : "" }.gsub("__ABOUT__") { script_json(about) }
+  # the opening banner's drawing, kept in its own file and inlined: the page stays a single file
+  page = page.gsub("__ENCART__") { File.read(File.join(Couchette::TEMPLATES_DIR, "a-propos-encart.js"), encoding: "UTF-8") }
   out = File.join(File.dirname(args[:output]), "a-propos", "index.html")
   FileUtils.mkdir_p(File.dirname(out))
   File.write(out, page)
