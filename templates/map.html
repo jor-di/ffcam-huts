@@ -103,16 +103,20 @@
   .tchip:hover { border-color:var(--pine); color:var(--ink); }
   .tchip[aria-pressed=true] { background:var(--paper); border-color:var(--pine); color:var(--ink); }
   /* altitude: two thumbs on one rail (two range inputs on top of each other, only their thumbs catch the pointer) */
-  .rangehead { display:flex; justify-content:space-between; align-items:baseline; }
-  .rangehead output { font:600 11.5px/1 var(--mono); letter-spacing:0; text-transform:none; color:var(--ink); }
-  .range2 { position:relative; height:24px; margin:0 9px; }
-  .range2 .rail { position:absolute; left:0; right:0; top:10px; height:4px; border-radius:4px; background:var(--rule); }
-  .range2 .fill { position:absolute; top:0; bottom:0; border-radius:4px; background:var(--pine); }
-  .range2 input { position:absolute; left:-9px; top:0; width:calc(100% + 18px); height:24px; margin:0; background:none; pointer-events:none; -webkit-appearance:none; appearance:none; }
+  /* one compact row: label, a short slim slider, the value; the slider stays neutral while it lets every hut through */
+  .rangerow { display:flex; align-items:center; gap:12px; }
+  .rangerow .label { margin:0; flex:none; }
+  .rangerow output { flex:none; min-width:92px; text-align:right; font:600 11.5px/1 var(--mono); color:var(--ink-2); font-variant-numeric:tabular-nums; }
+  .rangerow output.on { color:var(--ink); }
+  .range2 { position:relative; flex:1 1 auto; max-width:200px; height:20px; margin:0 7px; }
+  .range2 .rail { position:absolute; left:0; right:0; top:8.5px; height:3px; border-radius:3px; background:var(--rule); }
+  .range2 .fill { position:absolute; top:0; bottom:0; border-radius:3px; background:var(--perf); }
+  .range2 .fill.on { background:var(--pine); }
+  .range2 input { position:absolute; left:-7px; top:0; width:calc(100% + 14px); height:20px; margin:0; background:none; pointer-events:none; -webkit-appearance:none; appearance:none; }
   .range2 input::-webkit-slider-runnable-track { background:none; }
   .range2 input::-moz-range-track { background:none; }
-  .range2 input::-webkit-slider-thumb { -webkit-appearance:none; pointer-events:auto; width:18px; height:18px; border-radius:50%; background:var(--paper); border:2px solid var(--pine); cursor:grab; box-shadow:0 1px 2px rgba(0,0,0,.2); }
-  .range2 input::-moz-range-thumb { pointer-events:auto; width:14px; height:14px; border-radius:50%; background:var(--paper); border:2px solid var(--pine); cursor:grab; box-shadow:0 1px 2px rgba(0,0,0,.2); }
+  .range2 input::-webkit-slider-thumb { -webkit-appearance:none; pointer-events:auto; width:14px; height:14px; border-radius:50%; background:var(--paper); border:1.5px solid var(--pine); cursor:grab; box-shadow:0 1px 2px rgba(0,0,0,.2); }
+  .range2 input::-moz-range-thumb { pointer-events:auto; width:11px; height:11px; border-radius:50%; background:var(--paper); border:1.5px solid var(--pine); cursor:grab; box-shadow:0 1px 2px rgba(0,0,0,.2); }
   .range2 input:focus-visible::-webkit-slider-thumb { outline:2px solid var(--glow); outline-offset:2px; }
   .range2 input:focus-visible::-moz-range-thumb { outline:2px solid var(--glow); outline-offset:2px; }
   .range-note { font-size:11.5px; color:var(--ink-2); margin-top:4px; }
@@ -283,10 +287,11 @@
         <div class="chipset" id="types"></div>
       </div>
       <div>
-        <div class="label rangehead">Altitude <output id="eleOut" for="eleLo eleHi"></output></div>
+        <div class="rangerow"><span class="label">Altitude</span>
         <div class="range2"><div class="rail"><div class="fill" id="eleFill"></div></div>
           <input type="range" id="eleLo" step="100" aria-label="Altitude minimum">
           <input type="range" id="eleHi" step="100" aria-label="Altitude maximum"></div>
+        <output id="eleOut" for="eleLo eleHi"></output></div>
         <div class="range-note" id="eleNote" hidden></div>
       </div>
       <input class="search" id="search" type="search" placeholder="Chercher un refuge…" autocomplete="off" aria-label="Chercher un refuge">
@@ -657,7 +662,9 @@ function eleUi() {
   const [a, b] = state.ele, pct = v => `${(v - ELE_MIN) / (ELE_MAX - ELE_MIN) * 100}%`;
   const fill = document.getElementById('eleFill');
   fill.style.left = pct(a); fill.style.right = `calc(100% - ${pct(b)})`;
-  document.getElementById('eleOut').textContent = eleActive() ? `${a} – ${b} m` : 'toutes';
+  const out = document.getElementById('eleOut');
+  out.textContent = eleActive() ? `${a} – ${b} m` : 'toutes';
+  fill.classList.toggle('on', eleActive()); out.classList.toggle('on', eleActive()); // coloured only when it filters
   // the low thumb on top once past the middle: two thumbs stacked at either end can still be pulled apart
   eleLo.style.zIndex = a > (ELE_MIN + ELE_MAX) / 2 ? 2 : 1;
   const unknown = DATA.huts.filter(h => !h.ele).length, note = document.getElementById('eleNote');
