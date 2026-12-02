@@ -202,7 +202,7 @@
   .hist .cur { visibility:hidden; }
   .hist.scrub .cur { visibility:visible; }
   .hist.scrub small { color:var(--ink); }
-  .hist small { display:block; font:400 10.5px/1.3 var(--mono); color:var(--ink-2); margin-top:2px; }
+  .hist small { display:block; min-height:1.3em; font:400 10.5px/1.3 var(--mono); color:var(--ink-2); margin-top:2px; } /* only while scrubbing; its line kept so the card doesn't jump */
   .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
   .actions a { flex:1; text-align:center; text-decoration:none; padding:8px; border-radius:8px; font-weight:600; font-size:13px; }
   .actions a.primary { flex:2; background:var(--pine); color:#fff !important; }
@@ -498,27 +498,23 @@ function historyHtml(h, d) {
     path += `${drawing ? 'V' : `M${x(m).toFixed(1)},`}${y(v).toFixed(1)}H${x(next).toFixed(1)}`;
     drawing = true;
   });
-  // short caption: « 8 → 2 pl. en 14 j », « complet → 3 pl. depuis le 21/11 », « stable sur 14 j »
-  const last = pts[pts.length - 1][1], first = known[0][1];
-  const since = pts[0][0] > 0 ? `depuis le ${new Date(new Date(DATA.fetchedAt).getTime() - (end - pts[0][0]) * 60000).toLocaleDateString('fr-FR', { day:'numeric', month:'numeric' })}` : `en ${days} j`;
-  const text = pts.length === 1 ? (pts[0][0] > 0 ? `Stable ${since}` : `Stable sur ${days} j`)
-    : `${first === 0 ? 'complet' : last > 0 ? first : histBeds(first)} → ${histBeds(last)} ${since}`;
+  const last = pts[pts.length - 1][1];
   const endDot = last != null && last >= 0 ? `<circle cx="${x(end)}" cy="${y(last)}" r="2.6" fill="var(--pine)"/>` : '';
-  return `<div class="hist"${d === state.night ? '' : ' hidden'} data-pts="${esc(JSON.stringify(pts))}" data-max="${max}" data-text="${esc(text)}">
-    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(text)}"
+  return `<div class="hist"${d === state.night ? '' : ' hidden'} data-pts="${esc(JSON.stringify(pts))}" data-max="${max}">
+    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Places libres sur ${days} jours"
       onpointerdown="histScrub(event)" onpointermove="histScrub(event)" onpointerleave="histScrub(event)">
       <line x1="${P}" x2="${W - P}" y1="${y(0)}" y2="${y(0)}" stroke="${COLORS.full}" stroke-opacity=".35" stroke-width="1"/>
       <path d="${path}" fill="none" stroke="var(--pine)" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>${endDot}
       <line class="cur" x1="0" x2="0" y1="0" y2="${H}" stroke="var(--ink-2)" stroke-width="1" vector-effect="non-scaling-stroke"/>
       <circle class="cur" r="2.6" fill="var(--glow)"/></svg>
-    <small>${esc(text)}</small></div>`;
+    <small></small></div>`;
 }
 // the vertical line under the pointer: the beds at that time in the caption. Mouse: follows the hover, gone on
 // leaving. Touch: a tap puts it there, a sideways drag moves it, it stays after the finger lifts.
 function histScrub(e) {
   const svg = e.currentTarget, box = svg.closest('.hist'), cap = box.querySelector('small');
   if (e.type === 'pointerleave') {
-    if (e.pointerType === 'mouse') { box.classList.remove('scrub'); cap.textContent = box.dataset.text; }
+    if (e.pointerType === 'mouse') { box.classList.remove('scrub'); cap.textContent = ''; }
     return;
   }
   if (e.pointerType !== 'mouse' && e.type === 'pointermove' && !e.buttons && !e.pressure) return;
