@@ -1,11 +1,11 @@
 {
- "at": "2026-12-02T18:15:18",
+ "at": "2026-12-02T18:33:17",
  "checked": 344,
  "counts": {
-  "ok": 334,
+  "ok": 336,
   "info": 8,
   "warn": 0,
-  "err": 2
+  "err": 0
  },
  "problems": [
   {
@@ -55,22 +55,6 @@
    "url": "https://refugelalavey.ffcam.fr/reservation.html",
    "state": "info",
    "msg": "traité le 02/12/2026 : refuge fermé pour travaux de réhabilitation, réouverture non datée : pas de widget de réservation (jusqu'au 02/03/2027)"
-  },
-  {
-   "id": "OPRF-71503",
-   "name": "Refuge des Fonts",
-   "kind": "site",
-   "url": "https://www.lesfonts.com/",
-   "state": "err",
-   "msg": "TimeoutError: The read operation timed out"
-  },
-  {
-   "id": "OPRF-71503",
-   "name": "Refuge des Fonts",
-   "kind": "booking",
-   "url": "https://www.lesfonts.com/",
-   "state": "err",
-   "msg": "TimeoutError: The read operation timed out"
   },
   {
    "id": "RP-marches",
