@@ -552,13 +552,14 @@ function popup(h) {
   const dates = weekendDates(state.mode);
   const nights = dates.map(d => {
     const n = night(h, d) || {}, st = status(n);
-    const pct = n.capacity ? Math.round(100 * (n.free || 0) / n.capacity) : (st === 'closed' || st === 'full' || st === 'request' ? 0 : 100);
+    // the bar shows free / capacity: only when the capacity is known (not for the centrale, Open System, WPBS)
+    const pct = n.capacity ? Math.round(100 * (n.free || 0) / n.capacity) : null;
     const hist = historyHtml(h, d);
     const act = hist ? ` role="button" tabindex="0" title="Évolution des places sur ${DATA.historyDays} jours" onclick="toggleHist(this)" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleHist(this); }"` : '';
     return `<div class="night${d === state.night ? ' sel' : ''}${hist ? ' has-hist' : ''}"${act}>
       <div><div class="d">${esc(day(d, { weekday:'short', day:'numeric', month:'short' }))}</div>
         <div class="st">${esc(stateText(n, st))}</div></div>
-      <div class="bar"><i style="width:${pct}%;background:${COLORS[st]}"></i></div>
+      ${pct == null ? '<div></div>' : `<div class="bar"><i style="width:${pct}%;background:${COLORS[st]}"></i></div>`}
       <div class="n">${st === 'closed' || st === 'request' ? '–' : `<span style="color:${COLORS[st]}">${n.free}</span><span style="color:var(--ink-2);font-weight:400"> ${n.capacity != null ? `/ ${n.capacity}` : 'pl.'}</span>`}</div>
     </div>${hist}`;
   }).join('');
