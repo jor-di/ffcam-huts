@@ -69,7 +69,6 @@ Rangement : `bin/` (scripts), `lib/` (code partagé), `catalog/` (listes de refu
 | `catalog/manual/seasonal_closures.json` | refuges qui ne publient aucun calendrier quand ils sont fermés pour la saison : une réponse vide est alors une remarque sur `/releves/`, pas « À vérifier », et n'ouvre pas d'issue (voir `lib/fetch_log.rb`) | à la main | oui (main) |
 | `catalog/manual/archived_huts.json` | refuges retirés du site (site mort, fermeture définitive…) : date, raison et ancienne entrée complète de `manual_huts.json` pour pouvoir les remettre ; exclus de `catalog/huts.json` par `bin/refresh-huts` (même si un portail les liste encore), affichés sur `/releves/` (« Refuges archivés ») | à la main | oui (main) |
 | `templates/a-propos.html` | page « À propos » pour le grand public (démarche, lecture de la carte, sources avec le nombre de refuges calculé à chaque build, lien GitHub) | à la main | oui (main) |
-| `templates/a-propos-encart.js` | dessin de l'encart en haut de « À propos » (relief de nuit en courbes de niveau, skieur de randonnée, fenêtre de refuge), inséré dans la page par `bin/build-site` à la place de `__ENCART__` : la page publiée reste un seul fichier | à la main | oui (main) |
 | `templates/login.html` | écran de connexion qui enveloppe chaque page publiée (voir [Accès](#accès-prénom--mot-de-passe)) | à la main | oui (main) |
 | `secrets.env` | clé Skitour (et IGN éventuelle) | à la main | **jamais** |
 | `.ruby-version` | version de Ruby (GitHub Actions, mise / rbenv en local) | à la main | oui (main) |
