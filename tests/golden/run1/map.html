@@ -197,7 +197,8 @@
   .hist { display:grid; grid-template-rows:0fr; opacity:0; visibility:hidden;
     transition:grid-template-rows .28s ease, opacity .22s ease, visibility 0s .28s; }
   .hist > .hist-in { overflow:hidden; min-height:0; }
-  .hist-in > :last-child { margin-bottom:7px; }
+  /* the unfolded curve sits in a tinted box, read as part of the night above it */
+  .hist-box { margin:2px 0 8px; padding:6px 8px 4px; border-radius:8px; background:var(--ground); }
   .hist.open { grid-template-rows:1fr; opacity:1; visibility:visible; border-bottom:1px solid var(--rule);
     transition:grid-template-rows .28s ease, opacity .22s ease .06s, visibility 0s; }
   .night:has(+ .hist.open) { border-bottom:0; padding-bottom:2px; }
@@ -531,14 +532,14 @@ function historyHtml(h, d) {
   const t1 = new Date(DATA.fetchedAt).getTime(), dm = ms => { const t = new Date(ms); return `${t.getDate()}/${t.getMonth() + 1}`; };
   const axis = `<div class="axis"><span>${dm(t1 - end * 60000)}</span><span>${dm(t1 - end * 30000)}</span><span>auj.</span></div>`;
   const endDot = last != null && last >= 0 ? `<circle cx="${x(end)}" cy="${y(last)}" r="2.6" fill="var(--pine)"/>` : '';
-  return `<div class="hist" data-pts="${esc(JSON.stringify(pts))}" data-max="${max}"><div class="hist-in">
+  return `<div class="hist" data-pts="${esc(JSON.stringify(pts))}" data-max="${max}"><div class="hist-in"><div class="hist-box">
     <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Places libres sur ${days} jours"
       onpointerdown="histScrub(event)" onpointermove="histScrub(event)" onpointerleave="histScrub(event)">
       <line x1="${P}" x2="${W - P}" y1="${y(0)}" y2="${y(0)}" stroke="${COLORS.full}" stroke-opacity=".35" stroke-width="1"/>
       <path d="${path}" fill="none" stroke="var(--pine)" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>${endDot}
       <line class="cur" x1="0" x2="0" y1="0" y2="${H}" stroke="var(--ink-2)" stroke-width="1" vector-effect="non-scaling-stroke"/>
       <circle class="cur" r="2.6" fill="var(--glow)"/></svg>
-    ${axis}<small></small></div></div>`;
+    ${axis}<small></small></div></div></div>`;
 }
 // the vertical line under the pointer: the beds at that time in the caption. Mouse: follows the hover, gone on
 // leaving. Touch: a tap puts it there, a sideways drag moves it, it stays after the finger lifts.
