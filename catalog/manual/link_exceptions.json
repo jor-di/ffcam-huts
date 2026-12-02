@@ -1,6 +1,8 @@
 {
   "_comment": "Sites that refuse the weekly link check (bin/check-links) from GitHub Actions with HTTP 401 / 403 / 429 (often Cloudflare blocking datacenter addresses) while they work in a browser. Keyed by host (every link of that site). checked: when the links were opened by hand and worked (YYYY-MM-DD); until: after this date the exception no longer applies, so the links go back to « À vérifier » and get checked again. While it applies, such an answer shows on /releves/ as a remark instead of « À vérifier ». Any other error (404, no answer...) is still reported. Edit by hand.",
   "hosts": {
-    "refugesclareethabor.com": { "checked": "2026-12-01", "until": "2027-03-01", "note": "Cloudflare: 403 from GitHub Actions, 200 from a home connection (site, Marches and Chardonnet pages; refuges Buffère, Marches, Chardonnet)" }
+    "refugesclareethabor.com": { "checked": "2026-12-01", "until": "2027-03-01", "note": "Cloudflare: 403 from GitHub Actions, 200 from a home connection (site, Marches and Chardonnet pages; refuges Buffère, Marches, Chardonnet)" },
+    "refugedebostan.fr": { "checked": "2026-12-02", "until": "2027-03-02", "note": "403 from GitHub Actions, 200 from a home connection (refuge de Bostan, site)" },
+    "refugesantguillem.com": { "checked": "2026-12-02", "until": "2027-03-02", "note": "403 from GitHub Actions, 200 from a home connection (refuge de Sant Guillem, site and contact page)" }
   }
 }

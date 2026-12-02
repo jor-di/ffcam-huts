@@ -4,8 +4,18 @@ name: Check links
 # Started by cron-job.org (workflow_dispatch, like update.yml; see HANDOVER, « Vérification des
 # liens ») or the "Run workflow" button. Writes history/links.json on the `data` branch (shown on
 # /releves/ at the next map build) and keeps the GitHub issue « Liens cassés » in sync (GitHub
-# mails it).
+# mails it). Also after a push to main that changes the links or their exceptions (catalog/, templates/, the
+# check itself), so a fix shows on /releves/ and closes the issue without waiting a week.
 on:
+  push:
+    branches: [main]
+    paths:
+      - "catalog/**"
+      - "templates/**"
+      - "bin/check-links"
+      - "lib/map_data.rb"
+      - "lib/http.rb"
+      - ".github/workflows/links.yml"
   workflow_dispatch:
     inputs:
       source:
