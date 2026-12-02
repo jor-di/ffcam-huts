@@ -193,12 +193,18 @@
      (DATA.history, from bin/build-site); a click on another night folds it and unfolds that one */
   .night.has-hist { cursor:pointer; }
   .night.has-hist:focus-visible { outline:2px solid var(--glow); outline-offset:2px; }
-  .night:has(+ .hist:not([hidden])) { border-bottom:0; padding-bottom:2px; }
-  .hist { padding:0 0 7px; border-bottom:1px solid var(--rule); }
-  .hist[hidden] { display:none; }
-  .mini-hist { display:block; width:100%; height:18px; }
-  .night:has(+ .hist:not([hidden])) .mini-hist { visibility:hidden; }
-  .hist:not(:has(+ .night)) { border-bottom:0; }
+  /* folding: the row track goes from 0fr to 1fr, so the curve opens and closes smoothly at its own height */
+  .hist { display:grid; grid-template-rows:0fr; opacity:0; visibility:hidden;
+    transition:grid-template-rows .28s ease, opacity .22s ease, visibility 0s .28s; }
+  .hist > .hist-in { overflow:hidden; min-height:0; }
+  .hist-in > :last-child { margin-bottom:7px; }
+  .hist.open { grid-template-rows:1fr; opacity:1; visibility:visible; border-bottom:1px solid var(--rule);
+    transition:grid-template-rows .28s ease, opacity .22s ease .06s, visibility 0s; }
+  .night:has(+ .hist.open) { border-bottom:0; padding-bottom:2px; }
+  .hist.open:not(:has(+ .night)) { border-bottom:0; }
+  .mini-hist { display:block; width:100%; height:18px; transition:opacity .2s ease; }
+  .night:has(+ .hist.open) .mini-hist { opacity:0; }
+  @media (prefers-reduced-motion: reduce) { .hist, .hist.open, .mini-hist { transition:none; } }
   .hist svg { display:block; width:100%; height:38px; cursor:crosshair; touch-action:pan-y; }
   /* scrubbing: a vertical line follows the mouse (or the finger on a phone), the caption tells the beds at that time */
   .hist .cur { visibility:hidden; }
@@ -525,14 +531,14 @@ function historyHtml(h, d) {
   const t1 = new Date(DATA.fetchedAt).getTime(), dm = ms => { const t = new Date(ms); return `${t.getDate()}/${t.getMonth() + 1}`; };
   const axis = `<div class="axis"><span>${dm(t1 - end * 60000)}</span><span>${dm(t1 - end * 30000)}</span><span>auj.</span></div>`;
   const endDot = last != null && last >= 0 ? `<circle cx="${x(end)}" cy="${y(last)}" r="2.6" fill="var(--pine)"/>` : '';
-  return `<div class="hist" hidden data-pts="${esc(JSON.stringify(pts))}" data-max="${max}">
+  return `<div class="hist" data-pts="${esc(JSON.stringify(pts))}" data-max="${max}"><div class="hist-in">
     <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Places libres sur ${days} jours"
       onpointerdown="histScrub(event)" onpointermove="histScrub(event)" onpointerleave="histScrub(event)">
       <line x1="${P}" x2="${W - P}" y1="${y(0)}" y2="${y(0)}" stroke="${COLORS.full}" stroke-opacity=".35" stroke-width="1"/>
       <path d="${path}" fill="none" stroke="var(--pine)" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>${endDot}
       <line class="cur" x1="0" x2="0" y1="0" y2="${H}" stroke="var(--ink-2)" stroke-width="1" vector-effect="non-scaling-stroke"/>
       <circle class="cur" r="2.6" fill="var(--glow)"/></svg>
-    ${axis}<small></small></div>`;
+    ${axis}<small></small></div></div>`;
 }
 // the vertical line under the pointer: the beds at that time in the caption. Mouse: follows the hover, gone on
 // leaving. Touch: a tap puts it there, a sideways drag moves it, it stays after the finger lifts.
@@ -565,9 +571,10 @@ function histScrub(e) {
 function toggleHist(row) {
   const hist = row.nextElementSibling;
   if (!hist?.classList.contains('hist')) return;
-  const open = hist.hidden;
-  row.parentElement.querySelectorAll('.hist').forEach(e => { e.hidden = true; });
-  hist.hidden = !open;
+  const open = !hist.classList.contains('open');
+  row.parentElement.querySelectorAll('.hist.open').forEach(e => { e.classList.remove('open'); e.previousElementSibling?.setAttribute('aria-expanded', false); });
+  hist.classList.toggle('open', open);
+  row.setAttribute('aria-expanded', open);
 }
 
 function popup(h) {
@@ -582,7 +589,7 @@ function popup(h) {
     // known (not for the centrale, Open System, WPBS)
     const pct = n.capacity ? Math.round(100 * (n.free || 0) / n.capacity) : null;
     const hist = historyHtml(h, d);
-    const act = hist ? ` role="button" tabindex="0" title="Évolution des places sur ${DATA.historyDays} jours" onclick="toggleHist(this)" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleHist(this); }"` : '';
+    const act = hist ? ` role="button" tabindex="0" aria-expanded="false" title="Évolution des places sur ${DATA.historyDays} jours" onclick="toggleHist(this)" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleHist(this); }"` : '';
     return `<div class="night${d === state.night ? ' sel' : ''}${hist ? ' has-hist' : ''}"${act}>
       <div><div class="d">${esc(day(d, { weekday:'short', day:'numeric', month:'short' }))}</div>
         <div class="st">${esc(stateText(n, st))}</div></div>
