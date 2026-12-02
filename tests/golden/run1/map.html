@@ -489,11 +489,14 @@ function nightHistory(h, d) {
 }
 const histBeds = v => v == null ? 'sur demande' : v === 0 ? 'complet' : v < 0 ? 'fermé' : `${v} pl.`;
 // the step path of a night's history in a W x H box (P padding): closed / unknown stretches are left out.
-// From 0 to the highest value; with fit, from the lowest to the highest (mid-range centred, a flat line in the middle)
-function histPath(pts, W, H, P, fit = false) {
-  const end = DATA.historyDays * 1440, vals = pts.filter(p => p[1] != null && p[1] >= 0).map(p => p[1]);
-  const max = fit ? Math.max(...vals) : Math.max(1, ...vals), min = fit ? Math.min(...vals) : 0;
-  const x = m => P + m / end * (W - 2 * P), y = v => max === min ? H / 2 : P + (max - v) / (max - min) * (H - 2 * P);
+// From 0 to the highest value; with span (beds for the full height, shared by the nights of a card), the curve's
+// mid-range is centred instead and every night has the same scale
+const histVals = pts => (pts || []).filter(p => p[1] != null && p[1] >= 0).map(p => p[1]);
+function histPath(pts, W, H, P, span = null) {
+  const end = DATA.historyDays * 1440, vals = histVals(pts);
+  const max = Math.max(1, ...vals), mid = (Math.max(...vals) + Math.min(...vals)) / 2;
+  const x = m => P + m / end * (W - 2 * P);
+  const y = span == null ? v => P + (max - v) / max * (H - 2 * P) : v => H / 2 + (span ? (mid - v) / span * (H - 2 * P) : 0);
   let path = '', drawing = false;
   pts.forEach(([m, v], i) => {
     const next = i + 1 < pts.length ? pts[i + 1][0] : end;
@@ -503,13 +506,14 @@ function histPath(pts, W, H, P, fit = false) {
   });
   return { path, max, x, y };
 }
-const hasHistory = pts => (pts || []).some(p => p[1] != null && p[1] >= 0);
-// folded card: the curve's shape alone, small, in the night's row (gone while its big curve is unfolded)
-function miniHistory(h, d) {
+const hasHistory = pts => histVals(pts).length > 0;
+// folded card: the curve's shape alone, small, in the night's row (gone while its big curve is unfolded); span: the
+// largest move (highest - lowest) among the card's nights, so that the rows share one scale
+function miniHistory(h, d, span) {
   const pts = nightHistory(h, d);
   if (!hasHistory(pts)) return '';
   return `<svg class="mini-hist" viewBox="0 0 100 18" preserveAspectRatio="none" aria-hidden="true">
-    <path d="${histPath(pts, 100, 18, 1.5, true).path}" fill="none" stroke="var(--pine)" stroke-opacity=".55" stroke-width="1.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
+    <path d="${histPath(pts, 100, 18, 1.5, span).path}" fill="none" stroke="var(--pine)" stroke-opacity=".55" stroke-width="1.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
 }
 function historyHtml(h, d) {
   const pts = nightHistory(h, d);
@@ -571,6 +575,7 @@ function popup(h) {
   // the selected night shows the winter room (« Non gardé »): book that one
   const resa = cur?.unguarded && h.winterBooking ? h.winterBooking : h.booking;
   const dates = weekendDates(state.mode);
+  const span = Math.max(0, ...dates.map(d => { const v = histVals(nightHistory(h, d)); return v.length ? Math.max(...v) - Math.min(...v) : 0; }));
   const nights = dates.map(d => {
     const n = night(h, d) || {}, st = status(n);
     // middle column: the night's mini curve when it has a history, else the free / capacity bar when the capacity is
@@ -581,7 +586,7 @@ function popup(h) {
     return `<div class="night${d === state.night ? ' sel' : ''}${hist ? ' has-hist' : ''}"${act}>
       <div><div class="d">${esc(day(d, { weekday:'short', day:'numeric', month:'short' }))}</div>
         <div class="st">${esc(stateText(n, st))}</div></div>
-      ${hist ? miniHistory(h, d) : pct == null ? '<div></div>' : `<div class="bar"><i style="width:${pct}%;background:${COLORS[st]}"></i></div>`}
+      ${hist ? miniHistory(h, d, span) : pct == null ? '<div></div>' : `<div class="bar"><i style="width:${pct}%;background:${COLORS[st]}"></i></div>`}
       <div class="n">${st === 'closed' || st === 'request' ? '–' : `<span style="color:${COLORS[st]}">${n.free}</span><span style="color:var(--ink-2);font-weight:400"> ${n.capacity != null ? `/ ${n.capacity}` : 'pl.'}</span>`}</div>
     </div>${hist}`;
   }).join('');
