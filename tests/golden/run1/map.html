@@ -189,8 +189,8 @@
   .night .d { font:500 11.5px/1.2 var(--mono); text-transform:capitalize; white-space:nowrap; }
   .night .st { font-size:11px; color:var(--ink-2); }
   .night .n { font:600 13px/1 var(--mono); font-variant-numeric:tabular-nums; }
-  /* under the selected night: its free beds over the last 14 days (DATA.history, from bin/build-site) */
-  /* a click on another night of the card folds this curve and unfolds that night's (toggleHist) */
+  /* under a night of the card, folded until a click on that night (toggleHist): its free beds over the last 14 days
+     (DATA.history, from bin/build-site); a click on another night folds it and unfolds that one */
   .night.has-hist { cursor:pointer; }
   .night.has-hist:focus-visible { outline:2px solid var(--glow); outline-offset:2px; }
   .night:has(+ .hist:not([hidden])) { border-bottom:0; padding-bottom:2px; }
@@ -500,7 +500,7 @@ function historyHtml(h, d) {
   });
   const last = pts[pts.length - 1][1];
   const endDot = last != null && last >= 0 ? `<circle cx="${x(end)}" cy="${y(last)}" r="2.6" fill="var(--pine)"/>` : '';
-  return `<div class="hist"${d === state.night ? '' : ' hidden'} data-pts="${esc(JSON.stringify(pts))}" data-max="${max}">
+  return `<div class="hist" hidden data-pts="${esc(JSON.stringify(pts))}" data-max="${max}">
     <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Places libres sur ${days} jours"
       onpointerdown="histScrub(event)" onpointermove="histScrub(event)" onpointerleave="histScrub(event)">
       <line x1="${P}" x2="${W - P}" y1="${y(0)}" y2="${y(0)}" stroke="${COLORS.full}" stroke-opacity=".35" stroke-width="1"/>
@@ -536,7 +536,7 @@ function histScrub(e) {
   box.classList.add('scrub');
 }
 
-// a night row of the card: show its curve, fold the others (a click on the open one folds it)
+// a night row of the card: show its curve, fold the others (a click on the open one folds it); all folded at first
 function toggleHist(row) {
   const hist = row.nextElementSibling;
   if (!hist?.classList.contains('hist')) return;
@@ -782,7 +782,7 @@ function eleUi() {
   const fill = document.getElementById('eleFill');
   fill.style.left = pct(a); fill.style.right = `calc(100% - ${pct(b)})`;
   const out = document.getElementById('eleOut');
-  out.textContent = eleActive() ? `${a} – ${b} m` : 'toutes';
+  out.textContent = eleActive() ? `${a} – ${b} m` : ''; // nothing while it lets every hut through
   fill.classList.toggle('on', eleActive()); out.classList.toggle('on', eleActive()); // coloured only when it filters
   // the low thumb on top once past the middle: two thumbs stacked at either end can still be pulled apart
   eleLo.style.zIndex = a > (ELE_MIN + ELE_MAX) / 2 ? 2 : 1;
