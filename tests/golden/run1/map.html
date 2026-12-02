@@ -196,6 +196,8 @@
   .night:has(+ .hist:not([hidden])) { border-bottom:0; padding-bottom:2px; }
   .hist { padding:0 0 7px; border-bottom:1px solid var(--rule); }
   .hist[hidden] { display:none; }
+  .mini-hist { display:block; width:100%; height:18px; }
+  .night:has(+ .hist:not([hidden])) .mini-hist { visibility:hidden; }
   .hist:not(:has(+ .night)) { border-bottom:0; }
   .hist svg { display:block; width:100%; height:38px; cursor:crosshair; touch-action:pan-y; }
   /* scrubbing: a vertical line follows the mouse (or the finger on a phone), the caption tells the beds at that time */
@@ -486,12 +488,10 @@ function nightHistory(h, d) {
   return DATA.history?.[winter ? h.winterId : h.id]?.[d];
 }
 const histBeds = v => v == null ? 'sur demande' : v === 0 ? 'complet' : v < 0 ? 'fermé' : `${v} pl.`;
-function historyHtml(h, d) {
-  const pts = nightHistory(h, d);
-  const known = (pts || []).filter(p => p[1] != null && p[1] >= 0);
-  if (!known.length) return '';
-  const days = DATA.historyDays, end = days * 1440, W = 268, H = 38, P = 3;
-  const max = Math.max(1, ...known.map(p => p[1]));
+// the step path of a night's history in a W x H box (P padding): closed / unknown stretches are left out
+function histPath(pts, W, H, P) {
+  const end = DATA.historyDays * 1440;
+  const max = Math.max(1, ...pts.filter(p => p[1] != null && p[1] >= 0).map(p => p[1]));
   const x = m => P + m / end * (W - 2 * P), y = v => P + (max - v) / max * (H - 2 * P);
   let path = '', drawing = false;
   pts.forEach(([m, v], i) => {
@@ -500,6 +500,21 @@ function historyHtml(h, d) {
     path += `${drawing ? 'V' : `M${x(m).toFixed(1)},`}${y(v).toFixed(1)}H${x(next).toFixed(1)}`;
     drawing = true;
   });
+  return { path, max, x, y };
+}
+const hasHistory = pts => (pts || []).some(p => p[1] != null && p[1] >= 0);
+// folded card: the curve's shape alone, small, in the night's row (gone while its big curve is unfolded)
+function miniHistory(h, d) {
+  const pts = nightHistory(h, d);
+  if (!hasHistory(pts)) return '';
+  return `<svg class="mini-hist" viewBox="0 0 100 18" preserveAspectRatio="none" aria-hidden="true">
+    <path d="${histPath(pts, 100, 18, 1.5).path}" fill="none" stroke="var(--pine)" stroke-opacity=".55" stroke-width="1.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function historyHtml(h, d) {
+  const pts = nightHistory(h, d);
+  if (!hasHistory(pts)) return '';
+  const days = DATA.historyDays, end = days * 1440, W = 268, H = 38, P = 3;
+  const { path, max, x, y } = histPath(pts, W, H, P);
   const last = pts[pts.length - 1][1];
   // three dates under the curve: 14 days ago, 7 days ago, today
   const t1 = new Date(DATA.fetchedAt).getTime(), dm = ms => { const t = new Date(ms); return `${t.getDate()}/${t.getMonth() + 1}`; };
@@ -557,14 +572,15 @@ function popup(h) {
   const dates = weekendDates(state.mode);
   const nights = dates.map(d => {
     const n = night(h, d) || {}, st = status(n);
-    // the bar shows free / capacity: only when the capacity is known (not for the centrale, Open System, WPBS)
+    // middle column: the night's mini curve when it has a history, else the free / capacity bar when the capacity is
+    // known (not for the centrale, Open System, WPBS)
     const pct = n.capacity ? Math.round(100 * (n.free || 0) / n.capacity) : null;
     const hist = historyHtml(h, d);
     const act = hist ? ` role="button" tabindex="0" title="Évolution des places sur ${DATA.historyDays} jours" onclick="toggleHist(this)" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleHist(this); }"` : '';
     return `<div class="night${d === state.night ? ' sel' : ''}${hist ? ' has-hist' : ''}"${act}>
       <div><div class="d">${esc(day(d, { weekday:'short', day:'numeric', month:'short' }))}</div>
         <div class="st">${esc(stateText(n, st))}</div></div>
-      ${pct == null ? '<div></div>' : `<div class="bar"><i style="width:${pct}%;background:${COLORS[st]}"></i></div>`}
+      ${hist ? miniHistory(h, d) : pct == null ? '<div></div>' : `<div class="bar"><i style="width:${pct}%;background:${COLORS[st]}"></i></div>`}
       <div class="n">${st === 'closed' || st === 'request' ? '–' : `<span style="color:${COLORS[st]}">${n.free}</span><span style="color:var(--ink-2);font-weight:400"> ${n.capacity != null ? `/ ${n.capacity}` : 'pl.'}</span>`}</div>
     </div>${hist}`;
   }).join('');
