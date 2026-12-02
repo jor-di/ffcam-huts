@@ -128,6 +128,12 @@
   .list-head { display:flex; justify-content:space-between; align-items:baseline; padding:12px 16px 6px; }
   .list-head .label { margin:0; }
   .list-head small { font:400 11px/1 var(--mono); color:var(--ink-2); }
+  /* « Dézoomer » at the end of the list: same job as the map button, shown with it */
+  ul.huts li.unzoom-row, ul.huts li.unzoom-row:hover { display:block; text-align:center; padding:4px 0 2px; background:none; border:0; box-shadow:none; cursor:default; }
+  ul.huts li.unzoom-row[hidden] { display:none; }
+  .unzoom-link { border:0; background:none; padding:0; font:600 12px/1 var(--body); color:var(--pine); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+  .unzoom-link:hover { text-decoration-thickness:2px; }
+  .unzoom-link:focus-visible { outline:2px solid var(--glow); outline-offset:2px; }
   ul.huts { list-style:none; margin:0; padding:0 16px 16px; overflow-y:auto; flex:1; min-height:0; display:grid; gap:8px; align-content:start; }
   ul.huts li { display:grid; grid-template-columns:36px 1fr auto; align-items:center; background:var(--paper); border:1px solid var(--rule);
     border-radius:8px; cursor:pointer; transition:border-color .12s, box-shadow .12s; }
@@ -195,6 +201,14 @@
   .leaflet-bar a { background:var(--paper); color:var(--ink); border-color:var(--rule); }
   .leaflet-control-layers { background:var(--paper); color:var(--ink); }
   .leaflet-tooltip { font:12px/1.35 var(--body); border-radius:6px; }
+  /* « Dézoomer » (a ridge inside framing corners: back to the whole range): once the map is zoomed in, back to the starting
+     view; bottom right of the map, above the scale (on a phone, just above the folded sheet; the open sheet covers it) */
+  .unzoom { position:absolute; z-index:800; right:10px; bottom:48px; display:grid; place-items:center; width:34px; height:34px; padding:0;
+    border:1px solid var(--rule); background:var(--paper); color:var(--pine); border-radius:10px; box-shadow:var(--shadow); cursor:pointer; }
+  .unzoom:hover { border-color:var(--pine); }
+  .unzoom:focus-visible { outline:2px solid var(--glow); outline-offset:2px; }
+  .unzoom svg { width:18px; height:18px; }
+  .unzoom[hidden] { display:none; }
 
   /* ---------- mobile: bottom sheet ---------- */
   @media (max-width:760px) {
@@ -236,6 +250,7 @@
     .filterbox { display:none; padding:2px 0 4px; }
     .filterbox.open { display:grid; }
     ul.huts { overflow:visible; padding-bottom:max(16px, env(safe-area-inset-bottom, 0px)); }
+    .unzoom { bottom:90px; }
   }
   @media (prefers-reduced-motion: reduce) { .track, .track button, aside { transition:none; } }
 </style>
@@ -300,7 +315,8 @@
     <div class="list-head"><div class="label" id="listTitle">Refuges</div></div>
     <ul class="huts" id="list"></ul>
   </aside>
-  <div id="map"></div>
+  <div id="map"><button class="unzoom" id="unzoom" type="button" hidden title="Dézoomer : revenir à la vue de départ (toutes les Alpes)" aria-label="Dézoomer : revenir à la vue de départ">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4"/><path d="m6.5 16 3.5-5.5 2.5 3.5 1.8-2.3L17.5 16z"/></svg></button></div>
 </div>
 <script>
 const DATA = __DATA__;
@@ -416,8 +432,23 @@ L.control.scale({ imperial:false, position:'bottomright' }).addTo(map);
 // initial view: French Alps, from the Hautes-Alpes (south) to Lake Geneva (north)
 const ALPS = L.latLngBounds([44.7, 5.7], [46.42, 7.1]);
 const isMobile = () => window.innerWidth <= 760;
+const startPad = () => (isMobile() ? [0, 120] : [0, 0]); // phone: leave room for the folded sheet
 if (isMobile()) document.getElementById('sheet').classList.add('collapsed');
-map.fitBounds(ALPS, { paddingBottomRight: isMobile() ? [0, 120] : [0, 0] });
+map.fitBounds(ALPS, { paddingBottomRight: startPad() });
+// « Dézoomer » (map button + link at the end of the list, see renderList): shown while the map is zoomed in past
+// the starting view, flies back to it (the sheet stays as it is)
+const unzoomEl = document.getElementById('unzoom');
+L.DomEvent.disableClickPropagation(unzoomEl);
+const zoomedIn = () => map.getZoom() > map.getBoundsZoom(ALPS, false, L.point(startPad())) + 0.1;
+const updateUnzoom = () => {
+  unzoomEl.hidden = !zoomedIn();
+  const row = document.getElementById('unzoomRow');
+  if (row) row.hidden = unzoomEl.hidden;
+};
+const unzoom = () => { map.closePopup(); map.flyToBounds(ALPS, { paddingBottomRight: startPad(), duration: .8 }); };
+unzoomEl.onclick = unzoom;
+map.on('zoomend', updateUnzoom);
+window.addEventListener('resize', updateUnzoom);
 
 const markers = new Map();
 const markerLayer = L.layerGroup().addTo(map);
@@ -636,6 +667,9 @@ function renderList() {
   }).join('') : `<li class="empty">${hidden
       ? `Aucun refuge dans cette zone de la carte.<br>Dézoome ou déplace la carte (${hidden} hors cadre).`
       : 'Aucun refuge ne correspond à ces critères.'}</li>`;
+  list.insertAdjacentHTML('beforeend', `<li class="unzoom-row" id="unzoomRow"${zoomedIn() ? '' : ' hidden'}>
+    <button class="unzoom-link" type="button" title="Revenir à la vue de départ (toutes les Alpes)">Dézoomer</button></li>`);
+  list.querySelector('.unzoom-link').onclick = unzoom;
   list.querySelectorAll('li[data-id]').forEach(li => {
     const open = () => focusHut(DATA.huts.find(h => h.id === li.dataset.id));
     li.onclick = open;
