@@ -124,7 +124,7 @@ La réponse est la page HTML du calendrier ; on en extrait trois objets JS (une 
 
 ```
 BK.availability      = {"2026-11-21": 24, ...}         # places libres
-BK.totalAvailability = {"2026-11-21": 24, ...}         # capacité de la nuit
+BK.totalAvailability = {"2026-11-21": 24, ...}         # « capacité » : suit les places libres, pas la taille du refuge
 BK.openingCalendar   = {"2026-11-21": "OPEN", ...}     # OPEN | CLOSE | UNGUARDED | UNKNOW
 ```
 
@@ -281,7 +281,7 @@ Les nuits du cas 2 sont marquées « Non gardé » (icône à étoile, sous-titr
 
 Où se fait la réconciliation : **uniquement à la construction de la carte**. `catalog/huts.json`, les relevés (`bin/fetch-availability`), le CSV et l'historique (branche `data`) gardent les deux ids FFCAM comme deux refuges distincts ; `bin/build-site` appelle `MapData.merge_winter_rooms` sur les données du CSV, qui retire l'entrée « Non Gardé » de la liste et range ses nuits dans le refuge gardé (`winter` par nuit, `winterId` sur le refuge) ; la page choisit ensuite nuit par nuit (`night()`). Le rapprochement se fait par le nom (`Couchette.norm` enlève « Non Gardé », « Refuge », les articles…) : si la FFCAM renomme l'un des deux, la paire n'est plus reconnue et les deux réapparaissent comme deux marqueurs (rien ne casse, mais vérifier après un `bin/refresh-huts`).
 
-**Refuges sans capacité connue** (Open System, WP Booking System) : affichés « 25 places » au lieu de « 25 / 32 ».
+**Refuges sans capacité connue** (Open System, WP Booking System, et Centrale FFCAM) : affichés « 25 places » au lieu de « 25 / 32 ». Pour la Centrale, `totalAvailability` n'est pas la taille du refuge : il vaut les places libres pour 3 309 nuits ouvertes sur 4 280 (02/12/2026 ; Trois-Fours 35/35, puis 6/6, puis 37/37), ailleurs les places libres plus quelques lits retenus. `MapData.drop_centrale_capacity` l'enlève donc de la carte pour tous les refuges de la Centrale (le CSV et l'historique le gardent). Refuge Pro donne une vraie capacité (Laval : 38 chaque nuit) et la garde.
 
 **Catégorie « Sur demande »** (violet, affichée par défaut avec les réservables) : nuits FFCAM en liste d'attente (marqueur sablier) ou à réserver par téléphone / mail (`☎`), refuges `MANUAL` de `catalog/manual/manual_huts.json` (`☎`), et nuits WP Booking System réservables sans nombre de places affiché. La fiche donne le téléphone et l'email quand on les connaît. Les chiffres clés comptent « réservables / places » ; tous les refuges sont affichés, complets et fermés compris : les fermés, inutiles pour réserver, en petits points gris sous les autres marqueurs et en fin de liste, après les complets.
 

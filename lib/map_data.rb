@@ -62,13 +62,14 @@ module MapData
     [site, booking]
   end
 
-  # The centrale gives no capacity for a « Non Gardé » room: its totalAvailability is the free beds
-  # again (13/13 one night, 8/8 the next once 5 are booked). Drop it, the map then shows « N pl. »
-  # like for Open System huts rather than a false « N / N ».
+  # The centrale gives no real capacity: its totalAvailability follows the free beds (equal to them for
+  # 3 309 of 4 280 open nights on 02/12/2026: Trois-Fours 35/35, then 6/6, then 37/37; elsewhere free + a few
+  # beds held back). Drop it for every centrale hut, guarded or not: the map then shows « N pl. » like for
+  # Open System huts rather than a false « N / N ». Refuge Pro's capacity is real (Laval: 38 every night) and stays.
   CENTRALE_PORTALS = %w[FFCAM VANOISE NEOUVIELLE BOREON].freeze
-  def drop_unguarded_capacity(huts)
+  def drop_centrale_capacity(huts)
     huts.each_value do |h|
-      next unless h["type"] == "refuge_non_garde" && CENTRALE_PORTALS.include?(h["portal"])
+      next unless CENTRALE_PORTALS.include?(h["portal"])
       h["nights"].each_value { |n| n["capacity"] = nil }
     end
     huts

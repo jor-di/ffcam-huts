@@ -63,7 +63,7 @@ def main
   huts.each_value do |h|
     h["site"], h["booking"] = MapData.links(by_id.fetch(h["id"], {}), h.delete("url"), overrides)
   end
-  MapData.drop_unguarded_capacity(huts)
+  MapData.drop_centrale_capacity(huts)
   MapData.merge_winter_rooms(huts)
   # each night's free beds over the last 14 days (history/, next to the fetch log), for the curve in the hut's card
   keys = huts.values.flat_map { |h| [h["id"], h["winterId"]].compact.product(h["nights"].keys) }.to_set
