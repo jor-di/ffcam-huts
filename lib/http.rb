@@ -42,12 +42,15 @@ module Couchette
   end
 
   # Wait for a free slot and the minimum gap for this URL's site, then run the request.
+  # The time spent waiting is added to the thread's polite_wait, so that a caller can measure the
+  # requests alone (bin/fetch-availability: a hut's duration leaves out its turn in the queue).
   def polite(url)
     return yield if REPLAY_DIR # no server to be gentle with
     host = URI.parse(url).host&.downcase
     slots = HOST_LOCK.synchronize do
       HOST_SLOTS[host] ||= Queue.new.tap { |q| PER_HOST_LIMIT.times { q << true } }
     end
+    waited = monotonic
     slots.pop
     begin
       delay = HOST_LOCK.synchronize do # reserve the next start time for this site
@@ -57,10 +60,16 @@ module Couchette
         start - now
       end
       sleep(delay) if delay.positive?
+      Thread.current[:polite_wait] = polite_wait + (monotonic - waited)
       yield
     ensure
       slots << true
     end
+  end
+
+  # seconds this thread has spent waiting for its turn in polite (reset it to 0 before measuring)
+  def polite_wait
+    Thread.current[:polite_wait] || 0.0
   end
 
   # sleep between retries, skipped when replaying.

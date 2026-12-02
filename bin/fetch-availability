@@ -72,12 +72,14 @@ def main
 
   work = lambda do |hut|
     t0 = Couchette.monotonic # durations are 0 with COUCHETTE_NOW (tests)
+    Thread.current[:polite_wait] = 0.0 # time waiting for a turn on a busy site (Couchette.polite): not counted
     begin
       [hut, Couchette.fetch_availability(hut["id"], fetch_from, hut.fetch("portal", "FFCAM"), hut["refugepro"] || hut["wpbs"] || hut["guarded"]), nil]
     rescue StandardError => e # keep going, record the error
       [hut, nil, Couchette.error_text(e)]
     ensure
-      timings_lock.synchronize { timings[hut["id"]] = Couchette.monotonic - t0 }
+      took = Couchette.monotonic - t0 - Couchette.polite_wait
+      timings_lock.synchronize { timings[hut["id"]] = took }
     end
   end
 

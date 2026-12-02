@@ -177,11 +177,12 @@ if (!LOG.last_run) {
     const good = s.total - s.err - s.warn - s.skip;
     const stub = s.skip === s.total ? `<b style="color:var(--req)">${s.skip}</b><small>non<br>relevés</small>`
       : `<b style="color:${s.err ? 'var(--full)' : s.warn ? 'var(--low)' : 'var(--ok)'}">${good}<span style="color:var(--ink-2);font-weight:400">/${s.total}</span></b><small>sans<br>erreur</small>`;
-    // per hut: the huts of a source are fetched several at a time, so their summed durations exceed the run's own
+    // per hut: the huts of a source are fetched several at a time, so their summed durations exceed the run's own;
+    // a hut's duration is its requests alone, without its turn in the queue of a busy site (lib/http.rb, polite)
     const fetchedN = s.total - s.skip;
     const meta = s.skip === s.total ? 'réservation hors ligne' : `${(s.seconds / fetchedN).toFixed(1)} s par refuge · dernier succès ${short(lastGood(key))}`;
     return `<div class="src ${cls}"><div class="main"><div class="nm">${esc(name)}</div><div class="sys">${esc(sys)}</div>
-      <div class="spark" title="${Math.min(24, runs.length)} derniers relevés, le plus récent à droite">${spark(key)}</div><div class="meta" title="${s.skip === s.total ? '' : 'temps moyen pour relever un refuge de cette source (plusieurs refuges sont relevés en même temps) · dernier relevé sans erreur'}">${meta}</div></div>
+      <div class="spark" title="${Math.min(24, runs.length)} derniers relevés, le plus récent à droite">${spark(key)}</div><div class="meta" title="${s.skip === s.total ? '' : 'temps de réponse moyen pour un refuge de cette source, sans l’attente de son tour (2 requêtes à la fois par site) · dernier relevé sans erreur'}">${meta}</div></div>
       <div class="stub">${stub}</div></div>`;
   }).join('');
 
