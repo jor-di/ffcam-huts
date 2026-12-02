@@ -197,7 +197,11 @@
   .hist { padding:0 0 7px; border-bottom:1px solid var(--rule); }
   .hist[hidden] { display:none; }
   .hist:not(:has(+ .night)) { border-bottom:0; }
-  .hist svg { display:block; width:100%; height:38px; }
+  .hist svg { display:block; width:100%; height:38px; cursor:crosshair; touch-action:pan-y; }
+  /* scrubbing: a vertical line follows the mouse (or the finger on a phone), the caption tells the beds at that time */
+  .hist .cur { visibility:hidden; }
+  .hist.scrub .cur { visibility:visible; }
+  .hist.scrub small { color:var(--ink); }
   .hist small { display:block; font:400 10.5px/1.3 var(--mono); color:var(--ink-2); margin-top:2px; }
   .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
   .actions a { flex:1; text-align:center; text-decoration:none; padding:8px; border-radius:8px; font-weight:600; font-size:13px; }
@@ -479,6 +483,7 @@ function nightHistory(h, d) {
   const winter = status(n) === 'closed' && n?.winter && status(n.winter) !== 'closed';
   return DATA.history?.[winter ? h.winterId : h.id]?.[d];
 }
+const histBeds = v => v == null ? 'sur demande' : v === 0 ? 'complet' : v < 0 ? 'fermé' : `${v} pl.`;
 function historyHtml(h, d) {
   const pts = nightHistory(h, d);
   const known = (pts || []).filter(p => p[1] != null && p[1] >= 0);
@@ -496,14 +501,43 @@ function historyHtml(h, d) {
   // short caption: « 8 → 2 pl. en 14 j », « complet → 3 pl. depuis le 21/11 », « stable sur 14 j »
   const last = pts[pts.length - 1][1], first = known[0][1];
   const since = pts[0][0] > 0 ? `depuis le ${new Date(new Date(DATA.fetchedAt).getTime() - (end - pts[0][0]) * 60000).toLocaleDateString('fr-FR', { day:'numeric', month:'numeric' })}` : `en ${days} j`;
-  const beds = v => v == null ? 'sur demande' : v === 0 ? 'complet' : v < 0 ? 'fermé' : `${v} pl.`;
   const text = pts.length === 1 ? (pts[0][0] > 0 ? `Stable ${since}` : `Stable sur ${days} j`)
-    : `${first === 0 ? 'complet' : last > 0 ? first : beds(first)} → ${beds(last)} ${since}`;
+    : `${first === 0 ? 'complet' : last > 0 ? first : histBeds(first)} → ${histBeds(last)} ${since}`;
   const endDot = last != null && last >= 0 ? `<circle cx="${x(end)}" cy="${y(last)}" r="2.6" fill="var(--pine)"/>` : '';
-  return `<div class="hist"${d === state.night ? '' : ' hidden'}><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(text)}">
+  return `<div class="hist"${d === state.night ? '' : ' hidden'} data-pts="${esc(JSON.stringify(pts))}" data-max="${max}" data-text="${esc(text)}">
+    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(text)}"
+      onpointerdown="histScrub(event)" onpointermove="histScrub(event)" onpointerleave="histScrub(event)">
       <line x1="${P}" x2="${W - P}" y1="${y(0)}" y2="${y(0)}" stroke="${COLORS.full}" stroke-opacity=".35" stroke-width="1"/>
-      <path d="${path}" fill="none" stroke="var(--pine)" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>${endDot}</svg>
+      <path d="${path}" fill="none" stroke="var(--pine)" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>${endDot}
+      <line class="cur" x1="0" x2="0" y1="0" y2="${H}" stroke="var(--ink-2)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+      <circle class="cur" r="2.6" fill="var(--glow)"/></svg>
     <small>${esc(text)}</small></div>`;
+}
+// the vertical line under the pointer: the beds at that time in the caption. Mouse: follows the hover, gone on
+// leaving. Touch: a tap puts it there, a sideways drag moves it, it stays after the finger lifts.
+function histScrub(e) {
+  const svg = e.currentTarget, box = svg.closest('.hist'), cap = box.querySelector('small');
+  if (e.type === 'pointerleave') {
+    if (e.pointerType === 'mouse') { box.classList.remove('scrub'); cap.textContent = box.dataset.text; }
+    return;
+  }
+  if (e.pointerType !== 'mouse' && e.type === 'pointermove' && !e.buttons && !e.pressure) return;
+  if (e.type === 'pointerdown' && e.pointerType !== 'mouse') try { svg.setPointerCapture(e.pointerId); } catch {} // keep the drag past the edges
+  const days = DATA.historyDays, end = days * 1440, W = 268, H = 38, P = 3;
+  const pts = JSON.parse(box.dataset.pts), max = +box.dataset.max;
+  const r = svg.getBoundingClientRect();
+  const vx = Math.min(W - P, Math.max(P, (e.clientX - r.left) / r.width * W));
+  const m = (vx - P) / (W - 2 * P) * end;
+  const at = pts.filter(p => p[0] <= m).pop();
+  const [line, dot] = svg.querySelectorAll('.cur');
+  line.setAttribute('x1', vx); line.setAttribute('x2', vx);
+  const v = at?.[1];
+  if (v != null && v >= 0) { dot.setAttribute('cx', vx); dot.setAttribute('cy', P + (max - v) / max * (H - 2 * P)); dot.style.display = ''; }
+  else dot.style.display = 'none';
+  const t = new Date(new Date(DATA.fetchedAt).getTime() - (end - m) * 60000);
+  const when = `${t.toLocaleDateString('fr-FR', { weekday:'short', day:'numeric', month:'numeric' })} ${t.getHours()} h`;
+  cap.textContent = `${when} : ${at ? histBeds(v) : 'pas encore suivi'}`;
+  box.classList.add('scrub');
 }
 
 // a night row of the card: show its curve, fold the others (a click on the open one folds it)
