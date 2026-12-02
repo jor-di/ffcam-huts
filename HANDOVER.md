@@ -343,7 +343,7 @@ Le planning GitHub ne tient pas ses horaires : du 21 au 23/11/2026, un seul pass
 | Réponse attendue | `204 No Content` (cron-job.org la marque en succès) : GitHub a seulement **accepté** le lancement (≈ 2 s) ; le relevé dure ensuite ~2 min et peut échouer sans que cron-job.org le sache (voir l'onglet Actions, GitHub mail les échecs) |
 
 - Jeton : GitHub → Settings → Developer settings → Fine-grained tokens ; dépôt `jor-di/ffcam-huts` seulement ; permission **Actions : Read and write** ; jeton actuel **sans expiration** (il ne peut que lancer les workflows de ce dépôt) ; s'il fuit ou est révoqué : Regenerate token, puis le recoller dans les deux tâches cron-job.org. Il n'est stocké que chez cron-job.org.
-- Le champ `source` est affiché sur /releves/ (« cron-job.org ») : on distingue ainsi ces passages des pushes et des lancements à la main.
+- Le champ `source` est gardé dans `fetch_log.json` ; /releves/ n'affiche le déclencheur que s'il ne vient pas de cron-job.org (« manuel (Actions) », « local ») : un lancement à la main se repère ainsi d'un coup d'œil.
 - Si cron-job.org s'arrête (jeton expiré, compte désactivé), plus aucun relevé n'est lancé : activer dans la tâche l'email en cas d'échec, et surveiller la date du dernier relevé sur /releves/. Le planning GitHub a été retiré du workflow (doublons avec cron-job.org quand il finissait par partir).
 
 ### Alertes par mail

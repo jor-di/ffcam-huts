@@ -177,15 +177,17 @@ if (!LOG.last_run) {
     const good = s.total - s.err - s.warn - s.skip;
     const stub = s.skip === s.total ? `<b style="color:var(--req)">${s.skip}</b><small>non<br>relevés</small>`
       : `<b style="color:${s.err ? 'var(--full)' : s.warn ? 'var(--low)' : 'var(--ok)'}">${good}<span style="color:var(--ink-2);font-weight:400">/${s.total}</span></b><small>sans<br>erreur</small>`;
-    const meta = s.skip === s.total ? 'réservation hors ligne' : `${s.seconds.toFixed(1)} s · dernier succès ${short(lastGood(key))}`;
+    // per hut: the huts of a source are fetched several at a time, so their summed durations exceed the run's own
+    const fetchedN = s.total - s.skip;
+    const meta = s.skip === s.total ? 'réservation hors ligne' : `${(s.seconds / fetchedN).toFixed(1)} s par refuge · dernier succès ${short(lastGood(key))}`;
     return `<div class="src ${cls}"><div class="main"><div class="nm">${esc(name)}</div><div class="sys">${esc(sys)}</div>
-      <div class="spark" title="${Math.min(24, runs.length)} derniers relevés, le plus récent à droite">${spark(key)}</div><div class="meta" title="${s.skip === s.total ? '' : 'durée cumulée des requêtes de cette source · dernier relevé sans erreur'}">${meta}</div></div>
+      <div class="spark" title="${Math.min(24, runs.length)} derniers relevés, le plus récent à droite">${spark(key)}</div><div class="meta" title="${s.skip === s.total ? '' : 'temps moyen pour relever un refuge de cette source (plusieurs refuges sont relevés en même temps) · dernier relevé sans erreur'}">${meta}</div></div>
       <div class="stub">${stub}</div></div>`;
   }).join('');
 
   app.innerHTML = `
     <div class="runbar"><div><div class="when">Relevé du ${when(run.at)}</div>
-      <div class="facts">${run.requests} requêtes · ${run.seconds} s · ${esc(run.trigger)} · ${runs.length} relevé${runs.length > 1 ? 's' : ''} gardé${runs.length > 1 ? 's' : ''}</div></div>${pill}</div>
+      <div class="facts">${run.requests} requêtes · ${run.seconds} s${run.trigger === 'cron-job.org' ? '' : ` · ${esc(run.trigger)}`} · ${runs.length} relevé${runs.length > 1 ? 's' : ''} gardé${runs.length > 1 ? 's' : ''}</div></div>${pill}</div>
     <div><div class="label">Par source de données</div><div class="sources">${sourcesHtml}</div></div>
     <div style="display:grid;gap:8px">
       <div class="filters" role="group" aria-label="Filtrer les refuges" id="filters"></div>
