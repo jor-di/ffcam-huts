@@ -488,11 +488,12 @@ function nightHistory(h, d) {
   return DATA.history?.[winter ? h.winterId : h.id]?.[d];
 }
 const histBeds = v => v == null ? 'sur demande' : v === 0 ? 'complet' : v < 0 ? 'fermé' : `${v} pl.`;
-// the step path of a night's history in a W x H box (P padding): closed / unknown stretches are left out
-function histPath(pts, W, H, P) {
-  const end = DATA.historyDays * 1440;
-  const max = Math.max(1, ...pts.filter(p => p[1] != null && p[1] >= 0).map(p => p[1]));
-  const x = m => P + m / end * (W - 2 * P), y = v => P + (max - v) / max * (H - 2 * P);
+// the step path of a night's history in a W x H box (P padding): closed / unknown stretches are left out.
+// From 0 to the highest value; with fit, from the lowest to the highest (mid-range centred, a flat line in the middle)
+function histPath(pts, W, H, P, fit = false) {
+  const end = DATA.historyDays * 1440, vals = pts.filter(p => p[1] != null && p[1] >= 0).map(p => p[1]);
+  const max = fit ? Math.max(...vals) : Math.max(1, ...vals), min = fit ? Math.min(...vals) : 0;
+  const x = m => P + m / end * (W - 2 * P), y = v => max === min ? H / 2 : P + (max - v) / (max - min) * (H - 2 * P);
   let path = '', drawing = false;
   pts.forEach(([m, v], i) => {
     const next = i + 1 < pts.length ? pts[i + 1][0] : end;
@@ -508,7 +509,7 @@ function miniHistory(h, d) {
   const pts = nightHistory(h, d);
   if (!hasHistory(pts)) return '';
   return `<svg class="mini-hist" viewBox="0 0 100 18" preserveAspectRatio="none" aria-hidden="true">
-    <path d="${histPath(pts, 100, 18, 1.5).path}" fill="none" stroke="var(--pine)" stroke-opacity=".55" stroke-width="1.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
+    <path d="${histPath(pts, 100, 18, 1.5, true).path}" fill="none" stroke="var(--pine)" stroke-opacity=".55" stroke-width="1.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
 }
 function historyHtml(h, d) {
   const pts = nightHistory(h, d);
