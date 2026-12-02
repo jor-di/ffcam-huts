@@ -1,5 +1,7 @@
 require_relative "test_helper"
 require File.join(LIB, "map_data")
+require "set"
+require "tmpdir"
 
 # lib/map_data.rb: FFCAM winter rooms folded into their guarded hut.
 class TestMapData < Minitest::Test
@@ -51,5 +53,37 @@ class TestMapData < Minitest::Test
                  MapData.links({ "id" => "V", "portal" => "VANOISE" }, nil)
     assert_equal [nil, "https://p/"], MapData.links({ "id" => "V", "portal" => "VANOISE" }, nil, { "V" => { "booking" => "https://p/" } })
     assert_equal ["https://selle.fr/", nil], MapData.links({ "portal" => "MANUAL", "website" => "https://selle.fr/" }, "https://selle.fr/contact/")
+  end
+
+  def test_night_history
+    Dir.mktmpdir do |dir|
+      head = "fetched_at,hut_id,date,opening,free_beds,capacity\n"
+      File.write(File.join(dir, "availability_2026-10.csv"), head + "2026-10-30T07:00:00,A,2026-12-05,OPEN,9,9\n") # before the window's month: not read
+      File.write(File.join(dir, "availability_2026-11.csv"), head + <<~CSV)
+        2026-11-21T20:24:10,A,2026-12-05,OPEN,8,8
+        2026-11-21T20:24:10,B,2026-12-05,OPEN,5,5
+        2026-11-21T20:24:10,A,2026-12-06,OPEN,3,3
+      CSV
+      File.write(File.join(dir, "availability_2026-12.csv"), head + <<~CSV)
+        2026-12-01T16:09:36,A,2026-12-05,OPEN,0,0
+        2026-12-01T17:09:31,A,2026-12-05,OPEN,2,2
+        2026-12-01T18:09:00,A,2026-12-05,OPEN,2,3
+        2026-12-02T09:00:00,A,2026-12-05,CLOSE,0,0
+        2026-12-02T10:00:00,A,2026-12-05,OPEN,,
+        2026-12-03T10:00:00,A,2026-12-05,OPEN,1,1
+      CSV
+      keys = Set[%w[A 2026-12-05], %w[B 2026-12-05]]
+      got = MapData.night_history(dir, keys, "2026-12-02T16:09:55", 14)
+      start = Time.utc(2026, 11, 18, 16, 9).to_i / 60 # fetched_at - 14 days, to the minute
+      min = ->(t) { Time.utc(*t).to_i / 60 - start }
+      assert_equal({ "A" => { "2026-12-05" => [[min.([2026, 11, 21, 20, 24]), 8], [min.([2026, 12, 1, 16, 9]), 0], [min.([2026, 12, 1, 17, 9]), 2],
+                                                [min.([2026, 12, 2, 9, 0]), -1], [min.([2026, 12, 2, 10, 0]), nil]] },
+                     "B" => { "2026-12-05" => [[min.([2026, 11, 21, 20, 24]), 5]] } }, got) # same beds: no point; after fetched_at: ignored
+      # a row before the window gives the state at its start (minute 0)
+      later = MapData.night_history(dir, Set[%w[A 2026-12-05]], "2026-12-05T21:00:00", 14)["A"]["2026-12-05"]
+      assert_equal [0, 8], later.first
+      assert_equal [(Time.utc(2026, 12, 3, 10).to_i - Time.utc(2026, 11, 21, 21).to_i) / 60, 1], later.last
+      assert_equal({}, MapData.night_history(dir, Set[], "2026-12-02T16:09:55"))
+    end
   end
 end

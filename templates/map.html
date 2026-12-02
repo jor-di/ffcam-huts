@@ -189,6 +189,16 @@
   .night .d { font:500 11.5px/1.2 var(--mono); text-transform:capitalize; white-space:nowrap; }
   .night .st { font-size:11px; color:var(--ink-2); }
   .night .n { font:600 13px/1 var(--mono); font-variant-numeric:tabular-nums; }
+  /* under the selected night: its free beds over the last 14 days (DATA.history, from bin/build-site) */
+  /* a click on another night of the card folds this curve and unfolds that night's (toggleHist) */
+  .night.has-hist { cursor:pointer; }
+  .night.has-hist:focus-visible { outline:2px solid var(--glow); outline-offset:2px; }
+  .night:has(+ .hist:not([hidden])) { border-bottom:0; padding-bottom:2px; }
+  .hist { padding:0 0 7px; border-bottom:1px solid var(--rule); }
+  .hist[hidden] { display:none; }
+  .hist:not(:has(+ .night)) { border-bottom:0; }
+  .hist svg { display:block; width:100%; height:38px; }
+  .hist small { display:block; font:400 10.5px/1.3 var(--mono); color:var(--ink-2); margin-top:2px; }
   .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
   .actions a { flex:1; text-align:center; text-decoration:none; padding:8px; border-radius:8px; font-weight:600; font-size:13px; }
   .actions a.primary { flex:2; background:var(--pine); color:#fff !important; }
@@ -462,6 +472,49 @@ function icon(h, s, n) {
     html:`<div class="tpin${s === 'request' ? ' req' : ''}"><span>${label}</span><span style="color:${COLORS[s]}">●</span></div>` });
 }
 
+// free beds of night d over the last DATA.historyDays days: [[minute, beds]] (beds -1 = closed, null = unknown);
+// the winter room's own history when the card shows it
+function nightHistory(h, d) {
+  const n = h.nights[d];
+  const winter = status(n) === 'closed' && n?.winter && status(n.winter) !== 'closed';
+  return DATA.history?.[winter ? h.winterId : h.id]?.[d];
+}
+function historyHtml(h, d) {
+  const pts = nightHistory(h, d);
+  const known = (pts || []).filter(p => p[1] != null && p[1] >= 0);
+  if (!known.length) return '';
+  const days = DATA.historyDays, end = days * 1440, W = 268, H = 38, P = 3;
+  const max = Math.max(1, ...known.map(p => p[1]));
+  const x = m => P + m / end * (W - 2 * P), y = v => P + (max - v) / max * (H - 2 * P);
+  let path = '', drawing = false;
+  pts.forEach(([m, v], i) => {
+    const next = i + 1 < pts.length ? pts[i + 1][0] : end;
+    if (v == null || v < 0) { drawing = false; return; }
+    path += `${drawing ? 'V' : `M${x(m).toFixed(1)},`}${y(v).toFixed(1)}H${x(next).toFixed(1)}`;
+    drawing = true;
+  });
+  // short caption: « 8 → 2 pl. en 14 j », « complet → 3 pl. depuis le 21/11 », « stable sur 14 j »
+  const last = pts[pts.length - 1][1], first = known[0][1];
+  const since = pts[0][0] > 0 ? `depuis le ${new Date(new Date(DATA.fetchedAt).getTime() - (end - pts[0][0]) * 60000).toLocaleDateString('fr-FR', { day:'numeric', month:'numeric' })}` : `en ${days} j`;
+  const beds = v => v == null ? 'sur demande' : v === 0 ? 'complet' : v < 0 ? 'fermé' : `${v} pl.`;
+  const text = pts.length === 1 ? (pts[0][0] > 0 ? `Stable ${since}` : `Stable sur ${days} j`)
+    : `${first === 0 ? 'complet' : last > 0 ? first : beds(first)} → ${beds(last)} ${since}`;
+  const endDot = last != null && last >= 0 ? `<circle cx="${x(end)}" cy="${y(last)}" r="2.6" fill="var(--pine)"/>` : '';
+  return `<div class="hist"${d === state.night ? '' : ' hidden'}><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(text)}">
+      <line x1="${P}" x2="${W - P}" y1="${y(0)}" y2="${y(0)}" stroke="${COLORS.full}" stroke-opacity=".35" stroke-width="1"/>
+      <path d="${path}" fill="none" stroke="var(--pine)" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>${endDot}</svg>
+    <small>${esc(text)}</small></div>`;
+}
+
+// a night row of the card: show its curve, fold the others (a click on the open one folds it)
+function toggleHist(row) {
+  const hist = row.nextElementSibling;
+  if (!hist?.classList.contains('hist')) return;
+  const open = hist.hidden;
+  row.parentElement.querySelectorAll('.hist').forEach(e => { e.hidden = true; });
+  hist.hidden = !open;
+}
+
 function popup(h) {
   const cur = night(h, state.night), s = status(cur);
   // the selected night shows the winter room (« Non gardé »): book that one
@@ -470,12 +523,14 @@ function popup(h) {
   const nights = dates.map(d => {
     const n = night(h, d) || {}, st = status(n);
     const pct = n.capacity ? Math.round(100 * (n.free || 0) / n.capacity) : (st === 'closed' || st === 'full' || st === 'request' ? 0 : 100);
-    return `<div class="night ${d === state.night ? 'sel' : ''}">
+    const hist = historyHtml(h, d);
+    const act = hist ? ` role="button" tabindex="0" title="Évolution des places sur ${DATA.historyDays} jours" onclick="toggleHist(this)" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleHist(this); }"` : '';
+    return `<div class="night${d === state.night ? ' sel' : ''}${hist ? ' has-hist' : ''}"${act}>
       <div><div class="d">${esc(day(d, { weekday:'short', day:'numeric', month:'short' }))}</div>
         <div class="st">${esc(stateText(n, st))}</div></div>
       <div class="bar"><i style="width:${pct}%;background:${COLORS[st]}"></i></div>
       <div class="n">${st === 'closed' || st === 'request' ? '–' : `<span style="color:${COLORS[st]}">${n.free}</span><span style="color:var(--ink-2);font-weight:400"> ${n.capacity != null ? `/ ${n.capacity}` : 'pl.'}</span>`}</div>
-    </div>`;
+    </div>${hist}`;
   }).join('');
   return `<div class="card-head"><span class="ic" style="color:${COLORS[s]}">${hutIcon(h, cur)}</span>
       <div><h3>${esc(shortName(h))}</h3>

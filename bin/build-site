@@ -9,6 +9,7 @@
 # Open the HTML file in a browser (it needs internet access for the map tiles).
 
 require "fileutils"
+require "set"
 require "optparse"
 require_relative "../lib/couchette"
 require_relative "../lib/fetch_log"
@@ -64,8 +65,11 @@ def main
   end
   MapData.drop_unguarded_capacity(huts)
   MapData.merge_winter_rooms(huts)
+  # each night's free beds over the last 14 days (history/, next to the fetch log), for the curve in the hut's card
+  keys = huts.values.flat_map { |h| [h["id"], h["winterId"]].compact.product(h["nights"].keys) }.to_set
+  history = MapData.night_history(File.dirname(args[:log]), keys, fetched_at)
   data = { "dates" => dates.sort, "fetchedAt" => fetched_at, "source" => File.basename(path), "huts" => huts.values,
-           "ignKey" => args[:ign_key] }
+           "history" => history, "historyDays" => 14, "ignKey" => args[:ign_key] }
   template = File.read(File.join(Couchette::TEMPLATES_DIR, "map.html"), encoding: "UTF-8")
   html = template.gsub("__DATA__") { script_json(data) }
   FileUtils.mkdir_p(File.dirname(args[:output]))

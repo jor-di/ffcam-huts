@@ -89,4 +89,32 @@ module MapData
     end
     huts
   end
+
+  # How the free beds of each night shown on the map moved over the last `days` days, from the
+  # history (history/availability_YYYY-MM.csv, one row per change): {hut_id => {date => [[minute, beds], ...]}}.
+  # minute: minutes since the start of the window (fetched_at - days); the first point is the night's state at that
+  # start (minute 0), or its first row if it entered the fetched window later. beds: free beds, nil when unknown
+  # (bookable « sur demande »), -1 when closed. Naive local times: a DST change shifts a point by an hour, harmless here.
+  def night_history(history_dir, keys, fetched_at, days = 14)
+    return {} if fetched_at.nil? || keys.empty?
+    minute = ->(s) { y, mo, d, h, mi, se = s.scan(/\d+/).map(&:to_i); Time.utc(y, mo, d, h, mi, se || 0).to_i / 60 }
+    stop = minute.(fetched_at)
+    start = stop - days * 24 * 60
+    from_month = Time.at(start * 60).utc.strftime("%Y-%m")
+    files = Dir[File.join(history_dir, "availability_*.csv")].select { |f| File.basename(f)[13, 7] >= from_month }.sort
+    out = {}
+    files.each do |f|
+      Py.csv_dicts(File.read(f, encoding: "UTF-8")).each do |r|
+        next unless keys.include?([r["hut_id"], r["date"]])
+        m = minute.(r["fetched_at"])
+        next if m > stop
+        beds = r["opening"] == "CLOSE" ? -1 : (r["free_beds"].to_s.empty? ? nil : Integer(r["free_beds"], 10))
+        pts = (out[r["hut_id"]] ||= {})[r["date"]] ||= []
+        if m <= start then pts.replace([[0, beds]]) # state at the window's start: the last row before it
+        elsif pts.last&.last != beds then pts << [m - start, beds]
+        end
+      end
+    end
+    out
+  end
 end
