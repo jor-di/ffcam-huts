@@ -13,7 +13,8 @@
 # centrale widget, closed for works...; or 401 / 403 / 429: the site refuses robots, as some do
 # with GitHub Actions' addresses); err (no answer, other HTTP error, an unknown <name>.ffcam.fr
 # site sent to www.ffcam.fr); info (a 401 / 403 / 429 from a site of catalog/manual/link_exceptions.json,
-# checked by hand in a browser, until its `until` date). Only errors go into the issue.
+# checked by hand in a browser, until its `until` date; or a « warn » link of its `urls`, a known case handled by
+# hand, e.g. a booking page without widget while the hut is closed for works). Only errors go into the issue.
 
 require "fileutils"
 require "json"
@@ -33,6 +34,23 @@ module LinkCheck
   def exceptions(path = EXCEPTIONS_FILE)
     return {} unless File.exist?(path)
     JSON.parse(File.read(path, encoding: "UTF-8")).fetch("hosts", {})
+  end
+
+  # {url => {checked, until, note}}: « à vérifier » links already handled by hand (known cause, nothing to fix)
+  def treated(path = EXCEPTIONS_FILE)
+    return {} unless File.exist?(path)
+    JSON.parse(File.read(path, encoding: "UTF-8")).fetch("urls", {})
+  end
+
+  def fr_date(iso) = Date.iso8601(iso).strftime("%d/%m/%Y")
+
+  # [state, message] once the handled cases are applied: a « warn » of a treated URL becomes a remark until its
+  # `until` date, then « à vérifier » again with a reminder. Errors stay errors: a broken link is never excused.
+  def apply_treated(state, msg, url, treated, today = Couchette.local_now.to_date.iso8601)
+    t = treated[url]
+    return [state, msg] unless state == "warn" && t
+    return ["info", "traité le #{fr_date(t['checked'])} : #{t['note']} (jusqu'au #{fr_date(t['until'])})"] if today <= t["until"]
+    ["warn", "#{msg} ; traité jusqu'au #{fr_date(t['until'])} (#{t['note']}), à revérifier"]
   end
 
   # [{id, name, kind ("site" / "booking"), url}] for every hut of catalog/huts.json
@@ -85,7 +103,7 @@ module LinkCheck
     ["warn", "le site refuse les robots (#{code}) : à vérifier dans un navigateur"]
   end
 
-  def check(targets, excs = exceptions)
+  def check(targets, excs = exceptions, done = treated)
     urls = targets.map { |t| t["url"] }.uniq
     answers = Couchette.pool_map(urls, 6) do |u|
       final, body = Couchette.polite(u) { Couchette.fetch(u, nil, Couchette::HEADERS, 20) }
@@ -96,6 +114,7 @@ module LinkCheck
     targets.map do |t|
       a = answers[t["url"]]
       state, msg = a.is_a?(String) ? failure(a, t["url"], excs) : verdict(t, *a)
+      state, msg = apply_treated(state, msg, t["url"], done)
       t.merge("state" => state, "msg" => msg)
     end
   end

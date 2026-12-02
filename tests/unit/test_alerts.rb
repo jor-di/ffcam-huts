@@ -48,6 +48,22 @@ class TestAlerts < Minitest::Test
     assert_equal "err", LinkCheck.failure("HTTPError: HTTP Error 404: Not Found", "https://refuges.fr/", excs, "2027-01-01")[0] # only refusals are excused
   end
 
+  def test_link_treated
+    # a known « à vérifier » handled by hand (urls of catalog/manual/link_exceptions.json): a remark until `until`
+    url = "https://x.ffcam.fr/reservation.html"
+    done = { url => { "checked" => "2026-12-02", "until" => "2027-06-30", "note" => "fermé pour travaux" } }
+    warn = ["warn", "la page ne montre pas ce refuge (pas de widget de réservation)"]
+    assert_equal ["info", "traité le 02/12/2026 : fermé pour travaux (jusqu'au 30/06/2027)"], LinkCheck.apply_treated(*warn, url, done, "2027-06-30")
+    expired = LinkCheck.apply_treated(*warn, url, done, "2027-07-01")
+    assert_equal "warn", expired[0]
+    assert_includes expired[1], "traité jusqu'au 30/06/2027 (fermé pour travaux), à revérifier"
+    assert_equal warn, LinkCheck.apply_treated(*warn, "https://y.ffcam.fr/reservation.html", done, "2027-01-01") # exact URL only
+    assert_equal ["err", "HTTP Error 404"], LinkCheck.apply_treated("err", "HTTP Error 404", url, done, "2027-01-01") # errors never excused
+    assert_equal ["ok", ""], LinkCheck.apply_treated("ok", "", url, done, "2027-01-01")
+    # the real file: valid entries
+    LinkCheck.treated.each_value { |t| assert t["checked"] <= t["until"] && !t["note"].to_s.empty? }
+  end
+
   def test_link_targets
     hut = { "id" => "RP-x", "name" => "Refuge X", "portal" => "REFUGEPRO", "site" => "https://refuge-pro.com/embed/calendrier/x", "website" => "https://x.fr/" }
     assert_equal [%w[site https://x.fr/], %w[booking https://refuge-pro.com/embed/calendrier/x]],
