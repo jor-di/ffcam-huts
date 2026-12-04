@@ -18,6 +18,9 @@
 <meta property="og:image:alt" content="Dernière couchette : les places libres en refuge">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
+<!-- visit counts (GoatCounter, no cookie): counted by hand in the script below (gc), not on load -->
+<script>window.goatcounter = { no_onload:true };</script>
+<script id="gc" data-goatcounter="https://dernierecouchette.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="icon" type="image/svg+xml" href="__FAVICON__">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -114,6 +117,9 @@ const LOGOUT = `(() => {
 // work). Not document.write: Chrome may block the external scripts it inserts on slow mobile
 // networks. Parsed scripts are inert: recreate them in order, waiting for each external one.
 async function show(html) {
+  const me = remembered()?.id;
+  window.dcAdmin = me === ADMIN; // /releves/ shows the link to the visit counts to Jordi only
+  try { if (me === ADMIN) localStorage.setItem('skipgc', 't'); else localStorage.removeItem('skipgc'); } catch (_) {}
   const doc = new DOMParser().parseFromString(html, 'text/html');
   const logout = doc.createElement('script');
   logout.textContent = LOGOUT;
@@ -127,6 +133,17 @@ async function show(html) {
     old.replaceWith(s);
     if (loaded) await loaded;
   }
+  gc(location.pathname);
+}
+
+// Visit counts (GoatCounter): an opened page counts as its path (/, /releves/…), the login form as /connexion + path.
+// Jordi's own visits are left out (GoatCounter skips them when localStorage « skipgc » is set, see show); a blocked
+// or slow counter never delays anything.
+const ADMIN = '707d11765de821e5bd52bfc135ce9e1e0400f6aabad78a0cdb4543dc22669e49'; // sha256 of norm('Jordi')
+function gc(path) {
+  const go = () => { try { window.goatcounter.count({ path, title:document.title }); } catch (_) {} };
+  if (window.goatcounter?.count) go();
+  else document.getElementById('gc')?.addEventListener('load', go, { once:true });
 }
 
 const storage = name => { try { return window[name]; } catch (_) { return null; } };
@@ -178,6 +195,7 @@ async function start() {
   }
   document.body.classList.remove('waiting');
   document.getElementById(document.getElementById('name').value ? 'password' : 'name').focus();
+  gc('/connexion' + location.pathname);
 }
 
 document.getElementById('login').addEventListener('submit', async e => {

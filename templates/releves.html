@@ -30,6 +30,7 @@
   header small { display:block; font:500 10.5px/1.3 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2); margin-top:5px; }
   header a.back { margin-left:auto; font:600 13px/1 var(--body); color:var(--pine); text-decoration:none; border:1px solid var(--pine); border-radius:999px; padding:8px 12px; background:var(--paper); }
   header a.back:hover { background:#e8efe9; }
+  header a#stats:not([hidden]) + a.back { margin-left:8px; } /* « Visites »: Jordi only (window.dcAdmin, set by the login page) */
   header svg.ridge { position:absolute; left:0; right:0; bottom:-1px; width:100%; height:38px; }
 
   main.wrap { display:grid; gap:18px; }
@@ -99,6 +100,7 @@
       <path d="M6 31V12M28 31V12"/><path d="M6 19h22M6 27h22"/><path d="M9 19v-3.5h7V19M9 27v-3.5h7V27"/>
       <path d="m22 3 1.2 2.6 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4z" fill="#d98a2b" stroke="none"/></svg>
     <div><h1>Suivi des relevés</h1><small id="sub">Dernière couchette</small></div>
+    <a class="back" id="stats" href="https://dernierecouchette.goatcounter.com" target="_blank" rel="noopener" hidden>Visites</a>
     <a class="back" href="../">← Retour à la carte</a>
   </div>
   <svg class="ridge" viewBox="0 0 380 38" preserveAspectRatio="none" aria-hidden="true">
@@ -108,6 +110,7 @@
 <main class="wrap" id="app"></main>
 <script>
 const LOG = __LOG__;
+if (window.dcAdmin) document.getElementById('stats').hidden = false;
 const SOURCES = {
   FFCAM: ['Centrale FFCAM', 'portail FFCAM · POST availability'],
   VANOISE: ['Portail Vanoise', 'centrale FFCAM · apporigin VANOISE'],
