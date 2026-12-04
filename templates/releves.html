@@ -133,7 +133,6 @@ function archivedHtml() {
   const rows = A.slice().sort((a, b) => b.archived_at.localeCompare(a.archived_at) || a.name.localeCompare(b.name, 'fr'))
     .map(h => `<tr><td class="num">${day(h.archived_at)}</td><td><b>${esc(h.name)}</b></td><td class="msg">${esc(h.reason)}</td></tr>`).join('');
   return `<div style="display:grid;gap:8px"><div class="label">Refuges archivés</div>
-    <div class="note">Retirés de la carte et des relevés, gardés de côté pour pouvoir les remettre (catalog/manual/archived_huts.json).</div>
     <div class="tablewrap"><table class="archived"><thead><tr><th>Archivé le</th><th>Refuge</th><th>Raison</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
 }
 
