@@ -207,7 +207,8 @@
   .night:has(+ .hist.open) .mini-hist { opacity:0; }
   @media (prefers-reduced-motion: reduce) { .hist, .hist.open, .mini-hist { transition:none; } }
   .hist svg { display:block; width:100%; height:38px; cursor:crosshair; touch-action:pan-y; }
-  /* scrubbing: a vertical line follows the mouse (or the finger on a phone), the caption tells the beds at that time */
+  /* scrubbing: a vertical line follows the mouse (or the finger on a phone), the caption tells the beds at that time;
+     an opened curve starts on the last fetch, and the line goes back there when the mouse leaves */
   .hist .cur { visibility:hidden; }
   .hist.scrub .cur { visibility:visible; }
   .hist.scrub small { color:var(--ink); }
@@ -557,17 +558,24 @@ function historyHtml(h, d) {
 // the vertical line under the pointer: the beds at that time in the caption. Mouse: follows the hover, gone on
 // leaving. Touch: a tap puts it there, a sideways drag moves it, it stays after the finger lifts.
 function histScrub(e) {
-  const svg = e.currentTarget, box = svg.closest('.hist'), cap = box.querySelector('small');
+  const svg = e.currentTarget, box = svg.closest('.hist');
   if (e.type === 'pointerleave') {
-    if (e.pointerType === 'mouse') { box.classList.remove('scrub'); cap.textContent = ''; }
+    if (e.pointerType === 'mouse') histPoint(box); // back on the last fetch
     return;
   }
   if (e.pointerType !== 'mouse' && e.type === 'pointermove' && !e.buttons && !e.pressure) return;
   if (e.type === 'pointerdown' && e.pointerType !== 'mouse') try { svg.setPointerCapture(e.pointerId); } catch {} // keep the drag past the edges
+  const r = svg.getBoundingClientRect();
+  histPoint(box, (e.clientX - r.left) / r.width * 268);
+}
+
+// the scrubber line, its dot and the caption at x (in the 268 px wide curve); no x = the last fetch, where an opened
+// curve starts
+function histPoint(box, x = Infinity) {
+  const svg = box.querySelector('svg'), cap = box.querySelector('small');
   const days = DATA.historyDays, end = days * 1440, W = 268, H = 38, P = 3;
   const pts = JSON.parse(box.dataset.pts), max = +box.dataset.max;
-  const r = svg.getBoundingClientRect();
-  const vx = Math.min(W - P, Math.max(P, (e.clientX - r.left) / r.width * W));
+  const vx = Math.min(W - P, Math.max(P, x));
   const m = (vx - P) / (W - 2 * P) * end;
   const at = pts.filter(p => p[0] <= m).pop();
   const [line, dot] = svg.querySelectorAll('.cur');
@@ -587,6 +595,7 @@ function toggleHist(row) {
   if (!hist?.classList.contains('hist')) return;
   const open = !hist.classList.contains('open');
   row.parentElement.querySelectorAll('.hist.open').forEach(e => { e.classList.remove('open'); e.previousElementSibling?.setAttribute('aria-expanded', false); });
+  if (open) histPoint(hist);
   hist.classList.toggle('open', open);
   row.setAttribute('aria-expanded', open);
 }
