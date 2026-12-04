@@ -267,7 +267,7 @@ Une seule page HTML (`templates/map.html` + les données injectées par `bin/bui
 
 **Nuits affichées** : lundi–vendredi = vendredi, samedi, dimanche à venir ; samedi = ce soir + dimanche ; dès le dimanche = vendredi, samedi, dimanche du week-end suivant.
 
-**Mode caché « Avant-dernière couchette »** : clic sur le logo (ou `#avant-derniere` dans l'URL) = week-end suivant, en-tête teinté crépuscule, étoile retournée. Les données sont déjà dans la page (5 nuits par refuge le samedi).
+**Mode caché « Avant-dernière couchette »** : clic sur le logo (ou `#avant-derniere` dans l'URL) = week-end suivant, en-tête teinté crépuscule, étoile retournée. Pour le faire deviner : après 20 s sur la carte, une bulle « Psst… et le week-end d'après ? » sort du logo pendant 6 s (`showPsst`, sous le logo sur ordinateur, au-dessus sur téléphone ; un clic dessus bascule), au plus lors de 3 visites et plus jamais une fois le logo ou la bulle utilisés (clé `psst` du localStorage). Les données sont déjà dans la page (5 nuits par refuge le samedi).
 
 **Téléphone** : tout le panneau défile d'un bloc avec un bandeau collant (titre + billets compacts), filtres repliés derrière « Filtres · n actifs », panneau jusqu'à 90 % de l'écran. Testé en simulation seulement, pas au doigt.
 
@@ -455,7 +455,7 @@ Ce qui reste à décider ou à brancher. Retirer une ligne quand elle est régl�
 - Pas de base de données : fichiers JSON/CSV versionnés ; une base hébergée seulement si on affiche l'historique de façon interactive.
 - Hébergement GitHub Pages plutôt qu'un VPS (gratuit, sans maintenance) ; dépôt public accepté.
 - Une seule requête par refuge et par relevé (charge FFCAM ~3 000 requêtes/jour en saison) ; pas de 2e requête pour voir plus loin.
-- Politesse envers les sites interrogés (`Couchette.polite` dans `lib/http.rb`) : au plus 2 requêtes simultanées et 0,3 s minimum entre deux départs par site, quel que soit le nombre d'ouvriers (`--workers`, 4 par défaut). Un relevé complet prend ~80 s (152 requêtes) ; en cas d'échec, 3 essais espacés de 2 puis 4 s, délai de 30 s par requête.
+- Politesse envers les sites interrogés (`Couchette.polite` dans `lib/http.rb`) : au plus 2 requêtes simultanées et 0,3 s minimum entre deux départs par site, quel que soit le nombre d'ouvriers (`--workers`, 4 par défaut). Un relevé complet prend ~80 s (152 requêtes) ; en cas d'échec, 3 essais espacés de 2 puis 4 s, délai de 30 s par lecture et 60 s au total par requête (un serveur qui envoie quelques octets de temps en temps ne déclenchait pas le délai de lecture : le 4/12/2026 un relevé est resté bloqué jusqu'à l'annulation par GitHub au bout de 15 min). Toutes les 30 s, `bin/fetch-availability` écrit dans le log les refuges encore en cours après une minute (« still fetching … »).
 - Clés : la clé d'exemple de la doc Skitour et les accès privés IGN n'ont pas été utilisés ; uniquement des clés personnelles.
 - Les noms « FFCAM » / « CAF » sont évités dans le nom du site (marques de la fédération).
 - Réécriture en Ruby (novembre 2026) : le code Python d'origine a été porté script par script dans `rb/` (devenu `bin/` + `lib/` le 24/11/2026, module `Ffcam` renommé `Couchette`), vérifié en rejouant les mêmes réponses HTTP et en comparant chaque fichier produit octet par octet (`tests/check.sh`), puis supprimé. Toujours sans dépendance (bibliothèque standard seulement).

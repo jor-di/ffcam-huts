@@ -234,6 +234,19 @@
   .unzoom:focus-visible { outline:2px solid var(--glow); outline-offset:2px; }
   .unzoom svg { width:18px; height:18px; }
   .unzoom[hidden] { display:none; }
+  /* "Psst…" bubble from the logo (showPsst): fixed on the page so that the sheet's overflow doesn't clip it; under the
+     logo on a computer, above it on a phone (the folded sheet leaves no room below) */
+  .psst { position:fixed; z-index:2000; display:flex; align-items:center; background:var(--pine); color:#fff; border-radius:10px; box-shadow:var(--shadow);
+    animation:psst-in .3s ease-out; }
+  .psst::before { content:""; position:absolute; left:var(--arrow, 14px); top:-5px; width:10px; height:10px; background:var(--pine); transform:rotate(45deg); }
+  .psst.up::before { top:auto; bottom:-5px; }
+  .psst button { border:0; background:none; color:inherit; font:500 12.5px/1.3 var(--body); cursor:pointer; position:relative; }
+  .psst .go { padding:8px 4px 8px 11px; white-space:nowrap; text-align:left; }
+  .psst .go b { color:#f3c27c; font-weight:600; }
+  .psst .x { padding:6px 10px 6px 6px; font-size:16px; line-height:1; opacity:.75; }
+  .psst button:focus-visible { outline:2px solid var(--glow); outline-offset:1px; border-radius:6px; }
+  @keyframes psst-in { from { opacity:0; transform:translateY(var(--from, -4px)); } }
+  @media (prefers-reduced-motion: reduce) { .psst { animation:none; } }
 
   /* ---------- mobile: bottom sheet ---------- */
   @media (max-width:760px) {
@@ -652,7 +665,39 @@ function setMode(mode) {
   buildNights();
   render();
 }
-document.getElementById('logo').onclick = e => { e.stopPropagation(); setMode(state.mode === 'last' ? 'penultimate' : 'last'); };
+document.getElementById('logo').onclick = e => { e.stopPropagation(); psstUsed(); setMode(state.mode === 'last' ? 'penultimate' : 'last'); };
+
+// "Psst… et le week-end d'après ?": after PSST_DELAY on the map, a bubble from the logo hints at the next weekend, for
+// PSST_SHOW, on at most PSST_MAX visits, never again once the logo (or the bubble) was used. Remembered in the browser.
+const PSST_KEY = 'psst', PSST_DELAY = 20000, PSST_SHOW = 6000, PSST_MAX = 3;
+const psstState = () => { try { return JSON.parse(localStorage.getItem(PSST_KEY)) || {}; } catch { return {}; } };
+const psstSave = s => { try { localStorage.setItem(PSST_KEY, JSON.stringify(s)); } catch { /* private window: shown again */ } };
+let psstEl = null;
+function hidePsst() { psstEl?.remove(); psstEl = null; }
+function psstUsed() { hidePsst(); const s = psstState(); if (!s.used) psstSave({ ...s, used:true }); }
+function showPsst() {
+  const s = psstState(), logo = document.getElementById('logo'), r = logo.getBoundingClientRect();
+  if (s.used || (s.shown || 0) >= PSST_MAX || state.mode !== 'last' || !WEEKENDS[1] || document.hidden || !r.width) return;
+  psstSave({ ...s, shown:(s.shown || 0) + 1 });
+  const el = document.createElement('div');
+  el.className = 'psst';
+  el.setAttribute('role', 'status');
+  el.innerHTML = `<button class="go" type="button">Psst… et le <b>week-end d'après</b> ?</button><button class="x" type="button" aria-label="Fermer">×</button>`;
+  el.querySelector('.go').onclick = () => { psstUsed(); setMode('penultimate'); };
+  el.querySelector('.x').onclick = hidePsst;
+  document.body.append(el);
+  const up = matchMedia('(max-width:760px)').matches, left = Math.max(8, r.left - 4);
+  el.style.left = `${left}px`;
+  el.style.setProperty('--arrow', `${r.left + r.width / 2 - left - 5}px`);
+  if (up) { el.classList.add('up'); el.style.bottom = `${innerHeight - r.top + 10}px`; el.style.setProperty('--from', '4px'); }
+  else el.style.top = `${r.bottom + 10}px`;
+  psstEl = el;
+  setTimeout(() => { if (psstEl === el) hidePsst(); }, PSST_SHOW);
+}
+// a touch elsewhere (map, sheet drag) or a resize would leave it pointing at nothing
+document.addEventListener('pointerdown', e => { if (psstEl && !psstEl.contains(e.target)) hidePsst(); }, true);
+addEventListener('resize', hidePsst);
+setTimeout(showPsst, PSST_DELAY);
 if (!WEEKENDS[1]) document.getElementById('logo').disabled = true;
 function centerCarousel() {
   const btn = [...nightsEl.children].find(b => b.dataset.date === state.night);
