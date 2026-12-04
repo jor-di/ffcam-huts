@@ -163,6 +163,9 @@
     background:var(--paper); border-right:1px solid #cfc7b5; border-bottom:1px solid #cfc7b5; }
   .tpin:hover, .tpin.active { transform:translate(-50%, calc(-100% - 6px)) scale(1.2); z-index:1000; }
   .tpin.active { border-color:var(--pine); }
+  /* under the « N+ places » minimum (few): still there, but faded */
+  .tpin.few { opacity:.5; }
+  .tpin.few:hover, .tpin.few.active { opacity:1; }
   .tpin.req span:first-child { color:#6b5ca5; }
   .tpin svg { display:block; width:12px; height:12px; }
   .note { margin:10px 0 0; padding:7px 10px; border-radius:6px; background:#fbf3e6; color:#8a5414; font-size:12px; line-height:1.4; }
@@ -417,10 +420,13 @@ function night(h, d) {
   if (n?.winter && status(n.winter) !== 'closed') return { ...n.winter, unguarded: true };
   return n;
 }
-// « Afficher les complets » unchecked (waiting lists too): full and waiting-list nights drawn like closed huts (grey dot,
-// listed with them); their tooltip, popup and tag still say what they are
-const dimmable = (s, n) => s === 'full' || (s === 'request' && n?.booking === 'waitlist');
-const shown = (s, n) => state.dim && dimmable(s, n) ? 'closed' : s;
+// « Afficher les complets » unchecked: full nights, and nights not bookable online (waiting list, phone / mail) drawn like
+// closed huts (grey dot, listed with them); their tooltip, popup and tag still say what they are
+const dimmable = (s, n) => s === 'full' || s === 'request';
+// « 2+ places » and up: a bookable night under the minimum is not hidden but treated like a full one (faded ticket, listed
+// after the bookable huts; a grey dot when « Afficher les complets » is unchecked)
+const few = (s, n) => GROUP[s] === 'bookable' && state.minFree > 1 && n.free < state.minFree;
+const shown = (s, n) => state.dim && (dimmable(s, n) || few(s, n)) ? 'closed' : s;
 const stateText = (n, st) => {
   const t = st === 'closed' ? (OPENING[n?.opening] || 'Pas de données') : st === 'request' ? REQUEST[n.booking] : STATUS[st];
   return n?.unguarded ? `Non gardé · ${t}` : t;
@@ -494,11 +500,11 @@ const markerLayer = L.layerGroup().addTo(map);
 
 // markers: a small ticket stub (free beds | status dot) pointing at the hut; closed huts are a grey dot.
 // The icon is a 0x0 box at the hut's position; the visible pin is positioned around it in CSS.
-function icon(h, s, n) {
+function icon(h, s, n, faded = false) {
   if (s === 'closed') return L.divIcon({ className:'tpin-wrap', iconSize:[0, 0], html:'<div class="cpin"></div>' });
   const label = s === 'request' ? REQUEST_GLYPH[n.booking] : s === 'full' ? 0 : n.free;
   return L.divIcon({ className:'tpin-wrap', iconSize:[0, 0],
-    html:`<div class="tpin${s === 'request' ? ' req' : ''}"><span>${label}</span><span style="color:${COLORS[s]}">●</span></div>` });
+    html:`<div class="tpin${s === 'request' ? ' req' : ''}${faded ? ' few' : ''}"><span>${label}</span><span style="color:${COLORS[s]}">●</span></div>` });
 }
 
 // free beds of night d over the last DATA.historyDays days: [[minute, beds]] (beds -1 = closed, null = unknown);
@@ -769,13 +775,17 @@ function render() {
   state.rows = rows;
 
 
-  // every status is shown (full and closed huts too); the minimum of free beds only applies to
-  // bookable huts. A name search ignores it (and, in the list, the map frame): typing a name finds that hut
+  // every status is shown (full and closed huts too, and bookable huts under the minimum of free beds: see few).
+  // A name search ignores the minimum (and, in the list, the map frame): typing a name finds that hut
   state.searching = q !== '';
-  const visible = rows.filter(({ n, s }) => state.searching || GROUP[s] !== 'bookable' || n.free >= state.minFree);
+  rows.forEach(r => {
+    r.few = !state.searching && few(r.s, r.n);
+    if (state.searching && !(state.dim && dimmable(r.s, r.n))) r.ds = r.s; // a searched hut under the minimum: drawn as it is
+  });
+  const visible = rows;
 
-  // the switch only shows up when, this night, at least one hut is full or on a waiting list
-  const anyDimmable = DATA.huts.some(h => { const n = night(h, state.night); return dimmable(status(n), n); });
+  // the switch only shows up when, this night, at least one hut is full, on a waiting list or under the minimum
+  const anyDimmable = DATA.huts.some(h => { const n = night(h, state.night), s = status(n); return dimmable(s, n) || few(s, n); });
   document.getElementById('dimSwitch').hidden = !anyDimmable;
 
   markerLayer.clearLayers(); markers.clear();
@@ -784,7 +794,7 @@ function render() {
   const pin = r => r.h.portal === 'MANUAL' ? 'closed' : r.ds;
   visible.sort((a, b) => order[pin(a)] - order[pin(b)]).forEach(r => {
     const { h, n, s } = r, ps = pin(r);
-    const m = L.marker([h.lat, h.lon], { icon: icon(h, ps, n), zIndexOffset: order[ps] * 1000, riseOnHover: true, alt: shortName(h) })
+    const m = L.marker([h.lat, h.lon], { icon: icon(h, ps, n, r.few), zIndexOffset: order[ps] * 1000, riseOnHover: true, alt: shortName(h) })
       .bindPopup(() => popup(h), { maxWidth: 320, minWidth: 300, autoPanPaddingTopLeft: [20, 20], autoPanPaddingBottomRight: [20, isMobile() ? 90 : 20] })
       .bindTooltip(`<b>${esc(shortName(h))}</b><br>${n?.unguarded ? 'Non gardé · ' : ''}${s === 'closed' ? (OPENING[n?.opening] || STATUS.closed) : s === 'request' ? `Sur demande · ${REQUEST[n.booking]}` : s === 'full' ? `Complet${n.capacity ? ` (${n.capacity} pl.)` : ''}` : `${n.free}${n.capacity != null ? ` / ${n.capacity}` : ''} places`}`,
         { direction: 'top', offset: [0, ps === 'closed' ? -6 : -30] })
@@ -822,14 +832,15 @@ function renderList() {
 
   // bookable huts first, then on request, full, closed; in each group the closest to Chambéry first (h.km, bin/build-site)
   const gOrder = { bookable:0, request:1, full:2, closed:3 };
-  const listed = state.visible.filter(r => state.searching || inView(r)).sort((a, b) => gOrder[GROUP[a.ds]] - gOrder[GROUP[b.ds]]
+  const rank = r => r.few && GROUP[r.ds] === 'bookable' ? 0.5 : gOrder[GROUP[r.ds]]; // under the minimum: after the bookable huts
+  const listed = state.visible.filter(r => state.searching || inView(r)).sort((a, b) => rank(a) - rank(b)
     || a.h.km - b.h.km || a.h.name.localeCompare(b.h.name, 'fr'));
   document.getElementById('listTitle').textContent = state.searching ? 'Recherche' : 'Refuges';
   const hidden = state.visible.length - listed.length;
   const list = document.getElementById('list');
-  list.innerHTML = listed.length ? listed.map(({ h, n, s, ds }) => {
+  list.innerHTML = listed.length ? listed.map(({ h, n, s, ds, few: under }) => {
     const dim = ds !== s; // greyed full / waiting-list hut
-    const stub = GROUP[s] === 'bookable' ? `<b style="color:${COLORS[s]}">${n.free}</b><small>${n.capacity != null ? `/ ${n.capacity}` : 'places'}</small>`
+    const stub = GROUP[s] === 'bookable' ? `<b style="color:${COLORS[dim || under ? 'closed' : s]}">${n.free}</b><small>${n.capacity != null ? `/ ${n.capacity}` : 'places'}</small>`
       : s === 'request' ? `<span class="tag" style="color:${COLORS[dim ? 'closed' : 'request']}">Sur demande</span><small>${REQUEST_SHORT[n.booking]}</small>`
       : s === 'full' ? `<span class="tag" style="color:${COLORS[dim ? 'closed' : 'full']}">Complet</span>${n.capacity ? `<small>${n.capacity} pl.</small>` : ''}`
       : `<span class="tag" style="color:${COLORS.closed}">${esc(OPENING[n?.opening] || 'Fermé')}</span>`;
