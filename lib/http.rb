@@ -32,6 +32,9 @@ module Couchette
     end
   end
 
+  # Raised by Timeout inside Couchette.request when a request as a whole takes too long (see there).
+  class RequestDeadline < StandardError; end
+
   # A request absent from COUCHETTE_REPLAY_DIR. Not a StandardError, so that the scripts'
   # `rescue StandardError` (retries, per-hut errors) don't turn it into an ordinary failure: the run stops.
   class ReplayMissing < Exception; end # rubocop:disable Lint/InheritException
@@ -159,9 +162,13 @@ module Couchette
       end
       # max_retries: 0, or Net::HTTP silently sends a GET again after a timeout or a reset
       # (doubling the wait and the load; the callers retry themselves). open_timeout covers
-      # the TCP connection and the TLS handshake.
-      res = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https", max_retries: 0,
-                            open_timeout: timeout, read_timeout: timeout, write_timeout: timeout) { |http| http.request(req) }
+      # the TCP connection and the TLS handshake. read_timeout is per read, so a server sending a
+      # few bytes now and then never trips it: the whole request also has a deadline of twice the
+      # timeout (a run hung 15 min on 4/12/2026 until GitHub cancelled it, no site named).
+      res = Timeout.timeout(timeout * 2, RequestDeadline) do
+        Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https", max_retries: 0,
+                        open_timeout: timeout, read_timeout: timeout, write_timeout: timeout) { |http| http.request(req) }
+      end
       code = res.code.to_i
       followed = REDIRECTS.include?(code) && res["location"] && redirects_left.positive? &&
                  (method == "GET" || [301, 302, 303].include?(code))
@@ -177,6 +184,8 @@ module Couchette
     raise
   rescue Net::ReadTimeout, Net::WriteTimeout
     raise FetchError.new("TimeoutError", "The read operation timed out")
+  rescue RequestDeadline
+    raise FetchError.new("TimeoutError", "The request took more than #{Py.str(timeout * 2)} s")
   rescue Net::OpenTimeout
     raise FetchError.new("URLError", "<urlopen error timed out>")
   rescue EOFError

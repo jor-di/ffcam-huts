@@ -75,7 +75,7 @@ class TestHttp < Minitest::Test
         Thread.new(client) do |c|
           request = c.gets.to_s
           while (line = c.gets) && line != "\r\n"; end
-          response = handler.call(request)
+          response = handler.arity == 2 ? handler.call(request, c) : handler.call(request)
           c.write(response) if response
         rescue IOError, SystemCallError
           nil
@@ -104,6 +104,20 @@ class TestHttp < Minitest::Test
       assert_operator Couchette.clock - t0, :<, 0.9 unless ENV["CI"] # one timeout, not two (also proven by hits == 1)
     end
     assert_equal 1, hits
+  end
+
+  def test_trickling_response_hits_the_request_deadline
+    trickle = lambda do |_req, c|
+      c.write("HTTP/1.1 200 OK\r\nContent-Length: 100\r\nConnection: close\r\n\r\n")
+      100.times { c.write("x"); c.flush; sleep 0.2 } # never 0.5 s without a byte: read_timeout never trips
+      nil
+    end
+    with_server(trickle) do |base|
+      t0 = Couchette.clock
+      error = assert_raises(Couchette::FetchError) { Couchette.fetch("#{base}/trickle", nil, Couchette::HEADERS, 0.5) }
+      assert_equal "TimeoutError: The request took more than 1.0 s", Couchette.error_text(error)
+      assert_operator Couchette.clock - t0, :<, ENV["CI"] ? 5 : 2
+    end
   end
 
   def test_http_errors_and_redirects

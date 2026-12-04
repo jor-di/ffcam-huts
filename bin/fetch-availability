@@ -68,23 +68,37 @@ def main
   warn "#{huts.size} huts, fetching availability for #{dates.map(&:iso8601).join(', ')}..."
 
   timings = {}
+  running = {} # hut id -> [name, start] while its fetch runs
   timings_lock = Mutex.new
 
   work = lambda do |hut|
     t0 = Couchette.monotonic # durations are 0 with COUCHETTE_NOW (tests)
     Thread.current[:polite_wait] = 0.0 # time waiting for a turn on a busy site (Couchette.polite): not counted
+    timings_lock.synchronize { running[hut["id"]] = [hut["name"], t0] }
     begin
       [hut, Couchette.fetch_availability(hut["id"], fetch_from, hut.fetch("portal", "FFCAM"), hut["refugepro"] || hut["wpbs"] || hut["guarded"]), nil]
     rescue StandardError => e # keep going, record the error
       [hut, nil, Couchette.error_text(e)]
     ensure
       took = Couchette.monotonic - t0 - Couchette.polite_wait
-      timings_lock.synchronize { timings[hut["id"]] = took }
+      timings_lock.synchronize { timings[hut["id"]] = took; running.delete(hut["id"]) }
     end
   end
 
+  # every 30 s, name the huts still fetching after a minute: if a run hangs until the workflow's
+  # timeout, its log says which site (not when replaying: no network, outputs compared)
+  watchdog = Couchette::REPLAY_DIR ? nil : Thread.new do
+    loop do
+      sleep 30
+      now = Couchette.monotonic
+      timings_lock.synchronize do
+        running.each { |id, (name, t)| warn "  still fetching #{name} (#{id}) after #{(now - t).round} s" if now - t > 60 }
+      end
+    end
+  end
   started = Couchette.monotonic
   results = Couchette.pool_map(huts, args[:workers], &work)
+  watchdog&.kill
   elapsed = Couchette.monotonic - started
 
   fetched_at = Couchette.isoformat(Couchette.local_now)
