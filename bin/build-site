@@ -15,7 +15,8 @@ require_relative "../lib/couchette"
 require_relative "../lib/fetch_log"
 require_relative "../lib/map_data"
 
-def to_int(v)
+# (not "to_int": a top-level method lands on every object, and Ruby takes it for an implicit integer conversion)
+def int_or_nil(v)
   v.nil? || v == "" ? nil : Integer(v, 10)
 end
 
@@ -45,16 +46,16 @@ def main
     dates << r["date"] unless dates.include?(r["date"])
     hut = huts[r["hut_id"]] ||= {
       "id" => r["hut_id"], "name" => r["name"], "type" => r["type"],
-      "lat" => Py.float(r["lat"]), "lon" => Py.float(r["lon"]), "ele" => to_int(r["ele"]),
+      "lat" => Py.float(r["lat"]), "lon" => Py.float(r["lon"]), "ele" => int_or_nil(r["ele"]),
       "km" => MapData.km_from_chambery(Py.float(r["lat"]), Py.float(r["lon"])),
-      "maxPax" => to_int(r["max_pax_per_booking"]), "url" => Py.either(r["hut_url"], nil),
+      "maxPax" => int_or_nil(r["max_pax_per_booking"]), "url" => Py.either(r["hut_url"], nil),
       # no phone / email on the map (not a directory: people go to the hut's site); they stay in the CSV
       "c2c" => Py.either(r["c2c_url"], nil), "skitour" => Py.either(r["skitour_url"], nil),
       "portal" => Py.either(r["portal"], "FFCAM"), "nights" => {},
     }
     hut["nights"][r["date"]] = {
-      "opening" => Py.either(r["opening"], nil), "free" => to_int(r["free_beds"]),
-      "capacity" => to_int(r["capacity"]), "error" => Py.either(r["error"], nil), "booking" => Py.either(r["booking"], nil),
+      "opening" => Py.either(r["opening"], nil), "free" => int_or_nil(r["free_beds"]),
+      "capacity" => int_or_nil(r["capacity"]), "error" => Py.either(r["error"], nil), "booking" => Py.either(r["booking"], nil),
     }
   end
 
@@ -77,6 +78,8 @@ def main
   warn "Wrote #{args[:output]} (#{huts.size} huts, nights: #{data['dates'].join(', ')})"
   build_log_page(args, template)
   build_about_page(args, template, data)
+  # link preview image (og:image of templates/login.html), published as is next to the pages
+  FileUtils.cp(File.join(Couchette::TEMPLATES_DIR, "og.png"), File.join(File.dirname(args[:output]), "og.png"))
 end
 
 # The /a-propos/ page: what the site is for, its sources (huts on the map per booking system).
