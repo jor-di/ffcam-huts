@@ -5,19 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Dernière couchette</title>
-<!-- link preview in chats (Open Graph): read on this login page, the only one visible without a password; og.png is a
-     fixed image (source templates/og.svg) copied next to the pages by bin/build-site, it shows no data -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Dernière couchette">
-<meta property="og:title" content="Dernière couchette">
-<meta property="og:description" content="Les places libres dans les refuges pour le prochain week-end.">
-<meta property="og:url" content="https://dernierecouchette.fr/">
-<meta property="og:image" content="https://dernierecouchette.fr/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Dernière couchette : les places libres en refuge">
-<meta property="og:locale" content="fr_FR">
-<meta name="twitter:card" content="summary_large_image">
 <!-- visit counts (GoatCounter, no cookie): counted by hand in the script below (gc), not on load -->
 <script>window.goatcounter = { no_onload:true };</script>
 <script id="gc" data-goatcounter="https://dernierecouchette.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -99,8 +86,8 @@ async function unlock(id, kek) {
   return new TextDecoder().decode(page);
 }
 
-// « Se déconnecter »: only on /a-propos/, next to its « Retour à la carte » (a.back[data-logout]);
-// the map and /releves/ have none
+// « Se déconnecter »: next to the « Retour à la carte » of /releves/ (a.back[data-logout]), the only
+// protected page (the map and /a-propos/ are public)
 const LOGOUT = `(() => {
   const back = document.querySelector('a.back[data-logout]');
   if (!back) return;

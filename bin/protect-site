@@ -1,16 +1,16 @@
 #!/usr/bin/env ruby
-# Lock the published pages behind a first name + password: every HTML file of a folder is
+# Lock pages behind a first name + password (on the site: /releves/ only): every HTML file of a folder is
 # replaced by a login page (templates/login.html) that holds it encrypted, and decrypts it in
 # the browser (WebCrypto). GitHub Pages only serves static files: this is the access control.
 #
 # Usage:
-#   SITE_USERS=$'marie:motdepasse\npaul:autre' bin/protect-site site
-#   bin/protect-site site --allow-public    # no SITE_USERS: leave the pages as they are
+#   SITE_USERS=$'marie:motdepasse\npaul:autre' bin/protect-site site/releves
+#   bin/protect-site site/releves --allow-public    # no SITE_USERS: leave the pages as they are
 #
 # SITE_USERS: one "first name:password" per line (blank lines and # comments ignored). In the
 # workflow it comes from the SITE_USERS repository secret, so passwords never are in the repo.
 #
-# Scheme (see HANDOVER, « Accès ») :
+# Scheme (see HANDOVER, « Accès à /releves/ ») :
 #   K    random AES-256 key, new at each run: each page = AES-256-GCM(K, page)
 #   KEK  PBKDF2-HMAC-SHA256(password, SHA-256("dernierecouchette:" + name), ITERATIONS)
 #        (salt stable per user, so the key a browser remembers survives the next builds)

@@ -16,7 +16,7 @@ Carte : https://dernierecouchette.fr/
 | `bin/build-site` | génère la carte (`templates/map.html` → HTML), la page `/releves/` et la page `/a-propos/` | automatique |
 | `bin/check-links` | vérifie les liens « Site du refuge » / « Résa » (icône calendrier) des fiches ; issue GitHub (mail) si un lien casse | chaque semaine (GitHub Actions) |
 | `bin/check-fetch-alerts` | issue GitHub (mail) quand un refuge échoue 10 relevés de suite | après chaque relevé |
-| `bin/protect-site` | chiffre les pages publiées : accès par prénom + mot de passe (secret `SITE_USERS`) | automatique |
+| `bin/protect-site` | chiffre la page `/releves/` : accès par prénom + mot de passe (secret `SITE_USERS`) ; la carte est publique | automatique |
 
 Scripts Ruby (bibliothèque standard, version dans `.ruby-version`, Ruby 3.1 ou plus suffit),
 à lancer depuis la racine : `bin/fetch-availability && bin/build-site` (sans `--history`,
@@ -24,8 +24,8 @@ rien n'est écrit dans `history/`). Tests hors ligne : `tests/unit.sh && tests/c
 Détails : [HANDOVER.md](HANDOVER.md).
 
 GitHub Actions (`.github/workflows/update.yml`), lancé par cron-job.org, fait passer les tests puis la mise à jour
-toutes les heures de décembre à avril (sauf la nuit), une fois par jour (7h07) de mai à novembre, et publie la carte sur GitHub Pages. L'accès demande un prénom et un mot de passe (voir
-[HANDOVER.md](HANDOVER.md#accès-prénom--mot-de-passe)).
+toutes les heures de décembre à avril (sauf la nuit), une fois par jour (7h07) de mai à novembre, et publie la carte sur GitHub Pages. La carte est publique ; seule la page
+`/releves/` demande un prénom et un mot de passe (voir [HANDOVER.md](HANDOVER.md#accès-à-releves)).
 
 ## Historique
 

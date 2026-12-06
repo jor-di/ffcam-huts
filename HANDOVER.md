@@ -17,7 +17,7 @@ Dernière couchette est une carte des places libres dans les refuges de montagne
 - [La carte](#la-carte)
 - [Historique des disponibilités](#historique-des-disponibilités)
 - [Mise en ligne](#mise-en-ligne)
-- [Accès (prénom + mot de passe)](#accès-prénom--mot-de-passe)
+- [Accès à /releves/ (prénom + mot de passe)](#accès-à-releves)
 - [Opérations courantes](#opérations-courantes)
 - [Tests](#tests)
 - [En suspens](#en-suspens)
@@ -39,7 +39,7 @@ flowchart LR
   subgraph auto["Automatique, GitHub Actions (après tests/unit.sh et tests/check.sh)"]
     avail["bin/fetch-availability --history<br/>1 requête par refuge<br/>→ latest.csv + history/"]
     build["bin/build-site<br/>templates/map.html + données<br/>(« Non Gardé » FFCAM fusionnés : lib/map_data.rb)<br/>→ site/index.html + site/releves/ + site/a-propos/"]
-    protect["bin/protect-site<br/>templates/login.html + secret SITE_USERS<br/>→ pages chiffrées"]
+    protect["bin/protect-site site/releves<br/>templates/login.html + secret SITE_USERS<br/>→ /releves/ chiffrée"]
     avail -- CSV --> build --> protect
   end
   huts -- liste des refuges --> avail
@@ -69,7 +69,7 @@ Rangement : `bin/` (scripts), `lib/` (code partagé), `catalog/` (listes de refu
 | `catalog/manual/seasonal_closures.json` | refuges qui ne publient aucun calendrier quand ils sont fermés pour la saison : une réponse vide est alors une remarque sur `/releves/`, pas « À vérifier », et n'ouvre pas d'issue (voir `lib/fetch_log.rb`) | à la main | oui (main) |
 | `catalog/manual/archived_huts.json` | refuges retirés du site (site mort, fermeture définitive…) : date, raison et ancienne entrée complète de `manual_huts.json` pour pouvoir les remettre ; exclus de `catalog/huts.json` par `bin/refresh-huts` (même si un portail les liste encore), affichés sur `/releves/` (« Refuges archivés ») | à la main | oui (main) |
 | `templates/a-propos.html` | page « À propos » pour le grand public (démarche, lecture de la carte, sources avec le nombre de refuges calculé à chaque build, lien GitHub) | à la main | oui (main) |
-| `templates/login.html` | écran de connexion qui enveloppe chaque page publiée (voir [Accès](#accès-prénom--mot-de-passe)) | à la main | oui (main) |
+| `templates/login.html` | écran de connexion qui enveloppe /releves/, la seule page protégée (voir [Accès](#accès-à-releves)) | à la main | oui (main) |
 | `secrets.env` | clé Skitour (et IGN éventuelle) | à la main | **jamais** |
 | `.ruby-version` | version de Ruby (GitHub Actions, mise / rbenv en local) | à la main | oui (main) |
 | `tests/` | tests unitaires et rejeu hors ligne (voir [Tests](#tests)) | à la main | oui (main) |
@@ -287,7 +287,7 @@ Où se fait la réconciliation : **uniquement à la construction de la carte**. 
 
 ## Suivi des relevés (`/releves/`)
 
-Une page publique, [dernierecouchette.fr/releves/](https://dernierecouchette.fr/releves/) (lien sur la date de mise à jour de la carte), dit si la récupération des places s'est bien passée pour chaque refuge au dernier relevé.
+Une page protégée par prénom + mot de passe (voir [Accès](#accès-à-releves)), [dernierecouchette.fr/releves/](https://dernierecouchette.fr/releves/) (sans lien depuis la carte : la date « màj » est un simple texte), dit si la récupération des places s'est bien passée pour chaque refuge au dernier relevé.
 
 - **Production** : à chaque relevé, `bin/fetch-availability --history` appelle `FetchLog.record` (module `lib/fetch_log.rb`), qui classe chaque refuge et met à jour `history/fetch_log.json` sur la branche `data`. `bin/build-site` génère ensuite la page à partir de `templates/releves.html`, dans `releves/index.html` à côté de la carte (`site/releves/` en ligne).
 - **États** : `ok` (nuits reçues ; une remarque si aucun calendrier d'ouverture n'est publié, normal pour un refuge fermé), `warn` « à vérifier » (réponse sans aucune nuit : souvent un changement de format), `err` (requête en échec : délai, erreur HTTP, page sans données ; le message de l'exception est gardé), `skip` « non relevé » (refuges `MANUAL`).
@@ -325,7 +325,7 @@ Le site est publié par GitHub Actions sur GitHub Pages, derrière le domaine de
 | Dépôt | `jor-di/ffcam-huts`, public, branche par défaut `main` (obligatoire pour la publication Pages et `workflow_dispatch`) |
 | Déclenchement | cron-job.org appelle `workflow_dispatch` (voir ci-dessous) ; pas de planning GitHub |
 | Tâche | `.github/workflows/update.yml` : lancé par cron-job.org (`workflow_dispatch`) et via « Run workflow » (relevé + publication), et à chaque push sur `main` (publication seule, à partir du dernier relevé : ~30 s) ; `TZ=Europe/Paris` |
-| Étapes | checkout `main` → Ruby (`ruby/setup-ruby@v1`, version de `.ruby-version`) → `tests/unit.sh` + `tests/check.sh` (un échec arrête tout, avant l'historique et Pages) → checkout `data` dans `history/` → `bin/fetch-availability --history` (sauf sur un push : le dernier relevé est repris du cache Actions, où chaque relevé range son CSV ; relevé quand même si le cache est vide) → `bin/build-site` → commit de `history/` si changement → `bin/check-fetch-alerts` (alerte mail, ne bloque jamais) → `bin/protect-site site` (chiffrement, secret `SITE_USERS`) → envoi du site (`upload-pages-artifact`) ; puis job `deploy` à part : déploiement Pages (dans le même job, `deploy-pages` ne trouvait parfois pas l'artifact tout juste envoyé : actions/deploy-pages#451, deux échecs les 23 et 24/11/2026) |
+| Étapes | checkout `main` → Ruby (`ruby/setup-ruby@v1`, version de `.ruby-version`) → `tests/unit.sh` + `tests/check.sh` (un échec arrête tout, avant l'historique et Pages) → checkout `data` dans `history/` → `bin/fetch-availability --history` (sauf sur un push : le dernier relevé est repris du cache Actions, où chaque relevé range son CSV ; relevé quand même si le cache est vide) → `bin/build-site` → commit de `history/` si changement → `bin/check-fetch-alerts` (alerte mail, ne bloque jamais) → `bin/protect-site site/releves` (chiffrement de /releves/ seule, secret `SITE_USERS`) → envoi du site (`upload-pages-artifact`) ; puis job `deploy` à part : déploiement Pages (dans le même job, `deploy-pages` ne trouvait parfois pas l'artifact tout juste envoyé : actions/deploy-pages#451, deux échecs les 23 et 24/11/2026) |
 | Pages | Settings → Pages → Source = **GitHub Actions** (corrigé le 24/11/2026 : sur « Deploy from a branch », GitHub publiait aussi le dépôt brut à chaque push, et le site montrait le README ~2 min) ; Custom domain = `dernierecouchette.fr` ; « Enforce HTTPS » à cocher une fois le certificat prêt |
 | DNS (OVH) | 4 × A `@` → `185.199.108-111.153`, 4 × AAAA `@` → `2606:50c0:8000-8003::153`, CNAME `www` → `jor-di.github.io.`, TXT `_github-pages-challenge-jor-di` (domaine vérifié) ; NS, MX et SPF d'origine conservés |
 | Compte | GitHub perso `jor-di` ; sur la machine, clé SSH dédiée `~/.ssh/id_ed25519_github_perso` via l'alias `github-perso` ; identité perso automatique sous `~/code/perso/` (`includeIf`) ; le compte pro reste en HTTPS via `gh` |
@@ -373,27 +373,27 @@ Lancé par `.github/workflows/links.yml` (même groupe de concurrence que les re
 
 À la main : `bin/check-links` (affiche les problèmes), par exemple après un `bin/refresh-huts`.
 
-## Accès (prénom + mot de passe)
+## Accès à /releves/ (prénom + mot de passe)
 
-Le site est réservé à quelques personnes, chacune avec un prénom et un mot de passe. GitHub Pages ne sert que des fichiers statiques, sans login possible côté serveur : les pages publiées sont donc **chiffrées**, et un écran de connexion (`templates/login.html`) les déchiffre dans le navigateur.
+La carte (`/`) et `/a-propos/` sont **publiques** : toute personne qui a le lien les ouvre, sans connexion. Elles portent `<meta name="robots" content="noindex, nofollow">` pour rester hors des moteurs de recherche. Seul le suivi des relevés `/releves/` est réservé à quelques personnes, chacune avec un prénom et un mot de passe. GitHub Pages ne sert que des fichiers statiques, sans login possible côté serveur : cette page est donc **chiffrée**, et un écran de connexion (`templates/login.html`) la déchiffre dans le navigateur.
 
-- **Statistiques de visite** : GoatCounter (sans cookie, tableau de bord https://dernierecouchette.goatcounter.com, compte de Jordi). Le compteur est chargé par `templates/login.html` et appelé à la main (`gc`) : une page ouverte compte pour son chemin (`/`, `/releves/`…), le formulaire de connexion pour `/connexion` + chemin. Les visites de Jordi ne sont pas comptées (`skipgc` dans le localStorage, posé à la connexion d'après l'empreinte du prénom, `ADMIN`) et lui seul voit le bouton « Visites » sur /releves/ (`window.dcAdmin`). Ce n'est qu'un bouton caché : les chiffres restent protégés par le compte GoatCounter. En local (127.0.0.1), GoatCounter ne compte rien.
-- **Aperçu de partage** (WhatsApp, etc.) : balises Open Graph dans `templates/login.html`, la seule page visible sans mot de passe (titre, phrase « Les places libres dans les refuges pour le prochain week-end. », image). L'image `templates/og.png` (1200 × 630, teinte crépuscule de l'en-tête) est fixe et ne montre aucune donnée ; `bin/build-site` la copie à la racine du site. Source : `templates/og.svg` (Fraunces, IBM Plex Mono), à re-rendre en PNG après une modification. Les applis gardent l'aperçu en cache : un changement peut mettre quelques jours à se voir.
+- **Statistiques de visite** : GoatCounter (sans cookie, tableau de bord https://dernierecouchette.goatcounter.com, compte de Jordi). La carte et `/a-propos/` chargent le compteur et comptent leur visite au chargement. Pour `/releves/`, c'est `templates/login.html` qui le charge et l'appelle à la main (`gc`) : la page ouverte compte pour `/releves/`, le formulaire de connexion pour `/connexion/releves/`. Les visites de Jordi ne sont comptées nulle part (`skipgc` dans le localStorage, que `count.js` respecte de lui-même ; posé à la connexion à /releves/ d'après l'empreinte du prénom, `ADMIN` : il faut donc s'être connecté une fois à /releves/ sur chaque appareil). Seul Jordi voit le bouton « Visites » sur /releves/ (`window.dcAdmin`). Ce n'est qu'un bouton caché : les chiffres restent protégés par le compte GoatCounter. En local (127.0.0.1), GoatCounter ne compte rien.
+- **Aperçu de partage** (WhatsApp, etc.) : balises Open Graph dans `templates/map.html` (titre, phrase « Les places libres dans les refuges pour le prochain week-end. », image). L'image `templates/og.png` (1200 × 630, teinte crépuscule de l'en-tête) est fixe et ne montre aucune donnée ; `bin/build-site` la copie à la racine du site. Source : `templates/og.svg` (Fraunces, IBM Plex Mono), à re-rendre en PNG après une modification. Les applis gardent l'aperçu en cache : un changement peut mettre quelques jours à se voir.
 - **Qui a accès** : secret GitHub `SITE_USERS` (Settings → Secrets and variables → Actions), une ligne `prénom:mot de passe` par personne (lignes vides et `#` ignorées ; le mot de passe peut contenir `:`). Le prénom ne tient compte ni des majuscules ni des accents (« Élodie » = « elodie »).
 - **Ajouter, retirer, changer un mot de passe** : modifier le secret, puis Actions → « Update availability » → Run workflow (ou attendre le prochain relevé). Une personne retirée perd l'accès dès cette publication, même si son navigateur avait retenu la connexion.
-- **Côté navigateur** : « Se souvenir de moi » garde la clé dérivée du mot de passe (pas le mot de passe) dans le `localStorage` ; sinon elle ne dure que le temps de l'onglet. Un lien « déconnexion » (à côté de « màj » sur la carte, en haut de /releves/) l'efface. Sur Chrome et Edge, la page propose aussi d'enregistrer le prénom et le mot de passe dans le gestionnaire de mots de passe du navigateur (API Credential Management : sans navigation ni requête, Chrome ne repère pas la connexion de lui-même), et s'en sert pour se connecter seule sur un appareil où rien n'est retenu ; la déconnexion coupe cette connexion automatique jusqu'au prochain login.
-- **Sans le secret**, l'étape « Protect the site » échoue et rien n'est publié (le site en ligne garde la version précédente ; l'historique est déjà enregistré). En local, `bin/protect-site DIR --allow-public` laisse les pages en clair.
+- **Côté navigateur** : « Se souvenir de moi » garde la clé dérivée du mot de passe (pas le mot de passe) dans le `localStorage` ; sinon elle ne dure que le temps de l'onglet. Un lien « déconnexion » (à côté de « ← Retour à la carte », en haut de /releves/) l'efface. Sur Chrome et Edge, la page propose aussi d'enregistrer le prénom et le mot de passe dans le gestionnaire de mots de passe du navigateur (API Credential Management : sans navigation ni requête, Chrome ne repère pas la connexion de lui-même), et s'en sert pour se connecter seule sur un appareil où rien n'est retenu ; la déconnexion coupe cette connexion automatique jusqu'au prochain login.
+- **Sans le secret**, l'étape « Protect the fetch log page » échoue et rien n'est publié (le site en ligne garde la version précédente ; l'historique est déjà enregistré). En local, `bin/protect-site DIR --allow-public` laisse les pages en clair.
 
 Fonctionnement (`bin/protect-site`) :
 
-- À chaque publication, une clé aléatoire `K` (AES-256) chiffre chaque page HTML de `site/` en AES-GCM.
+- À chaque publication, une clé aléatoire `K` (AES-256) chiffre chaque page HTML du dossier donné (`site/releves/`) en AES-GCM.
 - Pour chaque personne, `K` est chiffrée avec une clé tirée de son mot de passe : PBKDF2-HMAC-SHA256, 600 000 itérations, sel = SHA-256(`dernierecouchette:` + prénom normalisé). Le sel est fixe par personne, pour que la clé retenue par un navigateur reste valable d'une publication à l'autre.
 - La page publiée ne contient que l'écran de connexion, les données chiffrées et les entrées par personne, rangées sous SHA-256(prénom) : aucun prénom en clair.
 - Au login, le navigateur (WebCrypto) refait le calcul, ouvre `K`, déchiffre la page et la met à la place de l'écran de connexion. Les scripts sont relancés dans l'ordre, sans `document.write`, que Chrome peut bloquer sur un réseau mobile lent.
 
 Limites :
 
-- Le dépôt est public : le code et la branche `data` (historique brut des places) restent lisibles sur GitHub. Seule l'app est protégée.
+- Le dépôt est public : le code et la branche `data` (historique brut des places et journal des relevés `fetch_log.json`) restent lisibles sur GitHub. Seule la page /releves/ est protégée.
 - Un mot de passe faible se casse hors ligne (la page chiffrée est téléchargeable) : choisir des mots de passe longs.
 - Une personne connectée peut copier ce qu'elle voit ou partager son mot de passe.
 
@@ -407,8 +407,8 @@ Au quotidien il n'y a rien à faire : cron-job.org lance le relevé, qui publie 
 | Voir le résultat en local | `bin/fetch-availability && bin/build-site && xdg-open map.html` | sans `--history`, rien n'est écrit dans `history/` (pas de divergence avec l'historique en ligne) |
 | Forcer une mise à jour en ligne | onglet Actions → « Update availability » → Run workflow | |
 | Vérifier les liens des fiches | `bin/check-links` | ~45 s, affiche les liens cassés ou à vérifier ; voir [Vérification des liens](#vérification-des-liens) |
-| Donner ou retirer un accès | modifier le secret `SITE_USERS`, puis Run workflow | voir [Accès](#accès-prénom--mot-de-passe) |
-| Tester l'écran de connexion en local | `bin/build-site -o site/index.html && SITE_USERS='test:secret' bin/protect-site site && python3 -m http.server -d site 8000` | ouvrir http://127.0.0.1:8000/ (WebCrypto exige `localhost`/`127.0.0.1` ou HTTPS) |
+| Donner ou retirer un accès à /releves/ | modifier le secret `SITE_USERS`, puis Run workflow | voir [Accès](#accès-à-releves) |
+| Tester l'écran de connexion en local | `bin/build-site -o site/index.html && SITE_USERS='test:secret' bin/protect-site site/releves && python3 -m http.server -d site 8000` | ouvrir http://127.0.0.1:8000/releves/ (WebCrypto exige `localhost`/`127.0.0.1` ou HTTPS) |
 | Rafraîchir la liste des refuges (quelques fois par an) | `bin/refresh-huts && bin/refresh-coordinates && bin/refresh-links`, puis commit + push des JSON | Overpass peut prendre plusieurs minutes ; la clé Skitour est lue dans `secrets.env` |
 | Vérifier la fusion gardé / « Non Gardé » (après `bin/refresh-huts`) | `ruby -Ilib -rjson -rmap_data -e 'h=JSON.parse(File.read("huts.json"))["huts"].to_h{\|x\| [x["id"], x.merge("nights"=>{})]}; MapData.merge_winter_rooms(h); puts h.values.select{\|x\| x["type"]=="refuge_non_garde"}.map{\|x\| x["name"]}'` | liste les « Non Gardé » restés seuls ; aujourd'hui 5 (Goûter, Tête Rousse, Argentière, Leschaux, Platé : leur refuge gardé n'est pas dans la centrale) |
 | Un refuge n'a pas de GPS | ajouter une entrée dans `catalog/manual/coordinates_overrides.json` (via Nominatim), relancer `bin/refresh-coordinates` | 6 corrections aujourd'hui |
