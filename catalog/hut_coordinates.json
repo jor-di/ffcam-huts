@@ -1709,16 +1709,6 @@
     "website": "https://refugeduviso.ffcam.fr/",
     "match": "website"
   },
-  "BK_STRUCTURE:xxx5xjr51ovb": {
-    "name": "Refuge l' Auberge de Bellecombe",
-    "lat": 45.329403,
-    "lon": 6.827107,
-    "ele": 2349,
-    "osm": "node/6698480729",
-    "osm_name": "Auberge de Bellecombe",
-    "website": "https://www.aubergedebellecombe.com/",
-    "match": "name"
-  },
   "RP-rifugio-guido-rey": {
     "name": "Rifugio Guido Rey",
     "lat": 45.02731,

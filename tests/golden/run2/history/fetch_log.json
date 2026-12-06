@@ -169,14 +169,13 @@
   "BK_STRUCTURE:5a1nww29smum": "2026-11-23T09:00:00",
   "BK_STRUCTURE:78": "2026-11-23T09:00:00",
   "BK_STRUCTURE:96": "2026-11-23T09:00:00",
-  "BK_STRUCTURE:xxx5xjr51ovb": "2026-11-23T09:00:00",
   "RP-rifugio-guido-rey": "2026-11-23T09:00:00"
  },
  "last_run": {
   "at": "2026-11-23T09:00:00",
   "seconds": 0.0,
   "trigger": "local",
-  "requests": 171,
+  "requests": 170,
   "sources": {
    "FFCAM": {
     "total": 115,
@@ -187,8 +186,8 @@
     "seconds": 0.0
    },
    "VANOISE": {
-    "total": 9,
-    "ok": 9,
+    "total": 8,
+    "ok": 8,
     "warn": 0,
     "err": 0,
     "skip": 0,
@@ -1442,13 +1441,6 @@
     "msg": "Pas de calendrier d'ouverture publié sur la période (refuge fermé ?)"
    },
    {
-    "id": "BK_STRUCTURE:xxx5xjr51ovb",
-    "state": "ok",
-    "nights": 61,
-    "seconds": 0.0,
-    "msg": ""
-   },
-   {
     "id": "RP-rifugio-guido-rey",
     "state": "ok",
     "nights": 349,
@@ -1462,7 +1454,7 @@
    "at": "2026-11-23T09:00:00",
    "seconds": 0.0,
    "trigger": "local",
-   "requests": 171,
+   "requests": 170,
    "sources": {
     "FFCAM": {
      "total": 115,
@@ -1473,8 +1465,8 @@
      "seconds": 0.0
     },
     "VANOISE": {
-     "total": 9,
-     "ok": 9,
+     "total": 8,
+     "ok": 8,
      "warn": 0,
      "err": 0,
      "skip": 0,
@@ -1546,7 +1538,7 @@
    "at": "2026-11-22T18:00:00",
    "seconds": 0.0,
    "trigger": "local",
-   "requests": 171,
+   "requests": 170,
    "sources": {
     "FFCAM": {
      "total": 115,
@@ -1557,8 +1549,8 @@
      "seconds": 0.0
     },
     "VANOISE": {
-     "total": 9,
-     "ok": 9,
+     "total": 8,
+     "ok": 8,
      "warn": 0,
      "err": 0,
      "skip": 0,

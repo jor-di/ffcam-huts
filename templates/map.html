@@ -968,6 +968,10 @@ function updateFiltersLabel() {
 map.on('popupclose', () => { state.active = null; highlight(); });
 map.on('moveend', renderList);
 if (state.mode === 'penultimate') setMode('penultimate'); else render();
+// #refuge=<id> (links from /releves/): open that hut's card; a « Non Gardé » id opens the hut it is merged into
+const linkedId = decodeURIComponent(location.hash.match(/^#refuge=(.+)$/)?.[1] || '');
+const linkedHut = linkedId && DATA.huts.find(h => h.id === linkedId || h.winterId === linkedId);
+if (linkedHut && markers.has(linkedHut.id)) focusHut(linkedHut);
 </script>
 </body>
 </html>

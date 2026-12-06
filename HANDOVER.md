@@ -4,7 +4,7 @@ _État au 25/11/2026._
 
 Dernière couchette est une carte des places libres dans les refuges de montagne pour le week-end en cours, en ligne sur [dernierecouchette.fr](https://dernierecouchette.fr/) et mise à jour automatiquement par GitHub Actions.
 
-- **Couverture** : 173 refuges (+ 1 archivé), venant de 5 systèmes de réservation (centrale FFCAM, Open System, Refuge Pro, WP Booking System) ou ajoutés à la main ; détail par refuge en [annexe](#annexe--source-de-chaque-refuge).
+- **Couverture** : 172 refuges (+ 2 archivés), venant de 5 systèmes de réservation (centrale FFCAM, Open System, Refuge Pro, WP Booking System) ou ajoutés à la main ; détail par refuge en [annexe](#annexe--source-de-chaque-refuge).
 - **Code** : Ruby, bibliothèque standard seulement (aucune gem), scripts dans `bin/`, modules dans `lib/` + une page HTML Leaflet. Version : `.ruby-version` (4.0.10, utilisée par GitHub Actions) ; le code tourne aussi sur Ruby 3.1 à 3.3 (vérifié avec les tests).
 - **Fréquence** (heure de Paris, lancé par cron-job.org) : de décembre à avril, toutes les heures à la minute 7 sauf de 1 h à 5 h ; de mai à novembre, une fois par jour à 7h07.
 - **Historique** : chaque changement de places est conservé sur la branche `data`, pour de futures analyses (pas encore affiché).
@@ -55,7 +55,7 @@ Rangement : `bin/` (scripts), `lib/` (code partagé), `catalog/` (listes de refu
 
 | Fichier | Contenu | Produit par | Versionné |
 | --- | --- | --- | --- |
-| `catalog/huts.json` | 173 refuges : id, nom, type, portail, site (dont 28 « Non Gardé » FFCAM, fusionnés sur la carte : 150 marqueurs) | `bin/refresh-huts` | oui (main) |
+| `catalog/huts.json` | 172 refuges : id, nom, type, portail, site (dont 28 « Non Gardé » FFCAM, fusionnés sur la carte : 149 marqueurs) | `bin/refresh-huts` | oui (main) |
 | `catalog/hut_coordinates.json` | GPS, altitude, id OSM, site OSM | `bin/refresh-coordinates` | oui (main) |
 | `catalog/manual/coordinates_overrides.json` | 6 corrections GPS faites à la main | à la main | oui (main) |
 | `catalog/manual/elevations.json` | altitude de secours des 20 refuges qu'aucune autre source ne renseigne (tag `ele` OSM non lu pour un refuge corrigé à la main, sinon relief à sa position : Copernicus GLO-90 via Open-Meteo, ±30 m), utilisée par `bin/refresh-coordinates` seulement quand le refuge n'a pas d'altitude | à la main | oui (main) |
@@ -267,6 +267,8 @@ Une seule page HTML (`templates/map.html` + les données injectées par `bin/bui
 
 **Nuits affichées** : lundi–vendredi = vendredi, samedi, dimanche à venir ; samedi = ce soir + dimanche ; dès le dimanche = vendredi, samedi, dimanche du week-end suivant.
 
+**Lien vers une fiche** : `#refuge=<id>` dans l'URL ouvre la fiche de ce refuge au chargement (liens de /releves/).
+
 **Mode caché « Avant-dernière couchette »** : clic sur le logo (ou `#avant-derniere` dans l'URL) = week-end suivant, en-tête teinté crépuscule, étoile retournée. Pour le faire deviner : après 20 s sur la carte, une bulle « Psst… et le week-end d'après ? » sort du logo pendant 6 s (`showPsst`, sous le logo sur ordinateur, au-dessus sur téléphone ; un clic dessus bascule), au plus lors de 3 visites et plus jamais une fois le logo ou la bulle utilisés (clé `psst` du localStorage). Les données sont déjà dans la page (5 nuits par refuge le samedi).
 
 **Téléphone** : tout le panneau défile d'un bloc avec un bandeau collant (titre + billets compacts), filtres repliés derrière « Filtres · n actifs », panneau jusqu'à 90 % de l'écran. Testé en simulation seulement, pas au doigt.
@@ -292,7 +294,7 @@ Une page protégée par prénom + mot de passe (voir [Accès](#accès-à-releves
 - **Production** : à chaque relevé, `bin/fetch-availability --history` appelle `FetchLog.record` (module `lib/fetch_log.rb`), qui classe chaque refuge et met à jour `history/fetch_log.json` sur la branche `data`. `bin/build-site` génère ensuite la page à partir de `templates/releves.html`, dans `releves/index.html` à côté de la carte (`site/releves/` en ligne).
 - **États** : `ok` (nuits reçues ; une remarque si aucun calendrier d'ouverture n'est publié, normal pour un refuge fermé), `warn` « à vérifier » (réponse sans aucune nuit : souvent un changement de format), `err` (requête en échec : délai, erreur HTTP, page sans données ; le message de l'exception est gardé), `skip` « non relevé » (refuges `MANUAL`).
 - **`fetch_log.json`** : `last_run` (le dernier relevé, une entrée par refuge : état, nuits reçues, durée, message ; la durée d'un refuge ne compte que ses requêtes, pas l'attente de son tour quand le site a déjà 2 requêtes en cours, voir `Couchette.polite`), `runs` (les 48 derniers relevés résumés par source, avec la liste des refuges en problème), `last_success` (dernier relevé réussi par refuge). Le déclencheur vient du champ `source` de `workflow_dispatch` (« cron-job.org »), sinon de `GITHUB_EVENT_NAME` (push, manuel) ou vaut « local ».
-- **Page** : le dernier relevé (durée, nombre de requêtes, déclencheur s'il ne vient pas de cron-job.org, résumé), un billet par source (refuges sans erreur / total, 24 derniers relevés en barres, temps de réponse moyen par refuge, dernier succès), puis le tableau des refuges filtrable (À traiter, Erreurs, Remarques, Non relevés, Tous) avec recherche.
+- **Page** : le dernier relevé (durée, nombre de requêtes, déclencheur s'il ne vient pas de cron-job.org, résumé), un billet par source (refuges sans erreur / total, 24 derniers relevés en barres, temps de réponse moyen par refuge, dernier succès), puis le tableau des refuges filtrable (À traiter, Erreurs, Remarques, Non relevés, Tous) avec recherche. Le nom d'un refuge en erreur ou « à vérifier » est un lien vers sa fiche sur la carte (`../#refuge=<id>` ; la carte ouvre la fiche, et l'id d'une partie « Non Gardé » ouvre le refuge auquel elle est fusionnée).
 - **Effet de bord** : ce fichier change à chaque relevé, donc la branche `data` reçoit un commit par relevé (et non plus seulement en cas de changement de places).
 - Sans `--history` (tout lancement à la main), le journal n'est pas écrit non plus ; `--log <fichier>` permet de l'écrire ailleurs pour tester.
 
@@ -470,7 +472,7 @@ Chaque refuge de `catalog/huts.json` a un champ `portal` qui dit d'où vient sa 
 | `portal` | Refuges | Liste des refuges (`bin/refresh-huts` → `Couchette.fetch_huts`) | Places (dans `bin/fetch-availability`) | Identifiant |
 | --- | --- | --- | --- | --- |
 | `FFCAM` | 115 | `Couchette.fetch_centrale_huts` : `structuresList` de la centrale, `apporigin=FFCAM` | `Couchette.fetch_centrale_availability` : POST `action=availability`, calendrier HTML | `BK_STRUCTURE:<n>` |
-| `VANOISE` | 9 | idem, `apporigin=VANOISE` (refuges absents du portail FFCAM) | idem, `apporigin=VANOISE` | `BK_STRUCTURE:<n>` |
+| `VANOISE` | 8 | idem, `apporigin=VANOISE` (refuges absents du portail FFCAM) | idem, `apporigin=VANOISE` | `BK_STRUCTURE:<n>` |
 | `NEOUVIELLE` | 3 | idem, `apporigin=NEOUVIELLE` | idem | `BK_STRUCTURE:<n>` |
 | `BOREON` | 1 | idem, `apporigin=BOREON` | idem | `BK_STRUCTURE:<n>` |
 | `OPENSYSTEM` | 32 | `Couchette.fetch_opensystem_huts` : menu de refuge-leisse.vanoise.com + widget `OPRF` de chaque site ; hors Vanoise (20) : `catalog/manual/manual_huts.json` (`opensystem`) | `Couchette.fetch_opensystem_availability` : JSONP `etape-rest.for-system.com` | `OPRF-<n>` |
@@ -494,7 +496,6 @@ Les 115 refuges du portail FFCAM sont listés dans `catalog/huts.json` (nom, id,
 | Refuge de la Valette | `BK_STRUCTURE:5a1novae31ez` |
 | Refuge du Roc | `BK_STRUCTURE:5a1njyztnljl` |
 | Refuge du Saut | `BK_STRUCTURE:5a1nww29smum` |
-| Refuge l' Auberge de Bellecombe | `BK_STRUCTURE:xxx5xjr51ovb` |
 
 ### Portails NEOUVIELLE et BOREON de la centrale FFCAM
 
@@ -552,6 +553,7 @@ Retirés du site mais gardés dans `catalog/manual/archived_huts.json` (date, ra
 
 | Refuge | Identifiant | Archivé le | Raison |
 | --- | --- | --- | --- |
+| Refuge l' Auberge de Bellecombe | `BK_STRUCTURE:xxx5xjr51ovb` | 06/12/2026 | Vanoise, 2349 m, portail VANOISE de la centrale FFCAM. Réponse vide (aucune nuit) à chaque relevé depuis le 05/12/2026. Site [aubergedebellecombe.com](https://www.aubergedebellecombe.com/). |
 | La Loge à Ponard | `OPRF-73092` | 01/12/2026 | Haut-Jura, 1182 m, Open System. Site [lalogeaponard.com](https://www.lalogeaponard.com/) hors ligne (nom de domaine introuvable) : plus de page de réservation à proposer. |
 
 ### Refuges gardés repérés mais non ajoutés (recherche du 25/11/2026)

@@ -1,5 +1,5 @@
-Huts per portal: {'FFCAM': 115, 'BOREON': 1, 'OPENSYSTEM': 31, 'REFUGEPRO': 11, 'VANOISE': 9, 'NEOUVIELLE': 3, 'WPBS': 1, 'MANUAL': 2}
-Wrote 173 huts to <work>/catalog/huts.json (153 with a website)
+Huts per portal: {'FFCAM': 115, 'BOREON': 1, 'OPENSYSTEM': 31, 'REFUGEPRO': 11, 'VANOISE': 8, 'NEOUVIELLE': 3, 'WPBS': 1, 'MANUAL': 2}
+Wrote 172 huts to <work>/catalog/huts.json (153 with a website)
   no website found: Chalet de Bonneval sur Arc  (FFCAM)
   no website found: Chalet-refuge du Ratou  (FFCAM)
   no website found: Gîte du Boréon
@@ -19,4 +19,3 @@ Wrote 173 huts to <work>/catalog/huts.json (153 with a website)
   no website found: Refuge du Goûter Non Gardé (FFCAM)
   no website found: Refuge du Roc
   no website found: Refuge du Saut
-  no website found: Refuge l' Auberge de Bellecombe

@@ -81,6 +81,7 @@
   td.src-c { font:400 11px/1.3 var(--mono); color:var(--ink-2); white-space:nowrap; }
   td.msg { color:var(--ink-2); font-size:12px; min-width:240px; }
   td.msg a { color:var(--pine); word-break:break-all; }
+  td a.hut { color:inherit; text-decoration:underline; text-decoration-color:var(--pine); text-underline-offset:2px; } /* hut in trouble: link to its card on the map (#refuge=<id>) */
   td b { font-weight:600; }
   tr.e td:first-child { box-shadow:inset 3px 0 0 var(--full); }
   tr.w td:first-child { box-shadow:inset 3px 0 0 var(--low); }
@@ -226,7 +227,7 @@ if (!LOG.last_run) {
     const shown = rows.filter(r => fn(r) && (!q || norm(r.name).includes(q)));
     document.getElementById('rows').innerHTML = shown.length ? shown.map(r => `<tr class="${r.state === 'err' ? 'e' : r.state === 'warn' ? 'w' : ''}">
       <td><span class="pill ${r.state === 'ok' && r.msg ? 'info' : ST[r.state][0]}">${ST[r.state][1]}</span></td>
-      <td><b>${esc(r.name)}</b></td><td class="src-c">${esc((SOURCES[r.portal] || [r.portal])[0])}</td>
+      <td>${r.state === 'err' || r.state === 'warn' ? `<a class="hut" href="../#refuge=${encodeURIComponent(r.id)}" title="Voir sa fiche sur la carte"><b>${esc(r.name)}</b></a>` : `<b>${esc(r.name)}</b>`}</td><td class="src-c">${esc((SOURCES[r.portal] || [r.portal])[0])}</td>
       <td class="num">${r.nights ?? '—'}</td><td class="num">${r.state === 'skip' ? '—' : `${r.seconds.toFixed(1)} s`}</td>
       <td class="num">${short(LOG.last_success?.[r.id])}</td><td class="msg">${esc(r.msg) || '—'}</td></tr>`).join('')
       : `<tr><td colspan="7" class="empty">${state.f === 'pb' && !q ? 'Rien à traiter : tous les refuges ont été relevés sans erreur.' : 'Aucun refuge ne correspond.'}</td></tr>`;

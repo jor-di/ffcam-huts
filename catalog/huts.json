@@ -2764,21 +2764,6 @@
       "site": "https://refugeduviso.ffcam.fr/"
     },
     {
-      "id": "BK_STRUCTURE:xxx5xjr51ovb",
-      "portal": "VANOISE",
-      "name": "Refuge l' Auberge de Bellecombe",
-      "short_name": "Bellecombe",
-      "type": "refuge",
-      "email_user": "aubergedebellebe",
-      "max_pax_per_booking": 8,
-      "max_nights": 4,
-      "booking_delay_days": "330",
-      "product_categories": [
-        "BK_PRODUCTCATEGORY:NUITEE"
-      ],
-      "site": null
-    },
-    {
       "id": "RP-rifugio-guido-rey",
       "name": "Rifugio Guido Rey",
       "short_name": "Guido Rey",

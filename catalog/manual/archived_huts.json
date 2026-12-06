@@ -2,6 +2,13 @@
   "_comment": "Huts taken out of the site, kept here to bring them back later. Each one: id, name, archived_at (YYYY-MM-DD), reason, and entry: its full former entry of catalog/manual/manual_huts.json (null for a hut of a booking portal). An archived id is left out of catalog/huts.json by bin/refresh-huts (even if a portal still lists it) and shown on /releves/ (« Refuges archivés »). To bring one back: put `entry` back into manual_huts.json, remove it from here, then bin/refresh-huts, bin/refresh-coordinates, bin/refresh-links. Edit by hand.",
   "huts": [
     {
+      "id": "BK_STRUCTURE:xxx5xjr51ovb",
+      "name": "Refuge l' Auberge de Bellecombe",
+      "archived_at": "2026-12-06",
+      "reason": "Centrale VANOISE : réponse vide (aucune nuit) à chaque relevé depuis le 05/12/2026",
+      "entry": null
+    },
+    {
       "id": "OPRF-73092",
       "name": "La Loge à Ponard",
       "archived_at": "2026-12-01",
