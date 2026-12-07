@@ -23,7 +23,11 @@
   }
   * { box-sizing:border-box; }
   html, body { overflow-x:clip; } /* the paper of the sketch reaches past the column */
-  body { margin:0; background:var(--ground); color:var(--ink); font:15px/1.6 var(--body); -webkit-font-smoothing:antialiased; }
+  /* the whole page is a sheet of ruled notebook paper (lines every 24 px = the body's line height). Each line is a soft
+     2 px ramp, not a hard 1 px band: at a browser zoom or inside a frame at a fractional offset a hard band falls on 1 or
+     2 device pixels depending on where it lands (some lines looked thicker); a ramp looks the same anywhere. The phase
+     (11 px) puts the call and its sentence on the lines and keeps the lines off the faces of the sketch at full width */
+  body { margin:0; background:repeating-linear-gradient(transparent 0 22px, #d9d0bc 23px, transparent 24px) 0 11px, var(--ground); color:var(--ink); font:15px/1.6 var(--body); -webkit-font-smoothing:antialiased; }
   .wrap { max-width:720px; margin:0 auto; padding:0 max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px)); }
   .label { font:600 10.5px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--ink-2); margin:0 0 10px; }
   a { color:var(--pine); }
@@ -74,26 +78,12 @@
   .duo .r::after { right:44%; border-color:var(--low); }
   @media (max-width:480px) { .duo p { font-size:16px; padding:8px 10px; } .duo .r { margin-top:64px; } }
   .lead svg.scene { display:block; width:100%; height:auto; margin-top:6px; }
-  /* the sketch and the call sit on a sheet of lined notebook paper whose edges fade out very slowly into the page */
-  .sketch { position:relative; isolation:isolate; }
-  .sketch .duo, .sketch svg.scene { max-width:540px; margin-left:auto; margin-right:auto; } /* drawing kept small, text on the column */
-  .sketch::before { content:""; position:absolute; z-index:-1; inset:-40px -96px -44px; pointer-events:none;
-    /* each line is a soft 2 px ramp, not a hard 1 px band: at a browser zoom or inside a frame at a fractional offset a
-       hard band falls on 1 or 2 device pixels depending on where it lands (one line looked thicker); a ramp looks the same anywhere */
-    background:repeating-linear-gradient(transparent 0 22px, #d9d0bc 23px, transparent 24px) 0 12px; /* phase: lines clear of the faces at full width */
-    /* a full sheet under the content; only its margins fade, slowly, into the page */
-    -webkit-mask-image:linear-gradient(to right, transparent, #000 96px, #000 calc(100% - 96px), transparent),
-                       linear-gradient(to bottom, transparent, #000 40px, #000 calc(100% - 44px), transparent);
-    -webkit-mask-composite:source-in;
-            mask-image:linear-gradient(to right, transparent, #000 96px, #000 calc(100% - 96px), transparent),
-                       linear-gradient(to bottom, transparent, #000 40px, #000 calc(100% - 44px), transparent);
-            mask-composite:intersect; }
-  @media (max-width:600px) { .sketch::before { inset:-32px -16px -36px; -webkit-mask-image:linear-gradient(to bottom, transparent, #000 32px, #000 calc(100% - 36px), transparent); mask-image:linear-gradient(to bottom, transparent, #000 32px, #000 calc(100% - 36px), transparent); } }
+    .sketch .duo, .sketch svg.scene { max-width:540px; margin-left:auto; margin-right:auto; } /* drawing kept small, text on the column */
   .lead p { margin:0; }
   .lead .big { font:700 clamp(22px, 5vw, 28px)/1.3 var(--display); color:var(--pine); text-wrap:pretty; }
   .lead .big mark { white-space:nowrap; color:inherit; background:linear-gradient(transparent 58%, #f6e3c4 58%, #f6e3c4 92%, transparent 92%); padding:0 .1em; }
   .lead .duo ~ .big { margin-top:8px; } /* at full width the title then sits on a ruled line instead of being struck through */
-  .lead .big + p { margin-top:18px; /* its 24 px lines then sit on the ruled lines */ color:var(--ink-2); max-width:58ch; }
+  .lead .big + p { margin-top:0; text-indent:2em; /* right under the call, its 24 px lines on the ruled lines */ color:var(--ink-2); max-width:58ch; }
   h2 { font:700 19px/1.2 var(--display); margin:0 0 10px; }
   section p { margin:0 0 10px; }
 
