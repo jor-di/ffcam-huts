@@ -126,6 +126,19 @@
       "distance_m": 0
     }
   },
+  "BK_STRUCTURE:xxx5u8mtbofr": {
+    "name": "Chalet du Plan de la Lai Non Gardé (FFCAM)",
+    "c2c": {
+      "url": "https://www.camptocamp.org/waypoints/104160",
+      "name": "Refuge du Plan de la Lai",
+      "distance_m": 1
+    },
+    "skitour": {
+      "url": "https://skitour.fr/refuges/141",
+      "name": "Refuge du Plan de la Lai",
+      "distance_m": 0
+    }
+  },
   "BK_STRUCTURE:101": {
     "name": "Chalet du Sancy  (FFCAM)",
     "c2c": {

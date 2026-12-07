@@ -139,6 +139,16 @@
     "website": "https://chaletplandelalai.ffcam.fr/",
     "match": "website"
   },
+  "BK_STRUCTURE:xxx5u8mtbofr": {
+    "name": "Chalet du Plan de la Lai Non Gardé (FFCAM)",
+    "lat": 45.693298,
+    "lon": 6.669075,
+    "ele": 1822,
+    "osm": "way/305700835",
+    "osm_name": "Refuge du Plan de la Lai",
+    "website": "https://chaletplandelalai.ffcam.fr/",
+    "match": "website"
+  },
   "BK_STRUCTURE:101": {
     "name": "Chalet du Sancy  (FFCAM)",
     "lat": 45.547103,
@@ -1516,7 +1526,7 @@
     "ele": 2085,
     "osm": null,
     "osm_name": null,
-    "website": "https://refugedunantdubeurre.fr/",
+    "website": "https://refugedunantdubeurre.fr/#reservation",
     "match": "manual"
   },
   "BK_STRUCTURE:17": {

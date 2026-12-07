@@ -4,7 +4,7 @@ _État au 25/11/2026._
 
 Dernière couchette est une carte des places libres dans les refuges de montagne pour le week-end en cours, en ligne sur [dernierecouchette.fr](https://dernierecouchette.fr/) et mise à jour automatiquement par GitHub Actions.
 
-- **Couverture** : 172 refuges (+ 2 archivés), venant de 5 systèmes de réservation (centrale FFCAM, Open System, Refuge Pro, WP Booking System, API `/api/dispo` du site du Nant du Beurre) ou ajoutés à la main ; détail par refuge en [annexe](#annexe--source-de-chaque-refuge).
+- **Couverture** : 173 refuges (+ 2 archivés), venant de 5 systèmes de réservation (centrale FFCAM, Open System, Refuge Pro, WP Booking System, API `/api/dispo` du site du Nant du Beurre) ou ajoutés à la main ; détail par refuge en [annexe](#annexe--source-de-chaque-refuge).
 - **Code** : Ruby, bibliothèque standard seulement (aucune gem), scripts dans `bin/`, modules dans `lib/` + une page HTML Leaflet. Version : `.ruby-version` (4.0.10, utilisée par GitHub Actions) ; le code tourne aussi sur Ruby 3.1 à 3.3 (vérifié avec les tests).
 - **Fréquence** (heure de Paris, lancé par cron-job.org) : de décembre à avril, toutes les heures à la minute 7 sauf de 1 h à 5 h ; de mai à novembre, une fois par jour à 7h07.
 - **Historique** : chaque changement de places est conservé sur la branche `data`, pour de futures analyses (pas encore affiché).
@@ -55,7 +55,7 @@ Rangement : `bin/` (scripts), `lib/` (code partagé), `catalog/` (listes de refu
 
 | Fichier | Contenu | Produit par | Versionné |
 | --- | --- | --- | --- |
-| `catalog/huts.json` | 172 refuges : id, nom, type, portail, site (dont 28 « Non Gardé » FFCAM, fusionnés sur la carte : 149 marqueurs) | `bin/refresh-huts` | oui (main) |
+| `catalog/huts.json` | 173 refuges : id, nom, type, portail, site (dont 29 « Non Gardé » FFCAM, fusionnés sur la carte : 149 marqueurs) | `bin/refresh-huts` | oui (main) |
 | `catalog/hut_coordinates.json` | GPS, altitude, id OSM, site OSM | `bin/refresh-coordinates` | oui (main) |
 | `catalog/manual/coordinates_overrides.json` | 6 corrections GPS faites à la main | à la main | oui (main) |
 | `catalog/manual/elevations.json` | altitude de secours des 20 refuges qu'aucune autre source ne renseigne (tag `ele` OSM non lu pour un refuge corrigé à la main, sinon relief à sa position : Copernicus GLO-90 via Open-Meteo, ±30 m), utilisée par `bin/refresh-coordinates` seulement quand le refuge n'a pas d'altitude | à la main | oui (main) |
@@ -489,7 +489,7 @@ Chaque refuge de `catalog/huts.json` a un champ `portal` qui dit d'où vient sa 
 
 | `portal` | Refuges | Liste des refuges (`bin/refresh-huts` → `Couchette.fetch_huts`) | Places (dans `bin/fetch-availability`) | Identifiant |
 | --- | --- | --- | --- | --- |
-| `FFCAM` | 115 | `Couchette.fetch_centrale_huts` : `structuresList` de la centrale, `apporigin=FFCAM` | `Couchette.fetch_centrale_availability` : POST `action=availability`, calendrier HTML | `BK_STRUCTURE:<n>` |
+| `FFCAM` | 116 | `Couchette.fetch_centrale_huts` : `structuresList` de la centrale, `apporigin=FFCAM` | `Couchette.fetch_centrale_availability` : POST `action=availability`, calendrier HTML | `BK_STRUCTURE:<n>` |
 | `VANOISE` | 8 | idem, `apporigin=VANOISE` (refuges absents du portail FFCAM) | idem, `apporigin=VANOISE` | `BK_STRUCTURE:<n>` |
 | `NEOUVIELLE` | 3 | idem, `apporigin=NEOUVIELLE` | idem | `BK_STRUCTURE:<n>` |
 | `BOREON` | 1 | idem, `apporigin=BOREON` | idem | `BK_STRUCTURE:<n>` |

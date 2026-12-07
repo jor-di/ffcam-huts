@@ -1,5 +1,5 @@
 {
-  "refreshed_at": "2026-11-25T09:56:45",
+  "refreshed_at": "2026-12-07T10:30:55",
   "huts": [
     {
       "id": "BK_STRUCTURE:47ntr9jg1dif",
@@ -205,6 +205,21 @@
       "email_user": "chaletplandelalai",
       "max_pax_per_booking": 16,
       "max_nights": 7,
+      "booking_delay_days": "365",
+      "product_categories": [
+        "BK_PRODUCTCATEGORY:NUITEE"
+      ],
+      "site": "https://chaletplandelalai.ffcam.fr/"
+    },
+    {
+      "id": "BK_STRUCTURE:xxx5u8mtbofr",
+      "portal": "FFCAM",
+      "name": "Chalet du Plan de la Lai Non Gardé (FFCAM)",
+      "short_name": "Plan de la Lai Non Gardé",
+      "type": "refuge_non_garde",
+      "email_user": "chaletplandelalai",
+      "max_pax_per_booking": 10,
+      "max_nights": 2,
       "booking_delay_days": "365",
       "product_categories": [
         "BK_PRODUCTCATEGORY:NUITEE"
