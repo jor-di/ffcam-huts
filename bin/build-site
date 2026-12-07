@@ -70,7 +70,7 @@ def main
   keys = huts.values.flat_map { |h| [h["id"], h["winterId"]].compact.product(h["nights"].keys) }.to_set
   history = MapData.night_history(File.dirname(args[:log]), keys, fetched_at)
   data = { "dates" => dates.sort, "fetchedAt" => fetched_at, "source" => File.basename(path), "huts" => huts.values,
-           "history" => history, "historyDays" => 14, "ignKey" => args[:ign_key] }
+           "history" => history, "historyDays" => 14, "ignKey" => args[:ign_key], "fetchOk" => fetch_ok(args[:log], fetched_at) }
   template = File.read(File.join(Couchette::TEMPLATES_DIR, "map.html"), encoding: "UTF-8")
   html = template.gsub("__DATA__") { script_json(data) }
   FileUtils.mkdir_p(File.dirname(args[:output]))
@@ -80,6 +80,16 @@ def main
   build_about_page(args, template, data)
   # link preview image (og:image of templates/login.html), published as is next to the pages
   FileUtils.cp(File.join(Couchette::TEMPLATES_DIR, "og.png"), File.join(File.dirname(args[:output]), "og.png"))
+end
+
+# How many huts of the run that made the CSV were fetched well: {"ok", "total"} (« ✓ ok/total » after « màj »
+# on the map). ok: the source answered with nights (fetch_log.rb state ok); total: huts fetched (skip left out).
+# nil when the fetch log is not that run's.
+def fetch_ok(log_path, fetched_at)
+  run = (FetchLog.load(log_path) || {})["last_run"]
+  return nil unless run && run["at"] == fetched_at
+  fetched = run.fetch("huts", []).reject { |h| h["state"] == "skip" }
+  { "ok" => fetched.count { |h| h["state"] == "ok" }, "total" => fetched.size }
 end
 
 # The /a-propos/ page: what the site is for, its sources (huts on the map per booking system).
