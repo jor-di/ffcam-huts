@@ -138,7 +138,15 @@
   .range2 input:focus-visible::-moz-range-thumb { outline:2px solid var(--glow); outline-offset:2px; }
   .range-note { font-size:11.5px; color:var(--ink-2); margin-top:4px; }
   .range-note[hidden] { display:none; }
-  .search { width:100%; border:1px solid var(--rule); background:var(--paper); color:var(--ink); border-radius:8px; padding:8px 10px; font:inherit; }
+  .search { width:100%; border:1px solid var(--rule); background:var(--paper); color:var(--ink); border-radius:8px; padding:8px 34px 8px 10px; font:inherit; }
+  /* our own clear button, shown whenever the field holds text (the browser's ✕ only shows on hover / focus) */
+  .search::-webkit-search-cancel-button { -webkit-appearance:none; display:none; }
+  .search-box { position:relative; }
+  .search-clear { position:absolute; right:4px; top:50%; transform:translateY(-50%); width:28px; height:28px; border:0; border-radius:50%;
+    background:transparent; color:var(--ink-2); font:400 20px/1 var(--body); cursor:pointer; display:grid; place-items:center; padding:0; }
+  .search-clear:hover { background:var(--rule); color:var(--ink); }
+  .search-clear:focus-visible { outline:2px solid var(--glow); outline-offset:1px; }
+  .search-clear[hidden] { display:none; }
   .search:focus, .tchip:focus-visible, .track button:focus-visible, .stepper button:focus-visible, .switch input:focus-visible, ul.huts li:focus-visible {
     outline:2px solid var(--glow); outline-offset:2px; }
 
@@ -368,7 +376,8 @@
         <output id="eleOut" for="eleLo eleHi"></output></div>
         <div class="range-note" id="eleNote" hidden></div>
       </div>
-      <input class="search" id="search" type="search" placeholder="Chercher un refuge…" autocomplete="off" aria-label="Chercher un refuge">
+      <div class="search-box"><input class="search" id="search" type="search" placeholder="Chercher un refuge…" autocomplete="off" aria-label="Chercher un refuge">
+        <button type="button" class="search-clear" id="searchClear" aria-label="Effacer la recherche" hidden>×</button></div>
       </div>
     </div>
     <div class="list-head"><div class="label" id="listTitle">Refuges</div></div>
@@ -918,7 +927,10 @@ function eleUi() {
 });
 eleUi();
 document.getElementById('dimFull').onchange = e => { state.dim = !e.target.checked; render(); };
-document.getElementById('search').oninput = e => { state.q = e.target.value; render(); };
+const searchEl = document.getElementById('search'), searchClear = document.getElementById('searchClear');
+const syncSearchClear = () => { searchClear.hidden = searchEl.value === ''; };
+searchEl.oninput = e => { state.q = e.target.value; syncSearchClear(); render(); };
+searchClear.onclick = () => { searchEl.value = ''; state.q = ''; syncSearchClear(); render(); searchEl.focus(); };
 const sheetEl = document.getElementById('sheet'), heroEl = document.getElementById('hero');
 function setSheet(collapsed) {
   if (collapsed) sheetEl.scrollTop = 0;
