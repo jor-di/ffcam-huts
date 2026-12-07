@@ -1,0 +1,7 @@
+{
+  "_comment": "Type shown on the map for huts whose booking portal files them wrongly: refuge (guarded, « Gardé »), refuge_non_garde (« Non gardé »), chalet, centre or autre (all three « Autre »). Only the map changes (chip, icon, card, list); the catalog and the CSV keep the portal's type. Read by lib/map_data.rb. Edit by hand.",
+  "huts": {
+    "BK_STRUCTURE:15": { "name": "Chalet du Graydon", "type": "refuge_non_garde", "note": "Never guarded, filed « CHALET » by the FFCAM (07/12/2026)" },
+    "OPRF-93150": { "name": "Refuge du Bois", "type": "autre", "note": "Not a mountain hut (07/12/2026)" }
+  }
+}
