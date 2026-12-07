@@ -438,7 +438,12 @@ function status(n) {
 
 // What a hut offers a given night: the guarded hut when it is open; otherwise its FFCAM winter
 // room (« X Non Gardé », folded into it by lib/map_data.rb) if that one is open, marked unguarded.
+// Huts never guarded (h.unguarded, catalog/manual/unguarded_huts.json): every night marked unguarded.
 function night(h, d) {
+  const n = nightOf(h, d);
+  return h.unguarded && n ? { ...n, unguarded: true } : n;
+}
+function nightOf(h, d) {
   const n = h.nights[d];
   // bookable without a keeper (WP Booking System « Disponible (non-gardé) »: UNGUARDED + a booking mode)
   if (n?.opening === 'UNGUARDED' && n.booking) return { ...n, opening:'OPEN', unguarded: true };
@@ -659,7 +664,7 @@ function popup(h) {
         ${h.maxPax ? `<span class="chip">max ${h.maxPax} pers./résa</span>` : ''}</div></div>
     </div>
     <div class="card-body">${nights}
-      ${(CENTRALE.includes(h.portal) || h.portal === 'OPENSYSTEM') && (h.type === 'refuge_non_garde' || dates.some(d => night(h, d)?.unguarded)) ? '<p class="note"><b>Non gardé</b> : réservation conseillée, lit non garanti.</p>' : ''}
+      ${(CENTRALE.includes(h.portal) || h.portal === 'OPENSYSTEM') && !h.unguarded && (h.type === 'refuge_non_garde' || dates.some(d => night(h, d)?.unguarded)) ? '<p class="note"><b>Non gardé</b> : réservation conseillée, lit non garanti.</p>' : ''}
       <div class="actions">
         ${h.site ? `<a class="primary" href="${esc(h.site)}" target="_blank" rel="noopener">Site du refuge</a>` : ''}
         ${resa ? `<a class="resa" href="${esc(resa)}" target="_blank" rel="noopener" title="Page de réservation" aria-label="Page de réservation"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/></svg></a>` : ''}

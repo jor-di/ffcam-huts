@@ -66,6 +66,7 @@ def main
   end
   MapData.drop_centrale_capacity(huts)
   MapData.merge_winter_rooms(huts)
+  MapData.mark_unguarded(huts)
   # each night's free beds over the last 14 days (history/, next to the fetch log), for the curve in the hut's card
   keys = huts.values.flat_map { |h| [h["id"], h["winterId"]].compact.product(h["nights"].keys) }.to_set
   history = MapData.night_history(File.dirname(args[:log]), keys, fetched_at)

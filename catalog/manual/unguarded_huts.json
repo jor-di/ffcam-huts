@@ -1,0 +1,6 @@
+{
+  "_comment": "Huts never guarded although their booking portal does not say so (FFCAM files them as « CHALET »): the map shows them « Non gardé » every night (chip, icon, card, list). Read by lib/map_data.rb. Edit by hand.",
+  "huts": {
+    "BK_STRUCTURE:15": { "name": "Chalet du Graydon", "note": "Chalet en gestion libre, jamais gardé (07/12/2026)" }
+  }
+}

@@ -8,6 +8,7 @@ module MapData
   module_function
 
   BOOKING_LINKS_FILE = File.join(Couchette::MANUAL_DIR, "booking_links.json")
+  UNGUARDED_FILE = File.join(Couchette::MANUAL_DIR, "unguarded_huts.json")
 
   # The hut's FFCAM site; else its OSM website (only FFCAM ones for FFCAM huts: OSM may list other
   # sites). The `hut_url` column of the availability CSV.
@@ -31,6 +32,14 @@ module MapData
   # Hand-kept card links (catalog/manual/booking_links.json): {hut id => {"site", "booking"}}.
   def load_booking_links(file = BOOKING_LINKS_FILE)
     File.exist?(file) ? JSON.parse(File.read(file, encoding: "UTF-8"))["huts"] : {}
+  end
+
+  # Huts never guarded that their portal does not file as such (catalog/manual/unguarded_huts.json): marked
+  # "unguarded" => true, the map then shows every night of theirs « Non gardé ».
+  def mark_unguarded(huts, file = UNGUARDED_FILE)
+    ids = File.exist?(file) ? JSON.parse(File.read(file, encoding: "UTF-8"))["huts"].keys : []
+    ids.each { |id| huts[id]["unguarded"] = true if huts.key?(id) }
+    huts
   end
 
   # Booking form of the FFCAM centrale with the hut already chosen (works for every centrale id;
