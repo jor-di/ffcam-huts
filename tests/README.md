@@ -91,6 +91,10 @@ Le Refuge du Goléon (`OPRF-130844`, Open System, ajouté dans `catalog/manual/m
 
 De la même façon, le 25/11/2026, pour les 19 autres refuges Open System ajoutés à la main (Fonts, Grenairon, Alfred Wills, Requin, Bostan, Ruitor, Glière, Pic du Mas de la Grave, Agnel, Furfande, Fonts de Cervières, la Cime, Basse Rua, la Blanche, Loge à Ponard, Rulhe, En Beys, Camporells, Sant Guillem) : 38 réponses dans run1 (planning `q=<n>,2026-12-07` et recherche Camptocamp de chacun), 19 dans run2 (planning `q=<n>,2026-12-08`). Seule la Glière est ouverte (12 places) ; les autres sont fermés sur la fenêtre.
 
+### Réponses ajoutées après coup : l'API du Nant du Beurre
+
+Le 07/12/2026, le Refuge du Nant du Beurre (`MANUAL-nant-du-beurre`, passé du portail `MANUAL` au portail `DISPO`) a deux réponses enregistrées seules avec `Couchette.fetch_dispo_availability` : `GET https://refugedunantdubeurre.fr/api/dispo?from=2026-11-22&to=2027-01-01` dans run1 (entrée `4d90792d1920ce95c7cd75f6483b3be4e83abdbe`) et `from=2026-11-23` dans run2 (entrée `b4df65266302f8a22d2b756a364d3c533d938d48`). Le refuge étant fermé jusqu'au 12/12, les nuits des scénarios sont `CLOSE` ; les règles (places, liste d'attente) sont couvertes par les tests unitaires.
+
 Pour ajouter ainsi **une seule réponse** sans tout réenregistrer : l'enregistrer dans un dossier vide avec `COUCHETTE_RECORD_DIR` (dans une copie du projet, en appelant directement la méthode concernée), par exemple
 
 ```sh

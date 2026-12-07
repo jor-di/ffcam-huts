@@ -1063,6 +1063,14 @@
   "status": 200,
   "url": "https://api.camptocamp.org/waypoints?bbox=702319.6369049012,5617129.048130595,706669.6369049012,5621479.048130595&wtyp=hut,gite,shelter&limit=50"
  },
+ "4d90792d1920ce95c7cd75f6483b3be4e83abdbe": {
+  "body": null,
+  "file": "bodies/4d90792d1920ce95c7cd75f6483b3be4e83abdbe.gz",
+  "final_url": "https://refugedunantdubeurre.fr/api/dispo?from=2026-11-22&to=2027-01-01",
+  "method": "GET",
+  "status": 200,
+  "url": "https://refugedunantdubeurre.fr/api/dispo?from=2026-11-22&to=2027-01-01"
+ },
  "4f022f2af256331566d03e1950854f9605c7987a": {
   "body": null,
   "file": "bodies/4f022f2af256331566d03e1950854f9605c7987a.gz",

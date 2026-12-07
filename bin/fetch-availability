@@ -1,6 +1,6 @@
 #!/usr/bin/env ruby
 # Fetch the availability of every hut of catalog/huts.json, whatever its booking system (FFCAM centrale,
-# Open System, Refuge Pro, WP Booking System: see Couchette.fetch_availability in sources.rb), into a CSV.
+# Open System, Refuge Pro, WP Booking System, /api/dispo of a hut site: see Couchette.fetch_availability in sources.rb), into a CSV.
 #
 # Run bin/refresh-huts first to create catalog/huts.json.
 #
@@ -76,7 +76,7 @@ def main
     Thread.current[:polite_wait] = 0.0 # time waiting for a turn on a busy site (Couchette.polite): not counted
     timings_lock.synchronize { running[hut["id"]] = [hut["name"], t0] }
     begin
-      [hut, Couchette.fetch_availability(hut["id"], fetch_from, hut.fetch("portal", "FFCAM"), hut["refugepro"] || hut["wpbs"] || hut["guarded"]), nil]
+      [hut, Couchette.fetch_availability(hut["id"], fetch_from, hut.fetch("portal", "FFCAM"), hut["refugepro"] || hut["wpbs"] || hut["dispo"] || hut["guarded"]), nil]
     rescue StandardError => e # keep going, record the error
       [hut, nil, Couchette.error_text(e)]
     ensure

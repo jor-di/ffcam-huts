@@ -58,16 +58,12 @@
       "lat": 45.58297,
       "lon": 6.56117,
       "ele": 2085,
-      "site": "https://refugedunantdubeurre.fr/",
+      "site": "https://refugedunantdubeurre.fr/#reservation",
       "phone": "06 82 70 26 99",
       "email": "refugedunantdubeurre@etik.com",
-      "note": "Beaufortain. Phone / mail only. Guarded from 12 December to 28 March (2026-27, hut site; summer season not announced): shown closed outside. The site says online booking is coming soon.",
-      "guarded": [
-        [
-          "12-12",
-          "03-28"
-        ]
-      ]
+      "note": "Beaufortain. Online booking on its own site (December 2026): free beds, closed nights and waiting list from its /api/dispo endpoint (portal DISPO).",
+      "dispo": "https://refugedunantdubeurre.fr/api/dispo",
+      "website": "https://refugedunantdubeurre.fr/"
     },
     {
       "id": "MANUAL-selle",

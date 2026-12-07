@@ -960,6 +960,14 @@
   "status": 200,
   "url": "https://refuge-pro.com/embed/calendrier/laval"
  },
+ "b4df65266302f8a22d2b756a364d3c533d938d48": {
+  "body": null,
+  "file": "bodies/b4df65266302f8a22d2b756a364d3c533d938d48.gz",
+  "final_url": "https://refugedunantdubeurre.fr/api/dispo?from=2026-11-23&to=2027-01-01",
+  "method": "GET",
+  "status": 200,
+  "url": "https://refugedunantdubeurre.fr/api/dispo?from=2026-11-23&to=2027-01-01"
+ },
  "b758c2dcc5acbb9c4798c5d4b7a42942c019826f": {
   "body": "action=availability&apporigin=FFCAM&structure=BK_STRUCTURE%3A40&productCategory=nomatter&pax=1&date=2026-11-23",
   "file": "bodies/b758c2dcc5acbb9c4798c5d4b7a42942c019826f.gz",

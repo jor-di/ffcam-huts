@@ -150,6 +150,7 @@
   "BK_STRUCTURE:110": "2026-11-23T09:00:00",
   "BK_STRUCTURE:38": "2026-11-23T09:00:00",
   "BK_STRUCTURE:60": "2026-11-23T09:00:00",
+  "MANUAL-nant-du-beurre": "2026-11-23T09:00:00",
   "BK_STRUCTURE:17": "2026-11-23T09:00:00",
   "BK_STRUCTURE:84": "2026-11-23T09:00:00",
   "BK_STRUCTURE:xxx5u8mnoqrq": "2026-11-23T09:00:00",
@@ -175,7 +176,7 @@
   "at": "2026-11-23T09:00:00",
   "seconds": 0.0,
   "trigger": "local",
-  "requests": 170,
+  "requests": 171,
   "sources": {
    "FFCAM": {
     "total": 115,
@@ -233,12 +234,20 @@
     "skip": 0,
     "seconds": 0.0
    },
+   "DISPO": {
+    "total": 1,
+    "ok": 1,
+    "warn": 0,
+    "err": 0,
+    "skip": 0,
+    "seconds": 0.0
+   },
    "MANUAL": {
-    "total": 2,
+    "total": 1,
     "ok": 0,
     "warn": 0,
     "err": 0,
-    "skip": 2,
+    "skip": 1,
     "seconds": 0.0
    }
   },
@@ -1302,10 +1311,10 @@
    },
    {
     "id": "MANUAL-nant-du-beurre",
-    "state": "skip",
-    "nights": null,
+    "state": "ok",
+    "nights": 39,
     "seconds": 0.0,
-    "msg": "Non relevé : réservation hors ligne (téléphone, email, formulaire)"
+    "msg": ""
    },
    {
     "id": "BK_STRUCTURE:17",
@@ -1454,7 +1463,7 @@
    "at": "2026-11-23T09:00:00",
    "seconds": 0.0,
    "trigger": "local",
-   "requests": 170,
+   "requests": 171,
    "sources": {
     "FFCAM": {
      "total": 115,
@@ -1512,12 +1521,20 @@
      "skip": 0,
      "seconds": 0.0
     },
+    "DISPO": {
+     "total": 1,
+     "ok": 1,
+     "warn": 0,
+     "err": 0,
+     "skip": 0,
+     "seconds": 0.0
+    },
     "MANUAL": {
-     "total": 2,
+     "total": 1,
      "ok": 0,
      "warn": 0,
      "err": 0,
-     "skip": 2,
+     "skip": 1,
      "seconds": 0.0
     }
    },
@@ -1538,7 +1555,7 @@
    "at": "2026-11-22T18:00:00",
    "seconds": 0.0,
    "trigger": "local",
-   "requests": 170,
+   "requests": 171,
    "sources": {
     "FFCAM": {
      "total": 115,
@@ -1596,12 +1613,20 @@
      "skip": 0,
      "seconds": 0.0
     },
+    "DISPO": {
+     "total": 1,
+     "ok": 1,
+     "warn": 0,
+     "err": 0,
+     "skip": 0,
+     "seconds": 0.0
+    },
     "MANUAL": {
-     "total": 2,
+     "total": 1,
      "ok": 0,
      "warn": 0,
      "err": 0,
-     "skip": 2,
+     "skip": 1,
      "seconds": 0.0
     }
    },

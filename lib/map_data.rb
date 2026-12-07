@@ -45,7 +45,7 @@ module MapData
   #            Open System site, OSM website) unless it is a booking tool (refuge-pro.com).
   #   booking  <name>.ffcam.fr/reservation.html (centrale widget with the hut already chosen),
   #            reservation-hg.html for a « Non Gardé » winter room (same site as its guarded hut);
-  #            the Refuge Pro calendar / WP Booking System page (catalog/huts.json `site`); the Open
+  #            the Refuge Pro calendar / WP Booking System page / booking page of a DISPO hut (catalog/huts.json `site`); the Open
   #            System site (its widget is on the home page); none for huts only bookable by
   #            phone / mail; else the centrale deep link.
   def links(hut, url, overrides = {})
@@ -55,7 +55,7 @@ module MapData
     booking = own["booking"] ||
       if site.to_s.include?(".ffcam.fr")
         site.sub(%r{/?\z}, "/") + (hut["type"] == "refuge_non_garde" ? "reservation-hg.html" : "reservation.html")
-      elsif %w[REFUGEPRO WPBS OPENSYSTEM].include?(portal) then hut["site"]
+      elsif %w[REFUGEPRO WPBS DISPO OPENSYSTEM].include?(portal) then hut["site"]
       elsif portal == "MANUAL" then nil
       else centrale_link(hut["id"], portal)
       end

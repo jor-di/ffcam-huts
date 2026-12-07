@@ -24,7 +24,7 @@ module FetchLog
   LOG_FILE = File.join(Couchette::ROOT, "history", "fetch_log.json")
   MAX_RUNS = 48
   SEASONAL_CLOSURES_FILE = File.join(Couchette::MANUAL_DIR, "seasonal_closures.json")
-  SOURCE_ORDER = %w[FFCAM VANOISE NEOUVIELLE BOREON OPENSYSTEM REFUGEPRO WPBS MANUAL].freeze
+  SOURCE_ORDER = %w[FFCAM VANOISE NEOUVIELLE BOREON OPENSYSTEM REFUGEPRO WPBS DISPO MANUAL].freeze
 
   # Ids of the huts that publish no calendar while closed for the season (empty answer expected).
   def seasonal_closures(path = SEASONAL_CLOSURES_FILE)

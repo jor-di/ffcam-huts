@@ -101,6 +101,7 @@ class TestWpbs < Minitest::Test
   def test_manual_portal
     assert_equal "REFUGEPRO", Couchette.manual_portal("refugepro" => "galibier")
     assert_equal "WPBS", Couchette.manual_portal("wpbs" => [{ "url" => URL }])
+    assert_equal "DISPO", Couchette.manual_portal("dispo" => "https://x.fr/api/dispo")
     assert_equal "MANUAL", Couchette.manual_portal("wpbs" => [])
     assert_equal "MANUAL", Couchette.manual_portal({})
   end

@@ -1,6 +1,6 @@
 require_relative "test_helper"
 
-# Reading the booking sources: FFCAM calendar classes, Refuge Pro rules, Open System dates.
+# Reading the booking sources: FFCAM calendar classes, Refuge Pro rules, Open System dates, /api/dispo.
 class TestSources < Minitest::Test
   # get_url returns `body` (no network) for the duration of the block
   def with_page(body)
@@ -157,5 +157,34 @@ class TestSources < Minitest::Test
     assert_equal "refuge.aigle", Couchette.email_user("refuge<d></d>aigle<a></a><ff></ff><d></d><fr></fr>")
     assert_nil Couchette.email_user(nil)
     assert_nil Couchette.email_user("<a></a>x")
+  end
+
+  # /api/dispo of a hut site (portal DISPO): the URL asked, and the nights read
+  def test_dispo_availability
+    asked = nil
+    body = JSON.generate("ok" => true, "capaciteParDefaut" => 36, "jours" => [
+      { "nuit" => "2026-12-11", "quota" => 36, "prises" => 0, "restantes" => 0, "ferme" => true, "motif" => "Fermé", "listeAttente" => 0 },
+      { "nuit" => "2026-12-12", "quota" => 36, "prises" => 36, "restantes" => 0, "ferme" => false, "motif" => nil, "listeAttente" => 2 },
+      { "nuit" => "2026-12-13", "quota" => 30, "prises" => 2, "restantes" => 28, "ferme" => false, "motif" => nil, "listeAttente" => 0 },
+    ])
+    Couchette.singleton_class.alias_method(:real_get_url, :get_url)
+    Couchette.define_singleton_method(:get_url) { |url, *| asked = url; body }
+    out = Couchette.fetch_dispo_availability("https://x.fr/api/dispo", Date.new(2026, 12, 7))
+    assert_equal "https://x.fr/api/dispo?from=2026-12-07&to=2027-02-01", asked # to the end of next month (`to` excluded)
+    assert_equal({ "2026-12-11" => "CLOSE", "2026-12-12" => "OPEN", "2026-12-13" => "OPEN" }, out["opening"])
+    assert_equal({ "2026-12-12" => "waitlist", "2026-12-13" => "online" }, out["booking"]) # full: waiting list on the site
+    assert_equal [0, 0, 28], out["free"].values_at("2026-12-11", "2026-12-12", "2026-12-13")
+    assert_equal 30, out["capacity"]["2026-12-13"]
+  ensure
+    Couchette.singleton_class.alias_method(:get_url, :real_get_url)
+    Couchette.singleton_class.remove_method(:real_get_url)
+  end
+
+  def test_dispo_error
+    body = JSON.generate("ok" => false, "message" => "Paramètres from et to attendus au format YYYY-MM-DD.")
+    error = assert_raises(RuntimeError) { with_page(body) { Couchette.fetch_dispo_availability("https://x.fr/api/dispo", TODAY) } }
+    assert_equal "dispo API: Paramètres from et to attendus au format YYYY-MM-DD.", error.message
+    assert_equal({ "free" => {}, "capacity" => {}, "opening" => {}, "booking" => {} },
+                 with_page(JSON.generate("ok" => true)) { Couchette.fetch_dispo_availability("https://x.fr/api/dispo", TODAY) })
   end
 end

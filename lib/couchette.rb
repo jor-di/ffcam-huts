@@ -7,6 +7,7 @@
 #   sources/open_system.rb    Open System (Vanoise park huts)
 #   sources/refuge_pro.rb     Refuge Pro calendars (huts of catalog/manual/manual_huts.json)
 #   sources/wpbs.rb           WP Booking System calendars (huts of catalog/manual/manual_huts.json)
+#   sources/dispo.rb          a hut's own booking site with an /api/dispo endpoint (Nant du Beurre)
 #   sources.rb                the hut list (catalog/huts.json) and, per hut, the source to ask
 #
 # Each source returns a hut's nights as {"free", "capacity", "opening", "booking"}, each a
@@ -114,4 +115,5 @@ require_relative "sources/ffcam_centrale"
 require_relative "sources/open_system"
 require_relative "sources/refuge_pro"
 require_relative "sources/wpbs"
+require_relative "sources/dispo"
 require_relative "sources"

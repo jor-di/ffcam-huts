@@ -4,7 +4,7 @@ _État au 25/11/2026._
 
 Dernière couchette est une carte des places libres dans les refuges de montagne pour le week-end en cours, en ligne sur [dernierecouchette.fr](https://dernierecouchette.fr/) et mise à jour automatiquement par GitHub Actions.
 
-- **Couverture** : 172 refuges (+ 2 archivés), venant de 5 systèmes de réservation (centrale FFCAM, Open System, Refuge Pro, WP Booking System) ou ajoutés à la main ; détail par refuge en [annexe](#annexe--source-de-chaque-refuge).
+- **Couverture** : 172 refuges (+ 2 archivés), venant de 5 systèmes de réservation (centrale FFCAM, Open System, Refuge Pro, WP Booking System, API `/api/dispo` du site du Nant du Beurre) ou ajoutés à la main ; détail par refuge en [annexe](#annexe--source-de-chaque-refuge).
 - **Code** : Ruby, bibliothèque standard seulement (aucune gem), scripts dans `bin/`, modules dans `lib/` + une page HTML Leaflet. Version : `.ruby-version` (4.0.10, utilisée par GitHub Actions) ; le code tourne aussi sur Ruby 3.1 à 3.3 (vérifié avec les tests).
 - **Fréquence** (heure de Paris, lancé par cron-job.org) : de décembre à avril, toutes les heures à la minute 7 sauf de 1 h à 5 h ; de mai à novembre, une fois par jour à 7h07.
 - **Historique** : chaque changement de places est conservé sur la branche `data`, pour de futures analyses (pas encore affiché).
@@ -87,6 +87,7 @@ Les places viennent de quatre systèmes de réservation, lus là où les refuges
 | Open System (Alliance Réseaux) | 12 refuges du Parc de la Vanoise (Leisse, Fond des Fours…) + 19 refuges ajoutés à la main (Goléon, Glière, Requin, Queyras, Haut-Giffre, Pyrénées… voir [annexe](#open-system-parc-de-la-vanoise-et-ajoutés-à-la-main)) | sans clé | voir [les requêtes](#2-open-system-12-refuges-du-parc-de-la-vanoise-portal--opensystem). **Pas de capacité.** |
 | [Refuge Pro](https://refuge-pro.com) | 11 refuges privés (Clarée, Vallée Étroite, Galibier, Maurienne…) : places, capacité, liste d'attente | sans clé | Calendrier « embed » que chaque refuge intègre à son site ; voir [les requêtes](#3-refuge-pro-11-refuges-portal--refugepro). ~1 an de nuits. |
 | WP Booking System | Refuge de la Coire : places par nuit | sans clé | Extension WordPress dont le calendrier est dans la page du site du refuge ; voir [les requêtes](#4-wp-booking-system-refuge-de-la-coire-portal--wpbs). Deux mois (le mois en cours et le suivant). **Pas de capacité.** |
+| Site du Nant du Beurre (`/api/dispo`) | Refuge du Nant du Beurre : places, capacité, fermeture, liste d'attente | sans clé | Réservation faite sur mesure sur le site du refuge (décembre 2026), dont la page appelle une API JSON publique ; voir [les requêtes](#5-api-apidispo-dun-site-de-refuge-nant-du-beurre-portal--dispo). |
 | OpenStreetMap (Overpass) | GPS, altitude, site web | sans clé | Souvent surchargé : le script essaie 3 serveurs et réessaie (jusqu'à plusieurs minutes). Appariement par site `*.ffcam.fr`, puis par nom, puis corrections manuelles. |
 | Nominatim (OSM) | recherche ponctuelle d'un refuge introuvable | sans clé | Utilisé à la main pour remplir `catalog/manual/coordinates_overrides.json`. |
 | [Camptocamp](https://www.camptocamp.org) | lien fiche refuge | API publique | Recherche dans un rayon de 1,5 km, acceptée si < 400 m ou nom proche. 168/174 trouvés. |
@@ -96,7 +97,7 @@ Les places viennent de quatre systèmes de réservation, lus là où les refuges
 
 ## Récupérer les disponibilités : les requêtes
 
-Quatre systèmes, un appel par refuge et par relevé (par page pour WP Booking System), choisi selon le champ `portal` du refuge dans `catalog/huts.json` (code : `Couchette.fetch_availability` dans `lib/sources.rb`, un fichier par système dans `lib/sources/`). Aucun ne demande de clé ni de cookie. Les requêtes passent toutes par `Couchette.polite` : 2 simultanées au plus et 0,3 s entre deux départs par site.
+Cinq systèmes, un appel par refuge et par relevé (par page pour WP Booking System), choisi selon le champ `portal` du refuge dans `catalog/huts.json` (code : `Couchette.fetch_availability` dans `lib/sources.rb`, un fichier par système dans `lib/sources/`). Aucun ne demande de clé ni de cookie. Les requêtes passent toutes par `Couchette.polite` : 2 simultanées au plus et 0,3 s entre deux départs par site.
 
 ### 1. Centrale FFCAM (portails FFCAM, VANOISE, NEOUVIELLE, BOREON)
 
@@ -184,6 +185,7 @@ Refuge Pro fournit l'équivalent, WP Booking System en partie (voir plus bas). L
 | Centrale FFCAM | `day dispo` | `waitinglistday` | `completWeb` | — |
 | Refuge Pro | places > 0 | complet + `waitlistEnabled` | délai dépassé, saison pas encore ouverte | — |
 | WP Booking System | réservable, « N pl. » affiché | — | — | réservable sans nombre de places affiché |
+| `/api/dispo` (DISPO) | `restantes` > 0 | complet (le site propose la liste d'attente) | — | — |
 | Open System | — (rien) | — | — | — |
 | `MANUAL` | — | — | — | toutes les nuits |
 
@@ -237,9 +239,25 @@ GET https://www.refugedelacoire.fr/reservations-hiver/
 - **Été pas encore lu** : la page [réservations été](https://www.refugedelacoire.fr/reservations-ete/) a deux calendriers (14 et 15, à partir de juin 2027, autres numéros d'états : 70, 74, 76, 80). Il suffira d'ajouter la page à `wpbs` quand on saura comment combiner ses deux calendriers (aujourd'hui : le premier l'emporte, sans addition des places).
 - Sur la carte : la page de réservation = bouton « Résa » (icône calendrier) ; le site du refuge (champ `website`) = « Site du refuge ».
 
-### 5. Refuges sans réservation en ligne lisible (`portal = MANUAL`)
+### 5. API `/api/dispo` d'un site de refuge (Nant du Beurre, `portal = DISPO`)
 
-Nant du Beurre, Selle : ajoutés à la main dans `catalog/manual/manual_huts.json`, avec position (refuges.info), site, téléphone et email pris sur leur propre site. Pas de requête : leurs nuits valent `request` pendant leurs saisons de gardiennage (`"guarded"`), `CLOSE` en dehors (refuge d'hiver seulement).
+Depuis décembre 2026, le Refuge du Nant du Beurre a sa propre réservation en ligne sur [refugedunantdubeurre.fr](https://refugedunantdubeurre.fr/#reservation), un outil fait sur mesure. Sa page appelle une API JSON publique, que l'on lit (`Couchette.fetch_dispo_availability`, `lib/sources/dispo.rb`) :
+
+```
+GET https://refugedunantdubeurre.fr/api/dispo?from=2026-12-07&to=2027-02-01      (`to` exclu)
+{"ok": true, "capaciteParDefaut": 36, "jours": [{"nuit": "2026-12-13", "quota": 36, "prises": 2, "restantes": 34,
+ "ferme": false, "motif": null, "listeAttente": 0}, ...]}
+```
+
+- Une requête par relevé, d'aujourd'hui à la fin du mois suivant. Places = `restantes`, capacité = `quota` (vraie capacité, gardée sur la carte).
+- `ferme` → `CLOSE` (hors saison de gardiennage : plus besoin de `"guarded"`) ; ouvert avec des places → `online` ; complet → `waitlist` (le site propose de s'inscrire sur liste d'attente pour une nuit complète ; `listeAttente` = nombre d'inscrits, non utilisé).
+- `"ok": false` → erreur (« RuntimeError: dispo API: <message> »).
+- Configuration : champ `"dispo"` (URL de l'API) dans `catalog/manual/manual_huts.json` ; `site` = la page de réservation (bouton « Résa »), `website` = l'accueil. Id gardé `MANUAL-nant-du-beurre` (historique et liens inchangés).
+- Le paramètre `lot=` (lots réservés à des agences) n'est pas utilisé. D'autres refuges pourraient avoir le même outil (`/api/dispo`, `/api/bo/…`) : il suffirait de leur donner un champ `dispo`.
+
+### 6. Refuges sans réservation en ligne lisible (`portal = MANUAL`)
+
+Selle : ajouté à la main dans `catalog/manual/manual_huts.json`, avec position (refuges.info), site, téléphone et email pris sur leur propre site. Pas de requête : ses nuits valent `request` pendant ses saisons de gardiennage (`"guarded"`), `CLOSE` en dehors (refuge d'hiver seulement).
 
 **Saisons de gardiennage (`"guarded"`)** : liste de périodes `[["MM-DD", "MM-DD"], ...]`, bornes comprises, une période pouvant passer le nouvel an (`["12-12", "03-28"]`) ; testée par `Couchette.guarded_on?` (`lib/sources.rb`). Deux usages : un refuge sans réservation en ligne (`MANUAL`) est fermé hors saison au lieu d'être « sur demande » ; un refuge Open System dont le widget vend aussi les nuits non gardées (la Glière) a ces nuits relevées `UNGUARDED` (« Non gardé », lit non garanti). Les dates changent un peu chaque année : à revoir (voir [En suspens](#en-suspens)).
 
@@ -313,7 +331,7 @@ Chaque relevé ajoute une ligne par changement de places, pour toutes les nuits 
 
 **Limites**
 
-- Fenêtre suivie : d'aujourd'hui à la fin du mois suivant (FFCAM, WP Booking System) ou 30 jours (Open System). Les réservations plus lointaines ne sont vues qu'en entrant dans la fenêtre ; une 2e requête par refuge l'élargirait mais a été écartée (charge x2).
+- Fenêtre suivie : d'aujourd'hui à la fin du mois suivant (FFCAM, WP Booking System, `/api/dispo`) ou 30 jours (Open System). Les réservations plus lointaines ne sont vues qu'en entrant dans la fenêtre ; une 2e requête par refuge l'élargirait mais a été écartée (charge x2).
 - FFCAM décale parfois la fenêtre vers les premières dates réservables d'un refuge : des nuits lointaines (jusqu'en juillet) apparaissent pour certains.
 - Une requête en erreur n'enregistre rien (pas de faux « 0 place »).
 - Lancer `bin/fetch-availability --history` en local sans `git pull` dans `history/` fait diverger l'historique : ne le faire que volontairement, après `git pull`.
@@ -441,7 +459,7 @@ Ce qui reste à décider ou à brancher. Retirer une ligne quand elle est régl�
 | Sujet | Ce qui manque | Pour le régler |
 | --- | --- | --- |
 | Refuge de la Coire : saison d’été | Seule la [page d’hiver](https://www.refugedelacoire.fr/reservations-hiver/) est lue. La [page d’été](https://www.refugedelacoire.fr/reservations-ete/) a deux calendriers WP Booking System (14 et 15, à partir de juin 2027) dont on ne sait pas encore à quoi chacun correspond (dortoir / bivouac ?). Aujourd’hui, si une page a plusieurs calendriers, un jour est pris dans le premier, sans additionner les places. | Décider comment combiner les deux calendriers (n’en garder qu’un avec `calendars`, ou additionner les places, ce qui demande une petite évolution de `Couchette.fetch_wpbs_availability`), puis ajouter `{"url": "https://www.refugedelacoire.fr/reservations-ete/"}` à la liste `wpbs` de la Coire dans `catalog/manual/manual_huts.json`. À faire au printemps, avant l’ouverture des réservations d’été. |
-| Saisons de gardiennage écrites à la main | Glière, Selle, Nant du Beurre : `"guarded"` dans `catalog/manual/manual_huts.json`, d'après leur site en novembre 2026 (Selle : dates de printemps 2026 ; Nant du Beurre : été inconnu). Le site du Nant du Beurre annonce une réservation en ligne « très prochainement ». | Revoir ces dates chaque saison sur leur site ; brancher le calendrier du Nant du Beurre quand il sera en ligne (s'il utilise Refuge Pro, WP Booking System ou Open System). |
+| Saisons de gardiennage écrites à la main | Glière, Selle : `"guarded"` dans `catalog/manual/manual_huts.json`, d'après leur site en novembre 2026 (Selle : dates de printemps 2026). Le Nant du Beurre n'en a plus besoin depuis sa réservation en ligne (décembre 2026 : l'API dit les nuits fermées). | Revoir ces dates chaque saison sur leur site. |
 
 ## Pièges connus et décisions
 
@@ -478,7 +496,8 @@ Chaque refuge de `catalog/huts.json` a un champ `portal` qui dit d'où vient sa 
 | `OPENSYSTEM` | 32 | `Couchette.fetch_opensystem_huts` : menu de refuge-leisse.vanoise.com + widget `OPRF` de chaque site ; hors Vanoise (20) : `catalog/manual/manual_huts.json` (`opensystem`) | `Couchette.fetch_opensystem_availability` : JSONP `etape-rest.for-system.com` | `OPRF-<n>` |
 | `REFUGEPRO` | 11 | `catalog/manual/manual_huts.json` (entrées avec `refugepro`) | `Couchette.fetch_refugepro_availability` : page `refuge-pro.com/embed/calendrier/<slug>` | `RP-<slug>` |
 | `WPBS` | 1 | `catalog/manual/manual_huts.json` (entrées avec `wpbs`) | `Couchette.fetch_wpbs_availability` : calendrier WP Booking System de la page du site (`Couchette.parse_wpbs`) | `WPBS-<nom>` |
-| `MANUAL` | 2 | `catalog/manual/manual_huts.json` (entrées sans `refugepro` ni `wpbs`) | aucune requête : nuits « sur demande » | `MANUAL-<nom>` |
+| `DISPO` | 1 | `catalog/manual/manual_huts.json` (entrées avec `dispo`) | `Couchette.fetch_dispo_availability` : API `/api/dispo` du site du refuge | `MANUAL-nant-du-beurre` (id d'avant) |
+| `MANUAL` | 1 | `catalog/manual/manual_huts.json` (entrées sans `refugepro`, `wpbs`, `opensystem` ni `dispo`) | aucune requête : nuits « sur demande » | `MANUAL-<nom>` |
 
 Coordonnées : `bin/refresh-coordinates` (OpenStreetMap, ou position donnée dans `catalog/manual/manual_huts.json`, ou `catalog/manual/coordinates_overrides.json`). Liens : `bin/refresh-links` (Camptocamp, Skitour).
 
@@ -600,9 +619,14 @@ Méthode : refuges.info, type « refuge gardé » (`https://www.refuges.info/api
 | --- | --- | --- |
 | Refuge de la Coire | `WPBS-coire` | [réservations hiver](https://www.refugedelacoire.fr/reservations-hiver/) (calendrier 12) ; été pas encore lu |
 
+### Site du refuge avec `/api/dispo` (ajouté dans `catalog/manual/manual_huts.json`)
+
+| Refuge | Identifiant | Réservation |
+| --- | --- | --- |
+| Refuge du Nant du Beurre | `MANUAL-nant-du-beurre` | [refugedunantdubeurre.fr](https://refugedunantdubeurre.fr/#reservation) (API `https://refugedunantdubeurre.fr/api/dispo`) ; gardé du 12/12 au 28/03 |
+
 ### Sans réservation en ligne lisible (ajoutés dans `catalog/manual/manual_huts.json`)
 
 | Refuge | Comment réserver |
 | --- | --- |
 | Refuge de la Selle | tél. 09 70 02 03 83 · [site](https://www.refugedelaselle.com/contact/) ; gardé au printemps (21/03 → début mai) et l'été (6/06 → 6/09), fermé sur la carte en dehors (refuge d'hiver payé sur HelloAsso) |
-| Refuge du Nant du Beurre | tél. 06 82 70 26 99 · refugedunantdubeurre@etik.com · [site](https://refugedunantdubeurre.fr/) ; gardé du 12/12 au 28/03, fermé sur la carte en dehors (saison d'été pas annoncée) |
