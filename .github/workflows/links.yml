@@ -1,6 +1,7 @@
 name: Check links
 
-# Weekly check of the huts' card links (« Site du refuge », « ⚡ Résa »): bin/check-links.
+# Weekly check of the huts' card links (« Site du refuge », « ⚡ Résa »): bin/check-links; then of the
+# portals' hut lists against the catalog (new or vanished huts): bin/check-catalog.
 # Started by cron-job.org (workflow_dispatch, like update.yml; see HANDOVER, « Vérification des
 # liens ») or the "Run workflow" button. Writes history/links.json on the `data` branch (shown on
 # /releves/ at the next map build) and keeps the GitHub issue « Liens cassés » in sync (GitHub
@@ -13,6 +14,7 @@ on:
       - "catalog/**"
       - "templates/**"
       - "bin/check-links"
+      - "bin/check-catalog"
       - "lib/map_data.rb"
       - "lib/http.rb"
       - ".github/workflows/links.yml"
@@ -25,7 +27,7 @@ on:
 
 permissions:
   contents: write # push history/links.json to the `data` branch
-  issues: write # issue « Liens cassés »
+  issues: write # issues « Liens cassés », « Catalogue des refuges »
 
 concurrency:
   group: update # never at the same time as a fetch (both push to the `data` branch)
@@ -66,3 +68,11 @@ jobs:
             git commit -q -m "links $(date '+%Y-%m-%d %H:%M')"
             git push -q
           fi
+
+      # Huts newly listed by a booking portal, or no longer listed: GitHub issue « Catalogue des refuges »
+      # (bin/check-catalog; the catalog itself is only changed by hand with bin/refresh-huts). After a push
+      # that changes catalog/, closes the issue once the catalog is up to date.
+      - name: Check the hut lists of the portals
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bin/check-catalog

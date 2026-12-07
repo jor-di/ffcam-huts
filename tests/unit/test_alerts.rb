@@ -3,8 +3,9 @@ require File.join(LIB, "github_issues")
 # the scripts define their helpers as top-level methods; `main` only runs when executed
 load File.join(BIN, "check-fetch-alerts")
 load File.join(BIN, "check-links")
+load File.join(BIN, "check-catalog")
 
-# Mail alerts (GitHub issues): huts failing N runs in a row, link check verdicts. Offline.
+# Mail alerts (GitHub issues): huts failing N runs in a row, link check verdicts, catalog drift. Offline.
 class TestAlerts < Minitest::Test
   def run_with(*ids)
     { "problems" => ids.map { |id| { "id" => id, "state" => "err", "msg" => "TimeoutError" } } }
@@ -84,6 +85,20 @@ class TestAlerts < Minitest::Test
       assert_equal "ok", LinkCheck.verdict(got.first, "https://www.ffcam.fr/periode-hors-gardiennage.html", "")[0]
     end
     assert_includes LinkCheck.page_targets.map { |t| t["url"] }, "https://www.ffcam.fr/periode-hors-gardiennage.html" # the real templates
+  end
+
+  def test_catalog_drift
+    hut = ->(id, portal, name = "Refuge #{id}") { { "id" => id, "portal" => portal, "name" => name } }
+    catalog = [hut.("A", "FFCAM"), hut.("B", "VANOISE"), hut.("M", "OPENSYSTEM"), hut.("W", "WPBS"), hut.("C", "FFCAM")]
+    listed = [hut.("A", "FFCAM"), hut.("N", "FFCAM", "Chalet N Non Gardé (FFCAM)"), hut.("X", "FFCAM")]
+    drift = CatalogCheck.drift(listed, catalog, %w[M W], %w[X])
+    assert_equal %w[N], drift["new"].map { |h| h["id"] } # X: archived
+    assert_equal %w[B C], drift["gone"].map { |h| h["id"] } # M, W: listed by hand
+    body = CatalogCheck.body(drift, { "B" => { "name" => "Refuge B" } })
+    assert_includes body, "| Chalet N Non Gardé | `N` | FFCAM |"
+    assert_includes body, "| Refuge B | `B` | VANOISE | connu fermé pour la saison (seasonal_closures.json) |"
+    assert_includes body, "| Refuge C | `C` | FFCAM |  |"
+    assert_equal({ "new" => [], "gone" => [] }, CatalogCheck.drift(listed.first(1), catalog.first(1), [], []))
   end
 
   def test_issue_sync_without_token_only_prints

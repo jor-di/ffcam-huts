@@ -15,6 +15,7 @@ Carte : https://dernierecouchette.fr/
 | `bin/fetch-availability` | places libres ; historique (`history/`) seulement avec `--history` | automatique (GitHub Actions) |
 | `bin/build-site` | génère la carte (`templates/map.html` → HTML), la page `/releves/` et la page `/a-propos/` | automatique |
 | `bin/check-links` | vérifie les liens « Site du refuge » / « Résa » (icône calendrier) des fiches ; issue GitHub (mail) si un lien casse | chaque semaine (GitHub Actions) |
+| `bin/check-catalog` | compare les listes des portails au catalogue ; issue GitHub (mail) si un refuge apparaît (à ajouter avec `bin/refresh-huts`) ou disparaît | chaque semaine, après `bin/check-links` |
 | `bin/check-fetch-alerts` | issue GitHub (mail) quand un refuge échoue 10 relevés de suite | après chaque relevé |
 | `bin/protect-site` | chiffre la page `/releves/` : accès par prénom + mot de passe (secret `SITE_USERS`) ; la carte est publique | automatique |
 

@@ -1,0 +1,74 @@
+#!/usr/bin/env ruby
+# Mail alert when the booking portals' hut lists drift from catalog/huts.json: huts newly listed (not in the
+# catalog: run bin/refresh-huts to add them) and huts of the catalog no longer listed (closed for the season,
+# moved, gone for good: to look at, archive by hand if needed). Lists read: the centrale portals of
+# Couchette::DEFAULT_PORTALS and the Open System menu of the Vanoise park; huts of catalog/manual/manual_huts.json
+# (listed by hand) are left out. Keeps the GitHub issue « Catalogue des refuges » (label `catalogue`, see
+# github_issues.rb) in sync. Run weekly by .github/workflows/links.yml; changes nothing in the catalog.
+#
+#   bin/check-catalog       # GitHub issue (with GITHUB_TOKEN), else print
+
+require "optparse"
+require_relative "../lib/couchette"
+require_relative "../lib/fetch_log"
+require_relative "../lib/github_issues"
+
+module CatalogCheck
+  module_function
+
+  PORTALS = Couchette::DEFAULT_PORTALS - %w[MANUAL] # centrale portals + OPENSYSTEM (Vanoise menu)
+  REFRESH = "bin/refresh-huts && bin/refresh-coordinates && bin/refresh-links"
+
+  # listed: huts read from the portals now ({id, name, portal}); catalog: catalog/huts.json huts.
+  # -> {"new" => listed huts not in the catalog (nor archived), "gone" => catalog huts of these portals
+  # (not listed by hand) that no portal lists any more}
+  def drift(listed, catalog, manual_ids, archived_ids)
+    known = catalog.map { |h| h["id"] } + archived_ids
+    listed_ids = listed.map { |h| h["id"] }
+    {
+      "new" => listed.reject { |h| known.include?(h["id"]) },
+      "gone" => catalog.select { |h| PORTALS.include?(h["portal"]) && !manual_ids.include?(h["id"]) && !listed_ids.include?(h["id"]) },
+    }
+  end
+
+  def name(h) = h["name"].to_s.gsub("  ", " ").gsub(" (FFCAM)", "")
+
+  # closures: {id => {name, note}} of seasonal_closures.json (a known seasonal disappearance is said so)
+  def body(drift, closures = {})
+    out = []
+    unless drift["new"].empty?
+      out += ["**Nouveaux** (listés par un portail, absents du catalogue) : à ajouter avec `#{REFRESH}`.", "",
+              "| Refuge | Identifiant | Portail |", "| --- | --- | --- |",
+              *drift["new"].map { |h| "| #{name(h)} | `#{h['id']}` | #{h['portal']} |" }, ""]
+    end
+    unless drift["gone"].empty?
+      out += ["**Disparus** (dans le catalogue, plus listés par aucun portail) : fermés pour la saison, changés de système ou fermés pour de bon ; " \
+              "`bin/refresh-huts` les retirerait, les archiver à la main si besoin (`catalog/manual/archived_huts.json`).", "",
+              "| Refuge | Identifiant | Portail | Remarque |", "| --- | --- | --- | --- |",
+              *drift["gone"].map { |h| "| #{name(h)} | `#{h['id']}` | #{h['portal']} | #{closures.key?(h['id']) ? 'connu fermé pour la saison (seasonal_closures.json)' : ''} |" }, ""]
+    end
+    out.join("\n").strip
+  end
+
+  # Huts listed now by the portals: the centrale portals' structuresList and the Open System menu.
+  def listed
+    Couchette.fetch_huts(PORTALS).map { |h| h.slice("id", "name", "portal") }
+  end
+end
+
+def main
+  parser = OptionParser.new { |o| o.banner = "Usage: bin/check-catalog" }
+  Couchette.parse_args(parser)
+  catalog = Couchette.load_huts["huts"]
+  manual_ids = Couchette.manual_huts.map { |h| h["id"] }
+  archived_ids = Couchette.archived_huts.map { |h| h["id"] }
+  listed = CatalogCheck.listed # raises if a portal's list can't be read: never report every hut as gone
+  drift = CatalogCheck.drift(listed, catalog, manual_ids, archived_ids)
+  closures = JSON.parse(File.read(FetchLog::SEASONAL_CLOSURES_FILE, encoding: "UTF-8")).fetch("huts", {})
+  body = drift.values.all?(&:empty?) ? nil : CatalogCheck.body(drift, closures)
+  key = drift.map { |k, hs| "#{k}:#{hs.map { |h| h['id'] }.sort.join(',')}" }.join(";")
+  result = GitHubIssues.sync(label: "catalogue", title: "Catalogue des refuges : nouveaux ou disparus", body: body, key: key)
+  warn "Catalog check: #{listed.size} huts listed, #{drift['new'].size} new, #{drift['gone'].size} gone (issue: #{result})"
+end
+
+main if $PROGRAM_NAME == __FILE__
