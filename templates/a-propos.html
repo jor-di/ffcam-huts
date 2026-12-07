@@ -11,7 +11,7 @@
 <link rel="icon" type="image/svg+xml" href="__FAVICON__">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   /* « À propos » page (built by bin/build-site into a-propos/): same "Crêtes" look as the map. */
   :root {
@@ -59,10 +59,24 @@
   form.feedback .status { font-size:13.5px; color:var(--ink-2); }
   form.feedback .status.ok { color:var(--ok); }
   form.feedback .status.err { color:var(--full); }
-  /* welcome line: no card, the call in big type with « bouche-matelas » highlighted like with a felt pen */
+  /* welcome: a sketched dialogue (the one who booked months ahead, the one who doesn't know about next weekend), then
+     the call in big type with « bouche-matelas » highlighted like with a felt pen */
+  .duo { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:0 14px; align-items:start; margin-bottom:-6px; }
+  .duo p { position:relative; margin:0; background:var(--paper); border:1.5px solid var(--pine); padding:9px 12px;
+    font:600 18px/1.25 Caveat, cursive; color:var(--ink); border-radius:255px 18px 225px 18px/18px 225px 18px 255px; }
+  .duo p b { font-weight:700; color:var(--pine); }
+  .duo p::after { content:""; position:absolute; bottom:-9px; width:14px; height:14px; background:var(--paper); border:solid var(--pine);
+    border-width:0 1.5px 1.5px 0; transform:rotate(45deg); }
+  .duo .l { margin-top:22px; }
+  .duo .l::after { left:30%; }
+  .duo .r { margin-top:76px; border-color:var(--low); }
+  .duo .r::after { right:44%; border-color:var(--low); }
+  @media (max-width:480px) { .duo p { font-size:16px; padding:8px 10px; } .duo .r { margin-top:64px; } }
+  .lead svg.scene { display:block; width:100%; height:auto; margin-top:6px; }
   .lead p { margin:0; }
   .lead .big { font:700 clamp(22px, 5vw, 28px)/1.3 var(--display); color:var(--pine); text-wrap:pretty; }
-  .lead .big mark { color:inherit; background:linear-gradient(transparent 58%, #f6e3c4 58%, #f6e3c4 92%, transparent 92%); padding:0 .1em; }
+  .lead .big mark { white-space:nowrap; color:inherit; background:linear-gradient(transparent 58%, #f6e3c4 58%, #f6e3c4 92%, transparent 92%); padding:0 .1em; }
+  .lead .duo ~ .big { margin-top:14px; }
   .lead .big + p { margin-top:10px; color:var(--ink-2); max-width:58ch; }
   h2 { font:700 19px/1.2 var(--display); margin:0 0 10px; }
   section p { margin:0 0 10px; }
@@ -103,13 +117,20 @@
 
 <main class="wrap">
   <div class="lead">
+    <div class="duo">
+      <p class="l">J’ai booké <b>le Nant du Beurre</b> le 13 mars, <b>la Femma</b> le 27, puis <b>le Glacier Blanc</b> le 10 avril et <b>l’Aigle</b> le 17. Et <b>Argentière</b> le 24 !</p>
+      <p class="r">Euh… moi je sais pas ce que je fais le week-end prochain.</p>
+    </div>
+    <svg class="scene" viewBox="0 16 400 114" aria-hidden="true">
+      <!-- pencil sketch: paper-filled shapes hide what is behind them, limbs are a pine stroke under a paper stroke (no crossing lines), #wob gives the hand-drawn wobble, #clear fades the ridge around the two hikers -->
+      <defs><radialGradient id="fade"><stop offset=".7" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient><mask id="clear"><rect width="400" height="130" fill="#fff"/><ellipse cx="104" cy="72" rx="50" ry="58" fill="url(#fade)"/><ellipse cx="294" cy="72" rx="48" ry="58" fill="url(#fade)"/></mask><filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter></defs><g filter="url(#wob)"><g mask="url(#clear)"><path d="M0 96 L46 70 L78 84 L122 48 L160 76 L196 60 L236 82 L276 46 L318 74 L352 62 L400 80" stroke="#7d958a" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M266 55 l7 -2 3 5 4 -6 6 2 M113 56 l6 -1 3 4 4 -5 5 1" stroke="#7d958a" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M8 113 Q100 106 200 111 T392 109" stroke="#24493a" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 118 h22 M150 120 h14 M250 118 h26 M340 120 h12" stroke="#9aa29c" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(104 0)"><rect x="-27" y="50" width="20" height="38" rx="6" fill="#f5f2ea" stroke="#24493a" stroke-width="1.5"/><path d="M-24 60 h14 M-24 66 h14" stroke="#24493a" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="-26" y="45" width="18" height="8" rx="4" fill="#f5f2ea" stroke="#24493a" stroke-width="1.5"/><path d="M-6 92 L-9 111 L-16 111" stroke="#24493a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-6 92 L-9 111 L-16 111" stroke="#f5f2ea" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 92 L9 111 L16 111" stroke="#24493a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 92 L9 111 L16 111" stroke="#f5f2ea" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="-13" y="54" width="27" height="42" rx="9" fill="#f5f2ea" stroke="#24493a" stroke-width="1.5"/><path d="M8 59 v33" stroke="#24493a" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 64 Q24 70 27 62" stroke="#24493a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 64 Q24 70 27 62" stroke="#f5f2ea" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(12 28 58)"><rect x="23" y="50" width="11" height="17" rx="2" fill="#f5f2ea" stroke="#24493a" stroke-width="1.5"/><path d="M26.2 56 l1.5 1.5 3-3 M26.2 60.5 l1.5 1.5 3-3" stroke="#d98a2b" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="2" cy="40" r="11" fill="#f5f2ea" stroke="#24493a" stroke-width="1.5"/><path d="M-9.5 37.5 Q-9 26 2 26 Q13 26 13.5 36.5 Z" fill="#d98a2b" stroke="#24493a" stroke-width="1.5"/><circle cx="2" cy="24" r="3.5" fill="#d98a2b" stroke="#24493a" stroke-width="1.5"/><circle cx="8" cy="41" r="1.4" fill="#24493a"/><path d="M8 46 q2 1.5 4 0" stroke="#24493a" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(296 0)"><rect x="9" y="60" width="13" height="24" rx="5" fill="#f5f2ea" stroke="#24493a" stroke-width="1.5"/><path d="M-5 92 L-7 111 L-14 111" stroke="#24493a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-5 92 L-7 111 L-14 111" stroke="#f5f2ea" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 92 L7 111 L14 111" stroke="#24493a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 92 L7 111 L14 111" stroke="#f5f2ea" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="-12" y="56" width="25" height="40" rx="9" fill="#f5f2ea" stroke="#24493a" stroke-width="1.5"/><path d="M10 62 Q15 74 9 84" stroke="#24493a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 62 Q15 74 9 84" stroke="#f5f2ea" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 62 Q-14 76 -18 74" stroke="#24493a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 62 Q-14 76 -18 74" stroke="#f5f2ea" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="-28" y="64" width="11" height="12" rx="2" fill="#f5f2ea" stroke="#24493a" stroke-width="1.5"/><path d="M-17 67.5 q4.5 0 4.5 3 t-4.5 3" stroke="#24493a" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-25 60 q-2 -3 0 -5 t0 -5 M-20.5 60 q-2 -3 0 -5 t0 -5" stroke="#9aa29c" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="42" r="11" fill="#f5f2ea" stroke="#24493a" stroke-width="1.5"/><path d="M-11 41 Q-12 29 0 29 Q12 30 11 39 Q4 35 -4 37 Z" fill="#24493a" stroke="#24493a" stroke-width="1.5" stroke-linejoin="round"/><path d="M-8.5 43 q2 -2 4 0" stroke="#24493a" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9.5 47.5 q3.5 3 7 0" stroke="#24493a" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg>
     <p class="big">Rejoignez l’équipe des <mark>bouche-matelas</mark> !</p>
-    <p>Entre places cachées au fond des vallées, et celles se libérant quand approche le week-end, il y a souvent une couchette à prendre.</p>
+    <p>Entre les places cachées au fond des vallées et celles qui se libèrent à l’approche du week-end, il y a souvent une couchette à prendre.</p>
   </div>
 
   <section>
     <h2>Ce que fait le site</h2>
-    <p>Ce site donne de la visibilité aux refuges et à leurs disponibilités : les places libres du prochain week-end, refuge par refuge. Pour voir les données du week-end suivant, touchez le logo en haut à gauche. Les relevés sont faits toutes les heures de décembre à avril, une fois par jour le reste de l'année. L'information n'est donc pas complètement temps réel, une place affichée peut déjà être prise, et vice versa.</p>
+    <p>La carte montre les places libres du prochain week-end, refuge par refuge. Pour voir les données du week-end suivant, touchez le logo en haut à gauche. Les relevés sont faits toutes les heures de décembre à avril, une fois par jour le reste de l'année. L'information n'est donc pas complètement temps réel, une place affichée peut déjà être prise, et vice versa.</p>
   </section>
 
   <section>
