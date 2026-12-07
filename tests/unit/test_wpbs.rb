@@ -31,15 +31,16 @@ class TestWpbs < Minitest::Test
     assert_equal({
       "2026-12-27" => ["UNGUARDED", 1, "online"], # today, "1 pl.", « Disponible (non-gardé) »
       "2026-12-28" => ["OPEN", nil, "request"], # bookable, no inventory shown: places unknown
-      "2026-12-29" => ["OPEN", 0, nil],         # "Complet", not bookable
-      "2026-12-30" => ["OPEN", 0, nil],         # inventory "Complet" (wpbs-full)
-      "2026-12-31" => ["OPEN", 0, nil],         # "0 pl."
+      "2026-12-29" => ["OPEN", 0, nil],         # "Complet", not bookable; guarded like the 28th (« selon conditions »)
+      "2026-12-30" => ["UNGUARDED", 0, "online"], # inventory "Complet" (wpbs-full) of a « non-gardé » day: full, unguarded
+      "2026-12-31" => ["UNGUARDED", 0, "online"], # "0 pl.", « non-gardé »
       "2027-01-01" => ["CLOSE", nil, nil],      # "Non-disponible"
       "2027-01-02" => ["CLOSE", nil, nil],      # "Voir refuge été" (HTML entities), even bookable with places
-      "2027-01-03" => ["OPEN", 0, nil],         # changeover start (not in the legend): the night is taken
-      "2027-01-04" => ["OPEN", 3, "online"],    # changeover end, bookable: available
+      "2027-01-03" => ["UNGUARDED", 0, "online"], # changeover start (not in the legend): the night is taken; unguarded
+                                                  # like the last day saying it (31st, closed days say nothing)
+      "2027-01-04" => ["UNGUARDED", 3, "online"], # changeover end, bookable: available (unguarded, same)
       "2027-01-05" => ["CLOSE", nil, nil],      # available status but not bookable
-      "2027-01-06" => ["OPEN", 5, "online"],    # changeover start but bookable with places: the inventory wins
+      "2027-01-06" => ["UNGUARDED", 5, "online"], # changeover start but bookable with places: the inventory wins; like the 5th
       "2027-01-07" => ["UNGUARDED", 12, "online"], # « Disponible (non-gardé) »
     }, rows(out))
     assert_equal [nil], out["capacity"].values.uniq # no capacity given
