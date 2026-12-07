@@ -762,7 +762,7 @@ nightsEl.addEventListener('touchend', e => {
 window.addEventListener('resize', centerCarousel);
 // "màj": plain text, the fetch log page (releves/) is behind a password and has no link from the public map;
 // « ✓ ok/total »: huts of that run whose source answered with nights, out of the huts fetched
-const fetchOk = DATA.fetchOk ? ` <span title="Refuges relevés sans problème lors de cette mise à jour">✓ ${DATA.fetchOk.ok}/${DATA.fetchOk.total}</span>` : '';
+const fetchOk = DATA.fetchOk ? ` <span title="Refuges relevés sans problème lors de cette mise à jour" style="white-space:nowrap">✓ ${DATA.fetchOk.ok}/${DATA.fetchOk.total}</span>` : '';
 document.getElementById('meta').innerHTML =
   `${DATA.huts.length} refuges · màj ${esc(new Date(DATA.fetchedAt).toLocaleString('fr-FR', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }))}${fetchOk} · <a href="a-propos/" title="Le site, ses sources" onclick="event.stopPropagation()">à propos</a>`;
 
