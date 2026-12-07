@@ -1,11 +1,11 @@
 {
- "at": "2026-12-07T10:01:00",
- "checked": 343,
+ "at": "2026-12-07T11:03:55",
+ "checked": 345,
  "counts": {
-  "ok": 330,
+  "ok": 337,
   "info": 8,
   "warn": 0,
-  "err": 5
+  "err": 0
  },
  "problems": [
   {
@@ -25,22 +25,6 @@
    "msg": "le site refuse les robots (HTTP Error 403), lien vérifié à la main le 02/12/2026 (exception jusqu'au 02/03/2027)"
   },
   {
-   "id": "OPRF-92949",
-   "name": "Refuge de Plan du Lac",
-   "kind": "site",
-   "url": "https://refuge-plandulac.vanoise.com/",
-   "state": "err",
-   "msg": "URLError: <urlopen error [Errno -2] Name or service not known>"
-  },
-  {
-   "id": "OPRF-92949",
-   "name": "Refuge de Plan du Lac",
-   "kind": "booking",
-   "url": "https://refuge-plandulac.vanoise.com/",
-   "state": "err",
-   "msg": "URLError: <urlopen error [Errno -2] Name or service not known>"
-  },
-  {
    "id": "OPRF-102187",
    "name": "Refuge de Sant Guillem",
    "kind": "site",
@@ -57,14 +41,6 @@
    "msg": "le site refuse les robots (HTTP Error 403), lien vérifié à la main le 02/12/2026 (exception jusqu'au 02/03/2027)"
   },
   {
-   "id": "BK_STRUCTURE:xxxld3htkpn",
-   "name": "Refuge de l'Arpont",
-   "kind": "site",
-   "url": "https://refuge-arpont.vanoise.com/",
-   "state": "err",
-   "msg": "URLError: <urlopen error [Errno -2] Name or service not known>"
-  },
-  {
    "id": "BK_STRUCTURE:126",
    "name": "Refuge de l'Etang Fourcat",
    "kind": "booking",
@@ -79,22 +55,6 @@
    "url": "https://refugelalavey.ffcam.fr/reservation.html",
    "state": "info",
    "msg": "traité le 02/12/2026 : refuge fermé pour travaux de réhabilitation, réouverture non datée : pas de widget de réservation (jusqu'au 02/03/2027)"
-  },
-  {
-   "id": "OPRF-71503",
-   "name": "Refuge des Fonts",
-   "kind": "site",
-   "url": "https://www.lesfonts.com/",
-   "state": "err",
-   "msg": "TimeoutError: The read operation timed out"
-  },
-  {
-   "id": "OPRF-71503",
-   "name": "Refuge des Fonts",
-   "kind": "booking",
-   "url": "https://www.lesfonts.com/",
-   "state": "err",
-   "msg": "TimeoutError: The read operation timed out"
   },
   {
    "id": "RP-marches",
