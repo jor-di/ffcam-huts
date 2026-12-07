@@ -78,7 +78,9 @@
   .sketch { position:relative; isolation:isolate; }
   .sketch .duo, .sketch svg.scene { max-width:540px; margin-left:auto; margin-right:auto; } /* drawing kept small, text on the column */
   .sketch::before { content:""; position:absolute; z-index:-1; inset:-40px -96px -44px; pointer-events:none;
-    background:repeating-linear-gradient(transparent 0 23px, #e2dac8 23px 24px);
+    /* each line is a soft 2 px ramp, not a hard 1 px band: at a browser zoom or inside a frame at a fractional offset a
+       hard band falls on 1 or 2 device pixels depending on where it lands (one line looked thicker); a ramp looks the same anywhere */
+    background:repeating-linear-gradient(transparent 0 22px, #d9d0bc 23px, transparent 24px);
     /* a full sheet under the content; only its margins fade, slowly, into the page */
     -webkit-mask-image:linear-gradient(to right, transparent, #000 96px, #000 calc(100% - 96px), transparent),
                        linear-gradient(to bottom, transparent, #000 40px, #000 calc(100% - 44px), transparent);
