@@ -1,11 +1,11 @@
 {
- "at": "2026-12-07T06:01:56",
- "checked": 342,
+ "at": "2026-12-07T10:01:00",
+ "checked": 343,
  "counts": {
-  "ok": 332,
+  "ok": 330,
   "info": 8,
   "warn": 0,
-  "err": 2
+  "err": 5
  },
  "problems": [
   {
@@ -25,6 +25,22 @@
    "msg": "le site refuse les robots (HTTP Error 403), lien vérifié à la main le 02/12/2026 (exception jusqu'au 02/03/2027)"
   },
   {
+   "id": "OPRF-92949",
+   "name": "Refuge de Plan du Lac",
+   "kind": "site",
+   "url": "https://refuge-plandulac.vanoise.com/",
+   "state": "err",
+   "msg": "URLError: <urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+   "id": "OPRF-92949",
+   "name": "Refuge de Plan du Lac",
+   "kind": "booking",
+   "url": "https://refuge-plandulac.vanoise.com/",
+   "state": "err",
+   "msg": "URLError: <urlopen error [Errno -2] Name or service not known>"
+  },
+  {
    "id": "OPRF-102187",
    "name": "Refuge de Sant Guillem",
    "kind": "site",
@@ -39,6 +55,14 @@
    "url": "https://refugesantguillem.com/contact/",
    "state": "info",
    "msg": "le site refuse les robots (HTTP Error 403), lien vérifié à la main le 02/12/2026 (exception jusqu'au 02/03/2027)"
+  },
+  {
+   "id": "BK_STRUCTURE:xxxld3htkpn",
+   "name": "Refuge de l'Arpont",
+   "kind": "site",
+   "url": "https://refuge-arpont.vanoise.com/",
+   "state": "err",
+   "msg": "URLError: <urlopen error [Errno -2] Name or service not known>"
   },
   {
    "id": "BK_STRUCTURE:126",
