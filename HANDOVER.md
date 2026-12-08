@@ -17,6 +17,7 @@ Dernière couchette est une carte des places libres dans les refuges de montagne
 - [La carte](#la-carte)
 - [Historique des disponibilités](#historique-des-disponibilités)
 - [Mise en ligne](#mise-en-ligne)
+- [Maintenance](#maintenance)
 - [Accès à /releves/ (prénom + mot de passe)](#accès-à-releves)
 - [Opérations courantes](#opérations-courantes)
 - [Tests](#tests)
@@ -51,25 +52,12 @@ flowchart LR
 
 Les scripts sont dans `bin/` et s'y lancent directement (`bin/<script>`, ligne `#!/usr/bin/env ruby`) ; le code qu'ils partagent est dans `lib/`. Ils lisent et écrivent leurs fichiers de données (`catalog/huts.json`, `history/`, `map.html`…) dans le dossier parent de `bin/` et `lib/`, la racine du dépôt, quel que soit le dossier courant ; seul le CSV par défaut de `bin/fetch-availability` (`availability_<date>.csv`) va dans le dossier courant : les lancer depuis la racine. Modules partagés : `lib/couchette.rb` (module `Couchette` : chemins, environnement, ligne de commande ; charge les autres), `lib/http.rb` (toutes les requêtes : politesse, essais, enregistrement / rejeu), `lib/clock.rb` (heure de Paris, `COUCHETTE_NOW`), `lib/sources.rb` (liste des refuges et aiguillage vers la source de chacun), `lib/sources/` (un fichier par système : `ffcam_centrale.rb`, `open_system.rb`, `refuge_pro.rb`, `wpbs.rb`), `lib/weekends.rb` (nuits du week-end affiché), `lib/history.rb` (historique), `lib/fetch_log.rb` (journal des relevés), `lib/map_data.rb` (parties non gardées FFCAM, pour la carte), `lib/py.rb` (formats d'écriture des fichiers, voir [décisions](#pièges-connus-et-décisions)), `lib/difflib.rb` (similarité des noms).
 
-Rangement : `bin/` (scripts), `lib/` (code partagé), `catalog/` (listes de refuges produites par les `bin/refresh-*`), `catalog/manual/` (fichiers tenus à la main), `templates/` (pages HTML remplies par `bin/build-site` et `bin/protect-site`), `tests/`, `deploy/`.
+Rangement : `bin/` (scripts), `lib/` (code partagé), `catalog/` (listes de refuges produites par les `bin/refresh-*`), `catalog/manual/` (fichiers tenus à la main), `templates/` (pages HTML remplies par `bin/build-site` et `bin/protect-site`), `tests/`, `deploy/`. Les fichiers de données (`catalog/`, `catalog/manual/`, `history/`) et la façon de les tenir à jour : voir [Maintenance](#maintenance).
 
 | Fichier | Contenu | Produit par | Versionné |
 | --- | --- | --- | --- |
-| `catalog/huts.json` | 173 refuges : id, nom, type, portail, site (dont 29 « Non Gardé » FFCAM, fusionnés sur la carte : 149 marqueurs) | `bin/refresh-huts` | oui (main) |
-| `catalog/hut_coordinates.json` | GPS, altitude, id OSM, site OSM | `bin/refresh-coordinates` | oui (main) |
-| `catalog/manual/coordinates_overrides.json` | 6 corrections GPS faites à la main | à la main | oui (main) |
-| `catalog/manual/elevations.json` | altitude de secours des 20 refuges qu'aucune autre source ne renseigne (tag `ele` OSM non lu pour un refuge corrigé à la main, sinon relief à sa position : Copernicus GLO-90 via Open-Meteo, ±30 m), utilisée par `bin/refresh-coordinates` seulement quand le refuge n'a pas d'altitude | à la main | oui (main) |
-| `catalog/manual/manual_huts.json` | refuges ajoutés à la main : position, site, téléphone, email, et `refugepro` (slug du calendrier) ou `wpbs` (pages du calendrier WordPress) s'ils en ont un | à la main | oui (main) |
-| `catalog/hut_links.json` | liens Camptocamp et Skitour | `bin/refresh-links` | oui (main) |
 | `templates/map.html` | la carte (HTML, CSS, JS Leaflet) | à la main | oui (main) |
-| `history/` | historique des places + `fetch_log.json` (journal des relevés) | `bin/fetch-availability --history` | oui (branche `data`) |
 | `templates/releves.html` | page de suivi des relevés | à la main | oui (main) |
-| `catalog/manual/link_exceptions.json` | sites qui refusent le contrôle des liens depuis GitHub Actions (401 / 403 / 429, souvent Cloudflare) mais marchent dans un navigateur : date de la vérification à la main et date de fin ; jusque-là, leur refus est une remarque sur `/releves/`, plus « à vérifier » ; et (`urls`) les liens « à vérifier » déjà traités à la main (cause connue, rien à corriger), en remarque jusqu'à leur date de fin | à la main | oui (main) |
-| `catalog/manual/booking_links.json` | liens « Site du refuge » / « Résa » (icône calendrier) qu'on ne peut pas deviner (voir [La carte](#la-carte)) | à la main | oui (main) |
-| `catalog/manual/free_access_huts.json` | refuges FFCAM sans partie « Non Gardé » vendue en ligne : `huts` (42 le 08/12/2026), refuge d'hiver ouvert sans réservation hors gardiennage, une nuit sans données de la centrale devient « Non gardé · Accès libre » (gris, rien à réserver) avec une note qui donne ses couchages ; `excluded` (6 : Lavey et Cortalets en travaux, Dent d'Oche, chalets de Gourette, Maljasset, Contamines), avec `reason`. Chaque entrée garde ce que le site du refuge disait à la vérification (`season`, `beds`, `alerts`, `checked`), comparé chaque semaine par `bin/check-winter-rooms` (voir [Vérification des refuges d'hiver](#vérification-des-refuges-dhiver)) | à la main (+ `--accept`) | oui (main) |
-| `catalog/manual/type_overrides.json` | type affiché sur la carte quand celui du portail est faux : Graydon en `refuge_non_garde` (« CHALET » pour la FFCAM, jamais gardé), Refuge du Bois en `autre` (pas un refuge de pleine montagne). Seule la carte change (pastille, icône, fiche, liste) ; le catalogue et le CSV gardent le type du portail (voir `lib/map_data.rb`) | à la main | oui (main) |
-| `catalog/manual/seasonal_closures.json` | refuges qui ne publient aucun calendrier quand ils sont fermés pour la saison : une réponse vide est alors une remarque sur `/releves/`, pas « À vérifier », et n'ouvre pas d'issue (voir `lib/fetch_log.rb`) | à la main | oui (main) |
-| `catalog/manual/archived_huts.json` | refuges retirés du site (site mort, fermeture définitive…) : date, raison et ancienne entrée complète de `manual_huts.json` pour pouvoir les remettre ; exclus de `catalog/huts.json` par `bin/refresh-huts` (même si un portail les liste encore), affichés sur `/releves/` (« Refuges archivés ») | à la main | oui (main) |
 | `templates/a-propos.html` | page « À propos » pour le grand public (démarche, lecture de la carte, sources avec le nombre de refuges calculé à chaque build, lien GitHub) | à la main | oui (main) |
 | `templates/login.html` | écran de connexion qui enveloppe /releves/, la seule page protégée (voir [Accès](#accès-à-releves)) | à la main | oui (main) |
 | `secrets.env` | clé Skitour (et IGN éventuelle) | à la main | **jamais** |
@@ -374,14 +362,65 @@ Le planning GitHub ne tient pas ses horaires : du 21 au 23/11/2026, un seul pass
 
 Pas de service d'envoi : les alertes sont des **issues GitHub**, et GitHub envoie un mail au propriétaire du dépôt quand une issue est ouverte ou commentée (vérifier que les notifications par mail sont actives : GitHub → Settings → Notifications). Une issue par sujet, tenue à jour par `lib/github_issues.rb` : ouverte au premier problème, mise à jour avec un commentaire quand la liste change (sinon rien, pas de mail toutes les heures), commentée puis fermée quand tout remarche. Jeton : celui du workflow (`GITHUB_TOKEN`, permission `issues: write`), rien à créer. En local, sans jeton, les scripts affichent ce qu'ils signaleraient.
 
-| Issue (étiquette) | Quand | Script, lancé par |
-| --- | --- | --- |
-| « Relevés en erreur » (`releves`) | un refuge en erreur (ou réponse vide) dans chacun des **10 derniers relevés** de `fetch_log.json` (en hiver ~10 h, de mai à novembre ~10 jours) | `bin/check-fetch-alerts`, après chaque relevé (`update.yml`) |
-| « Liens cassés » (`liens`) | un lien « Site du refuge » ou « Résa » (icône calendrier), ou un lien écrit dans une page du site, ne répond pas, ou un sous-domaine `.ffcam.fr` inconnu renvoie vers www.ffcam.fr | `bin/check-links --history`, chaque semaine (`links.yml`) |
-| « Refuges d'hiver : sites à revérifier » (`hiver`) | le site d'un refuge FFCAM sans partie « Non Gardé » en ligne dit autre chose que `catalog/manual/free_access_huts.json` (période de gardiennage, couchages hors gardiennage, phrase nouvelle ou disparue sur des travaux ou une fermeture), ou un refuge n'y est pas encore classé | `bin/check-winter-rooms --history`, chaque semaine après `bin/check-links` (`links.yml`, ~50 requêtes) ; aussi après un push qui touche `catalog/` |
-| « Catalogue des refuges : nouveaux ou disparus » (`catalogue`) | un portail lu par `bin/refresh-huts` (centrale FFCAM, VANOISE, NEOUVIELLE, BOREON, menu Open System de la Vanoise) liste un refuge absent du catalogue (ni archivé) : lancer `bin/refresh-huts && bin/refresh-coordinates && bin/refresh-links` ; ou un refuge du catalogue (hors `manual_huts.json`) n'est plus listé : fermé pour la saison (remarque si connu de `seasonal_closures.json`, ex. Entre-Deux-Eaux l'hiver), changé de système, ou à archiver. Le catalogue n'est jamais modifié tout seul | `bin/check-catalog`, chaque semaine après `bin/check-links` (`links.yml`, ~25 requêtes) ; aussi après un push qui touche `catalog/`, ce qui ferme l'issue une fois le catalogue à jour |
+Les issues et ce qu'il faut faire pour chacune : voir [Maintenance](#quand-une-issue-souvre).
 
 Un plantage du workflow lui-même (tests en échec, erreur Ruby) est signalé à part par GitHub (« Run failed »), au compte qui a créé le jeton de cron-job.org.
+
+## Maintenance
+
+Au quotidien, rien à faire : tout tourne seul et les problèmes arrivent par mail (issues GitHub, voir [Alertes par mail](#alertes-par-mail)). Le travail de maintenance, c'est répondre à ces issues, et tenir à jour les fichiers de `catalog/manual/` quand un refuge change.
+
+### Rythme
+
+| Quoi | Quand | Où |
+| --- | --- | --- |
+| Relevé des places, historique, alerte « Relevés en erreur », publication du site | toutes les heures de décembre à avril, une fois par jour le reste de l'année ; après chaque push sur `main` | `update.yml` (cron-job.org) |
+| Liens des fiches (`bin/check-links`), refuges d'hiver (`bin/check-winter-rooms`), listes des portails (`bin/check-catalog`) | chaque lundi à 6 h ; après un push qui touche `catalog/`, `templates/` ou ces scripts | `links.yml` (cron-job.org) |
+| Catalogue (`bin/refresh-huts && bin/refresh-coordinates && bin/refresh-links`) | à l'issue « Catalogue des refuges », sinon quelques fois par an ; puis relire le diff (un refuge seulement masqué pour la saison serait retiré : le remettre), commit + push des JSON | à la main, en local (Overpass peut prendre plusieurs minutes ; clé Skitour dans `secrets.env`) |
+
+### Fichiers de données
+
+**Produits par script, lancés à la main** (`catalog/`, branche `main`) : ne pas les éditer, relancer le script.
+
+| Fichier | Contenu | Script | Contrôle automatique |
+| --- | --- | --- | --- |
+| `catalog/huts.json` | 173 refuges : id, nom, type, portail, site (dont 29 « Non Gardé » FFCAM, fusionnés sur la carte : 149 marqueurs) | `bin/refresh-huts` | `bin/check-catalog` (issue « Catalogue des refuges ») |
+| `catalog/hut_coordinates.json` | GPS, altitude, id OSM, site OSM | `bin/refresh-coordinates` | aucun |
+| `catalog/hut_links.json` | liens Camptocamp et Skitour | `bin/refresh-links` | `bin/check-links` |
+
+**Tenus à la main** (`catalog/manual/`, branche `main`) : lus par les scripts ou la carte ; chaque fichier porte un `_comment` qui dit son rôle.
+
+| Fichier | Contenu | Contrôle automatique |
+| --- | --- | --- |
+| `catalog/manual/manual_huts.json` | refuges ajoutés à la main : position, site, téléphone, email, et `refugepro` (slug du calendrier) ou `wpbs` (pages du calendrier WordPress) s'ils en ont un | aucun (relus par `bin/refresh-huts`) |
+| `catalog/manual/archived_huts.json` | refuges retirés du site (site mort, fermeture définitive…) : date, raison et ancienne entrée complète de `manual_huts.json` pour pouvoir les remettre ; exclus de `catalog/huts.json` par `bin/refresh-huts` (même si un portail les liste encore), affichés sur `/releves/` (« Refuges archivés ») | aucun |
+| `catalog/manual/coordinates_overrides.json` | 6 corrections GPS faites à la main | aucun |
+| `catalog/manual/elevations.json` | altitude de secours des 20 refuges qu'aucune autre source ne renseigne (tag `ele` OSM non lu pour un refuge corrigé à la main, sinon relief à sa position : Copernicus GLO-90 via Open-Meteo, ±30 m), utilisée par `bin/refresh-coordinates` seulement quand le refuge n'a pas d'altitude | aucun |
+| `catalog/manual/booking_links.json` | liens « Site du refuge » / « Résa » (icône calendrier) qu'on ne peut pas deviner (voir [La carte](#la-carte)) | `bin/check-links` (issue « Liens cassés ») |
+| `catalog/manual/link_exceptions.json` | sites qui refusent le contrôle des liens depuis GitHub Actions (401 / 403 / 429, souvent Cloudflare) mais marchent dans un navigateur : date de la vérification à la main et date de fin ; jusque-là, leur refus est une remarque sur `/releves/`, plus « à vérifier » ; et (`urls`) les liens « à vérifier » déjà traités à la main (cause connue, rien à corriger), en remarque jusqu'à leur date de fin | `bin/check-links` : une exception échue repasse « à vérifier » |
+| `catalog/manual/seasonal_closures.json` | refuges qui ne publient aucun calendrier quand ils sont fermés pour la saison : une réponse vide est alors une remarque sur `/releves/`, pas « À vérifier », et n'ouvre pas d'issue (voir `lib/fetch_log.rb`) | les relevés (sans lui, « à vérifier » puis issue « Relevés en erreur ») |
+| `catalog/manual/type_overrides.json` | type affiché sur la carte quand celui du portail est faux : Graydon en `refuge_non_garde` (« CHALET » pour la FFCAM, jamais gardé), Refuge du Bois en `autre` (pas un refuge de pleine montagne). Seule la carte change (pastille, icône, fiche, liste) ; le catalogue et le CSV gardent le type du portail (voir `lib/map_data.rb`) | aucun |
+| `catalog/manual/free_access_huts.json` | refuges FFCAM sans partie « Non Gardé » vendue en ligne : `huts` (42 le 08/12/2026), refuge d'hiver ouvert sans réservation hors gardiennage, une nuit sans données de la centrale devient « Non gardé · Accès libre » (gris, rien à réserver) avec une note qui donne ses couchages ; `excluded` (6 : Lavey et Cortalets en travaux, Dent d'Oche, chalets de Gourette, Maljasset, Contamines), avec `reason`. Chaque entrée garde ce que le site du refuge disait à la vérification (`season`, `beds`, `alerts`, `checked`), comparé chaque semaine par `bin/check-winter-rooms` (voir [Vérification des refuges d'hiver](#vérification-des-refuges-dhiver)) | `bin/check-winter-rooms` (issue « Refuges d'hiver ») ; `--accept <id>` après vérification |
+
+**Écrits par les workflows** (`history/`, branche `data`) : jamais à la main.
+
+| Fichier | Contenu | Écrit par |
+| --- | --- | --- |
+| `availability_AAAA-MM.csv`, `state.json` | historique des places, une ligne par changement ; dernier état connu par refuge et nuit (voir [Historique](#historique-des-disponibilités)) | `bin/fetch-availability --history`, à chaque relevé |
+| `fetch_log.json` | journal des relevés : état de chaque refuge, sources, durées (`/releves/`, « ✓ ok/total » de la carte) | idem ; lu par `bin/check-fetch-alerts` |
+| `links.json` | dernier contrôle des liens (`/releves/`) | `bin/check-links --history`, chaque semaine |
+| `winter_rooms.json` | dernier contrôle des refuges d'hiver (`/releves/`) | `bin/check-winter-rooms --history`, chaque semaine |
+
+### Quand une issue s'ouvre
+
+| Issue (étiquette) | Quand | Script, lancé par | Que faire |
+| --- | --- | --- | --- |
+| « Relevés en erreur » (`releves`) | un refuge en erreur (ou réponse vide) dans chacun des **10 derniers relevés** de `fetch_log.json` (en hiver ~10 h, de mai à novembre ~10 jours) | `bin/check-fetch-alerts`, après chaque relevé (`update.yml`) | ouvrir le refuge sur `/releves/` : source qui a changé de format → `lib/sources/` ; refuge qui ne publie rien hors saison → `seasonal_closures.json` ; site mort ou fermeture définitive → `archived_huts.json` |
+| « Liens cassés » (`liens`) | un lien « Site du refuge » ou « Résa » (icône calendrier), ou un lien écrit dans une page du site, ne répond pas, ou un sous-domaine `.ffcam.fr` inconnu renvoie vers www.ffcam.fr | `bin/check-links --history`, chaque semaine (`links.yml`) | corriger le lien dans `booking_links.json` (ou `manual_huts.json` pour un site, `templates/` pour un lien de page) ; site qui refuse seulement les robots → `link_exceptions.json` |
+| « Refuges d'hiver : sites à revérifier » (`hiver`) | le site d'un refuge FFCAM sans partie « Non Gardé » en ligne dit autre chose que `catalog/manual/free_access_huts.json` (période de gardiennage, couchages hors gardiennage, phrase nouvelle ou disparue sur des travaux ou une fermeture), ou un refuge n'y est pas encore classé | `bin/check-winter-rooms --history`, chaque semaine après `bin/check-links` (`links.yml`, ~50 requêtes) ; aussi après un push qui touche `catalog/` | lire le site du refuge, corriger l'entrée de `free_access_huts.json` (`huts` ↔ `excluded`), puis `bin/check-winter-rooms --accept <id>` |
+| « Catalogue des refuges : nouveaux ou disparus » (`catalogue`) | un portail lu par `bin/refresh-huts` (centrale FFCAM, VANOISE, NEOUVIELLE, BOREON, menu Open System de la Vanoise) liste un refuge absent du catalogue (ni archivé) : lancer `bin/refresh-huts && bin/refresh-coordinates && bin/refresh-links` ; ou un refuge du catalogue (hors `manual_huts.json`) n'est plus listé : fermé pour la saison (remarque si connu de `seasonal_closures.json`, ex. Entre-Deux-Eaux l'hiver), changé de système, ou à archiver. Le catalogue n'est jamais modifié tout seul | `bin/check-catalog`, chaque semaine après `bin/check-links` (`links.yml`, ~25 requêtes) ; aussi après un push qui touche `catalog/`, ce qui ferme l'issue une fois le catalogue à jour | nouveau refuge : `bin/refresh-huts && bin/refresh-coordinates && bin/refresh-links` ; refuge disparu : attendre s'il est fermé pour la saison, sinon `archived_huts.json` |
+
+Puis pousser : le push relance le contrôle, qui ferme l'issue (« Relevés en erreur » : au prochain relevé réussi du refuge).
 
 ### Vérification des liens
 
@@ -429,19 +468,15 @@ Limites :
 
 ## Opérations courantes
 
-Au quotidien il n'y a rien à faire : cron-job.org lance le relevé, qui publie seul. Les commandes se lancent à la racine du dépôt.
+Au quotidien il n'y a rien à faire : cron-job.org lance le relevé, qui publie seul. Les données et les alertes : voir [Maintenance](#maintenance). Les commandes se lancent à la racine du dépôt.
 
 | Quand | Commande | Notes |
 | --- | --- | --- |
 | Modifier le code ou la carte | éditer, puis `git commit` + `git push` | le push relance un relevé et republie |
 | Voir le résultat en local | `bin/fetch-availability && bin/build-site && xdg-open map.html` | sans `--history`, rien n'est écrit dans `history/` (pas de divergence avec l'historique en ligne) |
 | Forcer une mise à jour en ligne | onglet Actions → « Update availability » → Run workflow | |
-| Voir si les portails listent des refuges nouveaux ou disparus | `bin/check-catalog` | ~30 s, affiche la liste sans issue (pas de `GITHUB_TOKEN`) |
-| Vérifier les liens des fiches | `bin/check-links` | ~45 s, affiche les liens cassés ou à vérifier ; voir [Vérification des liens](#vérification-des-liens) |
-| Vérifier les refuges d'hiver | `bin/check-winter-rooms` | ~15 s, affiche les sites qui disent autre chose que `free_access_huts.json` ; `--accept <id>` après vérification |
 | Donner ou retirer un accès à /releves/ | modifier le secret `SITE_USERS`, puis Run workflow | voir [Accès](#accès-à-releves) |
 | Tester l'écran de connexion en local | `bin/build-site -o site/index.html && SITE_USERS='test:secret' bin/protect-site site/releves && python3 -m http.server -d site 8000` | ouvrir http://127.0.0.1:8000/releves/ (WebCrypto exige `localhost`/`127.0.0.1` ou HTTPS) |
-| Rafraîchir la liste des refuges (à l'issue « Catalogue des refuges », sinon quelques fois par an) | `bin/refresh-huts && bin/refresh-coordinates && bin/refresh-links`, puis relire le diff (un refuge seulement masqué pour la saison serait retiré : le remettre), commit + push des JSON | Overpass peut prendre plusieurs minutes ; la clé Skitour est lue dans `secrets.env` |
 | Vérifier la fusion gardé / « Non Gardé » (après `bin/refresh-huts`) | `ruby -Ilib -rjson -rmap_data -e 'h=JSON.parse(File.read("huts.json"))["huts"].to_h{\|x\| [x["id"], x.merge("nights"=>{})]}; MapData.merge_winter_rooms(h); puts h.values.select{\|x\| x["type"]=="refuge_non_garde"}.map{\|x\| x["name"]}'` | liste les « Non Gardé » restés seuls ; aujourd'hui 5 (Goûter, Tête Rousse, Argentière, Leschaux, Platé : leur refuge gardé n'est pas dans la centrale) |
 | Un refuge n'a pas de GPS | ajouter une entrée dans `catalog/manual/coordinates_overrides.json` (via Nominatim), relancer `bin/refresh-coordinates` | 6 corrections aujourd'hui |
 | Ajouter un refuge Refuge Pro | trouver le slug (`https://refuge-pro.com/embed/calendrier/<nom>` doit répondre), l'ajouter dans `catalog/manual/manual_huts.json` avec `refugepro`, position (Nominatim) et téléphone (`telephoneRefuge` de la page), puis `bin/refresh-huts && bin/refresh-links` | voir l'annexe |
