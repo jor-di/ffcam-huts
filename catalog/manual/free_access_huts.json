@@ -1,124 +1,384 @@
 {
-  "_comment": "FFCAM refuges whose winter room (« refuge d'hiver ») stays open without booking while the refuge is not guarded, and whose unguarded part is not sold online (no « X Non Gardé » id): a night the centrale gives no data for is shown « Non gardé · Accès libre » (grey: nothing to book), with the beds of the winter room when known. Not listed (checked 08/12/2026): Lavey and Cortalets (closed for works, no shelter), Dent d'Oche (no unguarded part on its site), Ratou (no site). Read by lib/map_data.rb. Edit by hand.",
+  "_comment": "FFCAM refuges without a « X Non Gardé » sold online (scope of bin/check-winter-rooms: FFCAM, guarded, own .ffcam.fr site). huts: winter room (« refuge d'hiver ») open without booking while not guarded; the map shows a night the centrale gives no data for « Non gardé · Accès libre » (grey: nothing to book), with `beds`. excluded: no open winter room (`reason`). season / beds / alerts: what the refuge's site showed when checked by hand (`checked`); bin/check-winter-rooms compares them every week and opens the issue « Refuges d'hiver » when the site says something else: check it, fix the entry, then `bin/check-winter-rooms --accept <id>`. Not in scope: Ratou (no site). Read by lib/map_data.rb. Edit by hand.",
   "huts": {
-    "BK_STRUCTURE:58": {
-      "name": "Refuge des Aiguilles d'Arves",
-      "beds": 24,
-      "note": "checked on its FFCAM site 08/12/2026"
+    "BK_STRUCTURE:87": {
+      "name": "Chalet de la Madone de Fenestre",
+      "note": "also guarded some winter week-ends, booked by phone",
+      "season": "Du 1er juin au 30 septembre. Réservation uniquement en ligne. Autres périodes : gardiennage les week-ends et vacances scolaires uniquement sur réservation par téléphone au 06 09 17 89 58 Langues étrangères parlées : anglais - italien",
+      "beds": 22,
+      "alerts": [
+        "Autres périodes : gardiennage les week-ends et vacances scolaires uniquement sur réservation par téléphone au 06 09 17 89 58 Langues étrangères parlées : anglais - italien Période hors gardiennage Payer sa nuitee a poste"
+      ],
+      "checked": "2026-12-08"
     },
     "BK_STRUCTURE:54": {
       "name": "Refuge d'Ambin",
+      "season": "Hiver :du 26 mars au 10 mai 2027 Les week-ends sur réservation Été : du 12 juin au 13 septembre 2027",
       "beds": 16,
-      "note": "checked on its FFCAM site 08/12/2026"
+      "alerts": [],
+      "checked": "2026-12-08"
     },
     "BK_STRUCTURE:111": {
       "name": "Refuge d'Espingo",
+      "season": "Du 15 mai (selon conditions) au 17 octobre 2027",
       "beds": 15,
-      "note": "checked on its FFCAM site 08/12/2026"
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:107": {
+      "name": "Refuge de Bayssellance",
+      "season": "de fin mai (selon conditions nivo-météo) à mi-octobre (selon météo)",
+      "beds": 19,
+      "alerts": [
+        "Refuge non gardé - Hiver 2025-2026 Toutes les informations sur le refuge de Bayssellance hors période de gardiennage >>> ICI Route d'Ossoue fermée pour l'hiver La route d'Ossoue est actuellement fermée aux véhicules (jus"
+      ],
+      "checked": "2026-12-08"
     },
     "BK_STRUCTURE:63": {
       "name": "Refuge de Chabourneou",
-      "note": "checked on its FFCAM site 08/12/2026"
+      "season": "Du 5 juin au 11 septembre 2027",
+      "beds": 32,
+      "alerts": [],
+      "checked": "2026-12-08"
     },
     "BK_STRUCTURE:97": {
       "name": "Refuge de Chambeyron",
+      "season": "De mi-juin à mi-septembre Langues parlées : Anglais, Espagnol",
       "beds": 20,
-      "note": "checked on its FFCAM site 08/12/2026"
-    },
-    "BK_STRUCTURE:71": {
-      "name": "Refuge de Font Turbat",
-      "beds": 12,
-      "note": "checked on its FFCAM site 08/12/2026"
-    },
-    "BK_STRUCTURE:93": {
-      "name": "Refuge de Rabuons",
-      "beds": 20,
-      "note": "checked on its FFCAM site 08/12/2026"
-    },
-    "BK_STRUCTURE:80": {
-      "name": "Refuge de Temple Ecrins",
-      "beds": 25,
-      "note": "checked on its FFCAM site 08/12/2026"
-    },
-    "BK_STRUCTURE:126": {
-      "name": "Refuge de l'Etang Fourcat",
-      "beds": 12,
-      "note": "refuge closed for works until June 2027, winter room open; checked on its FFCAM site 08/12/2026"
-    },
-    "BK_STRUCTURE:128": {
-      "name": "Refuge de l'Etang d'Araing",
-      "beds": 12,
-      "note": "checked on its FFCAM site 08/12/2026"
-    },
-    "BK_STRUCTURE:112": {
-      "name": "Refuge de la Brèche de Roland - Les Sarradets",
-      "beds": 14,
-      "note": "checked on its FFCAM site 08/12/2026"
-    },
-    "BK_STRUCTURE:139": {
-      "name": "Refuge de la Glère",
-      "beds": 20,
-      "note": "checked on its FFCAM site 08/12/2026"
-    },
-    "BK_STRUCTURE:34": {
-      "name": "Refuge des Conscrits",
-      "beds": 10,
-      "note": "checked on its FFCAM site 08/12/2026"
-    },
-    "BK_STRUCTURE:82": {
-      "name": "Refuge des Ecrins",
-      "beds": 24,
-      "note": "checked on its FFCAM site 08/12/2026"
-    },
-    "BK_STRUCTURE:65": {
-      "name": "Refuge des Souffles",
-      "beds": 18,
-      "note": "checked on its FFCAM site 08/12/2026"
-    },
-    "BK_STRUCTURE:67": {
-      "name": "Refuge du Clot - Xavier Blanc",
-      "beds": 8,
-      "note": "checked on its FFCAM site 08/12/2026"
-    },
-    "BK_STRUCTURE:51": {
-      "name": "Refuge du Fond d'Aussois",
-      "beds": 20,
-      "note": "checked on its FFCAM site 08/12/2026"
-    },
-    "BK_STRUCTURE:72": {
-      "name": "Refuge du Glacier Blanc",
-      "beds": 35,
-      "note": "checked on its FFCAM site 08/12/2026"
-    },
-    "BK_STRUCTURE:79": {
-      "name": "Refuge du Pelvoux",
-      "beds": 10,
-      "note": "checked on its FFCAM site 08/12/2026"
-    },
-    "BK_STRUCTURE:61": {
-      "name": "Refuge du Pré la Chaumette",
-      "beds": 14,
-      "note": "checked on its FFCAM site 08/12/2026"
-    },
-    "BK_STRUCTURE:78": {
-      "name": "Refuge du Sélé",
-      "beds": 20,
-      "note": "old hut 115 m higher up; checked on its FFCAM site 08/12/2026"
-    },
-    "BK_STRUCTURE:96": {
-      "name": "Refuge du Viso",
-      "beds": 17,
-      "note": "checked on its FFCAM site 08/12/2026"
-    },
-    "BK_STRUCTURE:87": {
-      "name": "Chalet de la Madone de Fenestre",
-      "beds": 22,
-      "note": "also guarded some winter week-ends, booked by phone; checked on its FFCAM site 08/12/2026"
+      "alerts": [],
+      "checked": "2026-12-08"
     },
     "BK_STRUCTURE:91": {
       "name": "Refuge de Cougourde",
+      "note": "also guarded in winter on request by phone / mail",
+      "season": "Eté : de début juin à fin septembre - Réservation uniquement en ligne. Hiver et printemps : octobre à fin mai Langues étrangères parlées : anglais - espagnol",
       "beds": 7,
-      "note": "also guarded in winter on request by phone / mail; checked on its FFCAM site 08/12/2026"
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:71": {
+      "name": "Refuge de Font Turbat",
+      "season": "Du 6 juin au 19 septembre 2026",
+      "beds": 12,
+      "alerts": [
+        "En repartant veillez à ce que la porte soit bien fermée et ressortez par la fenêtre."
+      ],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:121": {
+      "name": "Refuge de Larribet",
+      "season": "Les week-ends de début mai selon conditions En continu du 14 mai au 18 octobre 2026",
+      "beds": 19,
+      "alerts": [
+        "Des wc sont situés dans le sas d'entrée (fermés hors période de gardiennage)."
+      ],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:106": {
+      "name": "Refuge de Pombie",
+      "season": "Gardé de juin à début octobre.",
+      "beds": 15,
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:93": {
+      "name": "Refuge de Rabuons",
+      "season": "De mi-juin à fin septembre. Langues étrangères parlées : anglais, espagnol",
+      "beds": 20,
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:80": {
+      "name": "Refuge de Temple Ecrins",
+      "season": "Du 6 juin au 13 septembre 2026",
+      "beds": 25,
+      "alerts": [
+        "Situation réglementaire et particularités Parc National des Ecrins Agrément scolaire Nombre de places scolaires : 40 Gardiennage Nombre de couchages : 48 Nombre de dortoirs : 2 Confort général : coin réchaud douches chau"
+      ],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:126": {
+      "name": "Refuge de l'Etang Fourcat",
+      "note": "refuge closed for works until June 2027, winter room open",
+      "season": "Le refuge sera fermé pour travaux de fin-août 2026 à juin 2027",
+      "beds": 12,
+      "alerts": [
+        "Période de gardiennage Le refuge sera fermé pour travaux de fin-août 2026 à juin 2027 Période hors gardiennage Payer sa nuitee a posteriori meteoblue.com REFUGE DU FOURCAT (FFCAM) Information importante : Le refuge du Fo",
+        "Pour en savoir plus sur la nature des travaux, lire cette présentation sur le site de la FFCAM ."
+      ],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:127": {
+      "name": "Refuge de l'Etang Pinet",
+      "season": "Hiver : mars et avril sur réservations et selon conditions Été : du 4 juin au 10 octobre 2027",
+      "beds": 18,
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:128": {
+      "name": "Refuge de l'Etang d'Araing",
+      "season": "Du 28 mai au 3 octobre 2027 Les 22 et 23 mai et les 9 et 10 octobre sur réservation.",
+      "beds": 12,
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:57": {
+      "name": "Refuge de l'Etendard",
+      "season": "Hiver : du 28 décembre 2026 au 10 janvier 2027 le week-end du 29-30-31 janvier 2027 du 5 février au 11 avril 2027 Été : du 5 juin au 3 octobre 2027",
+      "beds": 14,
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:70": {
+      "name": "Refuge de l'Olan",
+      "season": "Du 6 juin au 19 septembre 2026",
+      "beds": 10,
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:112": {
+      "name": "Refuge de la Brèche de Roland - Les Sarradets",
+      "season": "De début juin à fin septembre selon les conditions",
+      "beds": 14,
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:52": {
+      "name": "Refuge de la Dent Parrachée",
+      "season": "Hiver : du 29 décembre 2026 au 9 février 2027 Printemps : du 19 février au 18 avril 2027 Été : de début juin à mi-septembre Gardé à la demande le reste de l'année consulter IMPERATIVEMENT le calendrier des disponibilités.",
+      "beds": 24,
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:139": {
+      "name": "Refuge de la Glère",
+      "season": "Hiver : du 6 février au 8 mai 2027 (selon conditions) Été : du 30 mai au 10 octobre 2027",
+      "beds": 20,
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:58": {
+      "name": "Refuge des Aiguilles d'Arves",
+      "season": "Hiver/printemps : du 13 février au 20 avril 2027 Été : de mi-juin à mi-septembre 2027",
+      "beds": 24,
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:68": {
+      "name": "Refuge des Bans",
+      "season": "Du 29 mai au 12 septembre 2026",
+      "beds": 22,
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:125": {
+      "name": "Refuge des Bésines",
+      "season": "Du 29 mai au 17 octobre 2027",
+      "beds": 16,
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:34": {
+      "name": "Refuge des Conscrits",
+      "season": "Hiver : du 20 mars au 2 mai 2027 Été : du 29 mai au 26 septembre 2027",
+      "beds": 10,
+      "alerts": [
+        "La dangerosité croissante du passage, notamment lors de la fonte printanière, faisant apparaître une gorge étroite fermée par une cascade, rend le passage impraticable.",
+        "Pour rappel, comme chaque année, la passerelle du chemin estival est inaccessible durant la période hivernale."
+      ],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:59": {
+      "name": "Refuge des Drayères",
+      "season": "Hiver : début février à mi-avril Été : début juin à mi septembre",
+      "beds": 24,
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:82": {
+      "name": "Refuge des Ecrins",
+      "season": "Du 20 mars au 26 septembre 2027",
+      "beds": 24,
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:95": {
+      "name": "Refuge des Lacs de Vens",
+      "season": "De début juin à fin septembre.",
+      "beds": 26,
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:88": {
+      "name": "Refuge des Merveilles",
+      "note": "also guarded outside summer on request by mail",
+      "season": "De mi-juin à fin octobre : réservation en ligne uniquement. Autres périodes : gardiennage sur réservation préalable par courriel à refugedesmerveilles.hiver@gmail.com Langues étrangères parlées : anglais, italien",
+      "beds": 19,
+      "alerts": [
+        "Autres périodes : gardiennage sur réservation préalable par courriel à refugedesmerveilles.hiver@gmail.com Langues étrangères parlées : anglais, italien Période hors gardiennage Payer sa nuitee a posteriori meteoblue.com",
+        "Eté 2027 Info et résa: refugedesmerveilles@ffcam.fr Les travaux du refuge étant reporté à l'été 2028, le refuge sera ouvert sur la saison 2027 en fonctionnement normal."
+      ],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:65": {
+      "name": "Refuge des Souffles",
+      "season": "De mi-juin à mi-septembre.",
+      "beds": 18,
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:67": {
+      "name": "Refuge du Clot - Xavier Blanc",
+      "season": "De début juin à mi-septembre",
+      "beds": 8,
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:51": {
+      "name": "Refuge du Fond d'Aussois",
+      "season": "hiver : du 26/02 au 24/04/2027 été : du 04/06 au 19/09/2027",
+      "beds": 20,
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:72": {
+      "name": "Refuge du Glacier Blanc",
+      "season": "Du 27 mars au 18 septembre 2027",
+      "beds": 35,
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:110": {
+      "name": "Refuge du Maupas",
+      "season": "Du 6 juin au 27 septembre 2026",
+      "beds": 30,
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:38": {
+      "name": "Refuge du Mont Pourri",
+      "season": "Du 6 juin au 10 septembre 2026",
+      "beds": 39,
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:60": {
+      "name": "Refuge du Mont Thabor",
+      "season": "Hiver : du 30 décembre 2026 au 10 avril 2027 inclus Été : du 12 juin au 18 septembre 2027 inclus",
+      "beds": 24,
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:17": {
+      "name": "Refuge du Parmelan",
+      "season": "De mi-mai à début octobre",
+      "beds": 10,
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:79": {
+      "name": "Refuge du Pelvoux",
+      "season": "De fin mai à fin août en continu Les week-ends de l'Ascension et de Pentecôte selon conditions",
+      "beds": 10,
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:69": {
+      "name": "Refuge du Pigeonnier",
+      "season": "Les week-ends de fin mai et fin septembre. En continu du 6 juin au 13 septembre 2026",
+      "beds": 20,
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:109": {
+      "name": "Refuge du Portillon",
+      "season": "Du 14 mai au 18 octobre 2026",
+      "beds": 30,
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:61": {
+      "name": "Refuge du Pré la Chaumette",
+      "season": "Le refuge sera ouvert de mi juin à fin septembre.",
+      "beds": 14,
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:78": {
+      "name": "Refuge du Sélé",
+      "note": "winter room: the old hut 115 m higher up",
+      "season": "De fin mai à mi-septembre",
+      "beds": 20,
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:96": {
+      "name": "Refuge du Viso",
+      "season": "Printemps : début mars à début avril (selon condition d'enneigement) Été : mi-juin à mi-septembre",
+      "beds": 17,
+      "alerts": [],
+      "checked": "2026-12-08"
+    }
+  },
+  "excluded": {
+    "BK_STRUCTURE:123": {
+      "name": "Chalet de Gourette",
+      "reason": "chalet sans partie hors gardiennage sur son site",
+      "season": "Hiver : du 5 décembre au 18 avril 2027 Été : du 4 juin au 19 septembre 2027",
+      "alerts": [
+        "Situé au pied des pistes de la station de ski a réouvert ses portes en 2019 après plusieurs mois de travaux.",
+        "Le chalet de Gourette , situé au pied des pistes de la station de ski vient de rouvrir après plusieurs mois de travaux."
+      ],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:98": {
+      "name": "Chalet de Maljasset",
+      "reason": "chalet sans partie hors gardiennage sur son site",
+      "season": "Hiver : de mi-décembre à début avril Été : de début juin au mi-septembre",
+      "alerts": [
+        "Période de gardiennage Hiver : de mi-décembre à début avril Été : de début juin au mi-septembre meteoblue.com CHALET DE MALJASSET (FFCAM) INFO OUVERTURE HIVER : 18 DÉCEMBRE Le Refuge de Maljasset est actuellement fermé e",
+        "Pour toute question, vous pouvez nous contacter par e-mail à : chaletmaljasset@ffcam.fr Le refuge étant actuellement fermé, merci de prévoir un délai de réponse de 3 à 5 jours pour les demandes par e-mail."
+      ],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:4m2wkebwwg2f": {
+      "name": "Chalet des Contamines",
+      "reason": "chalet sans partie hors gardiennage sur son site",
+      "season": "Hiver : du 27 décembre au 28 mars 2027 Été : du 11 juin au 18 septembre 2027",
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:13": {
+      "name": "Refuge de la Dent d'Oche",
+      "reason": "pas de partie hors gardiennage sur son site",
+      "season": "Début juin à fin septembre",
+      "alerts": [],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:76": {
+      "name": "Refuge de la Lavey",
+      "reason": "fermé pour travaux jusqu'à l'été 2027, aucun abri",
+      "season": "Le refuge sera fermé pour travaux de août 2025 au début de l'été 2027",
+      "beds": 20,
+      "alerts": [
+        "Période de gardiennage Le refuge sera fermé pour travaux de août 2025 au début de l'été 2027 meteoblue.com REFUGE DE LA LAVEY (FFCAM) INFORMATION IMPORTANTE Le refuge de la Lavey est actuellement fermé pour permettre les",
+        "Les travaux ont démarré mi-aout 2025, la fin des travaux est prévue pour le début de l'été 2027.",
+        "Aucun accueil, aucun service de restauration et d'hébergement, aucun abri n'est donc possible pendant cette période."
+      ],
+      "checked": "2026-12-08"
+    },
+    "BK_STRUCTURE:129": {
+      "name": "Refuge des Cortalets",
+      "reason": "refuge d'hiver fermé pendant les travaux (2026-2028)",
+      "season": "30 mai 2026 au 28 juin 2026 Après le 28 juin 2026 voir les encarts travaux sur les pages du site",
+      "beds": 19,
+      "alerts": [
+        "Période de gardiennage 30 mai 2026 au 28 juin 2026 Après le 28 juin 2026 voir les encarts travaux sur les pages du site meteoblue.com REFUGE DES CORTALETS (FFCAM) Information du 01/10/2026 Le refuge d'hiver des Cortalets",
+        "Pour les réservations 2026 Suite à une rénovation future du refuge des Cortalets pour les années 2026-2027-2028 le propriétaire (FFCAM) a déposé une demande de travaux.",
+        "Les travaux sont en cours depuis le 28 juin 2026.",
+        "Le refuge reste toutefois ouvert pendant les travaux réservation uniquement par e-mail tomdulac@hotmail.com Réservations jusqu'au 17 octobre 2026 Vous serez hébergé dans une tente (Barnum de 20 places)."
+      ],
+      "checked": "2026-12-08"
     }
   }
 }

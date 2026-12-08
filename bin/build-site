@@ -119,6 +119,8 @@ def build_log_page(args, map_template)
   links = File.exist?(links_file) ? JSON.parse(File.read(links_file, encoding: "UTF-8")) : nil
   data = { "last_run" => log["last_run"], "runs" => log.fetch("runs", []), "last_success" => log.fetch("last_success", {}), "huts" => names }
   data["links"] = links if links
+  winter_file = File.join(File.dirname(args[:log]), "winter_rooms.json") # weekly winter-room check (bin/check-winter-rooms)
+  data["winter"] = JSON.parse(File.read(winter_file, encoding: "UTF-8")) if File.exist?(winter_file)
   data["archived"] = Couchette.archived_huts.map { |h| h.slice("id", "name", "archived_at", "reason") }
   favicon = map_template.match(%r{<link rel="icon" type="image/svg\+xml" href="([^"]+)"})
   page = File.read(File.join(Couchette::TEMPLATES_DIR, "releves.html"), encoding: "UTF-8")

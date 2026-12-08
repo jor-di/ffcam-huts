@@ -1,0 +1,152 @@
+#!/usr/bin/env ruby
+# Weekly check of the FFCAM refuges' winter rooms (« refuge d'hiver », open without booking while the refuge is not
+# guarded) against catalog/manual/free_access_huts.json, the hand-kept list the map reads (lib/map_data.rb: a night
+# without data of a listed refuge shows « Non gardé · Accès libre »).
+#
+# Refuges looked at: FFCAM portal, guarded (type refuge), with a <name>.ffcam.fr site, and no « X Non Gardé » sibling
+# in the catalog (those sell their unguarded part online: the map shows it from the booking data). On each site:
+#   season   the « Période de gardiennage » text
+#   beds     « Hors gardiennage · Nombre de couchages » (none: the site shows no unguarded part)
+#   alerts   the sentences of the hut's own text that speak of works or closure (« travaux », « fermé »…)
+# Each refuge must be in the file, under "huts" (winter room open: on the map) or "excluded" (closed for works, no
+# unguarded part…), with the season, beds and alerts seen when it was checked by hand. Anything different, or a
+# refuge in neither list, is « à vérifier »: GitHub issue « Refuges d'hiver » (label `hiver`) and a table on /releves/.
+#
+#   bin/check-winter-rooms                 # print what differs
+#   bin/check-winter-rooms --history       # also write history/winter_rooms.json (/releves/) and sync the issue
+#   bin/check-winter-rooms --accept ID...  # after checking a site by hand: store what it shows now in the file
+#                                          # (the entry must exist: add a new refuge by hand, under huts or excluded)
+
+require "cgi"
+require "fileutils"
+require "json"
+require "optparse"
+require_relative "../lib/couchette"
+require_relative "../lib/map_data"
+require_relative "../lib/github_issues"
+
+module WinterRooms
+  module_function
+
+  FILE = File.join(Couchette::ROOT, "history", "winter_rooms.json")
+  ALERT = /travaux|\bferm(?:é|ée|és|ées)\b|inaccessible|aucun abri|pas d'abri/i
+
+  # Refuges of the check: FFCAM, guarded, own .ffcam.fr site, no « Non Gardé » entry of their own.
+  def scope(huts)
+    winter = huts.select { |h| h["type"] == "refuge_non_garde" }.map { |h| Couchette.norm(h["name"]) }
+    huts.select do |h|
+      h["portal"] == "FFCAM" && h["type"] == "refuge" && h["site"].to_s.include?(".ffcam.fr") && !winter.include?(Couchette.norm(h["name"]))
+    end
+  end
+
+  def text(html)
+    t = html.dup.force_encoding("UTF-8").scrub(" ").gsub(%r{<(script|style)\b.*?</\1>}mi, " ").gsub(/<[^>]+>/, " ")
+    named = { "&eacute;" => "é", "&egrave;" => "è", "&ecirc;" => "ê", "&agrave;" => "à", "&acirc;" => "â", "&ccedil;" => "ç",
+              "&ocirc;" => "ô", "&ucirc;" => "û", "&icirc;" => "î", "&rsquo;" => "'", "&nbsp;" => " " }
+    CGI.unescapeHTML(t.gsub(/&[a-z]+;/i) { |e| named.fetch(e.downcase, e) }).gsub("\u00a0", " ").gsub("’", "'").gsub(/\s+/, " ").strip
+  end
+
+  # What a hut's FFCAM site says: {"season", "beds", "alerts"}. The alerts come from the hut's own text, between the
+  # « Période de gardiennage » header and the FFCAM news shared by every site (« À la Une des refuges… »).
+  def read(html)
+    t = text(html)
+    season = t[/Période de gardiennage\s*:?\s*(.{0,400}?)\s*(?:Période hors gardiennage|meteoblue)/, 1] # not the menu (« PÉRIODE DE GARDIENNAGE »)
+    beds = t[/Hors gardiennage\s+Nombre de couchages\s*:\s*(\d+)/i, 1]
+    start = t.index(/Période de gardiennage/) || 0
+    stop = t.index(/[AÀ] la Une des refuges/i, start) || t.size
+    alerts = t[start...stop].split(/(?<=[.!?])\s+/).select { |s| s.match?(ALERT) }.map { |s| s.strip[0, 220] }.uniq
+    { "season" => season && season[0, 250], "beds" => beds && Integer(beds, 10), "alerts" => alerts }
+  end
+
+  def load(path = MapData::FREE_ACCESS_FILE)
+    JSON.parse(File.read(path, encoding: "UTF-8"))
+  end
+
+  # One row per refuge: {id, name, site, status (free / excluded / new), reason, seen, state (ok / warn / err), msg}.
+  # seen: what the site shows now (read), or {"error"}.
+  def compare(hut, seen, file)
+    entry, status = file.fetch("huts", {})[hut["id"]], "free"
+    entry, status = file.fetch("excluded", {})[hut["id"]], "excluded" unless entry
+    status = "new" unless entry
+    row = { "id" => hut["id"], "name" => hut["name"].gsub("  ", " ").gsub(" (FFCAM)", ""), "site" => hut["site"], "status" => status,
+            "reason" => entry && entry["reason"], "beds" => entry && entry["beds"], "season" => seen["season"] }
+    return row.merge("state" => "err", "msg" => "site injoignable : #{seen['error']}") if seen["error"]
+    return row.merge("state" => "warn", "msg" => "refuge pas encore classé (huts ou excluded)") if status == "new"
+    diffs = []
+    diffs << "période de gardiennage : « #{seen['season']} » (avant : « #{entry['season']} »)" if seen["season"] != entry["season"]
+    diffs << "couchages hors gardiennage : #{seen['beds'] || 'aucun'} (avant : #{entry['beds'] || 'aucun'})" if seen["beds"] != entry["beds"]
+    (seen["alerts"] - entry.fetch("alerts", [])).each { |a| diffs << "nouveau : « #{a} »" }
+    (entry.fetch("alerts", []) - seen["alerts"]).each { |a| diffs << "disparu : « #{a} »" }
+    row.merge("state" => diffs.empty? ? "ok" : "warn", "msg" => diffs.join(" ; "))
+  end
+
+  def fetch_all(huts)
+    Couchette.pool_map(huts, 6) do |h|
+      _final, body = Couchette.polite(h["site"]) { Couchette.fetch(h["site"], nil, Couchette::HEADERS, 20) }
+      read(body.to_s)
+    rescue StandardError => e
+      { "error" => Couchette.error_text(e) }
+    end
+  end
+
+  def summary(rows, at)
+    counts = %w[ok warn err].to_h { |s| [s, rows.count { |r| r["state"] == s }] }
+    { "at" => at, "checked" => rows.size, "counts" => counts, "huts" => rows }
+  end
+
+  # Only warn rows go into the issue (a site that does not answer is the link check's business).
+  def issue_body(warns)
+    rows = warns.map { |r| "| #{r['name']} | #{{ 'free' => 'accès libre', 'excluded' => 'exclu', 'new' => 'non classé' }[r['status']]} | #{r['msg'].gsub('|', '/')} |" }
+    ["#{warns.size} refuge#{warns.size > 1 ? 's' : ''} dont le site dit autre chose que `catalog/manual/free_access_huts.json` (refuge d'hiver, travaux, période de gardiennage).", "",
+     "| Refuge | Sur la carte | Ce qui a changé |", "| --- | --- | --- |", *rows, "",
+     "Vérifier le site du refuge, corriger au besoin `huts` / `excluded` du fichier, puis `bin/check-winter-rooms --accept <id>…` et pousser. Détail : https://dernierecouchette.fr/releves/"].join("\n")
+  end
+
+  # Store what the sites show now in the entries of ids (huts or excluded): season, beds (excluded: as seen), alerts.
+  def accept(file, ids, seen_by_id)
+    ids.each do |id|
+      entry = file.fetch("huts", {})[id] || file.fetch("excluded", {})[id] or raise ArgumentError, "#{id}: not in huts nor excluded, add it by hand first"
+      seen = seen_by_id.fetch(id) { raise ArgumentError, "#{id}: not a refuge of the check" }
+      raise ArgumentError, "#{id}: site not read (#{seen['error']})" if seen["error"]
+      entry["season"], entry["beds"], entry["alerts"] = seen["season"], seen["beds"], seen["alerts"]
+      entry.delete("beds") if entry["beds"].nil?
+      entry["checked"] = Couchette.local_now.to_date.iso8601
+    end
+    file
+  end
+end
+
+def main
+  history, accept = false, nil
+  parser = OptionParser.new do |o|
+    o.banner = "Usage: bin/check-winter-rooms [--history | --accept ID [ID ...]]"
+    o.on("--history", "write history/winter_rooms.json and sync the GitHub issue") { history = true }
+    o.on("--accept ID", "store what the site of these refuges shows now in catalog/manual/free_access_huts.json") { |v| accept = [v] }
+  end
+  rest = Couchette.parse_args(parser, positional: ARGV.size)
+  Couchette.usage_error(parser, "needless argument: #{rest.join(' ')}") if !accept && !rest.empty?
+  huts = WinterRooms.scope(Couchette.load_huts["huts"])
+  file = WinterRooms.load
+  if accept
+    ids = accept + rest
+    targets = huts.select { |h| ids.include?(h["id"]) }
+    seen = targets.map { |h| h["id"] }.zip(WinterRooms.fetch_all(targets)).to_h
+    WinterRooms.accept(file, ids, seen)
+    File.write(MapData::FREE_ACCESS_FILE, Py.dumps(file, ensure_ascii: false, indent: 2) + "\n")
+    warn "Accepted #{ids.join(', ')} in #{MapData::FREE_ACCESS_FILE}"
+    return
+  end
+  rows = huts.zip(WinterRooms.fetch_all(huts)).map { |h, seen| WinterRooms.compare(h, seen, file) }
+  sum = WinterRooms.summary(rows, Couchette.local_now.strftime("%Y-%m-%dT%H:%M:%S"))
+  rows.reject { |r| r["state"] == "ok" }.each { |r| puts "#{r['state'].ljust(4)} #{r['id']} #{r['name']} — #{r['msg']}" }
+  warn "Winter rooms: #{sum['checked']} refuges, #{sum['counts']}"
+  return unless history
+  FileUtils.mkdir_p(File.dirname(WinterRooms::FILE))
+  File.write(WinterRooms::FILE, Py.dumps(sum, ensure_ascii: false, indent: 1) + "\n")
+  warns = rows.select { |r| r["state"] == "warn" }
+  result = GitHubIssues.sync(label: "hiver", title: "Refuges d'hiver : sites à revérifier", body: warns.empty? ? nil : WinterRooms.issue_body(warns),
+                             key: warns.map { |r| "#{r['id']}=#{r['msg']}" }.sort.join(";"))
+  warn "Winter rooms issue: #{result}"
+end
+
+main if $PROGRAM_NAME == __FILE__

@@ -1,6 +1,7 @@
 name: Check links
 
-# Weekly check of the huts' card links (« Site du refuge », « ⚡ Résa »): bin/check-links; then of the
+# Weekly check of the huts' card links (« Site du refuge », « ⚡ Résa »): bin/check-links; of the FFCAM refuges'
+# winter rooms (bin/check-winter-rooms, issue « Refuges d'hiver »); then of the
 # portals' hut lists against the catalog (new or vanished huts): bin/check-catalog.
 # Started by cron-job.org (workflow_dispatch, like update.yml; see HANDOVER, « Vérification des
 # liens ») or the "Run workflow" button. Writes history/links.json on the `data` branch (shown on
@@ -15,6 +16,7 @@ on:
       - "templates/**"
       - "bin/check-links"
       - "bin/check-catalog"
+      - "bin/check-winter-rooms"
       - "lib/map_data.rb"
       - "lib/http.rb"
       - ".github/workflows/links.yml"
@@ -27,7 +29,7 @@ on:
 
 permissions:
   contents: write # push history/links.json to the `data` branch
-  issues: write # issues « Liens cassés », « Catalogue des refuges »
+  issues: write # issues « Liens cassés », « Refuges d'hiver », « Catalogue des refuges »
 
 concurrency:
   group: update # never at the same time as a fetch (both push to the `data` branch)
@@ -56,12 +58,19 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: bin/check-links --history
 
+      # FFCAM refuges' winter rooms: what each site says (season, unguarded beds, works / closure) against
+      # catalog/manual/free_access_huts.json; history/winter_rooms.json (/releves/) and the issue « Refuges d'hiver »
+      - name: Check the winter rooms
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bin/check-winter-rooms --history
+
       - name: Commit the result
         working-directory: history
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add links.json
+          git add links.json winter_rooms.json
           if git diff --cached --quiet; then
             echo "no change"
           else

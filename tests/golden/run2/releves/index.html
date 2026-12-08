@@ -158,6 +158,25 @@ function linksHtml() {
     ${rows ? `<div class="tablewrap"><table><thead><tr><th>État</th><th>Refuge / page</th><th>Lien</th><th>Adresse</th><th>Détail</th></tr></thead><tbody>${rows}</tbody></table></div>` : ''}</div>`;
 }
 
+// weekly check of the FFCAM refuges' winter rooms (bin/check-winter-rooms → history/winter_rooms.json): what each site
+// says against catalog/manual/free_access_huts.json
+function winterHtml() {
+  const W = LOG.winter;
+  if (!W) return '';
+  const c = W.counts;
+  const pill = c.warn || c.err ? `<span class="pill ${c.warn ? 'warn' : 'err'}">${[c.warn ? `${c.warn} à vérifier` : '', c.err ? `${c.err} injoignable${c.err > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ')}</span>`
+    : `<span class="pill ok">✓ ${W.checked}/${W.checked} sites</span>`;
+  const ST = { warn:[0, 'w', 'À vérifier'], err:[1, 'e', 'Injoignable'], ok:[2, '', 'OK'] };
+  const map = r => r.status === 'free' ? `Accès libre${r.beds ? ` · ${r.beds} couchages` : ''}` : r.status === 'excluded' ? `Exclu : ${r.reason || ''}` : 'Non classé';
+  const rows = W.huts.slice().sort((a, b) => ST[a.state][0] - ST[b.state][0] || a.name.localeCompare(b.name, 'fr'))
+    .map(r => `<tr class="${ST[r.state][1]}"><td><span class="pill ${r.state}">${ST[r.state][2]}</span></td>
+      <td><b><a href="${esc(r.site)}" target="_blank" rel="noopener" style="color:inherit">${esc(r.name)}</a></b></td><td class="msg">${esc(map(r))}</td>
+      <td class="msg">${esc(r.season || '')}</td><td class="msg">${esc(r.msg || '')}</td></tr>`).join('');
+  return `<div style="display:grid;gap:8px"><div class="label">Refuges d'hiver (refuges FFCAM sans partie non gardée en ligne)</div>
+    <div class="runbar"><div><div class="when">Vérifiés le ${when(W.at)}</div><div class="facts">${W.checked} sites de refuges · contrôle hebdomadaire</div></div>${pill}</div>
+    <div class="tablewrap"><table><thead><tr><th>État</th><th>Refuge</th><th>Sur la carte hors gardiennage</th><th>Période de gardiennage (site)</th><th>Détail</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+
 if (!LOG.last_run) {
   app.innerHTML = `<div class="none">Pas encore de relevé enregistré. La page se remplira après le prochain relevé automatique.</div>`;
 } else {
@@ -200,6 +219,7 @@ if (!LOG.last_run) {
     </div>
     <div class="legend"><span><i style="background:var(--ok)"></i>relevé sans erreur</span><span><i style="background:var(--low)"></i>à vérifier (réponse vide)</span><span><i style="background:var(--full)"></i>erreur</span><span><i style="background:var(--skip)"></i>non relevé (réservation hors ligne)</span><span><i style="background:#e4e0d6"></i>source absente de ce relevé</span></div>
     ${linksHtml()}
+    ${winterHtml()}
     ${archivedHtml()}`;
 
   // hut table
