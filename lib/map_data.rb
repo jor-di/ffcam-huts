@@ -9,6 +9,7 @@ module MapData
 
   BOOKING_LINKS_FILE = File.join(Couchette::MANUAL_DIR, "booking_links.json")
   TYPE_OVERRIDES_FILE = File.join(Couchette::MANUAL_DIR, "type_overrides.json")
+  FREE_ACCESS_FILE = File.join(Couchette::MANUAL_DIR, "free_access_huts.json")
 
   # The hut's FFCAM site; else its OSM website (only FFCAM ones for FFCAM huts: OSM may list other
   # sites). The `hut_url` column of the availability CSV.
@@ -39,6 +40,18 @@ module MapData
   def override_types(huts, file = TYPE_OVERRIDES_FILE)
     overrides = File.exist?(file) ? JSON.parse(File.read(file, encoding: "UTF-8"))["huts"] : {}
     overrides.each { |id, o| huts[id]["type"] = o.fetch("type") if huts.key?(id) }
+    huts
+  end
+
+  # FFCAM refuges whose winter room is open without booking (catalog/manual/free_access_huts.json): "freeAccess" =>
+  # true, and "freeBeds" => its beds when known. The map shows their nights without data « Non gardé · Accès libre ».
+  def mark_free_access(huts, file = FREE_ACCESS_FILE)
+    listed = File.exist?(file) ? JSON.parse(File.read(file, encoding: "UTF-8"))["huts"] : {}
+    listed.each do |id, o|
+      next unless huts.key?(id)
+      huts[id]["freeAccess"] = true
+      huts[id]["freeBeds"] = o["beds"] if o["beds"]
+    end
     huts
   end
 

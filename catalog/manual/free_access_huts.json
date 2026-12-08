@@ -1,0 +1,124 @@
+{
+  "_comment": "FFCAM refuges whose winter room (« refuge d'hiver ») stays open without booking while the refuge is not guarded, and whose unguarded part is not sold online (no « X Non Gardé » id): a night the centrale gives no data for is shown « Non gardé · Accès libre » (grey: nothing to book), with the beds of the winter room when known. Not listed (checked 08/12/2026): Lavey and Cortalets (closed for works, no shelter), Dent d'Oche (no unguarded part on its site), Ratou (no site). Read by lib/map_data.rb. Edit by hand.",
+  "huts": {
+    "BK_STRUCTURE:58": {
+      "name": "Refuge des Aiguilles d'Arves",
+      "beds": 24,
+      "note": "checked on its FFCAM site 08/12/2026"
+    },
+    "BK_STRUCTURE:54": {
+      "name": "Refuge d'Ambin",
+      "beds": 16,
+      "note": "checked on its FFCAM site 08/12/2026"
+    },
+    "BK_STRUCTURE:111": {
+      "name": "Refuge d'Espingo",
+      "beds": 15,
+      "note": "checked on its FFCAM site 08/12/2026"
+    },
+    "BK_STRUCTURE:63": {
+      "name": "Refuge de Chabourneou",
+      "note": "checked on its FFCAM site 08/12/2026"
+    },
+    "BK_STRUCTURE:97": {
+      "name": "Refuge de Chambeyron",
+      "beds": 20,
+      "note": "checked on its FFCAM site 08/12/2026"
+    },
+    "BK_STRUCTURE:71": {
+      "name": "Refuge de Font Turbat",
+      "beds": 12,
+      "note": "checked on its FFCAM site 08/12/2026"
+    },
+    "BK_STRUCTURE:93": {
+      "name": "Refuge de Rabuons",
+      "beds": 20,
+      "note": "checked on its FFCAM site 08/12/2026"
+    },
+    "BK_STRUCTURE:80": {
+      "name": "Refuge de Temple Ecrins",
+      "beds": 25,
+      "note": "checked on its FFCAM site 08/12/2026"
+    },
+    "BK_STRUCTURE:126": {
+      "name": "Refuge de l'Etang Fourcat",
+      "beds": 12,
+      "note": "refuge closed for works until June 2027, winter room open; checked on its FFCAM site 08/12/2026"
+    },
+    "BK_STRUCTURE:128": {
+      "name": "Refuge de l'Etang d'Araing",
+      "beds": 12,
+      "note": "checked on its FFCAM site 08/12/2026"
+    },
+    "BK_STRUCTURE:112": {
+      "name": "Refuge de la Brèche de Roland - Les Sarradets",
+      "beds": 14,
+      "note": "checked on its FFCAM site 08/12/2026"
+    },
+    "BK_STRUCTURE:139": {
+      "name": "Refuge de la Glère",
+      "beds": 20,
+      "note": "checked on its FFCAM site 08/12/2026"
+    },
+    "BK_STRUCTURE:34": {
+      "name": "Refuge des Conscrits",
+      "beds": 10,
+      "note": "checked on its FFCAM site 08/12/2026"
+    },
+    "BK_STRUCTURE:82": {
+      "name": "Refuge des Ecrins",
+      "beds": 24,
+      "note": "checked on its FFCAM site 08/12/2026"
+    },
+    "BK_STRUCTURE:65": {
+      "name": "Refuge des Souffles",
+      "beds": 18,
+      "note": "checked on its FFCAM site 08/12/2026"
+    },
+    "BK_STRUCTURE:67": {
+      "name": "Refuge du Clot - Xavier Blanc",
+      "beds": 8,
+      "note": "checked on its FFCAM site 08/12/2026"
+    },
+    "BK_STRUCTURE:51": {
+      "name": "Refuge du Fond d'Aussois",
+      "beds": 20,
+      "note": "checked on its FFCAM site 08/12/2026"
+    },
+    "BK_STRUCTURE:72": {
+      "name": "Refuge du Glacier Blanc",
+      "beds": 35,
+      "note": "checked on its FFCAM site 08/12/2026"
+    },
+    "BK_STRUCTURE:79": {
+      "name": "Refuge du Pelvoux",
+      "beds": 10,
+      "note": "checked on its FFCAM site 08/12/2026"
+    },
+    "BK_STRUCTURE:61": {
+      "name": "Refuge du Pré la Chaumette",
+      "beds": 14,
+      "note": "checked on its FFCAM site 08/12/2026"
+    },
+    "BK_STRUCTURE:78": {
+      "name": "Refuge du Sélé",
+      "beds": 20,
+      "note": "old hut 115 m higher up; checked on its FFCAM site 08/12/2026"
+    },
+    "BK_STRUCTURE:96": {
+      "name": "Refuge du Viso",
+      "beds": 17,
+      "note": "checked on its FFCAM site 08/12/2026"
+    },
+    "BK_STRUCTURE:87": {
+      "name": "Chalet de la Madone de Fenestre",
+      "beds": 22,
+      "note": "also guarded some winter week-ends, booked by phone; checked on its FFCAM site 08/12/2026"
+    },
+    "BK_STRUCTURE:91": {
+      "name": "Refuge de Cougourde",
+      "beds": 7,
+      "note": "also guarded in winter on request by phone / mail; checked on its FFCAM site 08/12/2026"
+    }
+  }
+}

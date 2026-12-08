@@ -444,6 +444,9 @@ function night(h, d) {
   if (n?.opening === 'UNGUARDED' && n.booking) return { ...n, opening:'OPEN', unguarded: true };
   if (status(n) !== 'closed') return n;
   if (n?.winter && status(n.winter) !== 'closed') return { ...n.winter, unguarded: true };
+  // FFCAM refuge whose winter room is open without booking (catalog/manual/free_access_huts.json): a night the centrale
+  // gives no data for is « Non gardé · Accès libre » (still 'closed' for status(): nothing to book)
+  if (h.freeAccess && !n?.opening) return { ...n, opening:'UNGUARDED', free:null, unguarded: true };
   return n;
 }
 // « Afficher les complets » unchecked: full nights, and nights not bookable online (waiting list, phone / mail) drawn like
@@ -637,6 +640,10 @@ function popup(h) {
   // the selected night shows the winter room (« Non gardé »): book that one
   const resa = cur?.unguarded && h.winterBooking ? h.winterBooking : h.booking;
   const dates = weekendDates(state.mode);
+  // unguarded nights shown: booked ones (FFCAM rule) or a winter room open without booking (free access)
+  const ung = dates.map(d => night(h, d)).filter(x => x?.unguarded);
+  const freeNote = ung.some(x => x.opening === 'UNGUARDED' && !x.booking)
+    ? `<p class="note"><b>Non gardé</b> : refuge d'hiver en accès libre${h.freeBeds ? ` (${h.freeBeds} couchages)` : ''}, sans réservation ; nuitée à payer sur place ou après coup.</p>` : '';
   const span = Math.max(0, ...dates.map(d => { const v = histVals(nightHistory(h, d)); return v.length ? Math.max(...v) - Math.min(...v) : 0; }));
   const nights = dates.map(d => {
     const n = night(h, d) || {}, st = status(n);
@@ -659,7 +666,7 @@ function popup(h) {
         ${h.maxPax ? `<span class="chip">max ${h.maxPax} pers./résa</span>` : ''}</div></div>
     </div>
     <div class="card-body">${nights}
-      ${(CENTRALE.includes(h.portal) || h.portal === 'OPENSYSTEM') && (h.type === 'refuge_non_garde' || dates.some(d => night(h, d)?.unguarded)) ? '<p class="note"><b>Non gardé</b> : réservation conseillée, lit non garanti.</p>' : ''}
+      ${(CENTRALE.includes(h.portal) || h.portal === 'OPENSYSTEM') && (h.type === 'refuge_non_garde' || ung.some(x => x.opening !== 'UNGUARDED')) ? '<p class="note"><b>Non gardé</b> : réservation conseillée, lit non garanti.</p>' : ''}${freeNote}
       <div class="actions">
         ${h.site ? `<a class="primary" href="${esc(h.site)}" target="_blank" rel="noopener">Site du refuge</a>` : ''}
         ${resa ? `<a class="resa" href="${esc(resa)}" target="_blank" rel="noopener" title="Page de réservation" aria-label="Page de réservation"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/></svg></a>` : ''}
