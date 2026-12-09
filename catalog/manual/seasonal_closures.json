@@ -1,6 +1,7 @@
 {
   "_comment": "Huts known to publish no calendar at all while closed for the season: an empty answer from their source is then expected, shown on /releves/ as a remark (state ok, message below) instead of « À vérifier », and raises no « Relevés en erreur » issue. Any other hut with an empty answer stays « À vérifier » (often a format change on the source side). Read by lib/fetch_log.rb. Edit by hand.",
   "huts": {
-    "BK_STRUCTURE:5h5skpilec4l": { "name": "Refuge Entre-Deux-Eaux", "note": "Never open in winter: the VANOISE portal returns no night at all (issue #2, 01/12/2026)" }
+    "BK_STRUCTURE:5h5skpilec4l": { "name": "Refuge Entre-Deux-Eaux", "note": "Never open in winter: the VANOISE portal returns no night at all (issue #2, 01/12/2026)" },
+    "BK_STRUCTURE:5a1mymmzijik": { "name": "Refuge de Plan Sec", "note": "Never open in winter: the VANOISE portal returns no night at all (issue #15, 08/12/2026)" }
   }
 }
