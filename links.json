@@ -1,11 +1,11 @@
 {
- "at": "2026-12-09T09:29:46",
+ "at": "2026-12-12T00:03:37",
  "checked": 345,
  "counts": {
-  "ok": 333,
+  "ok": 336,
   "info": 8,
   "warn": 0,
-  "err": 4
+  "err": 1
  },
  "problems": [
   {
@@ -57,22 +57,6 @@
    "msg": "traité le 02/12/2026 : refuge fermé pour travaux de réhabilitation, réouverture non datée : pas de widget de réservation (jusqu'au 02/03/2027)"
   },
   {
-   "id": "OPRF-93146",
-   "name": "Refuge de la Martin",
-   "kind": "site",
-   "url": "https://refuge-lamartin.vanoise.com/",
-   "state": "err",
-   "msg": "URLError: <urlopen error [Errno -2] Name or service not known>"
-  },
-  {
-   "id": "OPRF-93146",
-   "name": "Refuge de la Martin",
-   "kind": "booking",
-   "url": "https://refuge-lamartin.vanoise.com/",
-   "state": "err",
-   "msg": "URLError: <urlopen error [Errno -2] Name or service not known>"
-  },
-  {
    "id": "RP-marches",
    "name": "Refuge des Marches",
    "kind": "site",
@@ -89,20 +73,12 @@
    "msg": "le site refuse les robots (HTTP Error 403), lien vérifié à la main le 01/12/2026 (exception jusqu'au 01/03/2027)"
   },
   {
-   "id": "OPRF-93148",
-   "name": "Refuge du Col du Palet",
+   "id": "RP-rifugio-guido-rey",
+   "name": "Rifugio Guido Rey",
    "kind": "site",
-   "url": "https://refuge-coldupalet.vanoise.com/",
+   "url": "https://www.rifugioguidorey.eu/fr/",
    "state": "err",
-   "msg": "URLError: <urlopen error [Errno -2] Name or service not known>"
-  },
-  {
-   "id": "OPRF-93148",
-   "name": "Refuge du Col du Palet",
-   "kind": "booking",
-   "url": "https://refuge-coldupalet.vanoise.com/",
-   "state": "err",
-   "msg": "URLError: <urlopen error [Errno -2] Name or service not known>"
+   "msg": "TimeoutError: The read operation timed out"
   }
  ]
 }
