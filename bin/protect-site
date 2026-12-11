@@ -1,21 +1,27 @@
 #!/usr/bin/env ruby
-# Lock pages behind a first name + password (on the site: /releves/ only): every HTML file of a folder is
-# replaced by a login page (templates/login.html) that holds it encrypted, and decrypts it in
-# the browser (WebCrypto). GitHub Pages only serves static files: this is the access control.
+# Lock the published pages behind a password: every HTML file of the site is replaced by a login page
+# (templates/login.html) that holds it encrypted, and decrypts it in the browser (WebCrypto). GitHub
+# Pages only serves static files: this is the access control.
+#
+# Passwords, no user name: a « public » one opens the site (map, /a-propos/), an « admin » one opens it
+# too, plus the admin pages (/releves/). Each role may have several passwords.
 #
 # Usage:
-#   SITE_USERS=$'marie:motdepasse\npaul:autre' bin/protect-site site/releves
-#   bin/protect-site site/releves --allow-public    # no SITE_USERS: leave the pages as they are
+#   SITE_PASSWORDS=$'public:motdepasse\npublic:autre\nadmin:encore' bin/protect-site site
+#   bin/protect-site site --allow-public    # no SITE_PASSWORDS: leave the pages as they are
 #
-# SITE_USERS: one "first name:password" per line (blank lines and # comments ignored). In the
-# workflow it comes from the SITE_USERS repository secret, so passwords never are in the repo.
+# SITE_PASSWORDS: lines « public:… » and « admin:… », at least one of each (blank lines and # comments
+# ignored; a password may hold ':'). In the workflow it comes from the SITE_PASSWORDS repository secret,
+# so passwords never are in the repo.
 #
-# Scheme (see HANDOVER, « Accès à /releves/ ») :
-#   K    random AES-256 key, new at each run: each page = AES-256-GCM(K, page)
-#   KEK  PBKDF2-HMAC-SHA256(password, SHA-256("dernierecouchette:" + name), ITERATIONS)
-#        (salt stable per user, so the key a browser remembers survives the next builds)
-#   each user gets AES-256-GCM(KEK, K), stored under SHA-256(name) (names not shown in clear).
-# A removed user loses access with the next build (K changes); GCM rejects a wrong password.
+# Scheme (see HANDOVER, « Accès ») :
+#   Kp, Ka  random AES-256 keys, new at each run: a public page = AES-256-GCM(Kp, page), an admin
+#           page = AES-256-GCM(Ka, page)
+#   KEK     PBKDF2-HMAC-SHA256(password, SHA-256("dernierecouchette:site"), ITERATIONS), one per password
+#           (fixed salt, so one derivation in the browser, and the key it remembers survives the next builds)
+#   a public page holds Kp sealed with every KEK, an admin page Ka sealed with the admin KEKs only; each
+#   entry is {role, iv, ct}, admin ones first, and the browser tries them in turn.
+# A removed or changed password loses access with the next build (the keys change); GCM rejects a wrong one.
 
 require "base64"
 require "digest"
@@ -26,33 +32,34 @@ require_relative "../lib/couchette"
 
 module SiteLock
   ITERATIONS = 600_000
-  SALT_PREFIX = "dernierecouchette:"
+  SALT = "dernierecouchette:site"
+  ROLES = %w[admin public].freeze  # admin entries first: a password opens with its highest role
+  ADMIN_DIRS = %w[releves].freeze  # top folders of the site that only the admin password opens
   TEMPLATE = File.join(Couchette::TEMPLATES_DIR, "login.html")
 
   module_function
 
-  # "Élodie " -> "elodie" (same rule as the login page: NFD, no combining marks, lower case)
-  def norm_name(name)
-    name.to_s.unicode_normalize(:nfd).gsub(/[̀-ͯ]/, "").downcase.strip
-  end
-
-  def user_id(name) = Digest::SHA256.hexdigest(norm_name(name))
-
-  # SITE_USERS text -> {normalized name => password}
-  def parse_users(text)
-    text.to_s.each_line.with_object({}) do |line, users|
+  # SITE_PASSWORDS text -> {"admin" => [passwords], "public" => [passwords]}
+  def parse_passwords(text)
+    pw = text.to_s.each_line.with_object(Hash.new { |h, k| h[k] = [] }) do |line, acc|
       line = line.chomp
       next if line.strip.empty? || line.strip.start_with?("#")
-      name, password = line.split(":", 2)
-      raise ArgumentError, "SITE_USERS: expected « prénom:mot de passe », got a line without ':'" unless password
-      raise ArgumentError, "SITE_USERS: empty name or password" if norm_name(name).empty? || password.empty?
-      users[norm_name(name)] = password
+      role, password = line.split(":", 2)
+      role = role.to_s.strip.downcase
+      raise ArgumentError, "SITE_PASSWORDS: expected « public:… » or « admin:… », got « #{role}… »" unless password && ROLES.include?(role)
+      raise ArgumentError, "SITE_PASSWORDS: empty #{role} password" if password.empty?
+      acc[role] << password
     end
+    return {} if pw.empty?
+    missing = ROLES - pw.keys
+    raise ArgumentError, "SITE_PASSWORDS: no #{missing.join(' / ')} password" unless missing.empty?
+    all = pw.values.flatten
+    raise ArgumentError, "SITE_PASSWORDS: the same password is given twice" unless all.uniq.size == all.size
+    ROLES.to_h { |role| [role, pw[role]] }
   end
 
-  def kek(name, password, iterations = ITERATIONS)
-    salt = Digest::SHA256.digest(SALT_PREFIX + norm_name(name))
-    OpenSSL::KDF.pbkdf2_hmac(password, salt: salt, iterations: iterations, length: 32, hash: "sha256")
+  def kek(password, iterations = ITERATIONS)
+    OpenSSL::KDF.pbkdf2_hmac(password, salt: Digest::SHA256.digest(SALT), iterations: iterations, length: 32, hash: "sha256")
   end
 
   # AES-256-GCM: {iv, ct} in base64, ct = ciphertext + 16-byte tag (the WebCrypto layout)
@@ -75,14 +82,18 @@ module SiteLock
     c.update(raw[0...-16]) + c.final
   end
 
-  # {name => password} -> [K, {user id => K sealed with the user's KEK}]
-  def wrap_keys(users, iterations = ITERATIONS)
-    key = OpenSSL::Random.random_bytes(32)
-    [key, users.to_h { |name, password| [user_id(name), seal(kek(name, password, iterations), key)] }]
+  # {role => [passwords]} -> {"public" => [Kp, entries], "admin" => [Ka, entries]}, an entry = Kp or Ka sealed
+  # with one password's KEK, tagged with its role (admin entries first)
+  def wrap_keys(passwords, iterations = ITERATIONS)
+    keks = ROLES.flat_map { |role| passwords.fetch(role).map { |password| [role, kek(password, iterations)] } }
+    { "public" => ROLES, "admin" => %w[admin] }.to_h do |level, roles|
+      key = OpenSSL::Random.random_bytes(32)
+      [level, [key, keks.select { |role, _| roles.include?(role) }.map { |role, k| { "role" => role }.merge(seal(k, key)) }]]
+    end
   end
 
   def payload(key, keys, html, iterations = ITERATIONS)
-    { "v" => 1, "iterations" => iterations, "users" => keys, "page" => seal(key, html.b) }
+    { "v" => 2, "iterations" => iterations, "keys" => keys, "page" => seal(key, html.b) }
   end
 
   def login_page(template, payload, favicon)
@@ -90,21 +101,32 @@ module SiteLock
     template.gsub("__FAVICON__") { favicon }.gsub("__PAYLOAD__") { json }
   end
 
-  # Ruby side of the login page: the page of a payload, or nil (unknown name, wrong password).
-  def unlock(payload, name, password)
-    box = payload["users"][user_id(name)] or return nil
-    key = open_box(kek(name, password, payload["iterations"]), box)
-    open_box(key, payload["page"]).force_encoding(Encoding::UTF_8)
-  rescue OpenSSL::Cipher::CipherError
+  # Ruby side of the login page: [role, page] of a payload, or nil (wrong password, or a public password
+  # on an admin page).
+  def unlock(payload, password)
+    kek = kek(password, payload["iterations"])
+    payload["keys"].each do |entry|
+      key = begin
+        open_box(kek, entry)
+      rescue OpenSSL::Cipher::CipherError
+        next
+      end
+      return [entry["role"], open_box(key, payload["page"]).force_encoding(Encoding::UTF_8)]
+    end
     nil
   end
 
-  def protect(dir, users, iterations = ITERATIONS)
+  def admin_page?(dir, path)
+    ADMIN_DIRS.include?(path.delete_prefix(File.join(dir, "")).split("/").first)
+  end
+
+  def protect(dir, passwords, iterations = ITERATIONS)
     template = File.read(TEMPLATE, encoding: "UTF-8")
-    key, keys = wrap_keys(users, iterations)
+    levels = wrap_keys(passwords, iterations)
     Dir.glob(File.join(dir, "**", "*.html")).sort.map do |path|
       html = File.read(path, encoding: "UTF-8")
       favicon = html[%r{<link rel="icon" type="image/svg\+xml" href="([^"]+)"}, 1] || ""
+      key, keys = levels.fetch(admin_page?(dir, path) ? "admin" : "public")
       File.write(path, login_page(template, payload(key, keys, html, iterations), favicon))
       path
     end
@@ -114,19 +136,21 @@ end
 def main
   allow_public = false
   parser = OptionParser.new do |o|
-    o.banner = "Usage: SITE_USERS=… bin/protect-site DIR [--allow-public]"
-    o.on("--allow-public", "without SITE_USERS, leave the pages unprotected instead of failing") { allow_public = true }
+    o.banner = "Usage: SITE_PASSWORDS=… bin/protect-site DIR [--allow-public]"
+    o.on("--allow-public", "without SITE_PASSWORDS, leave the pages unprotected instead of failing") { allow_public = true }
   end
   dir = Couchette.parse_args(parser, positional: 1)[0] or abort(parser.banner)
   abort("#{dir}: no such folder") unless File.directory?(dir)
-  users = SiteLock.parse_users(Couchette.env("SITE_USERS"))
-  if users.empty?
-    abort("SITE_USERS is empty: refusing to publish the pages unprotected (--allow-public to do it anyway).") unless allow_public
-    warn "SITE_USERS is empty: pages left unprotected (--allow-public)"
+  passwords = SiteLock.parse_passwords(Couchette.env("SITE_PASSWORDS"))
+  if passwords.empty?
+    abort("SITE_PASSWORDS is empty: refusing to publish the pages unprotected (--allow-public to do it anyway).") unless allow_public
+    warn "SITE_PASSWORDS is empty: pages left unprotected (--allow-public)"
     return
   end
-  pages = SiteLock.protect(dir, users)
-  warn "Protected #{pages.size} page(s) for #{users.size} user(s): #{pages.join(', ')}"
+  pages = SiteLock.protect(dir, passwords)
+  admin = pages.count { |p| SiteLock.admin_page?(dir, p) }
+  counts = passwords.map { |role, list| "#{list.size} #{role}" }.join(" + ")
+  warn "Protected #{pages.size} page(s), #{admin} of them admin only, for #{counts} password(s): #{pages.join(', ')}"
 rescue ArgumentError => e
   abort(e.message)
 end

@@ -3,24 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"> <!-- public with the link, but kept out of search engines -->
+<meta name="robots" content="noindex, nofollow">
 <title>Dernière couchette</title>
-<!-- link preview in chats (Open Graph); og.png is a fixed image (source templates/og.svg) copied next to the pages by
-     bin/build-site, it shows no data -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Dernière couchette">
-<meta property="og:title" content="Dernière couchette">
-<meta property="og:description" content="Les places libres dans les refuges pour le prochain week-end.">
-<meta property="og:url" content="https://dernierecouchette.fr/">
-<meta property="og:image" content="https://dernierecouchette.fr/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Dernière couchette : les places libres en refuge">
-<meta property="og:locale" content="fr_FR">
-<meta name="twitter:card" content="summary_large_image">
-<!-- visit counts (GoatCounter, no cookie, counted on load; skipped when localStorage « skipgc » is set: Jordi, see
-     templates/login.html). /releves/ is counted by its login page instead -->
-<script data-goatcounter="https://dernierecouchette.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!-- behind the login (bin/protect-site): link preview (Open Graph) and visit counts (GoatCounter) are on templates/login.html -->
 <!-- favicon: the logo (bunk beds under a star) on a cream tile, readable on light and dark tabs -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='7' fill='%23f5f2ea'/%3E%3Cg fill='none' stroke='%2324493a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 31V12M28 31V12'/%3E%3Cpath d='M6 19h22M6 27h22'/%3E%3Cpath d='M9 19v-3.5h7V19M9 27v-3.5h7V27'/%3E%3C/g%3E%3Cpath d='m22 3 1.2 2.6 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4z' fill='%23d98a2b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -277,6 +262,20 @@
   @keyframes psst-in { from { opacity:0; transform:translateY(var(--from, -4px)); } }
   @media (prefers-reduced-motion: reduce) { .psst { animation:none; } }
 
+  /* « Pas un Airbnb des montagnes » warning (showWarning): once after each login (localStorage « dc-warn », set by templates/login.html),
+     again from « avertissement » in the meta line */
+  dialog.warn { width:min(460px, calc(100vw - 32px)); box-sizing:border-box; margin:auto; padding:28px 30px 24px; border:0;
+    border-radius:14px; background:var(--paper); color:var(--ink); box-shadow:0 20px 50px rgba(10,20,15,.35); }
+  dialog.warn::backdrop { background:rgba(20,30,25,.5); }
+  dialog.warn > svg { display:block; width:56px; height:56px; margin:0 0 12px; }
+  dialog.warn h2 { margin:0 0 14px; font:700 22px/1.25 var(--display); color:var(--pine); }
+  dialog.warn p, dialog.warn ul { margin:0 0 14px; font-size:14px; color:#3d4640; }
+  dialog.warn ul { padding-left:18px; display:flex; flex-direction:column; gap:4px; }
+  dialog.warn strong { color:var(--ink); }
+  dialog.warn button { display:block; width:100%; height:46px; margin-top:20px; font:600 15px var(--body); color:#fff; background:var(--pine);
+    border:0; border-radius:8px; cursor:pointer; }
+  dialog.warn button:focus-visible { outline:2px solid var(--glow); outline-offset:2px; }
+
   /* ---------- mobile: bottom sheet ---------- */
   @media (max-width:760px) {
     .app { grid-template-columns:1fr; }
@@ -386,6 +385,20 @@
   <div id="map"><button class="unzoom" id="unzoom" type="button" hidden title="Dézoomer : revenir à la vue de départ (toutes les Alpes)" aria-label="Dézoomer : revenir à la vue de départ">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4"/><path d="m6.5 16 3.5-5.5 2.5 3.5 1.8-2.3L17.5 16z"/></svg></button></div>
 </div>
+<dialog class="warn" id="warn" aria-labelledby="warnTitle">
+  <!-- a mountain and a danger level in a diamond, in the spirit of the avalanche bulletin (BERA) pictograms -->
+  <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M4 54 24 20l10 15 7-9 19 28z" fill="#24493a"/><path d="m24 20-6 10 4 2 3-3 4 3z" fill="#fffdf7"/>
+    <rect x="38" y="4" width="20" height="20" rx="3" transform="rotate(45 48 14)" fill="#f0a03a" stroke="#fffdf7" stroke-width="2"/>
+    <text x="48" y="19.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#1f2a24">3</text></svg>
+  <h2 id="warnTitle">Ce site n'est pas un Airbnb des montagnes.</h2>
+  <p>Une couchette libre ne dit rien du chemin pour l'atteindre. Beaucoup de ces refuges se méritent : glacier, terrain d'alpinisme, passages exposés.</p>
+  <ul>
+    <li>Les accès peuvent être <strong>dangereux</strong>.</li>
+    <li>Selon la neige et la météo, ils sont parfois <strong>impossibles</strong>.</li>
+    <li>Ce site s'adresse <strong>uniquement à des personnes aguerries</strong>, autonomes en montagne.</li>
+  </ul>
+  <form method="dialog"><button>Compris, voir la carte</button></form>
+</dialog>
 <script>
 const DATA = __DATA__;
 const COLORS = { ok:'#2f8a57', low:'#d98a2b', request:'#6b5ca5', full:'#c8473d', closed:'#9aa29c' };
@@ -767,11 +780,20 @@ nightsEl.addEventListener('touchend', e => {
   touchX = null;
 });
 window.addEventListener('resize', centerCarousel);
-// "màj": plain text, the fetch log page (releves/) is behind a password and has no link from the public map;
 // « ✓ ok/total »: huts of that run whose source answered with nights, out of the huts fetched
 const fetchOk = DATA.fetchOk ? ` <span title="Refuges relevés sans problème lors de cette mise à jour" style="white-space:nowrap">✓ ${DATA.fetchOk.ok}/${DATA.fetchOk.total}</span>` : '';
+// "màj": links to the fetch log page (releves/, admin password only) for the admin (window.dcAdmin, set by
+// templates/login.html), plain text otherwise
+const updated = `màj ${esc(new Date(DATA.fetchedAt).toLocaleString('fr-FR', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }))}${fetchOk}`;
 document.getElementById('meta').innerHTML =
-  `${DATA.huts.length} refuges · màj ${esc(new Date(DATA.fetchedAt).toLocaleString('fr-FR', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }))}${fetchOk} · <a href="a-propos/" title="Le site, ses sources" onclick="event.stopPropagation()">à propos</a>`;
+  `${DATA.huts.length} refuges · ${window.dcAdmin ? `<a href="releves/" title="Suivi des relevés" onclick="event.stopPropagation()">${updated}</a>` : updated} · <a href="a-propos/" title="Le site, ses sources" onclick="event.stopPropagation()">à propos</a> · <a href="#" id="warnLink" title="Revoir l'avertissement">avertissement</a>`;
+
+// « Pas un Airbnb des montagnes » warning: once after each login (« dc-warn », set by templates/login.html), and from the meta line
+const warnDialog = document.getElementById('warn');
+function showWarning() { if (!warnDialog.open) warnDialog.showModal(); }
+warnDialog.addEventListener('close', () => { try { localStorage.removeItem('dc-warn'); } catch (_) {} });
+document.getElementById('warnLink').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); showWarning(); });
+try { if (localStorage.getItem('dc-warn')) showWarning(); } catch (_) {}
 
 function focusHut(h, fly = true) {
   state.active = h.id;
@@ -875,9 +897,10 @@ function renderList() {
   const list = document.getElementById('list');
   list.innerHTML = listed.length ? listed.map(({ h, n, s, ds, few: under }) => {
     const dim = ds !== s; // greyed full / waiting-list hut
-    const stub = GROUP[s] === 'bookable' ? `<b style="color:${COLORS[dim || under ? 'closed' : s]}">${n.free}</b><small>${n.capacity != null ? `/ ${n.capacity}` : 'places'}</small>`
+    // free beds only: the capacity (« / 40 », « 40 pl. ») is on the hut's card, not in the list
+    const stub = GROUP[s] === 'bookable' ? `<b style="color:${COLORS[dim || under ? 'closed' : s]}">${n.free}</b><small>place${n.free > 1 ? 's' : ''}</small>`
       : s === 'request' ? `<span class="tag" style="color:${COLORS[dim ? 'closed' : 'request']}">Sur demande</span><small>${REQUEST_SHORT[n.booking]}</small>`
-      : s === 'full' ? `<span class="tag" style="color:${COLORS[dim ? 'closed' : 'full']}">Complet</span>${n.capacity ? `<small>${n.capacity} pl.</small>` : ''}`
+      : s === 'full' ? `<span class="tag" style="color:${COLORS[dim ? 'closed' : 'full']}">Complet</span>`
       : `<span class="tag" style="color:${COLORS.closed}">${esc(OPENING[n?.opening] || 'Fermé')}</span>`;
     return `<li data-id="${esc(h.id)}" title="${esc(h.name)}" tabindex="0">
       <span class="ic" style="color:${COLORS[ds]}">${hutIcon(h, n)}</span>

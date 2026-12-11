@@ -18,7 +18,7 @@ Carte : https://dernierecouchette.fr/
 | `bin/check-winter-rooms` | relit les sites des refuges FFCAM sans partie non gardée en ligne (refuge d'hiver, travaux, période de gardiennage) ; issue GitHub (mail) si un site dit autre chose que `catalog/manual/free_access_huts.json` | chaque semaine, après `bin/check-links` (GitHub Actions) |
 | `bin/check-catalog` | compare les listes des portails au catalogue ; issue GitHub (mail) si un refuge apparaît (à ajouter avec `bin/refresh-huts`) ou disparaît | chaque semaine, après `bin/check-links` |
 | `bin/check-fetch-alerts` | issue GitHub (mail) quand un refuge échoue 10 relevés de suite | après chaque relevé |
-| `bin/protect-site` | chiffre la page `/releves/` : accès par prénom + mot de passe (secret `SITE_USERS`) ; la carte est publique | automatique |
+| `bin/protect-site` | chiffre toutes les pages : mots de passe public (carte, à propos) ou admin (en plus, `/releves/`), plusieurs possibles par rôle, secret `SITE_PASSWORDS` | automatique |
 
 Scripts Ruby (bibliothèque standard, version dans `.ruby-version`, Ruby 3.1 ou plus suffit),
 à lancer depuis la racine : `bin/fetch-availability && bin/build-site` (sans `--history`,
@@ -26,8 +26,8 @@ rien n'est écrit dans `history/`). Tests hors ligne : `tests/unit.sh && tests/c
 Détails : [HANDOVER.md](HANDOVER.md).
 
 GitHub Actions (`.github/workflows/update.yml`), lancé par cron-job.org, fait passer les tests puis la mise à jour
-toutes les heures de décembre à avril (sauf la nuit), une fois par jour (7h07) de mai à novembre, et publie la carte sur GitHub Pages. La carte est publique ; seule la page
-`/releves/` demande un prénom et un mot de passe (voir [HANDOVER.md](HANDOVER.md#accès-à-releves)).
+toutes les heures de décembre à avril (sauf la nuit), une fois par jour (7h07) de mai à novembre, et publie la carte sur GitHub Pages. Le site demande un mot de passe,
+public ou admin (voir [HANDOVER.md](HANDOVER.md#accès-mot-de-passe-public-ou-admin)).
 
 ## Historique
 

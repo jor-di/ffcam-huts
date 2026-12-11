@@ -101,13 +101,13 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: bin/check-fetch-alerts
 
-      # The map and /a-propos/ are public; only /releves/ asks for a first name + password (its page
-      # is encrypted, see HANDOVER, « Accès à /releves/ »). Fails without the SITE_USERS secret rather
-      # than publishing it open; the history is already saved.
-      - name: Protect the fetch log page
+      # Every page asks for a password: public (map, /a-propos/) or admin (also /releves/); the pages are
+      # encrypted, see HANDOVER, « Accès ». Fails without the SITE_PASSWORDS secret rather than publishing
+      # them open; the history is already saved.
+      - name: Protect the site
         env:
-          SITE_USERS: ${{ secrets.SITE_USERS }}
-        run: bin/protect-site site/releves
+          SITE_PASSWORDS: ${{ secrets.SITE_PASSWORDS }}
+        run: bin/protect-site site
 
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
