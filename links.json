@@ -1,11 +1,11 @@
 {
- "at": "2026-12-12T00:03:37",
+ "at": "2026-12-12T00:12:41",
  "checked": 345,
  "counts": {
-  "ok": 336,
+  "ok": 333,
   "info": 8,
   "warn": 0,
-  "err": 1
+  "err": 4
  },
  "problems": [
   {
@@ -57,6 +57,22 @@
    "msg": "traité le 02/12/2026 : refuge fermé pour travaux de réhabilitation, réouverture non datée : pas de widget de réservation (jusqu'au 02/03/2027)"
   },
   {
+   "id": "OPRF-92948",
+   "name": "Refuge de la Leisse",
+   "kind": "site",
+   "url": "https://refuge-leisse.vanoise.com/",
+   "state": "err",
+   "msg": "URLError: <urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+   "id": "OPRF-92948",
+   "name": "Refuge de la Leisse",
+   "kind": "booking",
+   "url": "https://refuge-leisse.vanoise.com/",
+   "state": "err",
+   "msg": "URLError: <urlopen error [Errno -2] Name or service not known>"
+  },
+  {
    "id": "RP-marches",
    "name": "Refuge des Marches",
    "kind": "site",
@@ -73,12 +89,20 @@
    "msg": "le site refuse les robots (HTTP Error 403), lien vérifié à la main le 01/12/2026 (exception jusqu'au 01/03/2027)"
   },
   {
-   "id": "RP-rifugio-guido-rey",
-   "name": "Rifugio Guido Rey",
+   "id": "OPRF-93147",
+   "name": "Refuge du Fond des Fours",
    "kind": "site",
-   "url": "https://www.rifugioguidorey.eu/fr/",
+   "url": "https://refuge-fonddesfours.vanoise.com/",
    "state": "err",
-   "msg": "TimeoutError: The read operation timed out"
+   "msg": "URLError: <urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+   "id": "OPRF-93147",
+   "name": "Refuge du Fond des Fours",
+   "kind": "booking",
+   "url": "https://refuge-fonddesfours.vanoise.com/",
+   "state": "err",
+   "msg": "URLError: <urlopen error [Errno -2] Name or service not known>"
   }
  ]
 }
