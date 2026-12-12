@@ -988,17 +988,7 @@
     }
   },
   "BK_STRUCTURE:xxx5ylsjmuv1": {
-    "name": "Refuge de l'OULE",
-    "c2c": {
-      "url": "https://www.camptocamp.org/waypoints/104079",
-      "name": "Refuge de l'Oule (Antoine Cros)",
-      "distance_m": 16
-    },
-    "skitour": {
-      "url": "https://skitour.fr/refuges/11",
-      "name": "Refuge de l'Oule (Antoine Cros)",
-      "distance_m": 2
-    }
+    "name": "Refuge de l'OULE"
   },
   "BK_STRUCTURE:70": {
     "name": "Refuge de l'Olan  (FFCAM)",

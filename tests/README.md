@@ -61,7 +61,7 @@ fixtures/run1/bodies/<id>.gz     corps de la réponse (octets tels que reçus), 
 
 | Scénario | Requêtes enregistrées | Taille |
 | --- | --- | --- |
-| run1 | 441 (439 réponses + 2 échecs Overpass : `overpass.kumi.systems` délai dépassé, `overpass.private.coffee` 504) | 7,8 Mo (45 Mo décompressés) |
+| run1 | 442 (440 réponses + 2 échecs Overpass : `overpass.kumi.systems` délai dépassé, `overpass.private.coffee` 504) ; la recherche Camptocamp autour du refuge de l'Oule (Néouvielle) ajoutée le 12/12/2026, quand sa position a été corrigée dans `coordinates_overrides.json` | 7,8 Mo (45 Mo décompressés) |
 | run2 | 172 (171 réponses dont 1 modifiée à la main, 1 échec ajouté à la main) | 5,9 Mo (36 Mo décompressés) |
 
 À l'enregistrement de run1, `overpass-api.de` a d'abord répondu 502, puis a réussi au 2e tour : seul le succès est gardé, donc au rejeu le premier serveur répond tout de suite et les deux échecs enregistrés ne servent pas.

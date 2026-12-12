@@ -861,13 +861,13 @@
   },
   "BK_STRUCTURE:xxx5ylsjmuv1": {
     "name": "Refuge de l'OULE",
-    "lat": 45.314085,
-    "lon": 6.135429,
-    "ele": 1836,
-    "osm": "way/44890513",
+    "lat": 42.824381,
+    "lon": 0.2075487,
+    "ele": 1820,
+    "osm": "way/324442934",
     "osm_name": "Refuge de l'Oule",
-    "website": "https://refugedeloule.fr/",
-    "match": "name"
+    "website": null,
+    "match": "override"
   },
   "BK_STRUCTURE:70": {
     "name": "Refuge de l'Olan  (FFCAM)",

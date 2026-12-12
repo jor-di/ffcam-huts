@@ -43,5 +43,13 @@
     "lon": 0.1683302,
     "osm": "node/4488887328",
     "note": "tagged amenity=restaurant in OSM (Aragnouet, lac d'Orédon)"
+  },
+  "BK_STRUCTURE:xxx5ylsjmuv1": {
+    "name": "Refuge de l'Oule",
+    "lat": 42.824381,
+    "lon": 0.2075487,
+    "ele": 1820,
+    "osm": "way/324442934",
+    "note": "Néouvielle (Saint-Lary, lac de l'Oule): the name match picked the homonymous Refuge de l'Oule in Belledonne"
   }
 }

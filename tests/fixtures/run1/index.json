@@ -327,6 +327,14 @@
   "status": 200,
   "url": "https://api.camptocamp.org/waypoints?bbox=774942.691576471,5761340.799614208,779292.691576471,5765690.799614208&wtyp=hut,gite,shelter&limit=50"
  },
+ "190bc96cd0f3e151e497892846159e135d0e8166": {
+  "body": null,
+  "file": "bodies/190bc96cd0f3e151e497892846159e135d0e8166.gz",
+  "final_url": "https://api.camptocamp.org/waypoints?bbox=20929.21559558977,5283103.931667208,25279.21559558977,5287453.931667208&wtyp=hut,gite,shelter&limit=50",
+  "method": "GET",
+  "status": 200,
+  "url": "https://api.camptocamp.org/waypoints?bbox=20929.21559558977,5283103.931667208,25279.21559558977,5287453.931667208&wtyp=hut,gite,shelter&limit=50"
+ },
  "198bdd0fca6c5dff9e3d85d95428e54a71fb4e9e": {
   "body": "action=availability&apporigin=FFCAM&structure=BK_STRUCTURE%3A76&productCategory=nomatter&pax=1&date=2026-11-22",
   "file": "bodies/198bdd0fca6c5dff9e3d85d95428e54a71fb4e9e.gz",
