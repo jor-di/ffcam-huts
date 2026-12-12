@@ -75,7 +75,7 @@
 (() => {
 const PAYLOAD = __PAYLOAD__;
 const STORE = 'dc-auth'; // {role, kek}: localStorage if « se souvenir », sessionStorage otherwise
-const WARN = 'dc-warn';  // set at each login: the map shows its « Pas un Airbnb des montagnes » warning once, then clears it
+const WARN = 'dc-warn';  // set at each login: the map shows its « Hey ! Un petit mot avant d'entrer » warning once, then clears it
 const enc = new TextEncoder();
 const fromB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const toB64 = a => btoa(String.fromCharCode(...a));
