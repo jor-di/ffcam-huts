@@ -803,7 +803,7 @@ function tcDetail(h) {
   } else if (t.mode === 'road') ways.push([TC_ICON.bus, 'Car', '', 'aucune desserte', null]);
   if (t.mode !== 'train') {
     const r = t.road;
-    ways.push(r ? [TC_ICON.car, 'Stop', `${r.min} min`, tcKm(r.m), `<p>En stop depuis la gare, par la route la plus rapide.</p><p class="tc-alt">Ou en taxi : ${tcTaxi(r.m)}</p>`] : [TC_ICON.car, 'Stop', '', '–', null]);
+    ways.push(r ? [TC_ICON.car, 'Stop', `${r.min} min`, tcKm(r.m), `<p>${tcDur(r.min)} en stop depuis la gare si t'es chanceux.</p><p class="tc-alt">Ou en taxi : ${tcTaxi(r.m)}</p>`] : [TC_ICON.car, 'Stop', '', '–', null]);
     ways.push(r ? [TC_ICON.bike, 'Vélo', `${tcNum(r.bike.up)} D+`, tcKm(r.bike.m), `<p>Par la route la plus courte depuis la gare${r.bike.down >= 50 ? `, avec ${tcNum(r.bike.down)} m de descente en chemin` : ''}. Profil en altitude :</p>${r.bike.profile && r.bike.profile.length > 1 ? tcProfile(r.bike.profile) : ''}`] : [TC_ICON.bike, 'Vélo', '', '–', null]);
   }
   const on = ways.findIndex(w => w[4]);
