@@ -780,7 +780,7 @@ function tcDetail(h) {
     opts += t.road ? opt(TC_ICON.car, 'Taxi', `${t.road.min} min`, `ou stop · ${tcKm(t.road.m)}`) + opt(TC_ICON.bike, 'Vélo', `${tcNum(t.road.bike.up)} D+`, tcKm(t.road.bike.m))
       : opt(TC_ICON.car, 'Taxi', '', '–', true) + opt(TC_ICON.bike, 'Vélo', '', '–', true);
   } else if (t.mode === 'road') {
-    opts = opt(TC_ICON.bus, 'Car', '', 'pas cet hiver', true) + opt(TC_ICON.car, 'Taxi', `${t.road.min} min`, `ou stop · ${tcKm(t.road.m)}`) + opt(TC_ICON.bike, 'Vélo', `${tcNum(t.road.bike.up)} D+`, tcKm(t.road.bike.m));
+    opts = opt(TC_ICON.bus, 'Car', '', 'aucune desserte', true) + opt(TC_ICON.car, 'Taxi', `${t.road.min} min`, `ou stop · ${tcKm(t.road.m)}`) + opt(TC_ICON.bike, 'Vélo', `${tcNum(t.road.bike.up)} D+`, tcKm(t.road.bike.m));
   }
   const depLine = `<div class="tc-dep">${TC_ICON.ski}<span>${t.mode === 'train' && t.walk.m >= 50 ? `À pied, ${tcWalk(t.walk)}, jusqu'au départ ` : 'Départ '}<b>${esc(dep.name)}</b>${dep.ele ? ` <span class="alt">· ${tcNum(dep.ele)} m</span>` : ''}</span></div>`;
   const route = t.mode === 'bus' ? `<div class="tc-way"><h5>${TC_ICON.bus}En car</h5><p>${legs.map(l => `${/^navette/i.test(l.line) ? '' : l.kind === 'navette' ? 'Navette ' : 'Car '}${esc(l.line)}${l.booking ? ' (sur réservation)' : ''} jusqu'à ${esc(l.to || '')}`).join(', puis ')}${t.walk.m >= 50 ? `, puis ${tcWalk(t.walk)} à pied` : ''}.</p></div>` : '';
