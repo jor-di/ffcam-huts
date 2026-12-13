@@ -260,7 +260,11 @@
   .psst .x { padding:6px 10px 6px 6px; font-size:16px; line-height:1; opacity:.75; }
   .psst button:focus-visible { outline:2px solid var(--glow); outline-offset:1px; border-radius:6px; }
   @keyframes psst-in { from { opacity:0; transform:translateY(var(--from, -4px)); } }
-  @media (prefers-reduced-motion: reduce) { .psst { animation:none; } }
+  /* while the bubble shows, the logo wiggles (a quick shake, then a pause) to say it is the thing to click */
+  .logo.nudge { animation:nudge 2.2s ease-in-out infinite; transform-origin:50% 70%; }
+  @keyframes nudge { 0%, 61%, 100% { transform:none; } 66% { transform:rotate(-10deg) scale(1.06); } 71% { transform:rotate(9deg) scale(1.06); }
+    76% { transform:rotate(-7deg) scale(1.06); } 81% { transform:rotate(4deg) scale(1.03); } 85% { transform:none; } }
+  @media (prefers-reduced-motion: reduce) { .psst, .logo.nudge { animation:none; } }
 
   /* « Hey ! Un petit mot avant d'entrer » warning: once after each login (localStorage « dc-warn », set by templates/login.html) */
   dialog.warn { width:min(460px, calc(100vw - 32px)); box-sizing:border-box; margin:auto; padding:28px 30px 24px; border:0;
@@ -732,7 +736,7 @@ const PSST_KEY = 'psst', PSST_DELAY = 20000, PSST_SHOW = 6000, PSST_MAX = 3;
 const psstState = () => { try { return JSON.parse(localStorage.getItem(PSST_KEY)) || {}; } catch { return {}; } };
 const psstSave = s => { try { localStorage.setItem(PSST_KEY, JSON.stringify(s)); } catch { /* private window: shown again */ } };
 let psstEl = null;
-function hidePsst() { psstEl?.remove(); psstEl = null; }
+function hidePsst() { psstEl?.remove(); psstEl = null; document.getElementById('logo').classList.remove('nudge'); }
 function psstUsed() { hidePsst(); const s = psstState(); if (!s.used) psstSave({ ...s, used:true }); }
 function showPsst() {
   const s = psstState(), logo = document.getElementById('logo'), r = logo.getBoundingClientRect();
@@ -751,6 +755,7 @@ function showPsst() {
   if (up) { el.classList.add('up'); el.style.bottom = `${innerHeight - r.top + 10}px`; el.style.setProperty('--from', '4px'); }
   else el.style.top = `${r.bottom + 10}px`;
   psstEl = el;
+  logo.classList.add('nudge');
   setTimeout(() => { if (psstEl === el) hidePsst(); }, PSST_SHOW);
 }
 // a touch elsewhere (map, sheet drag) or a resize would leave it pointing at nothing
