@@ -250,7 +250,8 @@
      it. Inter: Leaflet sets Helvetica on its popups */
   .tc { font-family:var(--body); }
   /* the band: one more line of the « ticket », between two dotted rules */
-  .tc { margin-top:12px; border-top:1px dashed var(--rule); border-bottom:1px dashed var(--rule); }
+  .tc { margin-top:12px; border-top:1px dashed var(--rule); border-bottom:1px dashed var(--rule); transition:margin-top .34s cubic-bezier(.3,.7,.2,1), border-color .25s ease; }
+  .tc.open { margin-top:0; border-top-color:transparent; }
   .tc-trip { display:flex; width:100%; align-items:center; justify-content:space-between; gap:8px; text-align:left; border:0; background:transparent; color:inherit; font:inherit; padding:10px 2px; cursor:pointer; min-height:44px; }
   .tc-trip:hover .tc-h, .tc-trip:hover .go { text-decoration:underline; text-underline-offset:3px; }
   .tc-trip:focus-visible { outline:2px solid var(--glow); outline-offset:2px; }
@@ -261,10 +262,14 @@
   .tc-strip svg + svg { margin-left:2px; }
   .tc-strip .arr { color:var(--ink-2); font-weight:700; }
   .tc-strip .go { font-weight:700; margin-left:4px; }
-  /* the detail unfolds under the band (accordion): rows 0fr → 1fr animates to the content's own height */
-  .tc-acc { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .3s cubic-bezier(.2,.7,.2,1), opacity .2s ease; }
-  .tc-acc > div { overflow:hidden; min-height:0; }
-  .tc.open .tc-acc { grid-template-rows:1fr; opacity:1; transition:grid-template-rows .32s cubic-bezier(.2,.7,.2,1), opacity .25s ease .06s; }
+  /* the detail unfolds under the band while what is above it (the nights) folds by the same height: the band rises to
+     the top of the card's body and the card keeps its size. Heights are set by tcToggle; the detail scrolls if longer */
+  .tc-above, .tc-acc { overflow:hidden; transition:height .34s cubic-bezier(.3,.7,.2,1), opacity .25s ease; }
+  .tc-acc { height:0; opacity:0; }
+  .tc.open .tc-acc { opacity:1; }
+  .tc-acc.ready { overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; }
+  .tc-acc.more { -webkit-mask-image:linear-gradient(#000 calc(100% - 28px), transparent); mask-image:linear-gradient(#000 calc(100% - 28px), transparent); } /* more below: fade out */
+  .tc-above.folded { opacity:0; }
   .tc-body { padding:2px 2px 12px; font-size:13.5px; line-height:1.55; color:var(--ink); }
   .tc-strip .go { display:inline-block; transition:transform .25s ease; }
   .tc.open .tc-strip .go { transform:rotate(90deg); }
@@ -272,7 +277,7 @@
   .tc.open .tc-strip .st, .tc.open .tc-strip .arr { opacity:.45; }
   .tc-pane:not([hidden]) { animation:tc-in .22s ease-out; }
   @keyframes tc-in { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
-  @media (prefers-reduced-motion:reduce) { .tc-acc, .tc.open .tc-acc, .tc-strip .go, .tc-opt { transition:none; } .tc-pane:not([hidden]) { animation:none; } }
+  @media (prefers-reduced-motion:reduce) { .tc-above, .tc-acc, .tc-strip .go, .tc-opt { transition:none; } .tc-pane:not([hidden]) { animation:none; } }
   /* the detail: the station, three equal ways up, the departure */
   .tc-station { display:flex; gap:9px; align-items:center; font-size:15px; line-height:1.25; }
   .tc-station .big { width:32px; height:32px; border-radius:50%; background:var(--bus-soft); display:grid; place-items:center; flex:none; }
@@ -830,25 +835,37 @@ function tcTab(btn, i) {
   const box = btn.closest('.tc-body');
   box.querySelectorAll('.tc-opt').forEach((b, j) => b.setAttribute('aria-selected', j === i));
   box.querySelectorAll('.tc-pane').forEach(p => { p.hidden = +p.dataset.i !== i; });
+  box.closest('.tc-acc')?.onscroll?.(); // the fade at the bottom follows the new pane's length
 }
 function tcTile(h) {
   if (!h.transit) return '';
   return `<div class="tc" onkeydown="if (event.key === 'Escape' && this.classList.contains('open')) { event.stopPropagation(); tcToggle(this.querySelector('.tc-trip'), true); }">
       <button type="button" class="tc-trip" aria-expanded="false" onclick="tcToggle(this)"><span class="tc-h">Y aller sans voiture</span>${tcStrip(h.transit)}</button>
-      <div class="tc-acc" inert><div><div class="tc-body">${tcDetail(h)}</div></div></div></div>`;
+      <div class="tc-acc" inert><div class="tc-body">${tcDetail(h)}</div></div></div>`;
 }
-// unfold / fold the detail under the band; the popup grows upwards, so it is panned back into view once the card has
-// its new height (Leaflet's own update would re-render the card and lose the state)
+// unfold the detail in the room of the nights above the band (they fold by the same height: the card keeps its size),
+// or fold it back
 function tcToggle(btn, focus) {
-  const tc = btn.closest('.tc'), acc = tc.querySelector('.tc-acc'), open = !tc.classList.contains('open');
-  tc.classList.toggle('open', open); acc.inert = !open; btn.setAttribute('aria-expanded', open);
+  const tc = btn.closest('.tc'), acc = tc.querySelector('.tc-acc'), above = tc.closest('.card-body').querySelector('.tc-above');
+  const open = !tc.classList.contains('open');
+  const fade = () => acc.classList.toggle('more', acc.scrollTop + acc.clientHeight < acc.scrollHeight - 4);
+  acc.onscroll = fade;
+  // the room: the nights' height, plus the band's top margin (12 px) that goes away when open
+  const room = open ? above.getBoundingClientRect().height + 12 : acc.getBoundingClientRect().height;
+  above.style.height = `${open ? room - 12 : 0}px`; acc.style.height = `${open ? 0 : room}px`;
+  acc.classList.remove('ready', 'more'); acc.scrollTop = 0;
+  void above.offsetHeight; // start from these heights
+  tc.classList.toggle('open', open); above.classList.toggle('folded', open);
+  above.style.height = `${open ? 0 : room - 12}px`; acc.style.height = `${open ? room : 0}px`;
+  acc.inert = !open; above.inert = open; btn.setAttribute('aria-expanded', open);
   if (focus) btn.focus();
-  const pan = () => map.eachLayer(l => { const p = l.isPopupOpen?.() && l.getPopup(); if (p) { p._updateLayout(); p._updatePosition(); p._adjustPan(); } });
-  // when the card has to scroll, bring the band to its top so that the detail is seen whole
-  const reveal = () => { const box = tc.closest('.leaflet-popup-content'); if (open && box && box.scrollHeight > box.clientHeight) box.scrollTo({ top: box.scrollTop + tc.getBoundingClientRect().top - box.getBoundingClientRect().top - 8, behavior: 'smooth' }); };
-  const done = e => { if (e.propertyName === 'grid-template-rows') { acc.removeEventListener('transitionend', done); pan(); reveal(); } };
+  const done = e => {
+    if (e && e.propertyName !== 'height') return;
+    acc.removeEventListener('transitionend', done);
+    if (open) { acc.classList.add('ready'); fade(); } else above.style.height = ''; // closed: the nights take their own height again
+  };
   acc.addEventListener('transitionend', done);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { pan(); reveal(); }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) done();
 }
 
 function popup(h) {
@@ -881,8 +898,8 @@ function popup(h) {
         ${h.ele ? `<span class="chip">▲ ${h.ele} m</span>` : ''}
         ${h.maxPax ? `<span class="chip">max ${h.maxPax} pers./résa</span>` : ''}</div></div>
     </div>
-    <div class="card-body">${nights}
-      ${(CENTRALE.includes(h.portal) || h.portal === 'OPENSYSTEM') && (h.type === 'refuge_non_garde' || ung.some(x => x.opening !== 'UNGUARDED')) ? '<p class="note"><b>Non gardé</b> : réservation conseillée, lit non garanti.</p>' : ''}${freeNote}
+    <div class="card-body"><div class="tc-above">${nights}
+      ${(CENTRALE.includes(h.portal) || h.portal === 'OPENSYSTEM') && (h.type === 'refuge_non_garde' || ung.some(x => x.opening !== 'UNGUARDED')) ? '<p class="note"><b>Non gardé</b> : réservation conseillée, lit non garanti.</p>' : ''}${freeNote}</div>
       ${tcTile(h)}
       <div class="actions">
         ${h.site ? `<a class="primary" href="${esc(h.site)}" target="_blank" rel="noopener">Site du refuge</a>` : ''}
