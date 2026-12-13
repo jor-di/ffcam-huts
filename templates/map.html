@@ -753,7 +753,7 @@ function tcDetail(h) {
     li.push(tcLi('bike', `Ou à vélo : ${tcKm(t.road.bike.m)}, ${tcNum(t.road.bike.up)} D+`));
   } else {
     if (t.station) li.push(tcLi('train', `Train jusqu'à ${esc(t.station)}`));
-    (t.legs || []).forEach(l => li.push(tcLi('bus', `${/^navette/i.test(l.line) ? '' : l.kind === 'navette' ? 'Navette ' : 'Car '}${esc(l.line)} jusqu'à ${esc(l.to || '')}`)));
+    (t.legs || []).forEach(l => li.push(tcLi('bus', `${/^navette/i.test(l.line) ? '' : l.kind === 'navette' ? 'Navette ' : 'Car '}${esc(l.line)}${l.booking ? ' (sur réservation)' : ''} jusqu'à ${esc(l.to || '')}`)));
     li.push(t.walk.m >= 50 ? tcLi('walk', `À pied jusqu'au départ : ${tcWalk(t.walk)}`) : tcLi('ski', 'Le départ est à l\'arrêt'));
   }
   const dep = t.dep;

@@ -21,13 +21,15 @@ class TestTransit < Minitest::Test
         GONE,20261226,2
       CSV
       "routes.txt" => <<~CSV,
-        route_id,route_short_name,route_long_name,route_type
-        TER,,Chambéry - Modane,2
-        S32,S32,"SAINT JEAN DE MAURIENNE Gare routiere - SAINT SORLIN, L'Oree",3
-        S82,S82,BOURG SAINT MAURICE - VAL D'ISERE,3
-        RT,RT,Direction Le Fornet : Train rouge,3
-        T77,T77,BOURG D'OISANS - LA BERARDE,3
-        SAT,SAT,Samedis de décembre,3
+        route_id,route_short_name,route_long_name,route_type,network_id
+        TER,,Chambéry - Modane,2,
+        S32,S32,"SAINT JEAN DE MAURIENNE Gare routiere - SAINT SORLIN, L'Oree",3,
+        S82,S82,BOURG SAINT MAURICE - VAL D'ISERE,3,
+        RT,RT,Direction Le Fornet : Train rouge,3,
+        T77,T77,BOURG D'OISANS - LA BERARDE,3,
+        SAT,SAT,Samedis de décembre,3,
+        322,322,322,3,SCOL
+        58,58,REVEL Village / DOMÈNE Les Arnauds,3,FLEXO
       CSV
       "trips.txt" => <<~CSV,
         route_id,service_id,trip_id
@@ -37,6 +39,8 @@ class TestTransit < Minitest::Test
         RT,WIN,t4
         T77,SUM,t5
         SAT,GONE,t6
+        322,WIN,t7
+        58,WIN,t8
       CSV
       "stop_times.txt" => <<~CSV,
         trip_id,arrival_time,departure_time,stop_id,stop_sequence
@@ -50,6 +54,8 @@ class TestTransit < Minitest::Test
         t4,10:20:00,10:20:00,FOR,2
         t5,09:00:00,09:00:00,BER,1
         t6,09:00:00,09:00:00,SATS,1
+        t7,07:10:00,07:10:00,PRA,1
+        t8,08:09:00,08:09:00,GEY,1
       CSV
       "stops.txt" => <<~CSV,
         stop_id,stop_name,stop_lat,stop_lon
@@ -63,6 +69,8 @@ class TestTransit < Minitest::Test
         FOR,Téléphérique du Fornet,45.4250,7.0150
         BER,La Bérarde,44.9340,6.2930
         SATS,Arrêt du samedi,45.5000,6.5000
+        PRA,Prabert,45.2518,5.9700
+        GEY,Le Geymond,45.1900,5.9000
       CSV
     }
     files.each { |name, body| File.write(File.join(dir, name), body) }
@@ -106,8 +114,11 @@ class TestTransit < Minitest::Test
       names = data["stops"].map { |s| s["name"] }
       refute_includes names, "La Bérarde", "summer-only line"
       refute_includes names, "Arrêt du samedi"
+      refute_includes names, "Prabert", "only a school line (network_id SCOL) stops there"
       assert data["stops"].find { |s| s["name"] == "Saint-Jean-de-Maurienne" }["rail"]
       refute data["stops"].find { |s| s["name"] == "L'Orée des Pistes" }["rail"]
+      assert data["lines"]["f:58"]["booking"], "Flexo: on demand"
+      refute data["lines"]["f:S32"]["booking"]
       assert_nil Transit.read_feed(dir, feed: "f", from: Date.new(2027, 5, 1), to: Date.new(2027, 6, 1)), "no service: nil"
     end
   end

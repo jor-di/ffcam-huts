@@ -56,6 +56,13 @@
       "stops": 6433
     },
     {
+      "slug": "horaires-theoriques-du-reseau-tougo",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/c1067233-c35e-4c53-93b3-050f707bf6a2",
+      "title": "Réseau urbain Tougo",
+      "updated": "2026-11-24",
+      "stops": 316
+    },
+    {
       "slug": "reseau-interurbain-cars-region-ain-01",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/723f0cc2-476a-464c-a40e-bf8686f7bd8d",
       "title": "Réseau interurbain - Ain (01)",
@@ -95,7 +102,7 @@
       "url": "https://www.data.gouv.fr/api/1/datasets/r/3ee23301-f454-4175-ba53-4734c30d5245",
       "title": "Réseau urbain et interurbain Altigo",
       "updated": "2026-12-08",
-      "stops": 238
+      "stops": 235
     },
     {
       "slug": "reseau-lio-occitanie",
@@ -840,6 +847,7 @@
         {
           "line": "812",
           "kind": "car",
+          "booking": true,
           "to": "METZERAL - Steinabruck"
         }
       ],
@@ -953,6 +961,7 @@
         {
           "line": "Y84",
           "kind": "car",
+          "booking": true,
           "to": "Le Barattet"
         }
       ],
@@ -1294,6 +1303,7 @@
         {
           "line": "Y84",
           "kind": "car",
+          "booking": true,
           "to": "Chef-lieu"
         }
       ],
@@ -1493,7 +1503,6 @@
       }
     },
     "BK_STRUCTURE:56": {
-      "mode": "road",
       "dep": {
         "name": "Freydières",
         "ele": 1130,
@@ -1502,6 +1511,26 @@
         "count": 4,
         "source": "skitour"
       },
+      "stop": "Revel, Le Geymond",
+      "walk": {
+        "m": 1875,
+        "up": 303,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "C9",
+          "kind": "car",
+          "to": "Domène, Domène Mairie"
+        },
+        {
+          "line": "58",
+          "kind": "car",
+          "booking": true,
+          "to": "Revel, Le Geymond"
+        }
+      ],
       "station": "Lancey",
       "road": {
         "m": 16683,
@@ -2303,6 +2332,7 @@
         {
           "line": "C34",
           "kind": "car",
+          "booking": true,
           "to": "Saint-Dalmas Village"
         }
       ],
@@ -2333,6 +2363,7 @@
         {
           "line": "C34",
           "kind": "car",
+          "booking": true,
           "to": "Saint-Dalmas Village"
         }
       ],
@@ -2648,7 +2679,6 @@
       }
     },
     "BK_STRUCTURE:xxx5u8l09uta": {
-      "mode": "road",
       "dep": {
         "name": "Freydières",
         "ele": 1130,
@@ -2657,6 +2687,26 @@
         "count": 4,
         "source": "skitour"
       },
+      "stop": "Revel, Le Geymond",
+      "walk": {
+        "m": 1875,
+        "up": 303,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "C9",
+          "kind": "car",
+          "to": "Domène, Domène Mairie"
+        },
+        {
+          "line": "58",
+          "kind": "car",
+          "booking": true,
+          "to": "Revel, Le Geymond"
+        }
+      ],
       "station": "Lancey",
       "road": {
         "m": 16683,
@@ -2802,6 +2852,7 @@
         {
           "line": "Y85",
           "kind": "car",
+          "booking": true,
           "to": "Plaine Joux"
         }
       ],

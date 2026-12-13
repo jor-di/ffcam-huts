@@ -123,6 +123,20 @@ module Transit
     short
   end
 
+  # A school line: open to all on paper, but timed for pupils (down at 7 h, up at 17 h, school days only); taken for
+  # a winter service, it would mislead (Grésivaudan's 322 to Prabert). M réso marks them with network_id SCOL.
+  def school?(route)
+    route["network_id"].to_s.match?(/\Ascol/i) || "#{route['route_long_name']} #{route['route_desc']}".match?(/scolaire/i)
+  end
+
+  # An on-demand line (transport à la demande): it runs only when booked. M réso marks them with network_id FLEXO and
+  # describes the booking in booking_rules.txt without linking it to the stops; route_type 715 is « demand and
+  # response bus ». Other feeds mark single stops with
+  # drop_off_type 2 (the line's "ask"): booking then only when the trip ends there (Queyras shuttles).
+  def on_demand?(route)
+    route["route_type"] == "715" || route["network_id"].to_s.match?(/flexo|\Atad/i) || "#{route['route_long_name']} #{route['route_desc']}".match?(/sur réservation|à la demande|\bTAD\b/i)
+  end
+
   # The stops of a feed served in [from, to], with their lines: {"stops" => [{id, name, lat, lon, rail, lines}],
   # "lines" => {route_id => {label, rail, stops}}}. Stops and lines get ids prefixed by `feed` (unique across feeds).
   def read_feed(source, feed:, from:, to:)
@@ -130,14 +144,16 @@ module Transit
     return nil if services.empty?
     lines = {}
     each_row(source, "routes.txt") do |r|
+      next if school?(r)
       lines[r["route_id"]] = { "label" => line_label(r["route_short_name"], r["route_long_name"]),
-                               "rail" => RAIL_TYPES.include?(r["route_type"].to_i), "stops" => Set.new }
+                               "rail" => RAIL_TYPES.include?(r["route_type"].to_i), "stops" => Set.new, "booking" => on_demand?(r), "ask" => Set.new }
     end
     trips = {}
     each_row(source, "trips.txt") { |r| trips[r["trip_id"]] = r["route_id"] if services.include?(r["service_id"]) && lines.key?(r["route_id"]) }
     each_row(source, "stop_times.txt") do |r|
       route = trips[r["trip_id"]] or next
       lines[route]["stops"] << r["stop_id"]
+      lines[route]["ask"] << r["stop_id"] if r["drop_off_type"] == "2" # « phone the agency to arrange a drop off » there
     end
     lines.reject! { |_, l| l["stops"].empty? }
     by_stop = Hash.new { |h, k| h[k] = [] }
@@ -149,7 +165,7 @@ module Transit
       stops << { "id" => "#{feed}:#{s['stop_id']}", "name" => tidy(s["stop_name"]), "lat" => s["stop_lat"].to_f, "lon" => s["stop_lon"].to_f,
                  "rail" => rids.any? { |rid| lines[rid]["rail"] }, "lines" => rids.map { |rid| "#{feed}:#{rid}" } }
     end
-    { "stops" => stops, "lines" => lines.to_h { |rid, l| ["#{feed}:#{rid}", { "label" => l["label"], "rail" => l["rail"], "stops" => l["stops"].map { |s| "#{feed}:#{s}" } }] } }
+    { "stops" => stops, "lines" => lines.to_h { |rid, l| ["#{feed}:#{rid}", { "label" => l["label"], "rail" => l["rail"], "booking" => l["booking"], "ask" => l["ask"].map { |s| "#{feed}:#{s}" }, "stops" => l["stops"].map { |s| "#{feed}:#{s}" } }] } }
   end
 
   # ---------- the network: every served stop of every feed, with a grid to find what is near ----------
@@ -352,7 +368,9 @@ module Transit
       else
         station, lines = net.from_station(stop, [dep["lat"], dep["lon"]])
         line = lines&.last || stop["lines"].find { |l| !net.lines[l]["rail"] }
-        legs = (lines || [line]).map { |l| { "line" => net.lines[l]["label"], "kind" => net.kind(l) } }
+        legs = (lines || [line]).map { |l| { "line" => net.lines[l]["label"], "kind" => net.kind(l), "booking" => net.lines[l]["booking"] || nil }.compact }
+        last = net.lines[(lines || [line]).last]
+        legs.last["booking"] = true if last["ask"]&.include?(stop["id"])
         legs.last["to"] = stop["name"]
         if lines && lines.size == 2
           via = net.lines[lines[0]]["stops"].filter_map { |sid| net.stops[sid] }
