@@ -321,7 +321,7 @@ Pour chaque refuge, comment rejoindre en hiver son départ de ski de rando en tr
   - trois cases égales : car (durée du trajet, puis la marche), taxi ou stop (minutes, km), vélo (D+, km) ;
   - le départ nommé, avec son altitude ;
   - le trajet du car (lignes, arrêts, correspondance, « sur réservation ») ;
-  - le nombre de départs sur Skitour et les sources.
+  - un lien vers la page Skitour du refuge, sans chiffre (la page ne montre qu'un parking ; le nombre de départs compté dans les topos, « 3 départs », y paraissait faux), et les sources.
 
   « Masquer ✕ » ou Échap referme le détail. La fiche ne donne ni fréquence ni lien d'horaires. La fréquence induirait en erreur, puisqu'elle change entre le vendredi, le samedi et le dimanche. Les fiches d'horaires par ligne sont absentes des flux : seul Lignes d'Azur donne des PDF (`route_url`).
 - un filtre, l'interrupteur « Départ en transport en commun », ne garde que les refuges dont un car, une navette ou un train passe cet hiver à moins de 5 km à pied d'un départ. Les refuges en mode `road` ne comptent pas.

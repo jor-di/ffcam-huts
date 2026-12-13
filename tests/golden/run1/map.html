@@ -785,7 +785,7 @@ function tcDetail(h) {
   const depLine = `<div class="tc-dep">${TC_ICON.ski}<span>${t.mode === 'train' && t.walk.m >= 50 ? `À pied, ${tcWalk(t.walk)}, jusqu'au départ ` : 'Départ '}<b>${esc(dep.name)}</b>${dep.ele ? ` <span class="alt">· ${tcNum(dep.ele)} m</span>` : ''}</span></div>`;
   const route = t.mode === 'bus' ? `<div class="tc-way"><h5>${TC_ICON.bus}En car</h5><p>${legs.map(l => `${/^navette/i.test(l.line) ? '' : l.kind === 'navette' ? 'Navette ' : 'Car '}${esc(l.line)}${l.booking ? ' (sur réservation)' : ''} jusqu'à ${esc(l.to || '')}`).join(', puis ')}${t.walk.m >= 50 ? `, puis ${tcWalk(t.walk)} à pied` : ''}.</p></div>` : '';
   const note = t.mode === 'road' ? '' : t.stale ? '<p class="tc-note">Horaires de l\'hiver dernier : à confirmer auprès de l\'exploitant.</p>' : '';
-  const more = h.skitour && dep.count > 1 ? `<a href="${esc(h.skitour)}" target="_blank" rel="noopener">${dep.count} départs sur Skitour</a> · ` : '';
+  const more = h.skitour ? `<a href="${esc(h.skitour)}" target="_blank" rel="noopener">Skitour</a> · ` : '';
   return `${station}${opts ? `<div class="tc-opts">${opts}</div>` : ''}${depLine}${route}${note}<p class="tc-src">${more}Sources : transport.data.gouv.fr, IGN</p>`;
 }
 function tcTile(h) {
