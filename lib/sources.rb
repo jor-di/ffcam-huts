@@ -47,11 +47,12 @@ module Couchette
     JSON.parse(File.read(path, encoding: "UTF-8")).fetch("huts", [])
   end
 
-  # Huts of catalog/manual/manual_huts.json, shaped like the others.
+  # Huts of catalog/manual/manual_huts.json, shaped like the others. "watch" (pages where a hut publishes its seasons,
+  # read by bin/check-links) stays out of the catalog.
   def manual_huts(path = MANUAL_HUTS_FILE)
     return [] unless File.exist?(path)
     JSON.parse(File.read(path, encoding: "UTF-8"))["huts"].map do |h|
-      h.merge("portal" => manual_portal(h), "email_user" => nil,
+      h.except("watch").merge("portal" => manual_portal(h), "email_user" => nil,
               "max_pax_per_booking" => nil, "max_nights" => nil, "booking_delay_days" => nil, "product_categories" => [])
     end
   end

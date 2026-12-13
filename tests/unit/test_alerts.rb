@@ -65,6 +65,69 @@ class TestAlerts < Minitest::Test
     LinkCheck.treated.each_value { |t| assert t["checked"] <= t["until"] && !t["note"].to_s.empty? }
   end
 
+  def test_season_sentences
+    html = <<~HTML
+      <html><head><style>p{}</style><script>var mars = "ouvert";</script></head><body>
+      <nav><a href="/">Accueil</a> <span>fermer</span></nav>
+      <h2>Dates d'ouverture</h2>
+      <p>Le refuge est gard&eacute; du 21 mars &agrave; d&eacute;but mai. Pensez &agrave; r&eacute;server&nbsp;! Les chiens sont accept&eacute;s.</p>
+      <div>R&eacute;ouverture juin 2027</div><div>R&eacute;ouverture juin 2027</div>
+      <p>L&rsquo;ancien refuge reste ouvert hors gardiennage.</p><p>Photos de l'été dernier</p>
+      </body></html>
+    HTML
+    assert_equal ["Dates d'ouverture", "Le refuge est gardé du 21 mars à début mai.", "Réouverture juin 2027",
+                  "L'ancien refuge reste ouvert hors gardiennage."], SeasonWatch.sentences(html)
+    # a JSON answer (refuges.info API): every string, one line per line
+    json = { "properties" => { "nom" => "Habert", "remarque" => { "valeur" => "Ouvert du 15 janvier au 15 octobre" },
+                               "description" => { "valeur" => "Capacité d'accueil: 38\nOuvert du 15 janvier au 15 octobre" } } }.to_json
+    assert_equal ["Ouvert du 15 janvier au 15 octobre"], SeasonWatch.sentences(json)
+    assert_equal ["Fermé en mai, au revoir"], SeasonWatch.sentences("{pas du json} <p>Fermé en mai, au revoir</p>")
+  end
+
+  def test_season_compare_accept_issue
+    hut = { "id" => "MANUAL-x", "name" => "Refuge X", "guarded" => [%w[01-15 10-15]], "watch" => %w[https://ri/x https://x.fr/] }
+    seen = { "https://ri/x" => ["Ouvert du 15 janvier au 15 octobre"], "https://x.fr/" => ["Gardé l'été"] }
+    file = SeasonWatch.accept({ "_comment" => "c", "huts" => {} }, [hut], [], seen, "2026-12-13")
+    assert_equal({ "name" => "Refuge X", "checked" => "2026-12-13", "pages" => seen }, file["huts"]["MANUAL-x"])
+    assert_equal "c", file["_comment"]
+    assert_equal "ok", SeasonWatch.compare(hut, seen, file)["state"]
+    # the dates change on one site: the sentences that appear and disappear
+    changed = seen.merge("https://ri/x" => ["Ouvert du 1er février au 15 octobre"])
+    row = SeasonWatch.compare(hut, changed, file)
+    assert_equal "warn", row["state"]
+    page = row["pages"][0]
+    assert_equal [["Ouvert du 1er février au 15 octobre"], ["Ouvert du 15 janvier au 15 octobre"]], [page["new"], page["gone"]]
+    assert_equal "ok", row["pages"][1]["state"]
+    body = SeasonWatch.issue_body([row])
+    assert_includes body, "| Refuge X | 15/01 → 15/10 | https://ri/x | **nouveau** : « Ouvert du 1er février au 15 octobre »<br>**disparu** : « Ouvert du 15 janvier au 15 octobre » |"
+    refute_includes body, "https://x.fr/"
+    # a page that does not answer: err, with the same issue key whatever the message
+    down = ->(msg) { SeasonWatch.compare(hut, seen.merge("https://x.fr/" => { "error" => msg }), file) }
+    assert_equal "err", down.("TimeoutError: x")["state"]
+    assert_includes SeasonWatch.issue_body([down.("TimeoutError: x")]), "page injoignable : TimeoutError: x"
+    assert_equal SeasonWatch.issue_key([down.("TimeoutError: x")]), SeasonWatch.issue_key([down.("ConnectionReset: y")])
+    refute_equal SeasonWatch.issue_key([row]), SeasonWatch.issue_key([down.("TimeoutError: x")])
+    # a page added to "watch" after the last check, a hut never checked
+    assert_equal "page jamais vérifiée", SeasonWatch.compare(hut.merge("watch" => hut["watch"] + ["https://new/"]), seen.merge("https://new/" => []), file)["pages"][2]["msg"]
+    assert_equal %w[warn warn], SeasonWatch.compare(hut, seen, { "huts" => {} })["pages"].map { |p| p["state"] }
+    assert_includes SeasonWatch.issue_body([SeasonWatch.compare(hut.merge("guarded" => nil), changed, file)]), "aucune (« sur demande » toute l'année)"
+    # accept: refused when a page did not answer (nothing written), or for a hut without "watch"
+    assert_raises(ArgumentError) { SeasonWatch.accept({ "huts" => {} }, [hut], [], seen.merge("https://x.fr/" => { "error" => "e" })) }
+    assert_raises(ArgumentError) { SeasonWatch.accept({ "huts" => {} }, [hut], ["MANUAL-y"], seen) }
+  end
+
+  def test_season_watch_files
+    # every watched hut has seasons and a reference for each of its pages; "watch" stays out of the catalog
+    huts = SeasonWatch.huts
+    refute_empty huts
+    ref = SeasonWatch.load["huts"]
+    huts.each do |h|
+      assert h["guarded"], "#{h['id']}: watch without guarded"
+      assert_equal h["watch"].sort, ref.fetch(h["id"])["pages"].keys.sort, "#{h['id']}: run bin/check-links --accept-seasons #{h['id']}"
+    end
+    assert(Couchette.manual_huts.none? { |h| h.key?("watch") })
+  end
+
   def test_link_targets
     hut = { "id" => "RP-x", "name" => "Refuge X", "portal" => "REFUGEPRO", "site" => "https://refuge-pro.com/embed/calendrier/x", "website" => "https://x.fr/" }
     assert_equal [%w[site https://x.fr/], %w[booking https://refuge-pro.com/embed/calendrier/x]],

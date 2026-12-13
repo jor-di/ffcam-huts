@@ -1,0 +1,54 @@
+{
+  "_comment": "What the watched pages (\"watch\" of manual_huts.json) said about opening when the hut's \"guarded\" seasons were last checked: the sentences with a month, « ouvert », « fermé », « gardiennage », « saison »... Written by bin/check-links --accept-seasons [ID ...]; bin/check-links compares the pages with it every week (issue « Saisons de gardiennage à revoir »).",
+  "huts": {
+    "MANUAL-selle": {
+      "name": "Refuge de la Selle",
+      "checked": "2026-12-13",
+      "pages": {
+        "https://www.refugedelaselle.com/": [
+          "Le refuge est dorénavant fermé pour la saison 2026 !"
+        ],
+        "https://www.refugedelaselle.com/infos-pratiques/": [
+          "Dates d'ouverture",
+          "Le refuge de la Selle est ouvert et gardé en saison estivale à partir du 6 juin au 6 septembre en fonction des conditions des courses de montagne, la réservation est",
+          "En dehors de la période de gardiennage, l'ancien refuge ( maisonnette à gauche du nouveau refuge ) fait office de refuge d'hiver",
+          "couvertures en laine ( mieux vaut prendre votre duvet ), un peu de vaisselles ( pensez à laisser la vaisselle propre pour les suivants : ) !",
+          "https://www.helloasso.com/associations/ste-touristes-du-dauphine/evenements/nuitee-au-refuge-de-la-selle-hors-periode-de-gardiennage",
+          "Pour la période du ski de randonnée , du 21 mars à début mai 2026, le refuge sera gardé par les gardiens de la saison du printemps : Guillaume et Justin, la réservation",
+          "Pour tout problème sur le refuge en dehors de la saison, la gardienne de l'été est joignable au 06.03.49.39.98 ou à [email protected] .",
+          "Le refuge se compose de 4 dortoirs d'environ une quinzaine de places chacun avec couvertures à disposition."
+        ]
+      }
+    },
+    "MANUAL-aiguebelle": {
+      "name": "Habert d'Aiguebelle",
+      "checked": "2026-12-13",
+      "pages": {
+        "https://www.refuges.info/api/point?id=5576&format=geojson&detail=complet": [
+          "Ouvert du 15 janvier au 15 octobre."
+        ],
+        "https://refugedaiguebelle.fr/": [
+          "Attention aux conditions d'enneigement qui évoluent très rapidement, les cols peuvent être enneigés jusque tard dans la saison, pensez à regarder le BERA les jours précédents la randonnée (en hiver) ainsi que la météo (hiver comme été).",
+          "Venez découvrir ou redécouvrir ce tracé montagnard de 10km et 1000m D+ le samedi 21 juin 2025."
+        ]
+      }
+    },
+    "OPRF-118005": {
+      "name": "Refuge de la Glière",
+      "checked": "2026-12-13",
+      "pages": {
+        "https://www.refugedelagliere.fr/": [
+          "Le refuge est fermé",
+          "Réouverture juin 2027",
+          "Hors gardiennage"
+        ],
+        "https://www.refugedelagliere.fr/reservations": [
+          "Informations importantes – Hors gardiennage",
+          "En période non gardée, il est désormais fortement conseillé de réserver et de régler votre nuitée à l'avance afin de pouvoir séjourner au refuge de la Glière dans les meilleures conditions.",
+          "Pendant les périodes de fêtes et les week-ends très fréquentés, les refuges non gardés peuvent rapidement être complets.",
+          "De juin à septembre les réservations sur le site sont bloquées 24h avant la date, si vous souhaitez faire une réservation de dernière minute, merci de nous contacter par téléphone."
+        ]
+      }
+    }
+  }
+}

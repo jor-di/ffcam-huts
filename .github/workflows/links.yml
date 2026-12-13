@@ -5,8 +5,8 @@ name: Check links
 # portals' hut lists against the catalog (new or vanished huts): bin/check-catalog.
 # Started by cron-job.org (workflow_dispatch, like update.yml; see HANDOVER, « Vérification des
 # liens ») or the "Run workflow" button. Writes history/links.json on the `data` branch (shown on
-# /releves/ at the next map build) and keeps the GitHub issue « Liens cassés » in sync (GitHub
-# mails it). Also after a push to main that changes the links or their exceptions (catalog/, templates/, the
+# /releves/ at the next map build) and keeps the GitHub issues « Liens cassés » and « Saisons de gardiennage à
+# revoir » (pages where hand-written seasons are published, "watch" of manual_huts.json) in sync (GitHub mails them). Also after a push to main that changes the links or their exceptions (catalog/, templates/, the
 # check itself), so a fix shows on /releves/ and closes the issue without waiting a week.
 on:
   push:
@@ -29,7 +29,7 @@ on:
 
 permissions:
   contents: write # push history/links.json to the `data` branch
-  issues: write # issues « Liens cassés », « Refuges d'hiver », « Catalogue des refuges »
+  issues: write # issues « Liens cassés », « Saisons de gardiennage à revoir », « Refuges d'hiver », « Catalogue des refuges »
 
 concurrency:
   group: update # never at the same time as a fetch (both push to the `data` branch)

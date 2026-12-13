@@ -1,5 +1,5 @@
 {
-  "_comment": "Huts listed by hand. With a \"refugepro\" slug: availability read from the Refuge Pro calendar the hut embeds (refuge-pro.com/embed/calendrier/<slug>). With \"wpbs\" pages ([{\"url\", \"calendars\" (optional ids)}]): availability read from the WP Booking System calendar of the hut's WordPress site. With \"opensystem\" (true): availability read from the Open System planning of the widget the hut embeds (id OPRF-<product id>, like the Vanoise park huts), with optional \"guarded\" seasons when the widget also sells the unguarded nights (shown 'Non gardé' outside them). Without any of these: no online booking we can read, shown as 'Sur demande'. Positions from refuges.info; contacts from each hut's own website unless noted. \"guarded\": the keeper's seasons [[\"MM-DD\", \"MM-DD\"], ...] (a season may run over the new year); a hut without online booking is shown closed outside them.",
+  "_comment": "Huts listed by hand. With a \"refugepro\" slug: availability read from the Refuge Pro calendar the hut embeds (refuge-pro.com/embed/calendrier/<slug>). With \"wpbs\" pages ([{\"url\", \"calendars\" (optional ids)}]): availability read from the WP Booking System calendar of the hut's WordPress site. With \"opensystem\" (true): availability read from the Open System planning of the widget the hut embeds (id OPRF-<product id>, like the Vanoise park huts), with optional \"guarded\" seasons when the widget also sells the unguarded nights (shown 'Non gardé' outside them). Without any of these: no online booking we can read, shown as 'Sur demande'. Positions from refuges.info; contacts from each hut's own website unless noted. \"guarded\": the keeper's seasons [[\"MM-DD\", \"MM-DD\"], ...] (a season may run over the new year); a hut without online booking is shown closed outside them. \"watch\": the pages where the hut's seasons are published (one or more sites: its own, refuges.info...); bin/check-links compares what they say about opening with catalog/manual/season_texts.json and opens the issue « Saisons de gardiennage à revoir » when it changes.",
   "huts": [
     {
       "id": "RP-refuge-de-terre-rouge",
@@ -87,6 +87,10 @@
           "06-06",
           "09-06"
         ]
+      ],
+      "watch": [
+        "https://www.refugedelaselle.com/",
+        "https://www.refugedelaselle.com/infos-pratiques/"
       ]
     },
     {
@@ -107,6 +111,10 @@
           "01-15",
           "10-15"
         ]
+      ],
+      "watch": [
+        "https://www.refuges.info/api/point?id=5576&format=geojson&detail=complet",
+        "https://refugedaiguebelle.fr/"
       ]
     },
     {
@@ -368,6 +376,10 @@
           "06-15",
           "09-30"
         ]
+      ],
+      "watch": [
+        "https://www.refugedelagliere.fr/",
+        "https://www.refugedelagliere.fr/reservations"
       ]
     },
     {

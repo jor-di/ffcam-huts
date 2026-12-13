@@ -15,11 +15,20 @@
 # site sent to www.ffcam.fr); info (a 401 / 403 / 429 from a site of catalog/manual/link_exceptions.json,
 # checked by hand in a browser, until its `until` date; or a « warn » link of its `urls`, a known case handled by
 # hand, e.g. a booking page without widget while the hut is closed for works). Only errors go into the issue.
+#
+# Seasons written by hand: a hut of catalog/manual/manual_huts.json with a "watch" list (the pages where its keeper's
+# seasons are published, on one or more sites: its own, refuges.info...) has the sentences of these pages that speak of
+# opening (a month, « ouvert », « fermé », « gardiennage », « saison »...) compared with the ones stored when its
+# "guarded" seasons were last checked (catalog/manual/season_texts.json). A change, or a page that does not answer,
+# goes into the GitHub issue « Saisons de gardiennage à revoir ». After checking the dates (and fixing "guarded"):
+#
+#   bin/check-links --accept-seasons [ID ...]   # store what the watched pages say now (all watched huts by default)
 
 require "fileutils"
 require "json"
 require "optparse"
 require "uri"
+require "cgi"
 require_relative "../lib/couchette"
 require_relative "../lib/map_data"
 require_relative "../lib/github_issues"
@@ -133,19 +142,177 @@ module LinkCheck
   end
 end
 
-def main
-  history = false
-  parser = OptionParser.new do |o|
-    o.banner = "Usage: bin/check-links [--history]"
-    o.on("--history", "write history/links.json and sync the GitHub issue") { history = true }
+# Seasons of the huts without readable online booking, written by hand ("guarded" of manual_huts.json): watch the
+# pages where they are published and say when what they say about opening changes.
+module SeasonWatch
+  module_function
+
+  FILE = File.join(Couchette::MANUAL_DIR, "season_texts.json")
+  MONTHS = "janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre"
+  OPENING = /\b(?:#{MONTHS})\b|ouvert|ouverture|\bferm(?:é|ée|és|ées|eture)\b|gardiennage|\bgardée?s?\b|\bsaisons?\b/i
+  ENTITIES = { "nbsp" => " ", "rsquo" => "'", "lsquo" => "'", "ldquo" => '"', "rdquo" => '"', "laquo" => "«", "raquo" => "»",
+               "ndash" => "–", "mdash" => "—", "hellip" => "…", "oelig" => "œ", "OElig" => "Œ", "deg" => "°", "euro" => "€" }.freeze
+  ACCENTS = { "acute" => "\u0301", "grave" => "\u0300", "circ" => "\u0302", "uml" => "\u0308", "cedil" => "\u0327", "tilde" => "\u0303" }.freeze
+  BLOCK = %r{</?(?:p|div|br|li|ul|ol|h[1-6]|tr|td|th|section|article|header|footer|table|span)\b[^>]*>}i
+
+  # [{id, name, guarded, watch: [url, ...]}]: the huts of manual_huts.json with a "watch" list
+  def huts(path = Couchette::MANUAL_HUTS_FILE)
+    JSON.parse(File.read(path, encoding: "UTF-8"))["huts"].select { |h| h["watch"]&.any? }
+        .map { |h| { "id" => h["id"], "name" => h["name"], "guarded" => h["guarded"], "watch" => h["watch"] } }
   end
-  Couchette.parse_args(parser)
+
+  def load(path = FILE)
+    File.exist?(path) ? JSON.parse(File.read(path, encoding: "UTF-8")) : { "huts" => {} }
+  end
+
+  # Text lines of a page: an HTML page (one line per block: paragraph, list item, cell...) or a JSON answer (each
+  # string value, e.g. the description of a refuges.info point, one line per line of it).
+  def lines(body)
+    body = body.to_s.dup.force_encoding("UTF-8").scrub(" ")
+    if body.lstrip.start_with?("{", "[")
+      begin
+        strings = []
+        walk = ->(x) { x.is_a?(Hash) ? x.each_value(&walk) : x.is_a?(Array) ? x.each(&walk) : (strings << x if x.is_a?(String)) }
+        walk.(JSON.parse(body))
+        return strings.flat_map { |s| s.split(/\r?\n/) }
+      rescue JSON::ParserError
+        nil # not JSON after all: read it as HTML
+      end
+    end
+    text = body.gsub(%r{<(script|style|noscript)\b.*?</\1>}mi, " ").gsub(BLOCK, "\n").gsub(/<[^>]+>/, " ")
+    unescape(text).split("\n")
+  end
+
+  # HTML entities: the named ones of French pages (&eacute;, &rsquo;...), then numeric and &amp; &lt;... (CGI)
+  def unescape(text)
+    named = text.gsub(/&([A-Za-z]+);/) do |e|
+      name = Regexp.last_match(1)
+      accent = name.match(/\A([A-Za-z])(acute|grave|circ|uml|cedil|tilde)\z/)
+      accent ? (accent[1] + ACCENTS[accent[2]]).unicode_normalize(:nfc) : ENTITIES.fetch(name, e)
+    end
+    CGI.unescapeHTML(named)
+  end
+
+  # The sentences of a page that speak of opening, in page order, without repeats
+  def sentences(body)
+    lines(body).flat_map { |l| l.gsub("\u00a0", " ").gsub("’", "'").gsub(/\s+/, " ").strip.split(/(?<=[.!?])\s+/) }
+               .map(&:strip).select { |s| s.size >= 12 && s.match?(OPENING) }.map { |s| s[0, 300] }.uniq
+  end
+
+  # {url => [sentence, ...] or {"error" => text}} for every watched page
+  def fetch_all(urls)
+    list = Couchette.pool_map(urls, 4) do |u|
+      _final, body = Couchette.polite(u) { Couchette.fetch(u, nil, Couchette::HEADERS, 20) }
+      sentences(body)
+    rescue StandardError => e
+      { "error" => Couchette.error_text(e) }
+    end
+    urls.zip(list).to_h
+  end
+
+  # One row per watched hut: {id, name, guarded, state (ok / warn / err), pages: [{url, state, msg, new, gone}]}.
+  # warn: a page says something else than when last checked, or was never checked; err: a page did not answer.
+  def compare(hut, seen, file)
+    ref = file.fetch("huts", {})[hut["id"]]
+    pages = hut["watch"].map do |url|
+      now, before = seen[url], ref && ref.fetch("pages", {})[url]
+      if now.is_a?(Hash)
+        { "url" => url, "state" => "err", "msg" => "page injoignable : #{now['error'][0, 200]}" }
+      elsif before.nil?
+        { "url" => url, "state" => "warn", "msg" => "page jamais vérifiée", "new" => now, "gone" => [] }
+      else
+        new, gone = now - before, before - now
+        { "url" => url, "state" => new.empty? && gone.empty? ? "ok" : "warn", "msg" => new.empty? && gone.empty? ? "" : "le texte a changé",
+          "new" => new, "gone" => gone }
+      end
+    end
+    state = pages.any? { |p| p["state"] == "err" } ? "err" : pages.any? { |p| p["state"] == "warn" } ? "warn" : "ok"
+    { "id" => hut["id"], "name" => hut["name"], "guarded" => hut["guarded"], "checked" => ref && ref["checked"],
+      "state" => state, "pages" => pages }
+  end
+
+  def check(huts = self.huts, file = load)
+    seen = fetch_all(huts.flat_map { |h| h["watch"] }.uniq)
+    huts.map { |h| compare(h, seen, file) }
+  end
+
+  def seasons_text(guarded)
+    return "aucune (« sur demande » toute l'année)" if guarded.nil? || guarded.empty?
+    guarded.map { |from, to| "#{from.split('-').reverse.join('/')} → #{to.split('-').reverse.join('/')}" }.join(", ")
+  end
+
+  def quote(list) = list.map { |s| "« #{s.gsub('|', '/')} »" }.join("<br>")
+
+  # The issue: one row per page that changed or did not answer.
+  def issue_body(rows)
+    lines = rows.flat_map do |r|
+      r["pages"].reject { |p| p["state"] == "ok" }.map do |p|
+        what = p["state"] == "err" ? p["msg"].gsub("|", "/") : [("**nouveau** : #{quote(p['new'])}" if p["new"].any?), ("**disparu** : #{quote(p['gone'])}" if p["gone"].any?)].compact.join("<br>")
+        what = "#{p['msg']}" if what.empty?
+        "| #{r['name']} | #{seasons_text(r['guarded'])} | #{p['url']} | #{what} |"
+      end
+    end
+    n = rows.size
+    ["#{n} refuge#{n > 1 ? 's' : ''} dont les saisons de gardiennage sont écrites à la main (`\"guarded\"` de `catalog/manual/manual_huts.json`) : ce que disent les pages surveillées (`\"watch\"`) a changé depuis la dernière vérification.", "",
+     "| Refuge | Saisons sur la carte | Page | Ce qui a changé |", "| --- | --- | --- | --- |", *lines, "",
+     "Relire la page, corriger au besoin `\"guarded\"`, puis `bin/check-links --accept-seasons <id>…` (enregistre le texte actuel dans `catalog/manual/season_texts.json`) et pousser : l'alerte se ferme au passage suivant."].join("\n")
+  end
+
+  # Issue key: what changed, not the error messages (a timeout one week, a reset the next: same alert)
+  def issue_key(rows)
+    rows.flat_map { |r| r["pages"].reject { |p| p["state"] == "ok" }.map { |p| [r["id"], p["url"], p["state"], *(p["new"] || []), "|", *(p["gone"] || [])].join("\u001f") } }
+        .sort.then { |l| Digest::SHA1.hexdigest(l.join("\n")) }
+  end
+
+  # Store what the watched pages say now for the huts of ids (all watched huts when empty).
+  def accept(file, huts, ids, seen, today = Couchette.local_now.to_date.iso8601)
+    unknown = ids - huts.map { |h| h["id"] }
+    raise ArgumentError, "not a watched hut (no \"watch\" in manual_huts.json): #{unknown.join(', ')}" unless unknown.empty?
+    (ids.empty? ? huts : huts.select { |h| ids.include?(h["id"]) }).each do |h|
+      broken = h["watch"].select { |u| seen[u].is_a?(Hash) }
+      raise ArgumentError, "#{h['id']}: page not read: #{broken.map { |u| "#{u} (#{seen[u]['error']})" }.join(', ')}" unless broken.empty?
+      file["huts"] ||= {}
+      file["huts"][h["id"]] = { "name" => h["name"], "checked" => today, "pages" => h["watch"].to_h { |u| [u, seen[u]] } }
+    end
+    file
+  end
+end
+
+def main
+  history, accept = false, false
+  parser = OptionParser.new do |o|
+    o.banner = "Usage: bin/check-links [--history | --accept-seasons [ID ...]]"
+    o.on("--history", "write history/links.json and sync the GitHub issues") { history = true }
+    o.on("--accept-seasons", "store what the watched pages of these huts (default: all) say now in catalog/manual/season_texts.json") { accept = true }
+  end
+  rest = Couchette.parse_args(parser, positional: ARGV.size)
+  Couchette.usage_error(parser, "needless argument: #{rest.join(' ')}") if !accept && !rest.empty?
+  Couchette.usage_error(parser, "--history and --accept-seasons go separately") if accept && history
+  if accept
+    huts = SeasonWatch.huts
+    unknown = rest - huts.map { |h| h["id"] }
+    Couchette.usage_error(parser, "not a watched hut (no \"watch\" in manual_huts.json): #{unknown.join(', ')}") unless unknown.empty?
+    begin
+      file = SeasonWatch.accept(SeasonWatch.load, huts, rest, SeasonWatch.fetch_all(huts.flat_map { |h| h["watch"] }.uniq))
+    rescue ArgumentError => e
+      abort "check-links: #{e.message}" # a page did not answer: nothing written
+    end
+    File.write(SeasonWatch::FILE, Py.dumps(file, ensure_ascii: false, indent: 2) + "\n")
+    warn "Seasons accepted (#{rest.empty? ? 'all watched huts' : rest.join(', ')}) in #{SeasonWatch::FILE}"
+    return
+  end
   coords_file = File.join(Couchette::CATALOG_DIR, "hut_coordinates.json")
   coords = File.exist?(coords_file) ? JSON.parse(File.read(coords_file, encoding: "UTF-8")) : {}
   results = LinkCheck.check(LinkCheck.targets(Couchette.load_huts["huts"], coords) + LinkCheck.page_targets)
   sum = LinkCheck.summary(results, Couchette.local_now.strftime("%Y-%m-%dT%H:%M:%S"))
   sum["problems"].each { |r| puts "#{r['state'].ljust(4)} #{r['name']} [#{r['kind']}] #{r['url']} — #{r['msg']}" }
   warn "Links: #{sum['checked']} checked, #{sum['counts']}"
+  seasons = SeasonWatch.check
+  alerts = seasons.reject { |r| r["state"] == "ok" }
+  alerts.each { |r| r["pages"].reject { |p| p["state"] == "ok" }.each { |p| puts "#{r['state'].ljust(4)} #{r['name']} [saisons] #{p['url']} — #{p['msg']}#{" : + #{p['new'].size} / - #{p['gone'].size} phrase(s)" if p['new']}" } }
+  warn "Seasons: #{seasons.size} watched huts, #{alerts.size} to check"
+  # in history/links.json (embedded in /releves/): the states only, the sentences are in the issue
+  sum["seasons"] = seasons.map { |r| r.slice("id", "name", "state", "checked").merge("pages" => r["pages"].map { |pg| pg.slice("url", "state", "msg") }) }
   return unless history
   FileUtils.mkdir_p(File.dirname(LinkCheck::FILE))
   File.write(LinkCheck::FILE, Py.dumps(sum, ensure_ascii: false, indent: 1) + "\n")
@@ -153,6 +320,9 @@ def main
   result = GitHubIssues.sync(label: "liens", title: "Liens cassés", body: errors.empty? ? nil : LinkCheck.issue_body(errors),
                              key: errors.map { |r| r["url"] }.sort.join(","))
   warn "Links issue: #{result}"
+  result = GitHubIssues.sync(label: "saisons", title: "Saisons de gardiennage à revoir",
+                             body: alerts.empty? ? nil : SeasonWatch.issue_body(alerts), key: SeasonWatch.issue_key(alerts))
+  warn "Seasons issue: #{result}"
 end
 
 main if $PROGRAM_NAME == __FILE__
