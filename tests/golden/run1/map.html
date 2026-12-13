@@ -182,8 +182,6 @@
   .cpin { position:absolute; left:0; top:0; width:10px; height:10px; transform:translate(-50%,-50%); border-radius:50%;
     background:var(--closed); border:1.5px solid var(--paper); box-shadow:0 1px 3px rgba(0,0,0,.3); }
   .cpin.active { transform:translate(-50%,-50%) scale(1.5); }
-  /* IGN serves the ski touring traces in red only: shift them to blue, as on the IGN site */
-  .ski-traces { filter:hue-rotate(205deg) saturate(1.6) brightness(.9); }
 
   /* ---------- popup: a larger ticket ---------- */
   .leaflet-popup-content-wrapper { border-radius:var(--radius); box-shadow:var(--shadow); background:var(--paper); color:var(--ink); padding:0; overflow:hidden; border:1px solid var(--rule); }
@@ -518,7 +516,7 @@ L.control.zoom({ position:'topright' }).addTo(map);
 // overlays (checkboxes in the layer menu), drawn on top of any base map
 const overlays = {
   'Traces ski de rando (IGN)': L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=TRACES.RANDO.HIVERNALE&STYLE=normal&TILEMATRIXSET=PM_6_16&FORMAT=image/png&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
-    { minZoom:6, maxNativeZoom:16, maxZoom:20, opacity:0.9, className:'ski-traces', attribution:'Traces de randonnée hivernale &copy; IGN' }),
+    { minZoom:6, maxNativeZoom:16, maxZoom:20, opacity:0.9, attribution:'Traces de randonnée hivernale &copy; IGN' }),
 };
 L.control.layers(layers, overlays, { position:'topright' }).addTo(map);
 L.control.scale({ imperial:false, position:'bottomright' }).addTo(map);
