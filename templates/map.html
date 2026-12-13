@@ -248,19 +248,18 @@
      Helvetica on its popups) */
   .card-body { position:relative; }
   .tc, .tc-ov { font-family:var(--body); }
-  .tc { margin-top:12px; border-radius:10px; background:var(--bus-soft); padding:6px; }
-  .tc-trip { display:block; width:100%; text-align:left; border:0; background:transparent; color:inherit; font:inherit; padding:8px; border-radius:8px; cursor:pointer; min-height:44px; }
-  .tc-trip:hover { background:color-mix(in srgb, var(--bus) 10%, transparent); }
+  /* the band: one more line of the « ticket », between two dotted rules */
+  .tc { margin-top:12px; border-top:1px dashed var(--rule); border-bottom:1px dashed var(--rule); }
+  .tc-trip { display:flex; width:100%; align-items:center; justify-content:space-between; gap:8px; text-align:left; border:0; background:transparent; color:inherit; font:inherit; padding:10px 2px; cursor:pointer; min-height:44px; }
+  .tc-trip:hover .tc-h, .tc-trip:hover .go { text-decoration:underline; text-underline-offset:3px; }
   .tc-trip:focus-visible, .tc-close:focus-visible { outline:2px solid var(--glow); outline-offset:2px; }
-  .tc-head { display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:6px; }
-  .tc-h { font:700 13px/1.2 var(--body); color:var(--bus); text-transform:uppercase; letter-spacing:.04em; }
-  .tc-more { font:600 12.5px/1 var(--body); color:var(--bus); white-space:nowrap; }
-  .tc-strip { display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; font-size:13.5px; line-height:1.55; color:var(--ink); }
-  .tc-strip .st { display:inline-flex; align-items:center; gap:5px; background:var(--paper); border-radius:8px; padding:5px 8px; }
-  .tc-strip svg { width:16px; height:16px; color:var(--bus); flex:none; }
-  .tc-strip svg + svg { margin-left:-3px; }
-  .tc-strip b { font-weight:600; }
+  .tc-h { font:700 12px/1.2 var(--body); color:var(--bus); text-transform:uppercase; letter-spacing:.04em; white-space:nowrap; }
+  .tc-strip { display:flex; align-items:center; gap:6px; color:var(--bus); }
+  .tc-strip .st { display:inline-flex; align-items:center; }
+  .tc-strip svg { width:18px; height:18px; flex:none; }
+  .tc-strip svg + svg { margin-left:2px; }
   .tc-strip .arr { color:var(--ink-2); font-weight:700; }
+  .tc-strip .go { font-weight:700; margin-left:4px; }
   .tc-ov { position:absolute; inset:0; background:var(--paper); display:flex; flex-direction:column; z-index:2; border-radius:0 0 var(--radius) var(--radius); animation:tc-in .18s ease-out; }
   .tc-ov[hidden] { display:none; }
   @keyframes tc-in { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
@@ -269,8 +268,6 @@
   .tc-ovhead { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 16px; background:var(--bus-soft); border-bottom:1px solid var(--rule); }
   .tc-close { border:1px solid color-mix(in srgb, var(--bus) 35%, transparent); background:var(--paper); color:var(--bus); font:600 13px/1 var(--body); padding:8px 10px; border-radius:8px; cursor:pointer; min-height:36px; }
   .tc-ovbody { overflow:auto; padding:12px 16px 14px; flex:1; min-height:0; overscroll-behavior:contain; font-size:13.5px; line-height:1.55; color:var(--ink); }
-  .tc-strip.icons .st { padding:6px 8px; }
-  .tc-strip.icons svg { width:18px; height:18px; }
   /* the detail: the station, three equal ways up, the departure */
   .tc-station { display:flex; gap:9px; align-items:center; font-size:15px; line-height:1.25; }
   .tc-station .big { width:32px; height:32px; border-radius:50%; background:var(--bus-soft); display:grid; place-items:center; flex:none; }
@@ -765,10 +762,8 @@ function tcStrip(t) {
   const steps = [];
   if (t.station) steps.push(st(TC_ICON.train, 'train'));
   if (t.mode === 'road') steps.push(st(TC_ICON.car + TC_ICON.bike, 'stop, taxi ou vélo'));
-  else {
-    (t.legs || []).forEach(l => steps.push(st(TC_ICON.bus, l.kind === 'navette' ? 'navette' : 'car')));
-  }
-  return `<div class="tc-strip icons" aria-hidden="true">${steps.join('<span class="arr">›</span>')}</div>`;
+  else (t.legs || []).forEach(l => steps.push(st(TC_ICON.bus, l.kind === 'navette' ? 'navette' : 'car')));
+  return `<span class="tc-strip" aria-hidden="true">${steps.join('<span class="arr">›</span>')}<span class="go">›</span></span>`;
 }
 // the bike's altitude profile: an area over distance, the lowest and highest altitudes marked on the left
 function tcProfile(p) {
@@ -835,7 +830,7 @@ function tcTab(btn, i) {
 function tcTile(h) {
   if (!h.transit) return '';
   return `<div class="tc"><button type="button" class="tc-trip" aria-expanded="false" onclick="tcOpen(this)">
-      <span class="tc-head"><span class="tc-h">Y aller sans voiture</span><span class="tc-more">Détails ▾</span></span>${tcStrip(h.transit)}</button></div>
+      <span class="tc-h">Y aller sans voiture</span>${tcStrip(h.transit)}</button></div>
     <div class="tc-ov" role="region" aria-label="Y aller sans voiture : détail" hidden onkeydown="if (event.key === 'Escape') { event.stopPropagation(); tcClose(this); }">
       <div class="tc-ovhead"><span class="tc-h">Y aller sans voiture</span><button type="button" class="tc-close" onclick="tcClose(this)">Masquer ✕</button></div>
       <div class="tc-ovbody">${tcDetail(h)}</div></div>`;
