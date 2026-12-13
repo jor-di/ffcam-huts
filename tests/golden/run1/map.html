@@ -239,6 +239,20 @@
   .leaflet-control-layers, .leaflet-bar { border:1px solid var(--rule) !important; border-radius:10px !important; box-shadow:var(--shadow) !important; overflow:hidden; }
   .leaflet-bar a { background:var(--paper); color:var(--ink); border-color:var(--rule); }
   .leaflet-control-layers { background:var(--paper); color:var(--ink); }
+  /* 3D view (MapLibre, loaded on the first click on « 3D »): laid over the Leaflet map, inside its container; the
+     Leaflet controls other than the 3D switch are hidden meanwhile */
+  #map3d { position:absolute; inset:0; z-index:900; background:#e9ede4; }
+  .is3d .leaflet-control:not(.ctl3d) { display:none; }
+  .ctl3d { display:flex; flex-direction:column; }
+  .ctl3d button { width:100%; height:34px; border:0; background:var(--paper); color:var(--ink); font:700 12px/1 var(--mono); cursor:pointer; }
+  .ctl3d button + button, .ctl3d select { border-top:1px solid var(--rule); }
+  .ctl3d button[aria-pressed=true] { background:var(--pine); color:#fff; }
+  .ctl3d button:disabled { cursor:wait; opacity:.6; }
+  .ctl3d select { display:none; width:118px; height:34px; padding:0 6px; border:0; border-top:1px solid var(--rule); background:var(--paper); color:var(--ink); font:600 11px/1 var(--mono); cursor:pointer; }
+  .is3d .ctl3d select { display:block; }
+  .maplibregl-popup-content { border-radius:var(--radius); box-shadow:var(--shadow); background:var(--paper); color:var(--ink); padding:0; overflow:hidden; border:1px solid var(--rule); width:300px; font:inherit; }
+  .maplibregl-popup-close-button { color:var(--ink-2); top:8px; right:8px; font-size:20px; }
+  .maplibregl-popup-tip { border-top-color:var(--paper) !important; }
   .leaflet-tooltip { font:12px/1.35 var(--body); border-radius:6px; }
   /* « Dézoomer » (a ridge inside framing corners: back to the whole range): once the map is zoomed in, back to the starting
      view; bottom right of the map, above the scale (on a phone, just above the folded sheet; the open sheet covers it) */
@@ -522,6 +536,107 @@ const overlays = {
 };
 L.control.layers(layers, overlays, { position:'topright' }).addTo(map);
 L.control.scale({ imperial:false, position:'bottomright' }).addTo(map);
+
+/* ---------- 3D view ----------
+   « 3D » loads MapLibre GL (once) and lays a tilted map with the relief over the Leaflet one, same place, same pins
+   and cards; the base map is picked in the select under the button (IGN aerial photos at first). The Leaflet map
+   follows the 3D one underneath (the list counts the huts of its view), and takes over again on « 3D » off. */
+let base = 'Topo clair (Esri)';
+map.on('baselayerchange', e => { base = e.name; });
+const MAPLIBRE = 'https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.1/';
+const BASES_3D = ['Photo aérienne IGN', 'Satellite (Esri)', 'Topo clair (Esri)', 'Plan IGN', 'Relief (OpenTopoMap)'];
+let map3d = null, markers3d = [], popup3d = null, loading3d = null;
+const load3d = () => loading3d ||= new Promise((ok, ko) => {
+  const css = Object.assign(document.createElement('link'), { rel:'stylesheet', href:MAPLIBRE + 'maplibre-gl.min.css' });
+  const js = Object.assign(document.createElement('script'), { src:MAPLIBRE + 'maplibre-gl.min.js', onload:ok, onerror:ko });
+  document.head.append(css, js);
+});
+// a Leaflet tile layer as a MapLibre raster source ({s} spread over its subdomains)
+function rasterSource(name) {
+  const l = layers[name], subs = l.options.subdomains || 'abc';
+  const tiles = l._url.includes('{s}') ? [...subs].map(d => l._url.replace('{s}', d)) : [l._url];
+  return { type:'raster', tiles, tileSize:256, maxzoom:l.options.maxZoom || 19, attribution:l.getAttribution() };
+}
+const underVis = name => (name === 'Photo aérienne IGN' ? 'visible' : 'none');
+function style3d(name) {
+  return { version:8,
+    // under: Esri imagery, seen where the IGN photos stop (Switzerland, Italy)
+    sources: { base:rasterSource(name), under:rasterSource('Satellite (Esri)'),
+      // elevation: Terrain Tiles (Mapzen / AWS open data), about 30 m in the Alps, no key
+      dem: { type:'raster-dem', tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], encoding:'terrarium',
+             tileSize:256, maxzoom:14, attribution:'Relief : Terrain Tiles (Mapzen, AWS)' } },
+    layers: [{ id:'under', type:'raster', source:'under', layout:{ visibility:underVis(name) } }, { id:'base', type:'raster', source:'base' }],
+    terrain: { source:'dem', exaggeration:1.25 },
+    sky: { 'sky-color':'#b9d3e6', 'horizon-color':'#eef2ea', 'sky-horizon-blend':.6, 'horizon-fog-blend':.4, 'fog-color':'#eef2ea', 'fog-ground-blend':.3 } };
+}
+function draw3dMarkers() {
+  markers3d.forEach(m => m.remove()); markers3d = [];
+  const order = { closed:0, full:1, request:2, low:3, ok:4 };
+  const pin = r => r.h.portal === 'MANUAL' ? 'closed' : r.ds;
+  (state.visible || []).slice().sort((a, b) => order[pin(a)] - order[pin(b)]).forEach(r => {
+    const { h, n } = r, el = document.createElement('div');
+    el.className = 'tpin-wrap'; el.style.width = el.style.height = '0'; el.title = shortName(h); el.dataset.id = h.id;
+    el.innerHTML = pinHtml(pin(r), n, r.few);
+    el.firstElementChild.classList.toggle('active', h.id === state.active);
+    el.addEventListener('click', e => { e.stopPropagation(); open3dCard(h); });
+    markers3d.push(new maplibregl.Marker({ element:el, anchor:'center' }).setLngLat([h.lon, h.lat]).addTo(map3d));
+  });
+}
+function open3dCard(h) {
+  state.active = h.id; highlight();
+  popup3d?.remove();
+  popup3d = new maplibregl.Popup({ anchor:'bottom', offset:[0, -30], maxWidth:'320px', focusAfterOpen:false })
+    .setLngLat([h.lon, h.lat]).setHTML(popup(h)).addTo(map3d);
+  popup3d.on('close', () => { if (state.active === h.id) { state.active = null; highlight(); } });
+}
+// the Leaflet map underneath takes the area seen in 3D (the tilted view's outline), so that the list counts its huts
+function sync2d() { const b = map3d.getBounds(); map.fitBounds([[b.getSouth(), b.getWest()], [b.getNorth(), b.getEast()]], { animate:false, padding:[0, 0] }); }
+// on « 3D » off: back to the flat view around the 3D centre (MapLibre zooms count 512 px tiles: one less than Leaflet's)
+function back2d() { const c = map3d.getCenter(); map.setView([c.lat, c.lng], map3d.getZoom() + 1, { animate:false }); }
+async function enter3d(btn) {
+  btn.disabled = true;
+  try { await load3d(); } catch { btn.disabled = false; alert('La vue 3D n\'a pas pu se charger.'); return; }
+  btn.disabled = false;
+  const name = BASES_3D.includes(base) && base !== 'Topo clair (Esri)' ? base : 'Photo aérienne IGN';
+  sel.value = name;
+  const el = document.createElement('div'); el.id = 'map3d';
+  map.getContainer().append(el);
+  L.DomEvent.disableClickPropagation(el); L.DomEvent.disableScrollPropagation(el);
+  const c = map.getCenter();
+  map3d = new maplibregl.Map({ container:el, style:style3d(name), center:[c.lng, c.lat], zoom:map.getZoom() - 1,
+    pitch:0, maxPitch:80, attributionControl:{ compact:true } });
+  map3d.addControl(new maplibregl.NavigationControl({ visualizePitch:true }), 'top-left');
+  map3d.easeTo({ pitch:62, bearing:-15, zoom:Math.max(map3d.getZoom(), 9), duration:1500 }); // tilt in: the relief rises
+  map3d.on('moveend', sync2d);
+  draw3dMarkers();
+  map.getContainer().classList.add('is3d');
+  btn.setAttribute('aria-pressed', true); btn.title = 'Revenir à la carte à plat';
+}
+function exit3d(btn) {
+  back2d(); popup3d?.remove(); map3d.remove(); map3d = null; markers3d = []; popup3d = null;
+  document.getElementById('map3d')?.remove();
+  map.getContainer().classList.remove('is3d');
+  btn.setAttribute('aria-pressed', false); btn.title = 'Vue en relief (3D)';
+}
+const ctl3d = L.control({ position:'topright' });
+let sel;
+ctl3d.onAdd = () => {
+  const box = L.DomUtil.create('div', 'leaflet-bar leaflet-control ctl3d');
+  box.innerHTML = `<button type="button" aria-pressed="false" title="Vue en relief (3D)">3D</button>
+    <select aria-label="Fond de carte en 3D" title="Fond de carte">${BASES_3D.map(b => `<option value="${esc(b)}">${esc(b.replace(/ \(.*\)$/, '').replace('Photo aérienne IGN', 'Photo IGN'))}</option>`).join('')}</select>`;
+  L.DomEvent.disableClickPropagation(box);
+  const btn = box.querySelector('button'); sel = box.querySelector('select');
+  btn.onclick = () => (map3d ? exit3d(btn) : enter3d(btn));
+  sel.onchange = () => {
+    if (!map3d) return;
+    map3d.removeLayer('base'); map3d.removeSource('base');
+    map3d.addSource('base', rasterSource(sel.value)); map3d.addLayer({ id:'base', type:'raster', source:'base' });
+    map3d.setLayoutProperty('under', 'visibility', underVis(sel.value));
+  };
+  return box;
+};
+// WebGL needed (MapLibre): no 3D button without it
+if ((() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })()) ctl3d.addTo(map);
 // initial view: French Alps, from the Hautes-Alpes (south) to Lake Geneva (north)
 const ALPS = L.latLngBounds([44.7, 5.7], [46.42, 7.1]);
 const isMobile = () => window.innerWidth <= 760;
@@ -548,12 +663,12 @@ const markerLayer = L.layerGroup().addTo(map);
 
 // markers: a small ticket stub (free beds | status dot) pointing at the hut; closed huts are a grey dot.
 // The icon is a 0x0 box at the hut's position; the visible pin is positioned around it in CSS.
-function icon(h, s, n, faded = false) {
-  if (s === 'closed') return L.divIcon({ className:'tpin-wrap', iconSize:[0, 0], html:'<div class="cpin"></div>' });
+function pinHtml(s, n, faded = false) {
+  if (s === 'closed') return '<div class="cpin"></div>';
   const label = s === 'request' ? REQUEST_GLYPH[n.booking] : s === 'full' ? 0 : n.free;
-  return L.divIcon({ className:'tpin-wrap', iconSize:[0, 0],
-    html:`<div class="tpin${s === 'request' ? ' req' : ''}${faded ? ' few' : ''}"><span>${label}</span><span style="color:${COLORS[s]}">●</span></div>` });
+  return `<div class="tpin${s === 'request' ? ' req' : ''}${faded ? ' few' : ''}"><span>${label}</span><span style="color:${COLORS[s]}">●</span></div>`;
 }
+const icon = (h, s, n, faded = false) => L.divIcon({ className:'tpin-wrap', iconSize:[0, 0], html:pinHtml(s, n, faded) });
 
 // free beds of night d over the last DATA.historyDays days: [[minute, beds]] (beds -1 = closed, null = unknown);
 // the winter room's own history when the card shows it
@@ -773,7 +888,7 @@ function centerCarousel() {
   nightsEl.style.transform = `translateX(${box / 2 - (btn.offsetLeft + btn.offsetWidth / 2)}px)`;
 }
 document.addEventListener('keydown', e => {
-  if (e.target.matches('input') || e.target.closest('#map, #list')) return; // keep Leaflet's arrow-key panning
+  if (e.target.matches('input') || e.target.closest('#map, #list')) return; // keep Leaflet's (and the 3D view's) arrow-key panning
   if (e.key === 'ArrowLeft') stepNight(-1);
   if (e.key === 'ArrowRight') stepNight(1);
 });
@@ -800,6 +915,18 @@ warnDialog.addEventListener('close', () => { try { localStorage.removeItem('dc-w
 try { if (localStorage.getItem('dc-warn')) warnDialog.showModal(); } catch (_) {}
 
 function focusHut(h, fly = true) {
+  if (map3d) { // 3D view: fly there, then open the card
+    // the card opens above the pin: aim a quarter of the screen beyond the hut, along the camera's heading, so that
+    // the pin ends up low on the screen (padding / offset don't hold once the relief is on: MapLibre puts the centre
+    // back on the ground). Ground metres a pixel at the centre: the flat value, stretched by the tilt.
+    const z = Math.max(map3d.getZoom(), 12), cos = Math.cos(h.lat * Math.PI / 180), b = map3d.getBearing() * Math.PI / 180;
+    const d = map3d.getContainer().clientHeight * .25 * 40075016 * cos / (512 * 2 ** z) / Math.cos(map3d.getPitch() * Math.PI / 180);
+    const center = [h.lon + d * Math.sin(b) / (111320 * cos), h.lat + d * Math.cos(b) / 111320];
+    map3d.flyTo({ center, zoom:z, duration:1200 });
+    map3d.once('moveend', () => open3dCard(h));
+    if (isMobile()) document.getElementById('sheet').classList.add('collapsed');
+    return;
+  }
   state.active = h.id;
   const m = markers.get(h.id);
   if (fly) {
@@ -821,6 +948,7 @@ function focusHut(h, fly = true) {
 function highlight() {
   document.querySelectorAll('ul.huts li').forEach(li => li.classList.toggle('active', li.dataset.id === state.active));
   markers.forEach((m, id) => m.getElement()?.firstElementChild?.classList.toggle('active', id === state.active));
+  markers3d.forEach(m => { const el = m.getElement(); el.firstElementChild?.classList.toggle('active', el.dataset.id === state.active); });
 }
 
 function render() {
@@ -865,6 +993,7 @@ function render() {
   });
 
   state.visible = visible;
+  if (map3d) draw3dMarkers();
   renderList();
   updateFiltersLabel();
 }
