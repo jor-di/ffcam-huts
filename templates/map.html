@@ -252,7 +252,7 @@
   /* the band: one more line of the « ticket », between two dotted rules */
   .tc { margin-top:12px; border-top:1px dashed var(--rule); border-bottom:1px dashed var(--rule); transition:margin-top .34s cubic-bezier(.3,.7,.2,1), border-color .25s ease; }
   .tc.open { margin-top:0; border-top-color:transparent; }
-  .tc-trip { display:flex; width:calc(100% + 16px); margin:3px -8px; align-items:center; justify-content:space-between; gap:8px; text-align:left; border:0; background:transparent; color:inherit; font:inherit; padding:8px 10px; border-radius:8px; cursor:pointer; min-height:44px; transition:background-color .18s ease; }
+  .tc-trip { display:grid; grid-template-columns:1fr auto; width:calc(100% + 16px); margin:3px -8px; align-items:center; gap:4px 8px; text-align:left; border:0; background:transparent; color:inherit; font:inherit; padding:8px 10px; border-radius:8px; cursor:pointer; min-height:44px; transition:background-color .18s ease; }
   /* hover: a soft tint under the band and the chevron nudged towards where it leads */
   @media (hover:hover) { /* not on touch screens, where :hover sticks after a tap */
     .tc-trip:hover { background:color-mix(in srgb, var(--bus) 8%, transparent); }
@@ -261,6 +261,11 @@
   }
   .tc-trip:active { background:color-mix(in srgb, var(--bus) 14%, transparent); }
   .tc-trip:focus-visible { outline:2px solid var(--glow); outline-offset:2px; }
+  .tc-d { grid-column:1 / -1; display:flex; gap:5px; align-items:center; min-width:0; font:500 12.5px/1.25 var(--body); color:var(--ink-2); }
+  .tc-d > span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .tc-d b { font-weight:600; color:var(--ink); }
+  .tc-d svg { width:14px; height:14px; color:var(--bus); flex:none; }
+  .tc-strip { flex:none; }
   .tc-h { font:700 12px/1.2 var(--body); color:var(--bus); text-transform:uppercase; letter-spacing:.04em; white-space:nowrap; }
   .tc-strip { display:flex; align-items:center; gap:6px; color:var(--bus); }
   .tc-strip .st { display:inline-flex; align-items:center; }
@@ -835,7 +840,7 @@ function tcDetail(h) {
     ${ways.map((w, i) => w[4] ? `<div class="tc-pane" role="tabpanel" data-i="${i}"${i === on ? '' : ' hidden'}>${w[4]}</div>` : '').join('')}` : '';
   const depLine = `<div class="tc-dep">${TC_ICON.ski}<span>${t.mode === 'train' && t.walk.m >= 50 ? `À pied, ${tcWalk(t.walk)}, jusqu'au départ ` : 'Départ '}<b>${esc(dep.name)}</b>${dep.ele ? ` <span class="alt">· ${tcNum(dep.ele)} m</span>` : ''}</span></div>`;
   const note = t.mode === 'road' ? '' : t.stale ? '<p class="tc-note">Horaires de l\'hiver dernier : à confirmer auprès de l\'exploitant.</p>' : '';
-  return `${station}${tabs}${depLine}${note}<p class="tc-src">Sources : transport.data.gouv.fr, IGN</p>`;
+  return `${station}${tabs}${t.mode === 'train' && t.walk.m >= 50 ? depLine : ''}${note}<p class="tc-src">Sources : transport.data.gouv.fr, IGN</p>`;
 }
 function tcTab(btn, i) {
   const box = btn.closest('.tc-body');
@@ -846,7 +851,7 @@ function tcTab(btn, i) {
 function tcTile(h) {
   if (!h.transit) return '';
   return `<div class="tc" onkeydown="if (event.key === 'Escape' && this.classList.contains('open')) { event.stopPropagation(); tcToggle(this.querySelector('.tc-trip'), true); }">
-      <button type="button" class="tc-trip" aria-expanded="false" onclick="tcToggle(this)"><span class="tc-h">Y aller sans voiture</span>${tcStrip(h.transit)}</button>
+      <button type="button" class="tc-trip" aria-expanded="false" onclick="tcToggle(this)"><span class="tc-h">Y aller sans voiture</span>${tcStrip(h.transit)}<span class="tc-d">${TC_ICON.ski}<span>Départ <b>${esc(h.transit.dep.name)}</b>${h.transit.dep.ele ? ` · ${tcNum(h.transit.dep.ele)}\u00a0m` : ''}</span></span></button>
       <div class="tc-acc" inert><div class="tc-body">${tcDetail(h)}</div></div></div>`;
 }
 // unfold the detail in the room of the nights above the band and of the links below it (both fold by the same height:
