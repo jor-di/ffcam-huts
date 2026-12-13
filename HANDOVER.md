@@ -326,7 +326,7 @@ Pour chaque refuge, comment rejoindre en hiver son départ de ski de rando en tr
   Le prix du taxi est une fourchette calculée dans la page (`tcTaxi`), pas un tarif relevé : course de jour, aller simple (tarif C, le taxi rentre à vide), prise en charge de 3 à 4,50 € et 2,30 à 2,60 € du km, arrondi à 5 €. Les bornes viennent de l'arrêté savoyard de 2024 (C = 2,30 €/km) et du plafond national 2026 (1,30 €/km au tarif A, donc 2,60 € au C). Chaque préfet fixe ses tarifs ; nuit, dimanche et routes enneigées coûtent plus.
 
   La fiche ne donne ni fréquence ni lien d'horaires. La fréquence induirait en erreur, puisqu'elle change entre le vendredi, le samedi et le dimanche. Les fiches d'horaires par ligne sont absentes des flux : seul Lignes d'Azur donne des PDF (`route_url`).
-- un filtre, l'interrupteur « Départ en transport en commun », ne garde que les refuges dont un car, une navette ou un train passe cet hiver à moins de 5 km à pied d'un départ. Les refuges en mode `road` ne comptent pas.
+- un filtre, l'interrupteur « Départ accessible en transport en commun », ne garde que les refuges dont un car, une navette ou un train passe cet hiver à moins de 5 km à pied d'un départ. Les refuges en mode `road` ne comptent pas.
 
 Formats affichés : `1,5 km, 240 D+` ; les milliers avec une espace insécable (`1 283 D+`) ; la marche sans D+ sous 20 m.
 
