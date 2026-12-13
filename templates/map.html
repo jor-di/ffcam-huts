@@ -290,13 +290,16 @@
   @keyframes tc-in { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
   @media (prefers-reduced-motion:reduce) { .tc-above, .tc-below, .tc-acc, .tc-strip .go, .tc-opt { transition:none; } .tc-pane:not([hidden]) { animation:none; } }
   /* the detail: the station, three equal ways up, the departure */
-  .tc-station { display:flex; gap:8px; align-items:center; font-size:14.5px; line-height:1.25; background:var(--bus-soft); border-radius:8px; padding:8px 10px; }
-  .tc-then { margin:7px 0 0 2px; font:500 12.5px/1.2 var(--body); color:var(--ink-2); }
-  .tc-station svg { width:18px; height:18px; color:var(--bus); flex:none; }
+  .tc-route { position:relative; padding-left:26px; }
+  .tc-route::before { content:""; position:absolute; left:8px; top:14px; bottom:22px; width:2px; background:var(--bus); border-radius:2px; }
+  .tc-route .node { position:absolute; left:0; top:4px; width:18px; height:18px; border-radius:50%; background:var(--bus); color:#fff; display:grid; place-items:center; }
+  .tc-route .node svg { width:11px; height:11px; }
   .tc-station small { display:block; font:500 11.5px/1.2 var(--body); color:var(--ink-2); }
-  .tc-station b { font-weight:700; }
+  .tc-station b { font:700 16px/1.25 var(--body); color:var(--ink); }
+  .tc-then { position:relative; margin:9px 0 5px; font:600 12px/1.2 var(--body); color:var(--bus); }
+  .tc-then::before { content:""; position:absolute; left:-22px; top:2px; width:10px; height:10px; border-radius:50%; background:var(--paper); border:2px solid var(--bus); }
   .tc-line { display:inline-block; background:var(--bus); color:#fff; font:700 11.5px/1.5 var(--body); padding:0 6px; border-radius:5px; white-space:nowrap; vertical-align:1px; }
-  .tc-opts { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:5px; margin-top:5px; }
+  .tc-opts { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:5px; }
   .tc-opt { transition:background-color .15s ease, border-color .15s ease, box-shadow .15s ease; background:var(--bus-soft); border:1px solid transparent; border-radius:8px; padding:7px; display:grid; gap:2px; align-content:start; text-align:left; font:inherit; color:inherit; cursor:pointer; }
   .tc-opt:hover { border-color:color-mix(in srgb, var(--bus) 35%, transparent); }
   .tc-opt[aria-selected="true"] { background:var(--paper); border-color:var(--bus); box-shadow:0 1px 3px rgba(0,0,0,.08); }
@@ -311,10 +314,6 @@
   .tc-opt .s { font:500 11px/1.3 var(--body); color:var(--ink-2); }
   .tc-opt.no, .tc-opt.no:hover { background:transparent; border:1px dashed color-mix(in srgb, var(--bus) 35%, transparent); }
   .tc-opt.no .t { color:var(--ink-2); }
-  .tc-dep { display:flex; gap:7px; align-items:center; margin-top:10px; font-size:13.5px; }
-  .tc-dep svg { width:16px; height:16px; color:var(--bus); flex:none; }
-  .tc-dep b { font-weight:600; }
-  .tc-dep .alt { color:var(--ink-2); }
   .tc-prof { display:block; width:100%; height:auto; margin-top:8px; overflow:visible; }
   .tc-prof .area { fill:var(--bus-soft); }
   .tc-prof .line { fill:none; stroke:var(--bus); stroke-width:1.5; stroke-linejoin:round; }
@@ -820,8 +819,9 @@ const tcDur = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 6
 // the detail: the station, the ways up as tabs (coach, taxi or stop, bike: each opens its pane below), the departure
 function tcDetail(h) {
   const t = h.transit, dep = t.dep;
-  const station = t.station ? `<div class="tc-station">${TC_ICON.train}<span><small>Gare</small><b>${esc(t.station)}</b></span></div>`
-    : `<div class="tc-station">${TC_ICON.bus}<span><small>Pas de gare proche</small>${(t.legs || []).map(l => `<span class="tc-line">${esc(l.line)}</span>`).join(' + ')}</span></div>`;
+  // the journey line: the station (filled node), then the way up (hollow node) — as on a line map
+  const station = t.station ? `<span class="node">${TC_ICON.train}</span><div class="tc-station"><small>Train jusqu'à la gare de</small><b>${esc(t.station)}</b></div>`
+    : `<span class="node">${TC_ICON.bus}</span><div class="tc-station"><small>Pas de gare proche : en car</small>${(t.legs || []).map(l => `<span class="tc-line">${esc(l.line)}</span>`).join(' + ')}</div>`;
   const legs = t.legs || [];
   const walk = t.walk && t.walk.m >= 50 ? `puis ${tcWalk(t.walk)} à pied` : 'au départ';
   const ways = []; // [icon, title, value, sub, pane or null]
@@ -835,11 +835,11 @@ function tcDetail(h) {
     ways.push(r ? [TC_ICON.bike, 'Vélo', `${tcNum(r.bike.up)} D+`, '', `<p>Par la route depuis la gare, ${tcKm(r.bike.m)}.${tcSlopes(r.bike.profile)}</p>${r.bike.profile && r.bike.profile.length > 1 ? tcProfile(r.bike.profile) : ''}`] : [TC_ICON.bike, 'Vélo', '', '–', null]);
   }
   const on = ways.findIndex(w => w[4]);
-  const tabs = ways.length ? `<div class="tc-then">puis,</div><div class="tc-opts" role="tablist">${ways.map((w, i) => `<button type="button" role="tab" class="tc-opt${w[4] ? '' : ' no'}" aria-selected="${i === on}"${w[4] ? '' : ' disabled'} onclick="tcTab(this, ${i})"><span class="t">${w[0]}${w[1]}</span>${w[2] ? `<span class="v">${w[2]}</span>` : ''}${w[3] ? `<span class="s">${w[3]}</span>` : ''}</button>`).join('')}</div>
+  const tabs = ways.length ? `<div class="tc-then">puis jusqu'au départ :</div><div class="tc-opts" role="tablist">${ways.map((w, i) => `<button type="button" role="tab" class="tc-opt${w[4] ? '' : ' no'}" aria-selected="${i === on}"${w[4] ? '' : ' disabled'} onclick="tcTab(this, ${i})"><span class="t">${w[0]}${w[1]}</span>${w[2] ? `<span class="v">${w[2]}</span>` : ''}${w[3] ? `<span class="s">${w[3]}</span>` : ''}</button>`).join('')}</div>
     ${ways.map((w, i) => w[4] ? `<div class="tc-pane" role="tabpanel" data-i="${i}"${i === on ? '' : ' hidden'}>${w[4]}</div>` : '').join('')}` : '';
-  const depLine = `<div class="tc-dep">${TC_ICON.ski}<span>${t.mode === 'train' && t.walk.m >= 50 ? `À pied, ${tcWalk(t.walk)}, jusqu'au départ ` : 'Départ '}<b>${esc(dep.name)}</b>${dep.ele ? ` <span class="alt">· ${tcNum(dep.ele)} m</span>` : ''}</span></div>`;
   const note = t.mode === 'road' ? '' : t.stale ? '<p class="tc-note">Horaires de l\'hiver dernier : à confirmer auprès de l\'exploitant.</p>' : '';
-  return `${station}${tabs}${t.mode === 'train' && t.walk.m >= 50 ? depLine : ''}${note}`;
+  const walkOnly = t.mode === 'train' ? `<div class="tc-then">${t.walk.m >= 50 ? `puis à pied jusqu'au départ : ${tcWalk(t.walk)}` : 'le départ est à la gare'}</div>` : '';
+  return `<div class="tc-route">${station}${tabs}${walkOnly}</div>${note}`;
 }
 function tcTab(btn, i) {
   const box = btn.closest('.tc-body');
