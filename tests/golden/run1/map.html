@@ -279,10 +279,11 @@
   @keyframes tc-in { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
   @media (prefers-reduced-motion:reduce) { .tc-above, .tc-below, .tc-acc, .tc-strip .go, .tc-opt { transition:none; } .tc-pane:not([hidden]) { animation:none; } }
   /* the detail: the station, three equal ways up, the departure */
-  .tc-station { display:flex; gap:7px; align-items:center; font-size:14px; line-height:1.3; }
-  .tc-station svg { width:17px; height:17px; color:var(--bus); flex:none; }
-  .tc-station .lbl { color:var(--ink-2); }
+  .tc-station { display:flex; gap:8px; align-items:center; font-size:14.5px; line-height:1.25; }
+  .tc-station svg { width:18px; height:18px; color:var(--bus); flex:none; }
+  .tc-station small { display:block; font:500 11.5px/1.2 var(--body); color:var(--ink-2); }
   .tc-station b { font-weight:700; }
+  .tc-line { display:inline-block; background:var(--bus); color:#fff; font:700 11.5px/1.5 var(--body); padding:0 6px; border-radius:5px; white-space:nowrap; vertical-align:1px; }
   .tc-opts { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:5px; margin-top:8px; }
   .tc-opt { transition:background-color .15s ease, border-color .15s ease, box-shadow .15s ease; background:var(--bus-soft); border:1px solid transparent; border-radius:8px; padding:7px; display:grid; gap:2px; align-content:start; text-align:left; font:inherit; color:inherit; cursor:pointer; }
   .tc-opt:hover { border-color:color-mix(in srgb, var(--bus) 35%, transparent); }
@@ -809,13 +810,13 @@ const tcDur = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 6
 // the detail: the station, the ways up as tabs (coach, taxi or stop, bike: each opens its pane below), the departure
 function tcDetail(h) {
   const t = h.transit, dep = t.dep;
-  const station = t.station ? `<div class="tc-station">${TC_ICON.train}<span><span class="lbl">Gare</span> <b>${esc(t.station)}</b></span></div>`
-    : `<div class="tc-station">${TC_ICON.bus}<span><span class="lbl">Pas de gare proche :</span> <b>${esc((t.legs || []).map(l => l.line).join(' + '))}</b></span></div>`;
+  const station = t.station ? `<div class="tc-station">${TC_ICON.train}<span><small>Gare</small><b>${esc(t.station)}</b></span></div>`
+    : `<div class="tc-station">${TC_ICON.bus}<span><small>Pas de gare proche</small>${(t.legs || []).map(l => `<span class="tc-line">${esc(l.line)}</span>`).join(' + ')}</span></div>`;
   const legs = t.legs || [];
   const walk = t.walk && t.walk.m >= 50 ? `puis ${tcWalk(t.walk)} à pied` : 'au départ';
   const ways = []; // [icon, title, value, sub, pane or null]
   if (t.mode === 'bus') {
-    const route = `${legs.map(l => `${/^navette/i.test(l.line) ? '' : l.kind === 'navette' ? 'Navette ' : 'Car '}${esc(l.line)}${l.booking ? ' (sur réservation)' : ''} jusqu'à ${esc(l.to || '')}`).join(', puis ')}${t.walk.m >= 50 ? `, puis ${tcWalk(t.walk)} à pied` : ''}.`;
+    const route = `${legs.map(l => `${/^navette/i.test(l.line) ? '' : l.kind === 'navette' ? 'Navette ' : 'Car '}<span class="tc-line">${esc(l.line)}</span>${l.booking ? ' (sur réservation)' : ''} jusqu'à ${esc(l.to || '')}`).join(', puis ')}${t.walk.m >= 50 ? `, puis ${tcWalk(t.walk)} à pied` : ''}.`;
     ways.push([TC_ICON.bus, legs.every(l => l.kind === 'navette') ? 'Navette' : 'Car', t.ride_min ? tcDur(t.ride_min) : '', t.ride_min ? '' : walk, `<p>${route}</p>`]);
   } else if (t.mode === 'road') ways.push([TC_ICON.bus, 'Car', '', 'aucune desserte', null]);
   if (t.mode !== 'train') {
