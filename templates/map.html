@@ -500,6 +500,9 @@ const layers = {
     attribution:'Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors' }),
   'Satellite (Esri)': L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom:18,
     attribution:'Imagery &copy; Esri, Maxar, Earthstar Geographics' }),
+  // IGN aerial photos (BD ORTHO, about 20 cm a pixel in France): much sharper than Esri in the mountains, France only
+  'Photo aérienne IGN': L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM_0_19&FORMAT=image/jpeg&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
+    { maxZoom:19, attribution:'&copy; <a href="https://www.ign.fr">IGN</a> Géoplateforme, BD ORTHO' }),
   'Plan IGN': L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&TILEMATRIXSET=PM_0_19&FORMAT=image/png&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
     { maxZoom:19, attribution:'&copy; <a href="https://www.ign.fr">IGN</a> Géoplateforme' }),
   // OSM France tiles: tile.openstreetmap.org blocks pages opened from file:// (no Referer header)
