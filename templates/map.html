@@ -550,19 +550,18 @@ function icon(h, s, n, faded = false) {
 
 // free beds of night d over the last DATA.historyDays days: [[minute, beds]] (beds -1 = closed, null = unknown);
 // the winter room's own history when the card shows it
-function nightHistory(h, d) {
-  const n = h.nights[d];
-  const winter = status(n) === 'closed' && n?.winter && status(n.winter) !== 'closed';
-  return DATA.history?.[winter ? h.winterId : h.id]?.[d];
-}
+const historyId = (h, d) => { const n = h.nights[d]; return status(n) === 'closed' && n?.winter && status(n.winter) !== 'closed' ? h.winterId : h.id; };
+function nightHistory(h, d) { return DATA.history?.[historyId(h, d)]?.[d]; }
+// the highest free beds ever recorded for that night (before the 14 days too): the top of its big curve
+const nightPeak = (h, d) => DATA.historyPeaks?.[historyId(h, d)]?.[d] ?? 0;
 const histBeds = v => v == null ? 'sur demande' : v === 0 ? 'complet' : v < 0 ? 'fermé' : `${v} pl.`;
 // the step path of a night's history in a W x H box (P padding): closed / unknown stretches are left out.
-// From 0 to the highest value; with span (beds for the full height, shared by the nights of a card), the curve's
+// From 0 to the highest value (or peak, the highest ever recorded, when higher); with span (beds for the full height, shared by the nights of a card), the curve's
 // mid-range is centred instead and every night has the same scale
 const histVals = pts => (pts || []).filter(p => p[1] != null && p[1] >= 0).map(p => p[1]);
-function histPath(pts, W, H, P, span = null) {
+function histPath(pts, W, H, P, span = null, peak = 0) {
   const end = DATA.historyDays * 1440, vals = histVals(pts);
-  const max = Math.max(1, ...vals), mid = (Math.max(...vals) + Math.min(...vals)) / 2;
+  const max = Math.max(1, peak, ...vals), mid = (Math.max(...vals) + Math.min(...vals)) / 2;
   const x = m => P + m / end * (W - 2 * P);
   const y = span == null ? v => P + (max - v) / max * (H - 2 * P) : v => H / 2 + (span ? (mid - v) / span * (H - 2 * P) : 0);
   let path = '', drawing = false;
@@ -587,7 +586,7 @@ function historyHtml(h, d) {
   const pts = nightHistory(h, d);
   if (!hasHistory(pts)) return '';
   const days = DATA.historyDays, end = days * 1440, W = 268, H = 38, P = 3;
-  const { path, max, x, y } = histPath(pts, W, H, P);
+  const { path, max, x, y } = histPath(pts, W, H, P, null, nightPeak(h, d));
   const last = pts[pts.length - 1][1];
   // three dates under the curve: 14 days ago, 7 days ago, today
   const t1 = new Date(DATA.fetchedAt).getTime(), dm = ms => { const t = new Date(ms); return `${t.getDate()}/${t.getMonth() + 1}`; };

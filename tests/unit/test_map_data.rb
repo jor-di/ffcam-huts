@@ -84,6 +84,12 @@ class TestMapData < Minitest::Test
       assert_equal [0, 8], later.first
       assert_equal [(Time.utc(2026, 12, 3, 10).to_i - Time.utc(2026, 11, 21, 21).to_i) / 60, 1], later.last
       assert_equal({}, MapData.night_history(dir, Set[], "2026-12-02T16:09:55"))
+      # peaks: every file (October's 9 too), closed / unknown rows left out, nothing after fetched_at
+      File.write(File.join(dir, "availability_2026-12.csv"), "2026-12-03T10:00:00,B,2026-12-05,OPEN,12,12\n", mode: "a")
+      assert_equal({ "A" => { "2026-12-05" => 9, "2026-12-06" => 3 }, "B" => { "2026-12-05" => 5 } },
+                   MapData.night_peaks(dir, keys | Set[%w[A 2026-12-06]], "2026-12-02T16:09:55"))
+      assert_equal 12, MapData.night_peaks(dir, keys, "2026-12-05T00:00:00")["B"]["2026-12-05"]
+      assert_equal({}, MapData.night_peaks(dir, Set[], "2026-12-02T16:09:55"))
     end
   end
 end

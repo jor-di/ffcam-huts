@@ -140,4 +140,22 @@ module MapData
     end
     out
   end
+
+  # The highest free beds ever recorded for each night (every history file, so before the curve's window too), up to
+  # fetched_at: {hut_id => {date => beds}}. Sets the top of the night's curve, so that a night that started full
+  # 14 days ago still shows how many beds it once had. Nights never open with a known count are left out.
+  def night_peaks(history_dir, keys, fetched_at)
+    return {} if fetched_at.nil? || keys.empty?
+    out = {}
+    Dir[File.join(history_dir, "availability_*.csv")].sort.each do |f|
+      Py.csv_dicts(File.read(f, encoding: "UTF-8")).each do |r|
+        next unless keys.include?([r["hut_id"], r["date"]])
+        next if r["opening"] == "CLOSE" || r["free_beds"].to_s.empty? || r["fetched_at"] > fetched_at
+        beds = Integer(r["free_beds"], 10)
+        h = out[r["hut_id"]] ||= {}
+        h[r["date"]] = beds if beds > (h[r["date"]] || -1)
+      end
+    end
+    out
+  end
 end
