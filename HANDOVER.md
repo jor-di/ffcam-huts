@@ -99,6 +99,8 @@ Tous en tuiles 256 px, chargées par le navigateur du visiteur (rien ne passe pa
 | OpenStreetMap France | tuiles d'OSM France | zoom 20 | monde | sans clé | Remplace `tile.openstreetmap.org`, qui refuse les pages sans `Referer`. |
 | IGN SCAN 25 | IGN Géoplateforme, `GEOGRAPHICALGRIDSYSTEMS.MAPS.SCAN25TOUR` (cartes papier 1:25 000) | zoom 16 | France | clé IGN privée (`--ign-key`) | Code prêt, jamais testé ; la clé finit dans la page. |
 | Calque « Traces ski de rando » | IGN Géoplateforme, `TRACES.RANDO.HIVERNALE` | zooms 6 à 16 | France | sans clé | Servies en bleu (constaté le 13/12/2026 ; elles l'étaient en rouge, d'où un filtre CSS qui les recolorait, retiré ce jour-là). |
+| Calque « Pentes > 30° » | IGN Géoplateforme, `GEOGRAPHICALGRIDSYSTEMS.SLOPES.MOUNTAIN` (carte des pentes, d'après le MNT LiDAR HD 5 m lissé à 2 m) | zooms 0 à 16 | France (gros pavés au-delà) | sans clé | 4 classes : 30–35°, 35–40°, 40–45°, 45° et plus (jaune, orange, rouge, rose). Opacité réglable, retenue dans le navigateur (`dc-slope-op`). |
+| Relief de la vue 3D | Terrain Tiles (Mapzen, données ouvertes AWS, format Terrarium : SRTM et autres sources fusionnées) | ~30 m dans les Alpes, zoom 14 au plus | monde | sans clé | Seulement en 3D (MapLibre GL 5.24.1 depuis cdnjs, chargé au premier clic sur « 3D »). Le relief IGN existe (`ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES`, plus fin) mais en BIL 32 bits, que MapLibre ne lit pas tel quel. |
 
 ## Récupérer les disponibilités : les requêtes
 
