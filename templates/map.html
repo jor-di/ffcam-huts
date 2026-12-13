@@ -188,6 +188,9 @@
   .leaflet-popup-content-wrapper { border-radius:var(--radius); box-shadow:var(--shadow); background:var(--paper); color:var(--ink); padding:0; overflow:hidden; border:1px solid var(--rule); }
   .leaflet-popup-tip { background:var(--paper); }
   .leaflet-popup-content { margin:0; width:300px !important; font:inherit; }
+  /* a card never taller than the screen (the transit detail unfolds inside it): it scrolls instead */
+  .leaflet-popup-content { max-height:calc(100dvh - 60px); overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; }
+  @media (max-width:760px) { .leaflet-popup-content { max-height:calc(100dvh - 130px); } }
   .leaflet-container a.leaflet-popup-close-button { color:var(--ink-2); top:8px; right:8px; font-size:20px; }
   .card-head { padding:14px 16px 12px; border-bottom:2px dashed var(--perf); display:grid; grid-template-columns:auto 1fr; gap:10px; align-items:start; }
   .card-head .ic svg { width:30px; height:30px; }
@@ -243,16 +246,14 @@
   .tc-trace .dots { stroke:currentColor; stroke-width:1.6; stroke-dasharray:1.5 2.2; stroke-linecap:round; fill:none; }
   .tc-trace .hollow { fill:var(--paper); stroke:currentColor; stroke-width:1.5; }
   .tc-trace b { font-weight:600; }
-  /* in the card: the tile (the journey as a strip of steps); a click opens the detail over the card's body, so that
-     the card keeps its height; « Masquer » or Escape closes it. Styles of the validated mockup (Inter: Leaflet sets
-     Helvetica on its popups) */
-  .card-body { position:relative; }
-  .tc, .tc-ov { font-family:var(--body); }
+  /* in the card: a band (the ways there as icons); a click unfolds the detail under it, a second click or Escape folds
+     it. Inter: Leaflet sets Helvetica on its popups */
+  .tc { font-family:var(--body); }
   /* the band: one more line of the « ticket », between two dotted rules */
   .tc { margin-top:12px; border-top:1px dashed var(--rule); border-bottom:1px dashed var(--rule); }
   .tc-trip { display:flex; width:100%; align-items:center; justify-content:space-between; gap:8px; text-align:left; border:0; background:transparent; color:inherit; font:inherit; padding:10px 2px; cursor:pointer; min-height:44px; }
   .tc-trip:hover .tc-h, .tc-trip:hover .go { text-decoration:underline; text-underline-offset:3px; }
-  .tc-trip:focus-visible, .tc-close:focus-visible { outline:2px solid var(--glow); outline-offset:2px; }
+  .tc-trip:focus-visible { outline:2px solid var(--glow); outline-offset:2px; }
   .tc-h { font:700 12px/1.2 var(--body); color:var(--bus); text-transform:uppercase; letter-spacing:.04em; white-space:nowrap; }
   .tc-strip { display:flex; align-items:center; gap:6px; color:var(--bus); }
   .tc-strip .st { display:inline-flex; align-items:center; }
@@ -260,14 +261,18 @@
   .tc-strip svg + svg { margin-left:2px; }
   .tc-strip .arr { color:var(--ink-2); font-weight:700; }
   .tc-strip .go { font-weight:700; margin-left:4px; }
-  .tc-ov { position:absolute; inset:0; background:var(--paper); display:flex; flex-direction:column; z-index:2; border-radius:0 0 var(--radius) var(--radius); animation:tc-in .18s ease-out; }
-  .tc-ov[hidden] { display:none; }
-  @keyframes tc-in { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
-  @media (prefers-reduced-motion:reduce) { .tc-ov { animation:none; } }
-  .card-body.tc-open > :not(.tc-ov) { visibility:hidden; } /* under the detail: neither seen through nor reached by Tab */
-  .tc-ovhead { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 16px; background:var(--bus-soft); border-bottom:1px solid var(--rule); }
-  .tc-close { border:1px solid color-mix(in srgb, var(--bus) 35%, transparent); background:var(--paper); color:var(--bus); font:600 13px/1 var(--body); padding:8px 10px; border-radius:8px; cursor:pointer; min-height:36px; }
-  .tc-ovbody { overflow:auto; padding:12px 16px 14px; flex:1; min-height:0; overscroll-behavior:contain; font-size:13.5px; line-height:1.55; color:var(--ink); }
+  /* the detail unfolds under the band (accordion): rows 0fr → 1fr animates to the content's own height */
+  .tc-acc { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .3s cubic-bezier(.2,.7,.2,1), opacity .2s ease; }
+  .tc-acc > div { overflow:hidden; min-height:0; }
+  .tc.open .tc-acc { grid-template-rows:1fr; opacity:1; transition:grid-template-rows .32s cubic-bezier(.2,.7,.2,1), opacity .25s ease .06s; }
+  .tc-body { padding:2px 2px 12px; font-size:13.5px; line-height:1.55; color:var(--ink); }
+  .tc-strip .go { display:inline-block; transition:transform .25s ease; }
+  .tc.open .tc-strip .go { transform:rotate(90deg); }
+  .tc-strip .st, .tc-strip .arr { transition:opacity .2s ease; }
+  .tc.open .tc-strip .st, .tc.open .tc-strip .arr { opacity:.45; }
+  .tc-pane:not([hidden]) { animation:tc-in .22s ease-out; }
+  @keyframes tc-in { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion:reduce) { .tc-acc, .tc.open .tc-acc, .tc-strip .go, .tc-opt { transition:none; } .tc-pane:not([hidden]) { animation:none; } }
   /* the detail: the station, three equal ways up, the departure */
   .tc-station { display:flex; gap:9px; align-items:center; font-size:15px; line-height:1.25; }
   .tc-station .big { width:32px; height:32px; border-radius:50%; background:var(--bus-soft); display:grid; place-items:center; flex:none; }
@@ -275,7 +280,7 @@
   .tc-station small { display:block; font:500 11.5px/1.2 var(--body); color:var(--ink-2); }
   .tc-station b { font-weight:700; }
   .tc-opts { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:5px; margin-top:10px; }
-  .tc-opt { background:var(--bus-soft); border:1px solid transparent; border-radius:8px; padding:7px; display:grid; gap:2px; align-content:start; text-align:left; font:inherit; color:inherit; cursor:pointer; }
+  .tc-opt { transition:background-color .15s ease, border-color .15s ease, box-shadow .15s ease; background:var(--bus-soft); border:1px solid transparent; border-radius:8px; padding:7px; display:grid; gap:2px; align-content:start; text-align:left; font:inherit; color:inherit; cursor:pointer; }
   .tc-opt:hover { border-color:color-mix(in srgb, var(--bus) 35%, transparent); }
   .tc-opt[aria-selected="true"] { background:var(--paper); border-color:var(--bus); box-shadow:0 1px 3px rgba(0,0,0,.08); }
   .tc-opt:focus-visible { outline:2px solid var(--bus); outline-offset:1px; }
@@ -819,29 +824,31 @@ function tcDetail(h) {
     ${ways.map((w, i) => w[4] ? `<div class="tc-pane" role="tabpanel" data-i="${i}"${i === on ? '' : ' hidden'}>${w[4]}</div>` : '').join('')}` : '';
   const depLine = `<div class="tc-dep">${TC_ICON.ski}<span>${t.mode === 'train' && t.walk.m >= 50 ? `À pied, ${tcWalk(t.walk)}, jusqu'au départ ` : 'Départ '}<b>${esc(dep.name)}</b>${dep.ele ? ` <span class="alt">· ${tcNum(dep.ele)} m</span>` : ''}</span></div>`;
   const note = t.mode === 'road' ? '' : t.stale ? '<p class="tc-note">Horaires de l\'hiver dernier : à confirmer auprès de l\'exploitant.</p>' : '';
-  const more = h.skitour ? `<a href="${esc(h.skitour)}" target="_blank" rel="noopener">Skitour</a> · ` : '';
-  return `${station}${tabs}${depLine}${note}<p class="tc-src">${more}Sources : transport.data.gouv.fr, IGN</p>`;
+  return `${station}${tabs}${depLine}${note}<p class="tc-src">Sources : transport.data.gouv.fr, IGN</p>`;
 }
 function tcTab(btn, i) {
-  const box = btn.closest('.tc-ovbody');
+  const box = btn.closest('.tc-body');
   box.querySelectorAll('.tc-opt').forEach((b, j) => b.setAttribute('aria-selected', j === i));
   box.querySelectorAll('.tc-pane').forEach(p => { p.hidden = +p.dataset.i !== i; });
 }
 function tcTile(h) {
   if (!h.transit) return '';
-  return `<div class="tc"><button type="button" class="tc-trip" aria-expanded="false" onclick="tcOpen(this)">
-      <span class="tc-h">Y aller sans voiture</span>${tcStrip(h.transit)}</button></div>
-    <div class="tc-ov" role="region" aria-label="Y aller sans voiture : détail" hidden onkeydown="if (event.key === 'Escape') { event.stopPropagation(); tcClose(this); }">
-      <div class="tc-ovhead"><span class="tc-h">Y aller sans voiture</span><button type="button" class="tc-close" onclick="tcClose(this)">Masquer ✕</button></div>
-      <div class="tc-ovbody">${tcDetail(h)}</div></div>`;
+  return `<div class="tc" onkeydown="if (event.key === 'Escape' && this.classList.contains('open')) { event.stopPropagation(); tcToggle(this.querySelector('.tc-trip'), true); }">
+      <button type="button" class="tc-trip" aria-expanded="false" onclick="tcToggle(this)"><span class="tc-h">Y aller sans voiture</span>${tcStrip(h.transit)}</button>
+      <div class="tc-acc" inert><div><div class="tc-body">${tcDetail(h)}</div></div></div></div>`;
 }
-function tcOpen(btn) {
-  const ov = btn.closest('.card-body').querySelector('.tc-ov');
-  ov.hidden = false; ov.parentElement.classList.add('tc-open'); btn.setAttribute('aria-expanded', true); ov.querySelector('.tc-close').focus();
-}
-function tcClose(el) {
-  const body = el.closest('.card-body'), ov = body.querySelector('.tc-ov'), btn = body.querySelector('.tc-trip');
-  ov.hidden = true; body.classList.remove('tc-open'); btn.setAttribute('aria-expanded', false); btn.focus();
+// unfold / fold the detail under the band; the popup grows upwards, so it is panned back into view once the card has
+// its new height (Leaflet's own update would re-render the card and lose the state)
+function tcToggle(btn, focus) {
+  const tc = btn.closest('.tc'), acc = tc.querySelector('.tc-acc'), open = !tc.classList.contains('open');
+  tc.classList.toggle('open', open); acc.inert = !open; btn.setAttribute('aria-expanded', open);
+  if (focus) btn.focus();
+  const pan = () => map.eachLayer(l => { const p = l.isPopupOpen?.() && l.getPopup(); if (p) { p._updateLayout(); p._updatePosition(); p._adjustPan(); } });
+  // when the card has to scroll, bring the band to its top so that the detail is seen whole
+  const reveal = () => { const box = tc.closest('.leaflet-popup-content'); if (open && box && box.scrollHeight > box.clientHeight) box.scrollTo({ top: box.scrollTop + tc.getBoundingClientRect().top - box.getBoundingClientRect().top - 8, behavior: 'smooth' }); };
+  const done = e => { if (e.propertyName === 'grid-template-rows') { acc.removeEventListener('transitionend', done); pan(); reveal(); } };
+  acc.addEventListener('transitionend', done);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { pan(); reveal(); }
 }
 
 function popup(h) {
