@@ -773,6 +773,13 @@ function toggleHist(row) {
 const tcOk = h => h.transit && h.transit.mode !== 'road';
 const tcKm = m => m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1).replace('.', ',')} km`;
 const tcNum = v => String(v).replace(/\B(?=(\d{3})+$)/g, ' ');
+// walking time, by the hikers' rule (DIN 33466): 4 km/h on the flat, 300 m/h up, 500 m/h down, the larger of the
+// distance and climb times plus half the smaller; rounded to 5 min, none under 50 m
+const tcWalkMin = w => {
+  if (!w || w.m < 50) return 0;
+  const flat = w.m / 4000 * 60, climb = (w.up || 0) / 300 * 60 + (w.down || 0) / 500 * 60;
+  return Math.max(5, Math.round((Math.max(flat, climb) + Math.min(flat, climb) / 2) / 5) * 5);
+};
 const tcWalk = w => w.up >= 20 ? `${tcKm(w.m)}, ${tcNum(w.up)} D+` : tcKm(w.m);
 const TC_SVG = 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
 const TC_ICON = { // the mockup's line icons
@@ -835,7 +842,7 @@ function tcRide(t) {
     rows.push(`<li class="seg"><span class="tc-line">${esc(l.line)}</span>${l.min ? ` <span class="dur">${tcDur(l.min)}</span>` : ''}${l.booking ? ' <span class="book">sur réservation</span>' : ''}</li>`);
     rows.push(`<li class="stop${i < legs.length - 1 ? ' change' : ''}">${esc(l.to || '')}${i < legs.length - 1 ? ' <span class="dur">correspondance</span>' : ''}</li>`);
   });
-  if (t.walk && t.walk.m >= 50) rows.push(`<li class="walk">${TC_ICON.walk}à pied, ${tcWalk(t.walk)}</li>`);
+  if (t.walk && t.walk.m >= 50) rows.push(`<li class="walk">${TC_ICON.walk}à pied, ${tcWalk(t.walk)} · <span class="dur">${tcDur(tcWalkMin(t.walk))}</span></li>`);
   rows.push(`<li class="end">${TC_ICON.ski}<b>${esc(t.dep.name)}</b></li>`);
   return `<ol class="tc-ride">${rows.join('')}</ol>`;
 }
@@ -878,7 +885,9 @@ function tcDetail(h, k = 0) {
   const ways = []; // [icon, title, value, sub, pane or null]
   if (t.mode === 'bus') {
     const route = tcRide(t);
-    ways.push([TC_ICON.bus, legs.every(l => l.kind === 'navette') ? 'Navette' : 'Car', t.ride_min ? tcDur(t.ride_min) : '', t.ride_min ? '' : walk, route]);
+    // the coach ride and the walk to the departure (the wait at a change is not counted)
+    const total = t.ride_min ? t.ride_min + tcWalkMin(t.walk) : 0;
+    ways.push([TC_ICON.bus, legs.every(l => l.kind === 'navette') ? 'Navette' : 'Car', total ? tcDur(total) : '', total ? '' : walk, route]);
   } else if (t.mode === 'road') ways.push([TC_ICON.bus, 'Car', '', 'aucune desserte', null]);
   if (t.mode !== 'train') {
     const r = t.road;
