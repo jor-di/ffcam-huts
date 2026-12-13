@@ -796,7 +796,7 @@ function tcProfile(p) {
 function tcTaxi(m) {
   const km = m / 1000, five = x => Math.round(x / 5) * 5;
   const lo = five(3 + 2.3 * km), hi = Math.max(five(4.5 + 2.6 * km), lo + 5);
-  return `environ ${lo} à ${hi} € de jour (estimation).`;
+  return `environ ${lo} à ${hi} € (estimation).`;
 }
 // average and steepest grade of the bike's climbs, from the profile (41 points: steps of distance / 40, so the steepest
 // grade is over ~500 m on a 20 km road)
