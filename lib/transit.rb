@@ -334,10 +334,17 @@ module Transit
   end
 
   # Ground altitude along a line (at most ~150 points, 100 per request), from the RGE ALTI.
-  def ign_altitudes(line)
+  def ign_altitudes(line) = ign_points(line).map(&:last)
+
+  # The line's sampled points with their altitude: [[lon, lat, z], ...].
+  def ign_points(line)
     step = [1, line.size / 150].max
     pts = line.each_slice(step).map(&:first)
     pts << line.last unless pts.last == line.last
+    pts.zip(ign_z(pts)).map { |(lon, lat), z| [lon, lat, z] }
+  end
+
+  def ign_z(pts)
     pts.each_slice(100).flat_map do |chunk|
       q = URI.encode_www_form("lon" => chunk.map { |p| format("%.6f", p[0]) }.join("|"), "lat" => chunk.map { |p| format("%.6f", p[1]) }.join("|"),
                               "resource" => "ign_rge_alti_wld", "zonly" => "true")
@@ -365,12 +372,30 @@ module Transit
   end
 
   # Road from a station to a departure: taxi / hitchhiking (fastest car route: distance, minutes), and bike (the
-  # shortest car route, with its D+ and D-; the IGN has no bike profile).
+  # shortest car route, with its D+, D- and profile; the IGN has no bike profile).
   def road(a, b)
     fast = ign_route(a, b, "car", "fastest")
     short = ign_route(a, b, "car", "shortest")
-    up, down = gain(ign_altitudes(short["line"]))
-    { "m" => fast["m"], "min" => fast["min"], "bike" => { "m" => short["m"], "up" => up, "down" => down } }
+    pts = ign_points(short["line"])
+    up, down = gain(pts.map(&:last))
+    { "m" => fast["m"], "min" => fast["min"], "bike" => { "m" => short["m"], "up" => up, "down" => down, "profile" => profile(pts) } }
+  end
+
+  PROFILE_POINTS = 40
+
+  # A profile to draw: about PROFILE_POINTS [km (one decimal), altitude (m)] pairs, evenly spaced along the way.
+  def profile(pts)
+    at = [0.0]
+    pts.each_cons(2) { |(x1, y1, _), (x2, y2, _)| at << at.last + distance_m(y1, x1, y2, x2) }
+    total = at.last
+    return [] if total.zero?
+    j = 0
+    (0..PROFILE_POINTS).map do |i|
+      d = total * i / PROFILE_POINTS
+      j += 1 while j < at.size - 2 && at[j + 1] < d
+      f = at[j + 1] == at[j] ? 0 : (d - at[j]) / (at[j + 1] - at[j])
+      [(d / 1000).round(1), (pts[j][2] + f.clamp(0, 1) * (pts[j + 1][2] - pts[j][2])).round]
+    end
   end
 
   # Walk and road results kept in a JSON file between runs (cache/ign.json), keyed by profile and both ends: a rerun
@@ -391,7 +416,7 @@ module Transit
     end
 
     def walker = ->(a, b) { fetch("walk", a, b) { Transit.walk(a, b) } }
-    def roader = ->(a, b) { fetch("road", a, b) { Transit.road(a, b) } }
+    def roader = ->(a, b) { fetch("road2", a, b) { Transit.road(a, b) } } # road2: with the bike profile
     def namer = ->(lat, lon) { fetch("commune", [lat, lon], [0, 0]) { Transit.commune(lat, lon) } }
 
     def save

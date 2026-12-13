@@ -163,6 +163,16 @@ class TestTransit < Minitest::Test
     end
   end
 
+  def test_profile_is_evenly_spaced
+    pts = [[6.0, 45.0, 500.0], [6.0, 45.009, 600.0], [6.0, 45.018, 1000.0]] # two ~1 km steps north
+    prof = Transit.profile(pts)
+    assert_equal Transit::PROFILE_POINTS + 1, prof.size
+    assert_equal [0.0, 500], prof.first
+    assert_equal [2.0, 1000], prof.last
+    assert_equal 600, prof[Transit::PROFILE_POINTS / 2][1], "halfway: the middle point"
+    assert_equal [], Transit.profile([[6.0, 45.0, 500.0]])
+  end
+
   def test_gain_ignores_small_wiggles
     assert_equal [100, 0], Transit.gain([1000, 1001, 1000, 1002, 1050, 1049, 1100])
     assert_equal [20, 30], Transit.gain([1000, 1020, 990])
