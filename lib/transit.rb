@@ -78,7 +78,8 @@ module Transit
     end
   end
 
-  # service_id of the feed running at least one day of [from, to] (calendar.txt and calendar_dates.txt).
+  # service_id of the feed running at least one Saturday or Sunday of [from, to] (calendar.txt and calendar_dates.txt):
+  # the map is for weekends, and a weekday-only line is a school bus (Altigo's S26 to the Briançon collège) or a commute.
   def active_services(source, from, to)
     days = Hash.new { |h, k| h[k] = Set.new }
     each_row(source, "calendar.txt") do |r|
@@ -91,7 +92,7 @@ module Transit
       next unless d.between?(from, to)
       r["exception_type"] == "1" ? days[r["service_id"]] << d : days[r["service_id"]].delete(d)
     end
-    days.select { |_, ds| ds.any? }.keys.to_set
+    days.select { |_, ds| ds.any? { |d| d.saturday? || d.sunday? } }.keys.to_set
   end
 
   SMALL_WORDS = %w[de du des la le les et en sur sous a à au aux].freeze
@@ -486,8 +487,15 @@ module Transit
   # #plan, with "others": the hut's other departures, each with its own way there (#plan as if it were the only
   # departure: {"dep" => {name, ele}, mode, ...}), or only {"dep"} when none reaches it. Shown in the detail, where a
   # click shows that departure's way instead.
-  def plan_all(departures, net, **ways)
-    out = plan(departures, net, **ways) or return nil
+  # `fallback` (Camptocamp's access points of a hut that Skitour knows) is tried only when no departure gives a way;
+  # the unreachable departures then stay in "others".
+  def plan_all(departures, net, fallback: nil, **ways)
+    out = plan(departures, net, **ways)
+    if out.nil? && fallback&.any?
+      out = plan(fallback, net, **ways) or return nil
+      departures = fallback + departures
+    end
+    return nil unless out
     others = departures.reject { |d| d["name"] == out["dep"]["name"] }.uniq { |d| d["name"] }.map do |d|
       q = plan([d], net, **ways) || {}
       q.merge("dep" => { "name" => d["name"], "ele" => d["ele"] }.compact)

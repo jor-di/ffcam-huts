@@ -3,7 +3,9 @@
 #
 #   - Skitour first: the hut's topos (/api/topos?r=<refuge id>) and their « départ », counted. Skitour's departures
 #     are chosen for skiing (a winter car park, a resort), and the count tells the main one.
-#   - Else Camptocamp: the access points linked to the hut's page (no count).
+#   - Else Camptocamp: the access points linked to the hut's page (no count). With Skitour departures, Camptocamp's are
+#     kept too, as "fallback": bin/refresh-transit takes them when no Skitour departure can be reached (Pavé: Skitour
+#     knows only La Bérarde, closed in winter; Camptocamp gives Villar-d'Arêne).
 #
 # Run after bin/refresh-links (it reads the Skitour and Camptocamp pages of catalog/hut_links.json), once, and again
 # when huts are added. Skitour needs your personal key (SKITOUR_API_KEY in secrets.env, or --skitour-key); without it
@@ -95,10 +97,19 @@ def main
         deps = previous.fetch(hid, {}).fetch("departures", [])
       end
     end
-    out[hid] = { "name" => link["name"], "departures" => deps } unless deps.empty?
+    fallback = []
+    if deps.any? && c2c && deps.first["source"] == "skitour"
+      begin
+        fallback = c2c_departures(c2c)
+      rescue StandardError => e
+        warn "  Camptocamp error for #{link['name']}: #{e.message}"
+        fallback = previous.fetch(hid, {}).fetch("fallback", [])
+      end
+    end
+    out[hid] = { "name" => link["name"], "departures" => deps, "fallback" => (fallback unless fallback.empty?) }.compact unless deps.empty?
     warn "  no departure: #{link['name']}" if deps.empty?
   end
-  data = { "_comment" => "Made by bin/refresh-departures: ski departures of each hut, from Skitour (topos counted) or else Camptocamp (access points). Read by bin/refresh-transit.",
+  data = { "_comment" => "Made by bin/refresh-departures: ski departures of each hut, from Skitour (topos counted) or else Camptocamp (access points); fallback: Camptocamp's when Skitour has some, used only if none of Skitour's can be reached. Read by bin/refresh-transit.",
            "updated" => Couchette.local_today.to_s, "huts" => out }
   File.write(Transit::DEPARTURES_FILE, Py.dumps(data, ensure_ascii: false, indent: 2) + "\n")
   by = out.values.group_by { |h| h["departures"].first["source"] }.transform_values(&:size)

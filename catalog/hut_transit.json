@@ -11,175 +11,175 @@
       "url": "https://www.data.gouv.fr/api/1/datasets/r/9ae758ec-cd7a-40cd-a890-bb3963224942",
       "title": "Réseau SNCF TGV, Intercités et TER",
       "updated": "2026-12-12",
-      "stops": 4943
+      "stops": 4059
     },
     {
       "slug": "trains-zou-en-provence-alpes-cote-dazur",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/0a554ecc-a9b7-490c-a4ad-bbd8a0dc0ded",
       "title": "Trains régionaux ZOU ! (Trains ZOU ( Format GTFS))",
       "updated": "2026-04-17",
-      "stops": 267
+      "stops": 265
     },
     {
       "slug": "trains-zou-en-provence-alpes-cote-dazur",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/305e9881-044a-4bfd-92c0-3ad18225e193",
       "title": "Trains régionaux ZOU ! (Trains ZOU ( Format GTFS))",
       "updated": "2026-12-02",
-      "stops": 241
+      "stops": 239
     },
     {
       "slug": "reseau-interurbain-cars-region-savoie-73",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/3f74ea07-5385-467c-be4c-74bca2404333",
       "title": "Réseau interurbain - Savoie (73) (GTFS - Cars Région Savoie lignes touristiques (73))",
       "updated": "2026-12-04",
-      "stops": 435
+      "stops": 415
     },
     {
       "slug": "reseau-interurbain-cars-region-savoie-73",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/4b74f1b9-fcc0-4e59-bf48-7ed4102e5222",
       "title": "Réseau interurbain - Savoie (73) (GTFS - Car Région Savoie lignes régulières (73))",
       "updated": "2026-12-12",
-      "stops": 167
+      "stops": 130
     },
     {
       "slug": "reseau-interurbain-cars-region-haute-savoie-74",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/71926816-92f8-4620-8b8f-e1804f645e26",
       "title": "Réseau interurbain - Haute-Savoie (74)",
       "updated": "2026-12-12",
-      "stops": 859
+      "stops": 736
     },
     {
       "slug": "reseau-interurbain-cars-region-isere-38-1",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/40ee9d6c-3bb9-409e-b670-986212de63f2",
       "title": "Réseau interurbain - Isère (38)",
       "updated": "2026-12-10",
-      "stops": 6433
+      "stops": 1100
     },
     {
       "slug": "horaires-theoriques-du-reseau-tougo",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/c1067233-c35e-4c53-93b3-050f707bf6a2",
       "title": "Réseau urbain Tougo",
       "updated": "2026-11-24",
-      "stops": 316
+      "stops": 102
     },
     {
       "slug": "reseau-interurbain-cars-region-ain-01",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/723f0cc2-476a-464c-a40e-bf8686f7bd8d",
       "title": "Réseau interurbain - Ain (01)",
       "updated": "2026-12-12",
-      "stops": 955
+      "stops": 635
     },
     {
       "slug": "reseau-interurbain-cars-region-puy-de-dome-63",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/fff9c08f-6172-4c94-b46e-c0144ae0bd10",
       "title": "Réseau interurbain - Puy-de-Dôme (63)",
       "updated": "2026-11-26",
-      "stops": 2921
+      "stops": 441
     },
     {
       "slug": "lignes-des-reseaux-transport-zou-provence-alpes-cote-d-azur-express-3-3",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/1164d75b-4a9f-4c5a-b765-31d861b34fda",
       "title": "Réseau interurbain Express ZOU !",
       "updated": "2026-12-12",
-      "stops": 732
+      "stops": 711
     },
     {
       "slug": "lignes-des-reseaux-transport-zou-provence-alpes-cote-d-azur-proximite-3-3",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/9c8116cb-2f1a-4045-b149-c5bf6cae6bef",
       "title": "Réseau interurbain bus Proximité ZOU !",
       "updated": "2026-12-12",
-      "stops": 3918
+      "stops": 3431
     },
     {
       "slug": "donnees-statiques-et-dynamiques-du-reseau-de-transport-lignes-dazur",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/f5678ab2-c863-4b48-ba1f-9021c7d97634",
       "title": "Réseau urbain Lignes d'Azur",
       "updated": "2026-12-11",
-      "stops": 2873
+      "stops": 2587
     },
     {
       "slug": "donnees-de-transport-en-commun-reseau-altigo-communaute-de-communes-du-brianconnais-format-gtfs",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/3ee23301-f454-4175-ba53-4734c30d5245",
       "title": "Réseau urbain et interurbain Altigo",
       "updated": "2026-12-08",
-      "stops": 235
+      "stops": 191
     },
     {
       "slug": "reseau-lio-occitanie",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/d747fe79-2915-4cdd-8cc5-51a810baaca5",
       "title": "Réseau interurbain liO Occitanie",
       "updated": "2026-12-12",
-      "stops": 7321
+      "stops": 5381
     },
     {
       "slug": "arrets-horaires-et-parcours-theoriques-des-reseaux-naq-pat-nva-m-1",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/44806d1e-0798-40e6-8e7e-21d0ddfe81d2",
       "title": "Réseau interurbain - Pyrénées-Atlantiques (64)",
       "updated": "2026-12-11",
-      "stops": 478
+      "stops": 437
     },
     {
       "slug": "offre-du-reseau-de-transport-interurbain-fluo-grand-est",
       "url": "https://transport.data.gouv.fr/resources/83635/download",
       "title": "Réseau interurbain Fluo Grand-Est",
       "updated": "2026-12-12",
-      "stops": 10251
+      "stops": 4000
     },
     {
       "slug": "reseau-de-transport-interurbain-mobigo-en-bourgogne-franche-comte",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/151b2c7b-e8a9-4873-909e-d376eaeeb1e0",
       "title": "Réseau interurbain Mobigo (Données du réseau Mobigo en Côte d'Or - 21)",
       "updated": "2026-09-11",
-      "stops": 777
+      "stops": 647
     },
     {
       "slug": "reseau-de-transport-interurbain-mobigo-en-bourgogne-franche-comte",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/27cc46db-561f-42c4-8ab2-8436e64c9921",
       "title": "Réseau interurbain Mobigo (Données du réseau Mobigo en Haute-Saône - 70)",
       "updated": "2026-11-24",
-      "stops": 217
+      "stops": 56
     },
     {
       "slug": "reseau-de-transport-interurbain-mobigo-en-bourgogne-franche-comte",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/28d3c8bf-97f7-40ed-be9f-00e737f74757",
       "title": "Réseau interurbain Mobigo (Données au format GTFS des lignes régulières de la Région)",
       "updated": "2026-06-24",
-      "stops": 266
+      "stops": 169
     },
     {
       "slug": "reseau-de-transport-interurbain-mobigo-en-bourgogne-franche-comte",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/2ccfe3e5-8e1d-47a6-9d68-a2e3d16f63b1",
       "title": "Réseau interurbain Mobigo (Données du réseau Mobigo en Saône et Loire - 71)",
       "updated": "2026-11-09",
-      "stops": 244
+      "stops": 197
     },
     {
       "slug": "reseau-de-transport-interurbain-mobigo-en-bourgogne-franche-comte",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/4001fba7-6078-4345-8859-f424b787c3a7",
       "title": "Réseau interurbain Mobigo (Données du réseau Mobigo dans le Jura - 39)",
       "updated": "2026-09-30",
-      "stops": 265
+      "stops": 164
     },
     {
       "slug": "reseau-de-transport-interurbain-mobigo-en-bourgogne-franche-comte",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/5c995d2c-8e79-4e40-b4a6-c0583c647201",
       "title": "Réseau interurbain Mobigo (Données du Réseau Mobigo dans l'Yonne - 89)",
       "updated": "2026-10-21",
-      "stops": 181
+      "stops": 132
     },
     {
       "slug": "reseau-de-transport-interurbain-mobigo-en-bourgogne-franche-comte",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/6f4787d8-30d8-4a75-845a-1e1dfb71c15a",
       "title": "Réseau interurbain Mobigo (Données du réseau Mobigo dans la Nièvre - 58)",
       "updated": "2026-11-05",
-      "stops": 380
+      "stops": 216
     },
     {
       "slug": "reseau-de-transport-interurbain-mobigo-en-bourgogne-franche-comte",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/a5f952a8-e0d1-439d-9881-b98fb6c202bb",
       "title": "Réseau interurbain Mobigo (Données du Réseau Mobigo dans le Doubs - 25)",
       "updated": "2026-09-02",
-      "stops": 94
+      "stops": 78
     },
     {
       "slug": "desserte-des-stations-de-ski-iseroises-transaltitude-38",
@@ -193,7 +193,7 @@
       "url": "https://www.data.gouv.fr/api/1/datasets/r/83a2f241-a0a4-4901-b77b-8a71572a9f6a",
       "title": "Réseau urbain Chamonix",
       "updated": "2026-12-07",
-      "stops": 269
+      "stops": 256
     },
     {
       "slug": "navettes-val-disere",
@@ -217,13 +217,6 @@
       "stops": 63
     },
     {
-      "slug": "skibus-courchevel-hiver",
-      "url": "https://www.data.gouv.fr/api/1/datasets/r/cefefa57-65ca-4f9e-94be-c1fd3dc5551a",
-      "title": "Navettes hivernales Skibus Courchevel",
-      "updated": "2026-11-30",
-      "stops": 85
-    },
-    {
       "slug": "skibus-vallee-des-belleville",
       "url": "https://transport.data.gouv.fr/resources/83787/download",
       "title": "Navettes Skibus Vallée des Belleville",
@@ -242,7 +235,7 @@
       "url": "https://www.data.gouv.fr/api/1/datasets/r/bf92984d-4441-4cad-9879-b7209acba875",
       "title": "Navettes saisonnières de la CC du Guillestrois et du Queyras",
       "updated": "2026-08-17",
-      "stops": 94,
+      "stops": 72,
       "stale": true
     },
     {
@@ -251,13 +244,6 @@
       "title": "Navettes Bagnères-de-Bigorre - La Mongie",
       "updated": "2026-12-05",
       "stops": 20
-    },
-    {
-      "slug": "gtfs-les-2alpes-saison-hiver-2026-2027",
-      "url": "https://transport.data.gouv.fr/resources/83989/download",
-      "title": "Navettes hivernales des 2 Alpes",
-      "updated": "2026-12-01",
-      "stops": 45
     },
     {
       "slug": "navettes-stations-hiver-2025-2026-reseau-vai",
@@ -2282,6 +2268,201 @@
       },
       "ride_min": 24
     },
+    "BK_STRUCTURE:126": {
+      "mode": "road",
+      "dep": {
+        "name": "Centrale de Pradière",
+        "ele": 1183,
+        "main": true,
+        "count": 1,
+        "source": "c2c"
+      },
+      "station": "Tarascon-sur-Ariège",
+      "road": {
+        "m": 23834,
+        "min": 39,
+        "bike": {
+          "m": 23823,
+          "up": 726,
+          "down": 49,
+          "profile": [
+            [
+              0.0,
+              472
+            ],
+            [
+              0.6,
+              476
+            ],
+            [
+              1.2,
+              479
+            ],
+            [
+              1.8,
+              490
+            ],
+            [
+              2.3,
+              507
+            ],
+            [
+              2.9,
+              519
+            ],
+            [
+              3.5,
+              532
+            ],
+            [
+              4.1,
+              543
+            ],
+            [
+              4.7,
+              546
+            ],
+            [
+              5.3,
+              553
+            ],
+            [
+              5.8,
+              562
+            ],
+            [
+              6.4,
+              578
+            ],
+            [
+              7.0,
+              590
+            ],
+            [
+              7.6,
+              594
+            ],
+            [
+              8.2,
+              595
+            ],
+            [
+              8.8,
+              609
+            ],
+            [
+              9.4,
+              622
+            ],
+            [
+              9.9,
+              635
+            ],
+            [
+              10.5,
+              651
+            ],
+            [
+              11.1,
+              665
+            ],
+            [
+              11.7,
+              671
+            ],
+            [
+              12.3,
+              675
+            ],
+            [
+              12.9,
+              682
+            ],
+            [
+              13.5,
+              696
+            ],
+            [
+              14.0,
+              697
+            ],
+            [
+              14.6,
+              709
+            ],
+            [
+              15.2,
+              715
+            ],
+            [
+              15.8,
+              727
+            ],
+            [
+              16.4,
+              729
+            ],
+            [
+              17.0,
+              743
+            ],
+            [
+              17.5,
+              758
+            ],
+            [
+              18.1,
+              783
+            ],
+            [
+              18.7,
+              809
+            ],
+            [
+              19.3,
+              852
+            ],
+            [
+              19.9,
+              921
+            ],
+            [
+              20.5,
+              954
+            ],
+            [
+              21.1,
+              985
+            ],
+            [
+              21.6,
+              1023
+            ],
+            [
+              22.2,
+              1074
+            ],
+            [
+              22.8,
+              1118
+            ],
+            [
+              23.4,
+              1151
+            ]
+          ]
+        },
+        "from": "Tarascon-sur-Ariège"
+      },
+      "others": [
+        {
+          "dep": {
+            "name": "Station de ski d'Arcalis . Andorre",
+            "ele": 1940
+          }
+        }
+      ]
+    },
     "BK_STRUCTURE:127": {
       "mode": "road",
       "dep": {
@@ -2292,182 +2473,182 @@
         "count": 2,
         "source": "skitour"
       },
-      "station": "Ussat les Bains",
+      "station": "Tarascon-sur-Ariège",
       "road": {
-        "m": 26949,
-        "min": 38,
+        "m": 26208,
+        "min": 40,
         "bike": {
-          "m": 26938,
-          "up": 737,
-          "down": 44,
+          "m": 26197,
+          "up": 735,
+          "down": 32,
           "profile": [
             [
               0.0,
-              483
+              472
             ],
             [
-              0.7,
-              483
+              0.6,
+              479
             ],
             [
               1.3,
-              484
+              481
             ],
             [
-              2.0,
-              488
+              1.9,
+              500
             ],
             [
-              2.7,
-              495
+              2.6,
+              513
             ],
             [
-              3.3,
-              514
+              3.2,
+              528
             ],
             [
-              4.0,
-              526
+              3.9,
+              535
             ],
             [
-              4.6,
-              533
+              4.5,
+              545
             ],
             [
-              5.3,
-              546
-            ],
-            [
-              6.0,
+              5.1,
               552
             ],
             [
-              6.6,
-              563
+              5.8,
+              562
             ],
             [
-              7.3,
-              581
+              6.4,
+              579
             ],
             [
-              8.0,
-              591
+              7.1,
+              588
             ],
             [
-              8.6,
-              596
+              7.7,
+              594
             ],
             [
-              9.3,
-              603
+              8.4,
+              600
             ],
             [
-              9.9,
-              619
+              9.0,
+              616
             ],
             [
-              10.6,
+              9.6,
               634
             ],
             [
-              11.3,
-              649
+              10.3,
+              643
             ],
             [
-              11.9,
-              666
+              10.9,
+              665
             ],
             [
-              12.6,
-              672
+              11.6,
+              670
             ],
             [
-              13.3,
-              676
+              12.2,
+              675
             ],
             [
-              13.9,
-              686
+              12.9,
+              682
             ],
             [
-              14.6,
-              693
+              13.5,
+              696
             ],
             [
-              15.2,
-              701
+              14.1,
+              697
             ],
             [
-              15.9,
-              714
+              14.8,
+              709
             ],
             [
-              16.6,
+              15.4,
+              717
+            ],
+            [
+              16.1,
               728
             ],
             [
-              17.2,
-              730
+              16.7,
+              737
             ],
             [
-              17.9,
-              747
+              17.4,
+              754
+            ],
+            [
+              18.0,
+              781
             ],
             [
               18.6,
-              772
+              795
             ],
             [
-              19.2,
-              789
+              19.3,
+              815
             ],
             [
               19.9,
-              805
+              857
             ],
             [
-              20.5,
-              839
+              20.6,
+              916
             ],
             [
               21.2,
-              908
+              927
             ],
             [
               21.9,
-              919
+              962
             ],
             [
               22.5,
-              950
+              987
             ],
             [
-              23.2,
-              981
+              23.1,
+              1011
             ],
             [
-              23.9,
-              1012
+              23.8,
+              1066
             ],
             [
-              24.5,
-              1059
+              24.4,
+              1099
             ],
             [
-              25.2,
-              1098
+              25.1,
+              1132
             ],
             [
-              25.8,
-              1130
-            ],
-            [
-              26.5,
+              25.7,
               1174
             ]
           ]
         },
-        "from": "Ussat les Bains"
+        "from": "Tarascon-sur-Ariège"
       },
       "others": [
         {
@@ -2476,217 +2657,185 @@
             "name": "Barrage de Soulcem",
             "ele": 1580
           },
-          "station": "Ussat les Bains",
+          "station": "Les Cabannes",
           "road": {
-            "m": 30889,
-            "min": 42,
+            "m": 38000,
+            "min": 51,
             "bike": {
-              "m": 30877,
-              "up": 1139,
-              "down": 34,
+              "m": 37989,
+              "up": 1147,
+              "down": 94,
               "profile": [
                 [
                   0.0,
+                  535
+                ],
+                [
+                  0.9,
+                  526
+                ],
+                [
+                  1.8,
+                  514
+                ],
+                [
+                  2.8,
+                  505
+                ],
+                [
+                  3.7,
+                  501
+                ],
+                [
+                  4.6,
+                  497
+                ],
+                [
+                  5.5,
+                  494
+                ],
+                [
+                  6.5,
+                  487
+                ],
+                [
+                  7.4,
                   483
                 ],
                 [
-                  0.8,
-                  482
-                ],
-                [
-                  1.5,
+                  8.3,
                   484
                 ],
                 [
-                  2.3,
+                  9.2,
                   485
                 ],
                 [
-                  3.0,
-                  503
+                  10.2,
+                  508
                 ],
                 [
-                  3.8,
-                  523
-                ],
-                [
-                  4.5,
-                  532
-                ],
-                [
-                  5.3,
-                  545
-                ],
-                [
-                  6.0,
-                  554
-                ],
-                [
-                  6.8,
-                  571
-                ],
-                [
-                  7.5,
-                  585
-                ],
-                [
-                  8.3,
-                  590
-                ],
-                [
-                  9.0,
-                  597
-                ],
-                [
-                  9.8,
-                  616
-                ],
-                [
-                  10.5,
-                  637
-                ],
-                [
-                  11.3,
-                  651
+                  11.1,
+                  529
                 ],
                 [
                   12.0,
-                  666
+                  546
                 ],
                 [
-                  12.8,
-                  675
+                  12.9,
+                  551
                 ],
                 [
-                  13.5,
-                  680
+                  13.9,
+                  570
                 ],
                 [
-                  14.3,
-                  696
+                  14.8,
+                  586
                 ],
                 [
-                  15.0,
-                  699
+                  15.7,
+                  591
                 ],
                 [
-                  15.8,
-                  713
+                  16.6,
+                  613
                 ],
                 [
-                  16.5,
-                  725
+                  17.5,
+                  638
                 ],
                 [
-                  17.3,
-                  733
+                  18.5,
+                  660
                 ],
                 [
-                  18.0,
-                  753
-                ],
-                [
-                  18.8,
-                  783
-                ],
-                [
-                  19.5,
-                  798
+                  19.4,
+                  672
                 ],
                 [
                   20.3,
-                  827
+                  679
                 ],
                 [
-                  21.0,
-                  904
+                  21.2,
+                  695
                 ],
                 [
-                  21.8,
-                  922
+                  22.2,
+                  708
                 ],
                 [
-                  22.5,
-                  962
-                ],
-                [
-                  23.3,
-                  993
+                  23.1,
+                  717
                 ],
                 [
                   24.0,
-                  1036
+                  729
                 ],
                 [
-                  24.8,
-                  1085
+                  24.9,
+                  751
                 ],
                 [
-                  25.5,
-                  1153
+                  25.9,
+                  784
                 ],
                 [
-                  26.3,
-                  1188
+                  26.8,
+                  807
                 ],
                 [
-                  27.0,
-                  1241
+                  27.7,
+                  871
                 ],
                 [
-                  27.8,
-                  1326
+                  28.6,
+                  920
                 ],
                 [
-                  28.5,
-                  1428
+                  29.6,
+                  964
                 ],
                 [
-                  29.3,
-                  1512
+                  30.5,
+                  1004
                 ],
                 [
-                  30.0,
+                  31.4,
+                  1059
+                ],
+                [
+                  32.3,
+                  1134
+                ],
+                [
+                  33.2,
+                  1185
+                ],
+                [
+                  34.2,
+                  1260
+                ],
+                [
+                  35.1,
+                  1371
+                ],
+                [
+                  36.0,
+                  1482
+                ],
+                [
+                  36.9,
                   1588
                 ]
               ]
             },
-            "from": "Ussat les Bains"
+            "from": "Les Cabannes"
           }
         }
       ]
-    },
-    "BK_STRUCTURE:128": {
-      "dep": {
-        "name": "Frechendech",
-        "ele": 820,
-        "main": true,
-        "count": 1,
-        "source": "c2c"
-      },
-      "stop": "Sentein - Place",
-      "walk": {
-        "m": 2917,
-        "up": 95,
-        "down": 7
-      },
-      "mode": "bus",
-      "legs": [
-        {
-          "line": "454",
-          "kind": "car",
-          "to": "Saint-Girons - PEM (ancienne Gare)",
-          "min": 76
-        },
-        {
-          "line": "455",
-          "kind": "car",
-          "to": "Sentein - Place",
-          "min": 42
-        }
-      ],
-      "station": "Foix",
-      "ride_min": 118
     },
     "BK_STRUCTURE:129": {
       "dep": {
@@ -4066,200 +4215,15 @@
         "count": 1,
         "source": "skitour"
       },
-      "stop": "Metzeral - Steinabruck",
+      "stop": "Metzeral",
       "walk": {
-        "m": 4961,
+        "m": 4629,
         "up": 522,
-        "down": 20
+        "down": 4
       },
-      "mode": "bus",
-      "legs": [
-        {
-          "line": "812",
-          "kind": "car",
-          "to": "Metzeral - Steinabruck",
-          "booking": true,
-          "min": 18
-        }
-      ],
-      "station": "Muhlbach-sur-Munster Mairie",
-      "road": {
-        "m": 7839,
-        "min": 10,
-        "bike": {
-          "m": 5853,
-          "up": 527,
-          "down": 0,
-          "profile": [
-            [
-              0.0,
-              469
-            ],
-            [
-              0.1,
-              467
-            ],
-            [
-              0.3,
-              481
-            ],
-            [
-              0.4,
-              502
-            ],
-            [
-              0.6,
-              524
-            ],
-            [
-              0.7,
-              537
-            ],
-            [
-              0.9,
-              553
-            ],
-            [
-              1.0,
-              573
-            ],
-            [
-              1.2,
-              593
-            ],
-            [
-              1.3,
-              613
-            ],
-            [
-              1.4,
-              634
-            ],
-            [
-              1.6,
-              652
-            ],
-            [
-              1.7,
-              668
-            ],
-            [
-              1.9,
-              684
-            ],
-            [
-              2.0,
-              699
-            ],
-            [
-              2.2,
-              715
-            ],
-            [
-              2.3,
-              730
-            ],
-            [
-              2.5,
-              751
-            ],
-            [
-              2.6,
-              772
-            ],
-            [
-              2.8,
-              783
-            ],
-            [
-              2.9,
-              794
-            ],
-            [
-              3.0,
-              806
-            ],
-            [
-              3.2,
-              824
-            ],
-            [
-              3.3,
-              838
-            ],
-            [
-              3.5,
-              855
-            ],
-            [
-              3.6,
-              871
-            ],
-            [
-              3.8,
-              891
-            ],
-            [
-              3.9,
-              900
-            ],
-            [
-              4.1,
-              912
-            ],
-            [
-              4.2,
-              919
-            ],
-            [
-              4.3,
-              931
-            ],
-            [
-              4.5,
-              944
-            ],
-            [
-              4.6,
-              956
-            ],
-            [
-              4.8,
-              968
-            ],
-            [
-              4.9,
-              978
-            ],
-            [
-              5.1,
-              980
-            ],
-            [
-              5.2,
-              980
-            ],
-            [
-              5.4,
-              981
-            ],
-            [
-              5.5,
-              986
-            ],
-            [
-              5.6,
-              991
-            ],
-            [
-              5.8,
-              998
-            ]
-          ]
-        },
-        "from": "Muhlbach-sur-Munster Mairie"
-      },
-      "ride_min": 18
+      "mode": "train",
+      "station": "Metzeral",
+      "legs": []
     },
     "BK_STRUCTURE:22": {
       "dep": {
@@ -4287,6 +4251,216 @@
       ],
       "station": "Montroc le Planet",
       "ride_min": 4
+    },
+    "BK_STRUCTURE:24": {
+      "dep": {
+        "name": "Chamonix-Mont-Blanc",
+        "ele": 1030,
+        "main": true,
+        "count": 1,
+        "source": "c2c"
+      },
+      "stop": "Chamonix-Mont-Blanc",
+      "walk": {
+        "m": 23,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "train",
+      "station": "Chamonix-Mont-Blanc",
+      "legs": [],
+      "others": [
+        {
+          "dep": {
+            "name": "Chamonix (Montenvers)",
+            "ele": 1913
+          }
+        },
+        {
+          "mode": "road",
+          "dep": {
+            "name": "Chamonix (Aiguille du Midi)",
+            "ele": 3842
+          },
+          "station": "Les Moussoux",
+          "road": {
+            "m": 8301,
+            "min": 13,
+            "bike": {
+              "m": 7824,
+              "up": 2680,
+              "down": 17,
+              "profile": [
+                [
+                  0.0,
+                  1026
+                ],
+                [
+                  0.2,
+                  1023
+                ],
+                [
+                  0.4,
+                  1036
+                ],
+                [
+                  0.6,
+                  1044
+                ],
+                [
+                  0.8,
+                  1047
+                ],
+                [
+                  1.0,
+                  1050
+                ],
+                [
+                  1.2,
+                  1063
+                ],
+                [
+                  1.4,
+                  1070
+                ],
+                [
+                  1.6,
+                  1076
+                ],
+                [
+                  1.7,
+                  1083
+                ],
+                [
+                  1.9,
+                  1110
+                ],
+                [
+                  2.1,
+                  1135
+                ],
+                [
+                  2.3,
+                  1144
+                ],
+                [
+                  2.5,
+                  1153
+                ],
+                [
+                  2.7,
+                  1170
+                ],
+                [
+                  2.9,
+                  1181
+                ],
+                [
+                  3.1,
+                  1184
+                ],
+                [
+                  3.3,
+                  1200
+                ],
+                [
+                  3.5,
+                  1211
+                ],
+                [
+                  3.7,
+                  1212
+                ],
+                [
+                  3.9,
+                  1233
+                ],
+                [
+                  4.1,
+                  1247
+                ],
+                [
+                  4.3,
+                  1258
+                ],
+                [
+                  4.5,
+                  1267
+                ],
+                [
+                  4.7,
+                  1328
+                ],
+                [
+                  4.8,
+                  1446
+                ],
+                [
+                  5.0,
+                  1565
+                ],
+                [
+                  5.2,
+                  1683
+                ],
+                [
+                  5.4,
+                  1801
+                ],
+                [
+                  5.6,
+                  1929
+                ],
+                [
+                  5.8,
+                  2057
+                ],
+                [
+                  6.0,
+                  2182
+                ],
+                [
+                  6.2,
+                  2307
+                ],
+                [
+                  6.4,
+                  2432
+                ],
+                [
+                  6.6,
+                  2560
+                ],
+                [
+                  6.8,
+                  2748
+                ],
+                [
+                  7.0,
+                  2937
+                ],
+                [
+                  7.2,
+                  3125
+                ],
+                [
+                  7.4,
+                  3313
+                ],
+                [
+                  7.6,
+                  3501
+                ],
+                [
+                  7.8,
+                  3689
+                ]
+              ]
+            },
+            "from": "Les Moussoux"
+          }
+        }
+      ]
     },
     "BK_STRUCTURE:26": {
       "dep": {
@@ -4327,7 +4501,7 @@
           "line": "02",
           "kind": "navette",
           "to": "Chamonix-Mont-Blanc, Centre Technique",
-          "min": 6
+          "min": 5
         }
       ],
       "station": "Les Pélerins",
@@ -4507,7 +4681,7 @@
         },
         "from": "Les Pélerins"
       },
-      "ride_min": 6
+      "ride_min": 5
     },
     "BK_STRUCTURE:34": {
       "dep": {
@@ -7654,19 +7828,19 @@
         "count": 1,
         "source": "c2c"
       },
-      "stop": "École Saint-Antoine",
+      "stop": "Vallouise Pelvoux Station",
       "walk": {
-        "m": 227,
-        "up": 6,
-        "down": 0
+        "m": 546,
+        "up": 20,
+        "down": 3
       },
       "mode": "bus",
       "legs": [
         {
-          "line": "542",
-          "kind": "car",
-          "to": "Vallouise-Pelvoux, École Saint-Antoine",
-          "min": 18
+          "line": "P5",
+          "kind": "train",
+          "to": "Vallouise Pelvoux Station",
+          "min": 21
         }
       ],
       "station": "L'Argentière les Écrins",
@@ -7846,7 +8020,7 @@
         },
         "from": "L'Argentière les Écrins"
       },
-      "ride_min": 18
+      "ride_min": 21
     },
     "BK_STRUCTURE:48": {
       "dep": {
@@ -9270,10 +9444,10 @@
           "mode": "bus",
           "legs": [
             {
-              "line": "S53",
+              "line": "S52",
               "kind": "car",
               "to": "Val-Cenis, Sardières - Eglise",
-              "min": 28
+              "min": 35
             }
           ],
           "station": "Modane",
@@ -9453,7 +9627,7 @@
             },
             "from": "Modane"
           },
-          "ride_min": 28
+          "ride_min": 35
         }
       ],
       "ride_min": 30
@@ -10065,6 +10239,7 @@
       ]
     },
     "BK_STRUCTURE:56": {
+      "mode": "road",
       "dep": {
         "name": "Freydières",
         "ele": 1130,
@@ -10073,28 +10248,6 @@
         "count": 4,
         "source": "skitour"
       },
-      "stop": "Revel, Le Geymond",
-      "walk": {
-        "m": 1875,
-        "up": 303,
-        "down": 0
-      },
-      "mode": "bus",
-      "legs": [
-        {
-          "line": "C9",
-          "kind": "car",
-          "to": "Domène, Domène Mairie",
-          "min": 14
-        },
-        {
-          "line": "58",
-          "kind": "car",
-          "booking": true,
-          "to": "Revel, Le Geymond",
-          "min": 19
-        }
-      ],
       "station": "Lancey",
       "road": {
         "m": 16683,
@@ -10825,8 +10978,7 @@
             "from": "Lancey"
           }
         }
-      ],
-      "ride_min": 33
+      ]
     },
     "BK_STRUCTURE:57": {
       "dep": {
@@ -12452,10 +12604,10 @@
       "mode": "bus",
       "legs": [
         {
-          "line": "S53",
+          "line": "S52",
           "kind": "car",
           "to": "Aussois, Office de Tourisme",
-          "min": 18
+          "min": 30
         }
       ],
       "station": "Modane",
@@ -12635,7 +12787,7 @@
         },
         "from": "Modane"
       },
-      "ride_min": 18
+      "ride_min": 30
     },
     "BK_STRUCTURE:5a1ngkc39duv": {
       "dep": {
@@ -12654,10 +12806,10 @@
       "mode": "bus",
       "legs": [
         {
-          "line": "S53",
+          "line": "S52",
           "kind": "car",
           "to": "Aussois, Office de Tourisme",
-          "min": 18
+          "min": 30
         }
       ],
       "station": "Modane",
@@ -12852,10 +13004,10 @@
           "mode": "bus",
           "legs": [
             {
-              "line": "S53",
+              "line": "S52",
               "kind": "car",
               "to": "Aussois, Office de Tourisme",
-              "min": 18
+              "min": 30
             }
           ],
           "station": "Modane",
@@ -13035,10 +13187,10 @@
             },
             "from": "Modane"
           },
-          "ride_min": 18
+          "ride_min": 30
         }
       ],
-      "ride_min": 18
+      "ride_min": 30
     },
     "BK_STRUCTURE:5a1njyztnljl": {
       "dep": {
@@ -14056,19 +14208,19 @@
         "count": 3,
         "source": "skitour"
       },
-      "stop": "Le Bourget Mairie",
+      "stop": "Le Bourget Rocher des Amoureux",
       "walk": {
-        "m": 389,
-        "up": 54,
+        "m": 581,
+        "up": 32,
         "down": 0
       },
       "mode": "bus",
       "legs": [
         {
-          "line": "S51",
+          "line": "S53",
           "kind": "car",
-          "to": "Villarodin-Bourget, Le Bourget Mairie",
-          "min": 20
+          "to": "Villarodin-Bourget, Le Bourget Rocher des Amoureux",
+          "min": 5
         }
       ],
       "station": "Modane",
@@ -14464,7 +14616,7 @@
           "legs": []
         }
       ],
-      "ride_min": 20
+      "ride_min": 5
     },
     "BK_STRUCTURE:5a1nww29smum": {
       "dep": {
@@ -16484,19 +16636,19 @@
             "name": "Ailefroide",
             "ele": 1522
           },
-          "stop": "Tunnel des Claux",
+          "stop": "Vallouise Pelvoux Station",
           "walk": {
-            "m": 3720,
-            "up": 276,
-            "down": 19
+            "m": 4741,
+            "up": 305,
+            "down": 16
           },
           "mode": "bus",
           "legs": [
             {
-              "line": "542",
-              "kind": "car",
-              "to": "Vallouise-Pelvoux, Tunnel des Claux",
-              "min": 20
+              "line": "P5",
+              "kind": "train",
+              "to": "Vallouise Pelvoux Station",
+              "min": 21
             }
           ],
           "station": "L'Argentière les Écrins",
@@ -16676,7 +16828,7 @@
             },
             "from": "L'Argentière les Écrins"
           },
-          "ride_min": 20
+          "ride_min": 21
         }
       ],
       "ride_min": 90
@@ -16907,19 +17059,19 @@
         "count": 2,
         "source": "skitour"
       },
-      "stop": "Tunnel des Claux",
+      "stop": "Vallouise Pelvoux Station",
       "walk": {
-        "m": 3720,
-        "up": 276,
-        "down": 19
+        "m": 4741,
+        "up": 305,
+        "down": 16
       },
       "mode": "bus",
       "legs": [
         {
-          "line": "542",
-          "kind": "car",
-          "to": "Vallouise-Pelvoux, Tunnel des Claux",
-          "min": 20
+          "line": "P5",
+          "kind": "train",
+          "to": "Vallouise Pelvoux Station",
+          "min": 21
         }
       ],
       "station": "L'Argentière les Écrins",
@@ -17285,7 +17437,7 @@
           }
         }
       ],
-      "ride_min": 20
+      "ride_min": 21
     },
     "BK_STRUCTURE:79": {
       "dep": {
@@ -17296,7 +17448,7 @@
         "count": 3,
         "source": "skitour"
       },
-      "stop": "Station",
+      "stop": "Vallouise Pelvoux Station",
       "walk": {
         "m": 157,
         "up": 0,
@@ -17305,9 +17457,9 @@
       "mode": "bus",
       "legs": [
         {
-          "line": "543",
-          "kind": "car",
-          "to": "Vallouise-Pelvoux, Station",
+          "line": "P5",
+          "kind": "train",
+          "to": "Vallouise Pelvoux Station",
           "min": 21
         }
       ],
@@ -17494,19 +17646,19 @@
             "name": "Ailefroide",
             "ele": 1522
           },
-          "stop": "Tunnel des Claux",
+          "stop": "Vallouise Pelvoux Station",
           "walk": {
-            "m": 3720,
-            "up": 276,
-            "down": 19
+            "m": 4741,
+            "up": 305,
+            "down": 16
           },
           "mode": "bus",
           "legs": [
             {
-              "line": "542",
-              "kind": "car",
-              "to": "Vallouise-Pelvoux, Tunnel des Claux",
-              "min": 20
+              "line": "P5",
+              "kind": "train",
+              "to": "Vallouise Pelvoux Station",
+              "min": 21
             }
           ],
           "station": "L'Argentière les Écrins",
@@ -17686,7 +17838,7 @@
             },
             "from": "L'Argentière les Écrins"
           },
-          "ride_min": 20
+          "ride_min": 21
         },
         {
           "mode": "road",
@@ -17884,19 +18036,19 @@
         "count": 3,
         "source": "skitour"
       },
-      "stop": "Tunnel des Claux",
+      "stop": "Vallouise Pelvoux Station",
       "walk": {
-        "m": 3720,
-        "up": 276,
-        "down": 19
+        "m": 4741,
+        "up": 305,
+        "down": 16
       },
       "mode": "bus",
       "legs": [
         {
-          "line": "542",
-          "kind": "car",
-          "to": "Vallouise-Pelvoux, Tunnel des Claux",
-          "min": 20
+          "line": "P5",
+          "kind": "train",
+          "to": "Vallouise Pelvoux Station",
+          "min": 21
         }
       ],
       "station": "L'Argentière les Écrins",
@@ -18268,7 +18420,7 @@
           }
         }
       ],
-      "ride_min": 20
+      "ride_min": 21
     },
     "BK_STRUCTURE:82": {
       "mode": "road",
@@ -18463,19 +18615,19 @@
             "name": "Ailefroide",
             "ele": 1522
           },
-          "stop": "Tunnel des Claux",
+          "stop": "Vallouise Pelvoux Station",
           "walk": {
-            "m": 3720,
-            "up": 276,
-            "down": 19
+            "m": 4741,
+            "up": 305,
+            "down": 16
           },
           "mode": "bus",
           "legs": [
             {
-              "line": "542",
-              "kind": "car",
-              "to": "Vallouise-Pelvoux, Tunnel des Claux",
-              "min": 20
+              "line": "P5",
+              "kind": "train",
+              "to": "Vallouise Pelvoux Station",
+              "min": 21
             }
           ],
           "station": "L'Argentière les Écrins",
@@ -18655,7 +18807,7 @@
             },
             "from": "L'Argentière les Écrins"
           },
-          "ride_min": 20
+          "ride_min": 21
         },
         {
           "dep": {
@@ -18664,6 +18816,421 @@
           }
         }
       ]
+    },
+    "BK_STRUCTURE:84": {
+      "dep": {
+        "name": "Villar d'Arène",
+        "ele": 1650,
+        "main": true,
+        "count": 2,
+        "source": "c2c"
+      },
+      "stop": "Les Agneaux",
+      "walk": {
+        "m": 288,
+        "up": 7,
+        "down": 7
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "55",
+          "kind": "car",
+          "to": "Villar-d'Arêne, Les Agneaux",
+          "min": 75
+        }
+      ],
+      "station": "Briançon",
+      "road": {
+        "m": 35872,
+        "min": 57,
+        "bike": {
+          "m": 35352,
+          "up": 887,
+          "down": 437,
+          "profile": [
+            [
+              0.0,
+              1203
+            ],
+            [
+              0.9,
+              1212
+            ],
+            [
+              1.7,
+              1243
+            ],
+            [
+              2.6,
+              1294
+            ],
+            [
+              3.4,
+              1306
+            ],
+            [
+              4.3,
+              1329
+            ],
+            [
+              5.2,
+              1336
+            ],
+            [
+              6.0,
+              1354
+            ],
+            [
+              6.9,
+              1360
+            ],
+            [
+              7.7,
+              1370
+            ],
+            [
+              8.6,
+              1373
+            ],
+            [
+              9.5,
+              1383
+            ],
+            [
+              10.3,
+              1393
+            ],
+            [
+              11.2,
+              1405
+            ],
+            [
+              12.0,
+              1418
+            ],
+            [
+              12.9,
+              1436
+            ],
+            [
+              13.8,
+              1449
+            ],
+            [
+              14.6,
+              1482
+            ],
+            [
+              15.5,
+              1506
+            ],
+            [
+              16.3,
+              1529
+            ],
+            [
+              17.2,
+              1552
+            ],
+            [
+              18.1,
+              1573
+            ],
+            [
+              18.9,
+              1609
+            ],
+            [
+              19.8,
+              1654
+            ],
+            [
+              20.6,
+              1699
+            ],
+            [
+              21.5,
+              1743
+            ],
+            [
+              22.4,
+              1786
+            ],
+            [
+              23.2,
+              1831
+            ],
+            [
+              24.1,
+              1874
+            ],
+            [
+              24.9,
+              1920
+            ],
+            [
+              25.8,
+              1969
+            ],
+            [
+              26.7,
+              2008
+            ],
+            [
+              27.5,
+              2053
+            ],
+            [
+              28.4,
+              2019
+            ],
+            [
+              29.2,
+              1989
+            ],
+            [
+              30.1,
+              1935
+            ],
+            [
+              31.0,
+              1880
+            ],
+            [
+              31.8,
+              1831
+            ],
+            [
+              32.7,
+              1775
+            ],
+            [
+              33.6,
+              1716
+            ],
+            [
+              34.4,
+              1653
+            ]
+          ]
+        },
+        "from": "Briançon"
+      },
+      "others": [
+        {
+          "dep": {
+            "name": "Villar d'Arène - Pont d'Arsine",
+            "ele": 1720
+          },
+          "stop": "Villar d'Arene - Arsine Domaine Nordique",
+          "walk": {
+            "m": 1467,
+            "up": 40,
+            "down": 0
+          },
+          "mode": "bus",
+          "legs": [
+            {
+              "line": "55",
+              "kind": "car",
+              "to": "Villar-d'Arêne, Les Agneaux",
+              "min": 75
+            },
+            {
+              "line": "N5",
+              "kind": "car",
+              "to": "Villar d'Arene - Arsine Domaine Nordique",
+              "min": 15
+            }
+          ],
+          "station": "Briançon",
+          "road": {
+            "m": 39008,
+            "min": 66,
+            "bike": {
+              "m": 38488,
+              "up": 914,
+              "down": 410,
+              "profile": [
+                [
+                  0.0,
+                  1203
+                ],
+                [
+                  0.9,
+                  1215
+                ],
+                [
+                  1.9,
+                  1256
+                ],
+                [
+                  2.8,
+                  1300
+                ],
+                [
+                  3.7,
+                  1313
+                ],
+                [
+                  4.6,
+                  1332
+                ],
+                [
+                  5.6,
+                  1344
+                ],
+                [
+                  6.5,
+                  1365
+                ],
+                [
+                  7.4,
+                  1361
+                ],
+                [
+                  8.3,
+                  1375
+                ],
+                [
+                  9.3,
+                  1380
+                ],
+                [
+                  10.2,
+                  1393
+                ],
+                [
+                  11.1,
+                  1405
+                ],
+                [
+                  12.1,
+                  1418
+                ],
+                [
+                  13.0,
+                  1439
+                ],
+                [
+                  13.9,
+                  1454
+                ],
+                [
+                  14.8,
+                  1490
+                ],
+                [
+                  15.8,
+                  1516
+                ],
+                [
+                  16.7,
+                  1540
+                ],
+                [
+                  17.6,
+                  1564
+                ],
+                [
+                  18.5,
+                  1593
+                ],
+                [
+                  19.5,
+                  1642
+                ],
+                [
+                  20.4,
+                  1688
+                ],
+                [
+                  21.3,
+                  1738
+                ],
+                [
+                  22.2,
+                  1786
+                ],
+                [
+                  23.2,
+                  1834
+                ],
+                [
+                  24.1,
+                  1880
+                ],
+                [
+                  25.0,
+                  1932
+                ],
+                [
+                  26.0,
+                  1981
+                ],
+                [
+                  26.9,
+                  2024
+                ],
+                [
+                  27.8,
+                  2034
+                ],
+                [
+                  28.7,
+                  2008
+                ],
+                [
+                  29.7,
+                  1952
+                ],
+                [
+                  30.6,
+                  1891
+                ],
+                [
+                  31.5,
+                  1835
+                ],
+                [
+                  32.4,
+                  1773
+                ],
+                [
+                  33.4,
+                  1707
+                ],
+                [
+                  34.3,
+                  1660
+                ],
+                [
+                  35.2,
+                  1659
+                ],
+                [
+                  36.2,
+                  1676
+                ],
+                [
+                  37.1,
+                  1706
+                ]
+              ]
+            },
+            "from": "Briançon"
+          },
+          "ride_min": 90
+        },
+        {
+          "dep": {
+            "name": "la Bérarde",
+            "ele": 1720
+          }
+        }
+      ],
+      "ride_min": 75
     },
     "BK_STRUCTURE:85": {
       "dep": {
@@ -19078,6 +19645,415 @@
           "ride_min": 90
         }
       ]
+    },
+    "BK_STRUCTURE:87": {
+      "dep": {
+        "name": "Saint-Martin-Vésubie - Village",
+        "ele": 950,
+        "main": false,
+        "count": 2,
+        "source": "c2c"
+      },
+      "stop": "Saint-Martin-Vésubie Place",
+      "walk": {
+        "m": 93,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "90",
+          "kind": "car",
+          "to": "Saint-Martin-Vésubie Place",
+          "min": 55
+        }
+      ],
+      "station": "Plan du Var - Gare",
+      "road": {
+        "m": 33894,
+        "min": 38,
+        "bike": {
+          "m": 33894,
+          "up": 941,
+          "down": 118,
+          "profile": [
+            [
+              0.0,
+              140
+            ],
+            [
+              0.8,
+              148
+            ],
+            [
+              1.6,
+              188
+            ],
+            [
+              2.4,
+              170
+            ],
+            [
+              3.3,
+              183
+            ],
+            [
+              4.1,
+              197
+            ],
+            [
+              4.9,
+              206
+            ],
+            [
+              5.7,
+              216
+            ],
+            [
+              6.5,
+              215
+            ],
+            [
+              7.3,
+              241
+            ],
+            [
+              8.1,
+              262
+            ],
+            [
+              9.0,
+              281
+            ],
+            [
+              9.8,
+              294
+            ],
+            [
+              10.6,
+              290
+            ],
+            [
+              11.4,
+              305
+            ],
+            [
+              12.2,
+              326
+            ],
+            [
+              13.0,
+              334
+            ],
+            [
+              13.8,
+              340
+            ],
+            [
+              14.7,
+              365
+            ],
+            [
+              15.5,
+              407
+            ],
+            [
+              16.3,
+              429
+            ],
+            [
+              17.1,
+              424
+            ],
+            [
+              17.9,
+              455
+            ],
+            [
+              18.7,
+              477
+            ],
+            [
+              19.5,
+              479
+            ],
+            [
+              20.4,
+              498
+            ],
+            [
+              21.2,
+              517
+            ],
+            [
+              22.0,
+              535
+            ],
+            [
+              22.8,
+              553
+            ],
+            [
+              23.6,
+              579
+            ],
+            [
+              24.4,
+              608
+            ],
+            [
+              25.3,
+              651
+            ],
+            [
+              26.1,
+              691
+            ],
+            [
+              26.9,
+              720
+            ],
+            [
+              27.7,
+              763
+            ],
+            [
+              28.5,
+              796
+            ],
+            [
+              29.3,
+              838
+            ],
+            [
+              30.1,
+              875
+            ],
+            [
+              31.0,
+              908
+            ],
+            [
+              31.8,
+              927
+            ],
+            [
+              32.6,
+              964
+            ]
+          ]
+        },
+        "from": "Plan du Var - Gare"
+      },
+      "others": [
+        {
+          "dep": {
+            "name": "Madone de Fenestre",
+            "ele": 1900
+          }
+        },
+        {
+          "dep": {
+            "name": "Nice, Promenade des Anglais",
+            "ele": 0
+          },
+          "stop": "Albert 1er",
+          "walk": {
+            "m": 154,
+            "up": 0,
+            "down": 0
+          },
+          "mode": "bus",
+          "legs": [
+            {
+              "line": "Saint-Sylvestre - Palais des Expositions",
+              "kind": "car",
+              "to": "Nice, Albert 1er",
+              "min": 12
+            }
+          ],
+          "station": "Nice Gare",
+          "road": {
+            "m": 3084,
+            "min": 13,
+            "bike": {
+              "m": 3033,
+              "up": 3,
+              "down": 21,
+              "profile": [
+                [
+                  0.0,
+                  23
+                ],
+                [
+                  0.1,
+                  23
+                ],
+                [
+                  0.2,
+                  24
+                ],
+                [
+                  0.2,
+                  24
+                ],
+                [
+                  0.3,
+                  23
+                ],
+                [
+                  0.4,
+                  23
+                ],
+                [
+                  0.5,
+                  23
+                ],
+                [
+                  0.5,
+                  22
+                ],
+                [
+                  0.6,
+                  20
+                ],
+                [
+                  0.7,
+                  19
+                ],
+                [
+                  0.8,
+                  17
+                ],
+                [
+                  0.8,
+                  16
+                ],
+                [
+                  0.9,
+                  16
+                ],
+                [
+                  1.0,
+                  14
+                ],
+                [
+                  1.1,
+                  16
+                ],
+                [
+                  1.1,
+                  16
+                ],
+                [
+                  1.2,
+                  12
+                ],
+                [
+                  1.3,
+                  9
+                ],
+                [
+                  1.4,
+                  8
+                ],
+                [
+                  1.4,
+                  7
+                ],
+                [
+                  1.5,
+                  7
+                ],
+                [
+                  1.6,
+                  6
+                ],
+                [
+                  1.7,
+                  6
+                ],
+                [
+                  1.7,
+                  6
+                ],
+                [
+                  1.8,
+                  6
+                ],
+                [
+                  1.9,
+                  6
+                ],
+                [
+                  2.0,
+                  6
+                ],
+                [
+                  2.0,
+                  6
+                ],
+                [
+                  2.1,
+                  5
+                ],
+                [
+                  2.2,
+                  5
+                ],
+                [
+                  2.3,
+                  5
+                ],
+                [
+                  2.3,
+                  4
+                ],
+                [
+                  2.4,
+                  4
+                ],
+                [
+                  2.5,
+                  5
+                ],
+                [
+                  2.6,
+                  5
+                ],
+                [
+                  2.7,
+                  5
+                ],
+                [
+                  2.7,
+                  5
+                ],
+                [
+                  2.8,
+                  6
+                ],
+                [
+                  2.9,
+                  6
+                ],
+                [
+                  3.0,
+                  7
+                ],
+                [
+                  3.0,
+                  7
+                ]
+              ]
+            },
+            "from": "Nice Gare"
+          },
+          "ride_min": 12
+        }
+      ],
+      "ride_min": 55
     },
     "BK_STRUCTURE:88": {
       "mode": "road",
@@ -19654,6 +20630,648 @@
           }
         }
       ]
+    },
+    "BK_STRUCTURE:9": {
+      "dep": {
+        "name": "Col de la Faucille",
+        "ele": 1320,
+        "main": true,
+        "count": 1,
+        "source": "c2c"
+      },
+      "stop": "Village Place",
+      "walk": {
+        "m": 2516,
+        "up": 325,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "A53",
+          "kind": "car",
+          "to": "Mijoux, Village Place",
+          "min": 70
+        }
+      ],
+      "station": "Bellegarde",
+      "road": {
+        "m": 44908,
+        "min": 54,
+        "bike": {
+          "m": 40927,
+          "up": 1264,
+          "down": 315,
+          "profile": [
+            [
+              0.0,
+              372
+            ],
+            [
+              1.0,
+              374
+            ],
+            [
+              1.9,
+              438
+            ],
+            [
+              2.9,
+              508
+            ],
+            [
+              3.9,
+              554
+            ],
+            [
+              4.9,
+              568
+            ],
+            [
+              5.8,
+              555
+            ],
+            [
+              6.8,
+              561
+            ],
+            [
+              7.8,
+              600
+            ],
+            [
+              8.7,
+              652
+            ],
+            [
+              9.7,
+              678
+            ],
+            [
+              10.7,
+              713
+            ],
+            [
+              11.7,
+              675
+            ],
+            [
+              12.6,
+              617
+            ],
+            [
+              13.6,
+              604
+            ],
+            [
+              14.6,
+              569
+            ],
+            [
+              15.5,
+              582
+            ],
+            [
+              16.5,
+              630
+            ],
+            [
+              17.5,
+              687
+            ],
+            [
+              18.5,
+              714
+            ],
+            [
+              19.4,
+              781
+            ],
+            [
+              20.4,
+              759
+            ],
+            [
+              21.4,
+              786
+            ],
+            [
+              22.3,
+              805
+            ],
+            [
+              23.3,
+              850
+            ],
+            [
+              24.3,
+              887
+            ],
+            [
+              25.3,
+              903
+            ],
+            [
+              26.2,
+              885
+            ],
+            [
+              27.2,
+              895
+            ],
+            [
+              28.2,
+              903
+            ],
+            [
+              29.1,
+              903
+            ],
+            [
+              30.1,
+              931
+            ],
+            [
+              31.1,
+              944
+            ],
+            [
+              32.1,
+              941
+            ],
+            [
+              33.0,
+              951
+            ],
+            [
+              34.0,
+              972
+            ],
+            [
+              35.0,
+              998
+            ],
+            [
+              35.9,
+              1057
+            ],
+            [
+              36.9,
+              1188
+            ],
+            [
+              37.9,
+              1289
+            ],
+            [
+              38.9,
+              1320
+            ]
+          ]
+        },
+        "from": "Bellegarde"
+      },
+      "others": [
+        {
+          "dep": {
+            "name": "Lélex",
+            "ele": 900
+          }
+        }
+      ],
+      "ride_min": 70
+    },
+    "BK_STRUCTURE:90": {
+      "dep": {
+        "name": "Roquebilière",
+        "ele": 600,
+        "main": false,
+        "count": 2,
+        "source": "c2c"
+      },
+      "stop": "Roquebillière",
+      "walk": {
+        "m": 477,
+        "up": 4,
+        "down": 49
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "90",
+          "kind": "car",
+          "to": "Roquebillière",
+          "min": 41
+        }
+      ],
+      "station": "Plan du Var - Gare",
+      "road": {
+        "m": 25392,
+        "min": 30,
+        "bike": {
+          "m": 25392,
+          "up": 600,
+          "down": 169,
+          "profile": [
+            [
+              0.0,
+              140
+            ],
+            [
+              0.6,
+              146
+            ],
+            [
+              1.2,
+              154
+            ],
+            [
+              1.8,
+              164
+            ],
+            [
+              2.4,
+              171
+            ],
+            [
+              3.1,
+              179
+            ],
+            [
+              3.7,
+              190
+            ],
+            [
+              4.3,
+              199
+            ],
+            [
+              4.9,
+              205
+            ],
+            [
+              5.5,
+              206
+            ],
+            [
+              6.1,
+              252
+            ],
+            [
+              6.7,
+              222
+            ],
+            [
+              7.3,
+              241
+            ],
+            [
+              7.9,
+              246
+            ],
+            [
+              8.6,
+              273
+            ],
+            [
+              9.2,
+              283
+            ],
+            [
+              9.8,
+              296
+            ],
+            [
+              10.4,
+              296
+            ],
+            [
+              11.0,
+              303
+            ],
+            [
+              11.6,
+              303
+            ],
+            [
+              12.2,
+              314
+            ],
+            [
+              12.8,
+              328
+            ],
+            [
+              13.4,
+              337
+            ],
+            [
+              14.0,
+              341
+            ],
+            [
+              14.7,
+              358
+            ],
+            [
+              15.3,
+              388
+            ],
+            [
+              15.9,
+              420
+            ],
+            [
+              16.5,
+              429
+            ],
+            [
+              17.1,
+              422
+            ],
+            [
+              17.7,
+              439
+            ],
+            [
+              18.3,
+              465
+            ],
+            [
+              18.9,
+              475
+            ],
+            [
+              19.5,
+              479
+            ],
+            [
+              20.2,
+              487
+            ],
+            [
+              20.8,
+              505
+            ],
+            [
+              21.4,
+              519
+            ],
+            [
+              22.0,
+              531
+            ],
+            [
+              22.6,
+              553
+            ],
+            [
+              23.2,
+              592
+            ],
+            [
+              23.8,
+              608
+            ],
+            [
+              24.4,
+              569
+            ]
+          ]
+        },
+        "from": "Plan du Var - Gare"
+      },
+      "others": [
+        {
+          "dep": {
+            "name": "Vallée de la Gordolasque",
+            "ele": 1702
+          }
+        },
+        {
+          "dep": {
+            "name": "Pont du Countet",
+            "ele": 1690
+          }
+        }
+      ],
+      "ride_min": 41
+    },
+    "BK_STRUCTURE:91": {
+      "dep": {
+        "name": "Saint-Martin-Vésubie - Village",
+        "ele": 950,
+        "main": true,
+        "count": 2,
+        "source": "c2c"
+      },
+      "stop": "Saint-Martin-Vésubie Place",
+      "walk": {
+        "m": 93,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "90",
+          "kind": "car",
+          "to": "Saint-Martin-Vésubie Place",
+          "min": 55
+        }
+      ],
+      "station": "Plan du Var - Gare",
+      "road": {
+        "m": 33894,
+        "min": 38,
+        "bike": {
+          "m": 33894,
+          "up": 941,
+          "down": 118,
+          "profile": [
+            [
+              0.0,
+              140
+            ],
+            [
+              0.8,
+              148
+            ],
+            [
+              1.6,
+              188
+            ],
+            [
+              2.4,
+              170
+            ],
+            [
+              3.3,
+              183
+            ],
+            [
+              4.1,
+              197
+            ],
+            [
+              4.9,
+              206
+            ],
+            [
+              5.7,
+              216
+            ],
+            [
+              6.5,
+              215
+            ],
+            [
+              7.3,
+              241
+            ],
+            [
+              8.1,
+              262
+            ],
+            [
+              9.0,
+              281
+            ],
+            [
+              9.8,
+              294
+            ],
+            [
+              10.6,
+              290
+            ],
+            [
+              11.4,
+              305
+            ],
+            [
+              12.2,
+              326
+            ],
+            [
+              13.0,
+              334
+            ],
+            [
+              13.8,
+              340
+            ],
+            [
+              14.7,
+              365
+            ],
+            [
+              15.5,
+              407
+            ],
+            [
+              16.3,
+              429
+            ],
+            [
+              17.1,
+              424
+            ],
+            [
+              17.9,
+              455
+            ],
+            [
+              18.7,
+              477
+            ],
+            [
+              19.5,
+              479
+            ],
+            [
+              20.4,
+              498
+            ],
+            [
+              21.2,
+              517
+            ],
+            [
+              22.0,
+              535
+            ],
+            [
+              22.8,
+              553
+            ],
+            [
+              23.6,
+              579
+            ],
+            [
+              24.4,
+              608
+            ],
+            [
+              25.3,
+              651
+            ],
+            [
+              26.1,
+              691
+            ],
+            [
+              26.9,
+              720
+            ],
+            [
+              27.7,
+              763
+            ],
+            [
+              28.5,
+              796
+            ],
+            [
+              29.3,
+              838
+            ],
+            [
+              30.1,
+              875
+            ],
+            [
+              31.0,
+              908
+            ],
+            [
+              31.8,
+              927
+            ],
+            [
+              32.6,
+              964
+            ]
+          ]
+        },
+        "from": "Plan du Var - Gare"
+      },
+      "others": [
+        {
+          "dep": {
+            "name": "Le Boréon - Centre nordique",
+            "ele": 1630
+          }
+        },
+        {
+          "dep": {
+            "name": "Le Boréon (parking de ski de fond)",
+            "ele": 1500
+          }
+        }
+      ],
+      "ride_min": 55
     },
     "BK_STRUCTURE:93": {
       "dep": {
@@ -20325,6 +21943,404 @@
                 [
                   34.6,
                   1880
+                ]
+              ]
+            },
+            "from": "Mont-Dauphin - Guillestre"
+          }
+        }
+      ]
+    },
+    "BK_STRUCTURE:98": {
+      "dep": {
+        "name": "Saint-Paul-sur-Ubaye",
+        "ele": 1466,
+        "main": false,
+        "count": 2,
+        "source": "c2c"
+      },
+      "stop": "Village",
+      "walk": {
+        "m": 130,
+        "up": 10,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "50",
+          "kind": "car",
+          "to": "Saint-Paul-sur-Ubaye, Village"
+        }
+      ],
+      "station": "Mont-Dauphin - Guillestre",
+      "road": {
+        "m": 32211,
+        "min": 44,
+        "bike": {
+          "m": 31576,
+          "up": 1273,
+          "down": 687,
+          "profile": [
+            [
+              0.0,
+              888
+            ],
+            [
+              0.7,
+              894
+            ],
+            [
+              1.5,
+              898
+            ],
+            [
+              2.2,
+              911
+            ],
+            [
+              3.0,
+              940
+            ],
+            [
+              3.7,
+              971
+            ],
+            [
+              4.4,
+              1004
+            ],
+            [
+              5.2,
+              1059
+            ],
+            [
+              5.9,
+              1142
+            ],
+            [
+              6.6,
+              1206
+            ],
+            [
+              7.4,
+              1275
+            ],
+            [
+              8.1,
+              1352
+            ],
+            [
+              8.9,
+              1425
+            ],
+            [
+              9.6,
+              1503
+            ],
+            [
+              10.3,
+              1554
+            ],
+            [
+              11.1,
+              1613
+            ],
+            [
+              11.8,
+              1631
+            ],
+            [
+              12.5,
+              1652
+            ],
+            [
+              13.3,
+              1634
+            ],
+            [
+              14.0,
+              1649
+            ],
+            [
+              14.8,
+              1658
+            ],
+            [
+              15.5,
+              1695
+            ],
+            [
+              16.2,
+              1740
+            ],
+            [
+              17.0,
+              1805
+            ],
+            [
+              17.7,
+              1861
+            ],
+            [
+              18.4,
+              1926
+            ],
+            [
+              19.2,
+              1956
+            ],
+            [
+              19.9,
+              1989
+            ],
+            [
+              20.7,
+              2028
+            ],
+            [
+              21.4,
+              2077
+            ],
+            [
+              22.1,
+              2103
+            ],
+            [
+              22.9,
+              2037
+            ],
+            [
+              23.6,
+              1977
+            ],
+            [
+              24.3,
+              1907
+            ],
+            [
+              25.1,
+              1832
+            ],
+            [
+              25.8,
+              1759
+            ],
+            [
+              26.6,
+              1675
+            ],
+            [
+              27.3,
+              1662
+            ],
+            [
+              28.0,
+              1615
+            ],
+            [
+              28.8,
+              1562
+            ],
+            [
+              29.5,
+              1474
+            ]
+          ]
+        },
+        "from": "Mont-Dauphin - Guillestre"
+      },
+      "others": [
+        {
+          "dep": {
+            "name": "Maljasset - Village",
+            "ele": 1910
+          }
+        },
+        {
+          "dep": {
+            "name": "Maljasset",
+            "ele": 1900
+          }
+        },
+        {
+          "mode": "road",
+          "dep": {
+            "name": "Pont Vouté",
+            "ele": 1660
+          },
+          "station": "Mont-Dauphin - Guillestre",
+          "road": {
+            "m": 39363,
+            "min": 54,
+            "bike": {
+              "m": 38364,
+              "up": 1459,
+              "down": 683,
+              "profile": [
+                [
+                  0.0,
+                  888
+                ],
+                [
+                  0.9,
+                  895
+                ],
+                [
+                  1.8,
+                  906
+                ],
+                [
+                  2.6,
+                  921
+                ],
+                [
+                  3.5,
+                  967
+                ],
+                [
+                  4.4,
+                  1001
+                ],
+                [
+                  5.3,
+                  1078
+                ],
+                [
+                  6.1,
+                  1180
+                ],
+                [
+                  7.0,
+                  1257
+                ],
+                [
+                  7.9,
+                  1367
+                ],
+                [
+                  8.8,
+                  1456
+                ],
+                [
+                  9.6,
+                  1531
+                ],
+                [
+                  10.5,
+                  1602
+                ],
+                [
+                  11.4,
+                  1634
+                ],
+                [
+                  12.3,
+                  1642
+                ],
+                [
+                  13.1,
+                  1633
+                ],
+                [
+                  14.0,
+                  1660
+                ],
+                [
+                  14.9,
+                  1676
+                ],
+                [
+                  15.8,
+                  1741
+                ],
+                [
+                  16.6,
+                  1812
+                ],
+                [
+                  17.5,
+                  1890
+                ],
+                [
+                  18.4,
+                  1946
+                ],
+                [
+                  19.3,
+                  1984
+                ],
+                [
+                  20.2,
+                  2034
+                ],
+                [
+                  21.0,
+                  2084
+                ],
+                [
+                  21.9,
+                  2069
+                ],
+                [
+                  22.8,
+                  1997
+                ],
+                [
+                  23.7,
+                  1915
+                ],
+                [
+                  24.5,
+                  1828
+                ],
+                [
+                  25.4,
+                  1739
+                ],
+                [
+                  26.3,
+                  1665
+                ],
+                [
+                  27.2,
+                  1629
+                ],
+                [
+                  28.0,
+                  1559
+                ],
+                [
+                  28.9,
+                  1459
+                ],
+                [
+                  29.8,
+                  1475
+                ],
+                [
+                  30.7,
+                  1500
+                ],
+                [
+                  31.5,
+                  1527
+                ],
+                [
+                  32.4,
+                  1603
+                ],
+                [
+                  33.3,
+                  1634
+                ],
+                [
+                  34.2,
+                  1653
+                ],
+                [
+                  35.1,
+                  1662
                 ]
               ]
             },
@@ -21423,6 +23439,216 @@
       },
       "ride_min": 100
     },
+    "BK_STRUCTURE:xxx5u8jh7i7h": {
+      "dep": {
+        "name": "Chamonix-Mont-Blanc",
+        "ele": 1030,
+        "main": true,
+        "count": 1,
+        "source": "c2c"
+      },
+      "stop": "Chamonix-Mont-Blanc",
+      "walk": {
+        "m": 23,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "train",
+      "station": "Chamonix-Mont-Blanc",
+      "legs": [],
+      "others": [
+        {
+          "dep": {
+            "name": "Chamonix (Montenvers)",
+            "ele": 1913
+          }
+        },
+        {
+          "mode": "road",
+          "dep": {
+            "name": "Chamonix (Aiguille du Midi)",
+            "ele": 3842
+          },
+          "station": "Les Moussoux",
+          "road": {
+            "m": 8301,
+            "min": 13,
+            "bike": {
+              "m": 7824,
+              "up": 2680,
+              "down": 17,
+              "profile": [
+                [
+                  0.0,
+                  1026
+                ],
+                [
+                  0.2,
+                  1023
+                ],
+                [
+                  0.4,
+                  1036
+                ],
+                [
+                  0.6,
+                  1044
+                ],
+                [
+                  0.8,
+                  1047
+                ],
+                [
+                  1.0,
+                  1050
+                ],
+                [
+                  1.2,
+                  1063
+                ],
+                [
+                  1.4,
+                  1070
+                ],
+                [
+                  1.6,
+                  1076
+                ],
+                [
+                  1.7,
+                  1083
+                ],
+                [
+                  1.9,
+                  1110
+                ],
+                [
+                  2.1,
+                  1135
+                ],
+                [
+                  2.3,
+                  1144
+                ],
+                [
+                  2.5,
+                  1153
+                ],
+                [
+                  2.7,
+                  1170
+                ],
+                [
+                  2.9,
+                  1181
+                ],
+                [
+                  3.1,
+                  1184
+                ],
+                [
+                  3.3,
+                  1200
+                ],
+                [
+                  3.5,
+                  1211
+                ],
+                [
+                  3.7,
+                  1212
+                ],
+                [
+                  3.9,
+                  1233
+                ],
+                [
+                  4.1,
+                  1247
+                ],
+                [
+                  4.3,
+                  1258
+                ],
+                [
+                  4.5,
+                  1267
+                ],
+                [
+                  4.7,
+                  1328
+                ],
+                [
+                  4.8,
+                  1446
+                ],
+                [
+                  5.0,
+                  1565
+                ],
+                [
+                  5.2,
+                  1683
+                ],
+                [
+                  5.4,
+                  1801
+                ],
+                [
+                  5.6,
+                  1929
+                ],
+                [
+                  5.8,
+                  2057
+                ],
+                [
+                  6.0,
+                  2182
+                ],
+                [
+                  6.2,
+                  2307
+                ],
+                [
+                  6.4,
+                  2432
+                ],
+                [
+                  6.6,
+                  2560
+                ],
+                [
+                  6.8,
+                  2748
+                ],
+                [
+                  7.0,
+                  2937
+                ],
+                [
+                  7.2,
+                  3125
+                ],
+                [
+                  7.4,
+                  3313
+                ],
+                [
+                  7.6,
+                  3501
+                ],
+                [
+                  7.8,
+                  3689
+                ]
+              ]
+            },
+            "from": "Les Moussoux"
+          }
+        }
+      ]
+    },
     "BK_STRUCTURE:xxx5u8jmexys": {
       "dep": {
         "name": "Chamonix-Mont-Blanc",
@@ -21865,7 +24091,7 @@
           "line": "02",
           "kind": "navette",
           "to": "Chamonix-Mont-Blanc, Centre Technique",
-          "min": 6
+          "min": 5
         }
       ],
       "station": "Les Pélerins",
@@ -22045,9 +24271,10 @@
         },
         "from": "Les Pélerins"
       },
-      "ride_min": 6
+      "ride_min": 5
     },
     "BK_STRUCTURE:xxx5u8l09uta": {
+      "mode": "road",
       "dep": {
         "name": "Freydières",
         "ele": 1130,
@@ -22056,28 +24283,6 @@
         "count": 4,
         "source": "skitour"
       },
-      "stop": "Revel, Le Geymond",
-      "walk": {
-        "m": 1875,
-        "up": 303,
-        "down": 0
-      },
-      "mode": "bus",
-      "legs": [
-        {
-          "line": "C9",
-          "kind": "car",
-          "to": "Domène, Domène Mairie",
-          "min": 14
-        },
-        {
-          "line": "58",
-          "kind": "car",
-          "booking": true,
-          "to": "Revel, Le Geymond",
-          "min": 19
-        }
-      ],
       "station": "Lancey",
       "road": {
         "m": 16683,
@@ -22808,8 +25013,7 @@
             "from": "Lancey"
           }
         }
-      ],
-      "ride_min": 33
+      ]
     },
     "BK_STRUCTURE:xxx5u8l3ommd": {
       "mode": "road",
@@ -23006,6 +25210,637 @@
           }
         }
       ]
+    },
+    "BK_STRUCTURE:xxx5u8mjvfvz": {
+      "dep": {
+        "name": "Roquebilière",
+        "ele": 600,
+        "main": false,
+        "count": 2,
+        "source": "c2c"
+      },
+      "stop": "Roquebillière",
+      "walk": {
+        "m": 477,
+        "up": 4,
+        "down": 49
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "90",
+          "kind": "car",
+          "to": "Roquebillière",
+          "min": 41
+        }
+      ],
+      "station": "Plan du Var - Gare",
+      "road": {
+        "m": 25392,
+        "min": 30,
+        "bike": {
+          "m": 25392,
+          "up": 600,
+          "down": 169,
+          "profile": [
+            [
+              0.0,
+              140
+            ],
+            [
+              0.6,
+              146
+            ],
+            [
+              1.2,
+              154
+            ],
+            [
+              1.8,
+              164
+            ],
+            [
+              2.4,
+              171
+            ],
+            [
+              3.1,
+              179
+            ],
+            [
+              3.7,
+              190
+            ],
+            [
+              4.3,
+              199
+            ],
+            [
+              4.9,
+              205
+            ],
+            [
+              5.5,
+              206
+            ],
+            [
+              6.1,
+              252
+            ],
+            [
+              6.7,
+              222
+            ],
+            [
+              7.3,
+              241
+            ],
+            [
+              7.9,
+              246
+            ],
+            [
+              8.6,
+              273
+            ],
+            [
+              9.2,
+              283
+            ],
+            [
+              9.8,
+              296
+            ],
+            [
+              10.4,
+              296
+            ],
+            [
+              11.0,
+              303
+            ],
+            [
+              11.6,
+              303
+            ],
+            [
+              12.2,
+              314
+            ],
+            [
+              12.8,
+              328
+            ],
+            [
+              13.4,
+              337
+            ],
+            [
+              14.0,
+              341
+            ],
+            [
+              14.7,
+              358
+            ],
+            [
+              15.3,
+              388
+            ],
+            [
+              15.9,
+              420
+            ],
+            [
+              16.5,
+              429
+            ],
+            [
+              17.1,
+              422
+            ],
+            [
+              17.7,
+              439
+            ],
+            [
+              18.3,
+              465
+            ],
+            [
+              18.9,
+              475
+            ],
+            [
+              19.5,
+              479
+            ],
+            [
+              20.2,
+              487
+            ],
+            [
+              20.8,
+              505
+            ],
+            [
+              21.4,
+              519
+            ],
+            [
+              22.0,
+              531
+            ],
+            [
+              22.6,
+              553
+            ],
+            [
+              23.2,
+              592
+            ],
+            [
+              23.8,
+              608
+            ],
+            [
+              24.4,
+              569
+            ]
+          ]
+        },
+        "from": "Plan du Var - Gare"
+      },
+      "others": [
+        {
+          "dep": {
+            "name": "Vallée de la Gordolasque",
+            "ele": 1702
+          }
+        },
+        {
+          "dep": {
+            "name": "Pont du Countet",
+            "ele": 1690
+          }
+        }
+      ],
+      "ride_min": 41
+    },
+    "BK_STRUCTURE:xxx5u8mnoqrq": {
+      "dep": {
+        "name": "Villar d'Arène",
+        "ele": 1650,
+        "main": true,
+        "count": 2,
+        "source": "c2c"
+      },
+      "stop": "Les Agneaux",
+      "walk": {
+        "m": 288,
+        "up": 7,
+        "down": 7
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "55",
+          "kind": "car",
+          "to": "Villar-d'Arêne, Les Agneaux",
+          "min": 75
+        }
+      ],
+      "station": "Briançon",
+      "road": {
+        "m": 35872,
+        "min": 57,
+        "bike": {
+          "m": 35352,
+          "up": 887,
+          "down": 437,
+          "profile": [
+            [
+              0.0,
+              1203
+            ],
+            [
+              0.9,
+              1212
+            ],
+            [
+              1.7,
+              1243
+            ],
+            [
+              2.6,
+              1294
+            ],
+            [
+              3.4,
+              1306
+            ],
+            [
+              4.3,
+              1329
+            ],
+            [
+              5.2,
+              1336
+            ],
+            [
+              6.0,
+              1354
+            ],
+            [
+              6.9,
+              1360
+            ],
+            [
+              7.7,
+              1370
+            ],
+            [
+              8.6,
+              1373
+            ],
+            [
+              9.5,
+              1383
+            ],
+            [
+              10.3,
+              1393
+            ],
+            [
+              11.2,
+              1405
+            ],
+            [
+              12.0,
+              1418
+            ],
+            [
+              12.9,
+              1436
+            ],
+            [
+              13.8,
+              1449
+            ],
+            [
+              14.6,
+              1482
+            ],
+            [
+              15.5,
+              1506
+            ],
+            [
+              16.3,
+              1529
+            ],
+            [
+              17.2,
+              1552
+            ],
+            [
+              18.1,
+              1573
+            ],
+            [
+              18.9,
+              1609
+            ],
+            [
+              19.8,
+              1654
+            ],
+            [
+              20.6,
+              1699
+            ],
+            [
+              21.5,
+              1743
+            ],
+            [
+              22.4,
+              1786
+            ],
+            [
+              23.2,
+              1831
+            ],
+            [
+              24.1,
+              1874
+            ],
+            [
+              24.9,
+              1920
+            ],
+            [
+              25.8,
+              1969
+            ],
+            [
+              26.7,
+              2008
+            ],
+            [
+              27.5,
+              2053
+            ],
+            [
+              28.4,
+              2019
+            ],
+            [
+              29.2,
+              1989
+            ],
+            [
+              30.1,
+              1935
+            ],
+            [
+              31.0,
+              1880
+            ],
+            [
+              31.8,
+              1831
+            ],
+            [
+              32.7,
+              1775
+            ],
+            [
+              33.6,
+              1716
+            ],
+            [
+              34.4,
+              1653
+            ]
+          ]
+        },
+        "from": "Briançon"
+      },
+      "others": [
+        {
+          "dep": {
+            "name": "Villar d'Arène - Pont d'Arsine",
+            "ele": 1720
+          },
+          "stop": "Villar d'Arene - Arsine Domaine Nordique",
+          "walk": {
+            "m": 1467,
+            "up": 40,
+            "down": 0
+          },
+          "mode": "bus",
+          "legs": [
+            {
+              "line": "55",
+              "kind": "car",
+              "to": "Villar-d'Arêne, Les Agneaux",
+              "min": 75
+            },
+            {
+              "line": "N5",
+              "kind": "car",
+              "to": "Villar d'Arene - Arsine Domaine Nordique",
+              "min": 15
+            }
+          ],
+          "station": "Briançon",
+          "road": {
+            "m": 39008,
+            "min": 66,
+            "bike": {
+              "m": 38488,
+              "up": 914,
+              "down": 410,
+              "profile": [
+                [
+                  0.0,
+                  1203
+                ],
+                [
+                  0.9,
+                  1215
+                ],
+                [
+                  1.9,
+                  1256
+                ],
+                [
+                  2.8,
+                  1300
+                ],
+                [
+                  3.7,
+                  1313
+                ],
+                [
+                  4.6,
+                  1332
+                ],
+                [
+                  5.6,
+                  1344
+                ],
+                [
+                  6.5,
+                  1365
+                ],
+                [
+                  7.4,
+                  1361
+                ],
+                [
+                  8.3,
+                  1375
+                ],
+                [
+                  9.3,
+                  1380
+                ],
+                [
+                  10.2,
+                  1393
+                ],
+                [
+                  11.1,
+                  1405
+                ],
+                [
+                  12.1,
+                  1418
+                ],
+                [
+                  13.0,
+                  1439
+                ],
+                [
+                  13.9,
+                  1454
+                ],
+                [
+                  14.8,
+                  1490
+                ],
+                [
+                  15.8,
+                  1516
+                ],
+                [
+                  16.7,
+                  1540
+                ],
+                [
+                  17.6,
+                  1564
+                ],
+                [
+                  18.5,
+                  1593
+                ],
+                [
+                  19.5,
+                  1642
+                ],
+                [
+                  20.4,
+                  1688
+                ],
+                [
+                  21.3,
+                  1738
+                ],
+                [
+                  22.2,
+                  1786
+                ],
+                [
+                  23.2,
+                  1834
+                ],
+                [
+                  24.1,
+                  1880
+                ],
+                [
+                  25.0,
+                  1932
+                ],
+                [
+                  26.0,
+                  1981
+                ],
+                [
+                  26.9,
+                  2024
+                ],
+                [
+                  27.8,
+                  2034
+                ],
+                [
+                  28.7,
+                  2008
+                ],
+                [
+                  29.7,
+                  1952
+                ],
+                [
+                  30.6,
+                  1891
+                ],
+                [
+                  31.5,
+                  1835
+                ],
+                [
+                  32.4,
+                  1773
+                ],
+                [
+                  33.4,
+                  1707
+                ],
+                [
+                  34.3,
+                  1660
+                ],
+                [
+                  35.2,
+                  1659
+                ],
+                [
+                  36.2,
+                  1676
+                ],
+                [
+                  37.1,
+                  1706
+                ]
+              ]
+            },
+            "from": "Briançon"
+          },
+          "ride_min": 90
+        },
+        {
+          "dep": {
+            "name": "la Bérarde",
+            "ele": 1720
+          }
+        }
+      ],
+      "ride_min": 75
     },
     "BK_STRUCTURE:xxx5u8mon63z": {
       "dep": {
@@ -23807,8 +26642,7 @@
           "line": "Y85",
           "kind": "car",
           "to": "Passy, Plaine Joux",
-          "booking": true,
-          "min": 46
+          "min": 47
         }
       ],
       "station": "Chedde",
@@ -24029,7 +26863,7 @@
           "legs": []
         }
       ],
-      "ride_min": 46
+      "ride_min": 47
     },
     "BK_STRUCTURE:xxx5u8nnte7d": {
       "mode": "road",
@@ -26015,7 +28849,7 @@
               "line": "Y82",
               "kind": "car",
               "to": "Saint-Gervais-les-Bains, Le Pont",
-              "min": 10
+              "min": 9
             }
           ],
           "station": "Saint-Gervais-les-Bains-Le Fayet",
@@ -26195,7 +29029,7 @@
             },
             "from": "Saint-Gervais-les-Bains-Le Fayet"
           },
-          "ride_min": 10
+          "ride_min": 9
         }
       ]
     },
@@ -27825,32 +30659,11 @@
       },
       "others": [
         {
+          "mode": "road",
           "dep": {
             "name": "Le Pleynet",
             "ele": 1430
           },
-          "stop": "Le Haut-Bréda, Fond de France",
-          "walk": {
-            "m": 2191,
-            "up": 364,
-            "down": 0
-          },
-          "mode": "bus",
-          "legs": [
-            {
-              "line": "36",
-              "kind": "car",
-              "to": "Allevard, Allevard Collège",
-              "min": 20
-            },
-            {
-              "line": "79",
-              "kind": "car",
-              "booking": true,
-              "to": "Le Haut-Bréda, Fond de France",
-              "min": 28
-            }
-          ],
           "station": "Goncelin",
           "road": {
             "m": 33628,
@@ -28027,8 +30840,7 @@
               ]
             },
             "from": "Goncelin"
-          },
-          "ride_min": 48
+          }
         },
         {
           "mode": "road",
@@ -29436,401 +32248,6 @@
         }
       ],
       "ride_min": 92
-    },
-    "OPRF-130670": {
-      "dep": {
-        "name": "station d'Ax 3 domaines",
-        "ele": 1380,
-        "topos": 1,
-        "main": false,
-        "count": 3,
-        "source": "skitour"
-      },
-      "stop": "Ax-Les-Thermes - Résidence de tourisme",
-      "walk": {
-        "m": 4559,
-        "up": 644,
-        "down": 22
-      },
-      "mode": "bus",
-      "legs": [
-        {
-          "line": "Navette Savign'Ax",
-          "kind": "car",
-          "to": "Ax-Les-Thermes - Résidence de tourisme",
-          "min": 9
-        }
-      ],
-      "station": "Ax-les-Thermes",
-      "road": {
-        "m": 9382,
-        "min": 14,
-        "bike": {
-          "m": 9345,
-          "up": 727,
-          "down": 43,
-          "profile": [
-            [
-              0.0,
-              699
-            ],
-            [
-              0.2,
-              702
-            ],
-            [
-              0.5,
-              707
-            ],
-            [
-              0.7,
-              726
-            ],
-            [
-              0.9,
-              740
-            ],
-            [
-              1.1,
-              758
-            ],
-            [
-              1.4,
-              789
-            ],
-            [
-              1.6,
-              808
-            ],
-            [
-              1.8,
-              828
-            ],
-            [
-              2.0,
-              846
-            ],
-            [
-              2.3,
-              866
-            ],
-            [
-              2.5,
-              897
-            ],
-            [
-              2.7,
-              918
-            ],
-            [
-              3.0,
-              924
-            ],
-            [
-              3.2,
-              961
-            ],
-            [
-              3.4,
-              971
-            ],
-            [
-              3.6,
-              975
-            ],
-            [
-              3.9,
-              994
-            ],
-            [
-              4.1,
-              1017
-            ],
-            [
-              4.3,
-              1040
-            ],
-            [
-              4.5,
-              1059
-            ],
-            [
-              4.8,
-              1084
-            ],
-            [
-              5.0,
-              1111
-            ],
-            [
-              5.2,
-              1131
-            ],
-            [
-              5.5,
-              1151
-            ],
-            [
-              5.7,
-              1168
-            ],
-            [
-              5.9,
-              1186
-            ],
-            [
-              6.1,
-              1216
-            ],
-            [
-              6.4,
-              1233
-            ],
-            [
-              6.6,
-              1248
-            ],
-            [
-              6.8,
-              1254
-            ],
-            [
-              7.0,
-              1271
-            ],
-            [
-              7.3,
-              1276
-            ],
-            [
-              7.5,
-              1299
-            ],
-            [
-              7.7,
-              1318
-            ],
-            [
-              8.0,
-              1338
-            ],
-            [
-              8.2,
-              1354
-            ],
-            [
-              8.4,
-              1371
-            ],
-            [
-              8.6,
-              1377
-            ],
-            [
-              8.9,
-              1369
-            ],
-            [
-              9.1,
-              1384
-            ]
-          ]
-        },
-        "from": "Ax-les-Thermes"
-      },
-      "others": [
-        {
-          "dep": {
-            "name": "Pla de las Peyres",
-            "ele": 1696
-          }
-        },
-        {
-          "mode": "road",
-          "dep": {
-            "name": "Barrage de Laparan",
-            "ele": 1500
-          },
-          "station": "Luzenac - Garanou",
-          "road": {
-            "m": 27636,
-            "min": 36,
-            "bike": {
-              "m": 25275,
-              "up": 1108,
-              "down": 151,
-              "profile": [
-                [
-                  0.0,
-                  584
-                ],
-                [
-                  0.6,
-                  583
-                ],
-                [
-                  1.2,
-                  605
-                ],
-                [
-                  1.8,
-                  602
-                ],
-                [
-                  2.4,
-                  581
-                ],
-                [
-                  3.0,
-                  558
-                ],
-                [
-                  3.6,
-                  557
-                ],
-                [
-                  4.2,
-                  569
-                ],
-                [
-                  4.8,
-                  558
-                ],
-                [
-                  5.4,
-                  542
-                ],
-                [
-                  6.0,
-                  537
-                ],
-                [
-                  6.6,
-                  550
-                ],
-                [
-                  7.2,
-                  547
-                ],
-                [
-                  7.8,
-                  552
-                ],
-                [
-                  8.4,
-                  571
-                ],
-                [
-                  9.0,
-                  593
-                ],
-                [
-                  9.6,
-                  617
-                ],
-                [
-                  10.2,
-                  647
-                ],
-                [
-                  10.8,
-                  694
-                ],
-                [
-                  11.4,
-                  711
-                ],
-                [
-                  12.0,
-                  732
-                ],
-                [
-                  12.6,
-                  779
-                ],
-                [
-                  13.2,
-                  819
-                ],
-                [
-                  13.8,
-                  873
-                ],
-                [
-                  14.4,
-                  905
-                ],
-                [
-                  15.0,
-                  946
-                ],
-                [
-                  15.6,
-                  999
-                ],
-                [
-                  16.2,
-                  1039
-                ],
-                [
-                  16.8,
-                  1090
-                ],
-                [
-                  17.4,
-                  1093
-                ],
-                [
-                  18.0,
-                  1125
-                ],
-                [
-                  18.6,
-                  1147
-                ],
-                [
-                  19.2,
-                  1193
-                ],
-                [
-                  19.8,
-                  1225
-                ],
-                [
-                  20.4,
-                  1253
-                ],
-                [
-                  21.0,
-                  1284
-                ],
-                [
-                  21.6,
-                  1336
-                ],
-                [
-                  22.2,
-                  1391
-                ],
-                [
-                  22.8,
-                  1423
-                ],
-                [
-                  23.4,
-                  1488
-                ],
-                [
-                  24.0,
-                  1542
-                ]
-              ]
-            },
-            "from": "Luzenac - Garanou"
-          }
-        }
-      ],
-      "ride_min": 9
     },
     "OPRF-130844": {
       "dep": {
@@ -31627,25 +34044,11 @@
       },
       "others": [
         {
+          "mode": "road",
           "dep": {
             "name": "Cervières",
             "ele": 1636
           },
-          "stop": "Cervieres - Rochebrune",
-          "walk": {
-            "m": 320,
-            "up": 17,
-            "down": 4
-          },
-          "mode": "bus",
-          "legs": [
-            {
-              "line": "S18",
-              "kind": "car",
-              "to": "Cervieres - Rochebrune",
-              "min": 20
-            }
-          ],
           "station": "Briançon",
           "road": {
             "m": 10009,
@@ -31822,8 +34225,7 @@
               ]
             },
             "from": "Briançon"
-          },
-          "ride_min": 20
+          }
         }
       ]
     },
@@ -37704,6 +40106,216 @@
         },
         "from": "Briançon"
       },
+      "ride_min": 40
+    },
+    "RP-refuge-de-terre-rouge": {
+      "dep": {
+        "name": "Valmeinier",
+        "ele": 1800,
+        "main": true,
+        "count": 1,
+        "source": "c2c"
+      },
+      "stop": "Lumière des neiges",
+      "walk": {
+        "m": 391,
+        "up": 0,
+        "down": 28
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S40",
+          "kind": "car",
+          "to": "Valmeinier, Lumière des neiges",
+          "min": 40
+        }
+      ],
+      "station": "Saint-Michel - Valloire",
+      "road": {
+        "m": 16570,
+        "min": 22,
+        "bike": {
+          "m": 16564,
+          "up": 1107,
+          "down": 15,
+          "profile": [
+            [
+              0.0,
+              711
+            ],
+            [
+              0.4,
+              717
+            ],
+            [
+              0.8,
+              741
+            ],
+            [
+              1.2,
+              766
+            ],
+            [
+              1.6,
+              804
+            ],
+            [
+              2.0,
+              837
+            ],
+            [
+              2.3,
+              868
+            ],
+            [
+              2.7,
+              902
+            ],
+            [
+              3.1,
+              935
+            ],
+            [
+              3.5,
+              970
+            ],
+            [
+              3.9,
+              1003
+            ],
+            [
+              4.3,
+              1036
+            ],
+            [
+              4.7,
+              1068
+            ],
+            [
+              5.1,
+              1096
+            ],
+            [
+              5.5,
+              1126
+            ],
+            [
+              5.9,
+              1155
+            ],
+            [
+              6.2,
+              1182
+            ],
+            [
+              6.6,
+              1215
+            ],
+            [
+              7.0,
+              1242
+            ],
+            [
+              7.4,
+              1269
+            ],
+            [
+              7.8,
+              1296
+            ],
+            [
+              8.2,
+              1320
+            ],
+            [
+              8.6,
+              1346
+            ],
+            [
+              9.0,
+              1364
+            ],
+            [
+              9.4,
+              1394
+            ],
+            [
+              9.8,
+              1426
+            ],
+            [
+              10.2,
+              1456
+            ],
+            [
+              10.5,
+              1482
+            ],
+            [
+              10.9,
+              1494
+            ],
+            [
+              11.3,
+              1487
+            ],
+            [
+              11.7,
+              1510
+            ],
+            [
+              12.1,
+              1538
+            ],
+            [
+              12.5,
+              1568
+            ],
+            [
+              12.9,
+              1600
+            ],
+            [
+              13.3,
+              1626
+            ],
+            [
+              13.7,
+              1656
+            ],
+            [
+              14.1,
+              1686
+            ],
+            [
+              14.4,
+              1716
+            ],
+            [
+              14.8,
+              1747
+            ],
+            [
+              15.2,
+              1773
+            ],
+            [
+              15.6,
+              1803
+            ]
+          ]
+        },
+        "from": "Saint-Michel - Valloire"
+      },
+      "others": [
+        {
+          "dep": {
+            "name": "Valmeinier, les Deserts",
+            "ele": 1667
+          }
+        }
+      ],
       "ride_min": 40
     },
     "RP-refuge-du-clot-des-vaches": {

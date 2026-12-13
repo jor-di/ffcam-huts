@@ -115,7 +115,7 @@ def main
   ign = Transit::IgnCache.new(File.join(cache, "..", "ign.json"))
   done = 0
   plans = Couchette.pool_map(todo, 2) do |id|
-    plan = Transit.plan_all(departures[id]["departures"], net, walker: ign.walker, roader: ign.roader, namer: ign.namer)
+    plan = Transit.plan_all(departures[id]["departures"], net, fallback: departures[id]["fallback"], walker: ign.walker, roader: ign.roader, namer: ign.namer)
     ign.save if ((done += 1) % 10).zero?
     [id, plan]
   rescue StandardError => e

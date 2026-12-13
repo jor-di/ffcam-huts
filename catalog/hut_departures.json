@@ -1,5 +1,5 @@
 {
-  "_comment": "Made by bin/refresh-departures: ski departures of each hut, from Skitour (topos counted) or else Camptocamp (access points). Read by bin/refresh-transit.",
+  "_comment": "Made by bin/refresh-departures: ski departures of each hut, from Skitour (topos counted) or else Camptocamp (access points); fallback: Camptocamp's when Skitour has some, used only if none of Skitour's can be reached. Read by bin/refresh-transit.",
   "updated": "2026-12-13",
   "huts": {
     "BK_STRUCTURE:47ntr9jg1dif": {
@@ -52,6 +52,22 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Maljasset - Village",
+          "lat": 44.592766,
+          "lon": 6.842666,
+          "ele": 1910,
+          "source": "c2c"
+        },
+        {
+          "name": "Saint-Paul-sur-Ubaye",
+          "lat": 44.515,
+          "lon": 6.75,
+          "ele": 1466,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:103": {
@@ -84,6 +100,22 @@
           "ele": 0,
           "topos": 1,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Madone de Fenestre",
+          "lat": 44.095518,
+          "lon": 7.356081,
+          "ele": 1900,
+          "source": "c2c"
+        },
+        {
+          "name": "Saint-Martin-Vésubie - Village",
+          "lat": 44.06989,
+          "lon": 7.25634,
+          "ele": 950,
+          "source": "c2c"
         }
       ]
     },
@@ -121,6 +153,15 @@
           "ele": 900,
           "topos": 1,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Col de la Faucille",
+          "lat": 46.370018,
+          "lon": 6.018317,
+          "ele": 1320,
+          "source": "c2c"
         }
       ]
     },
@@ -167,6 +208,29 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "La Thuile (Bourg Saint Maurice)",
+          "lat": 45.612831,
+          "lon": 6.742713,
+          "ele": 1304,
+          "source": "c2c"
+        },
+        {
+          "name": "Bourg Saint Maurice",
+          "lat": 45.619491,
+          "lon": 6.771223,
+          "ele": 810,
+          "source": "c2c"
+        },
+        {
+          "name": "Beaufort",
+          "lat": 45.717724,
+          "lon": 6.574631,
+          "ele": 740,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:xxx5u8mtbofr": {
@@ -188,6 +252,29 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "La Thuile (Bourg Saint Maurice)",
+          "lat": 45.612831,
+          "lon": 6.742713,
+          "ele": 1304,
+          "source": "c2c"
+        },
+        {
+          "name": "Bourg Saint Maurice",
+          "lat": 45.619491,
+          "lon": 6.771223,
+          "ele": 810,
+          "source": "c2c"
+        },
+        {
+          "name": "Beaufort",
+          "lat": 45.717724,
+          "lon": 6.574631,
+          "ele": 740,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:101": {
@@ -200,6 +287,15 @@
           "ele": 1350,
           "topos": 7,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Station du Mont-Dore",
+          "lat": 45.5421,
+          "lon": 2.814,
+          "ele": 1300,
+          "source": "c2c"
         }
       ]
     },
@@ -232,6 +328,15 @@
           "ele": 1011,
           "topos": 2,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Parking Martinswand",
+          "lat": 48.051323,
+          "lon": 7.014538,
+          "ele": 1220,
+          "source": "c2c"
         }
       ]
     },
@@ -275,6 +380,22 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Fontgillarde",
+          "lat": 44.72209,
+          "lon": 6.88753,
+          "ele": 1997,
+          "source": "c2c"
+        },
+        {
+          "name": "Refuge Agnel",
+          "lat": 44.69053,
+          "lon": 6.975,
+          "ele": 2660,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:22": {
@@ -288,6 +409,29 @@
           "topos": 9,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Le Tour",
+          "lat": 46.003611,
+          "lon": 6.946944,
+          "ele": 1480,
+          "source": "c2c"
+        },
+        {
+          "name": "Le Tour - Télésiège Charamillon / Balme",
+          "lat": 46.020556,
+          "lon": 6.970556,
+          "ele": 2180,
+          "source": "c2c"
+        },
+        {
+          "name": "Montroc",
+          "lat": 45.996389,
+          "lon": 6.934167,
+          "ele": 1363,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:xxx5u87ub79d": {
@@ -300,6 +444,29 @@
           "ele": 1453,
           "topos": 9,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Le Tour",
+          "lat": 46.003611,
+          "lon": 6.946944,
+          "ele": 1480,
+          "source": "c2c"
+        },
+        {
+          "name": "Le Tour - Télésiège Charamillon / Balme",
+          "lat": 46.020556,
+          "lon": 6.970556,
+          "ele": 2180,
+          "source": "c2c"
+        },
+        {
+          "name": "Montroc",
+          "lat": 45.996389,
+          "lon": 6.934167,
+          "ele": 1363,
+          "source": "c2c"
         }
       ]
     },
@@ -340,6 +507,22 @@
           "topos": 8,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Névache - Pont de la Souchère",
+          "lat": 45.024008,
+          "lon": 6.564964,
+          "ele": 1815,
+          "source": "c2c"
+        },
+        {
+          "name": "Névache - Pont du Rately",
+          "lat": 45.019147,
+          "lon": 6.580053,
+          "ele": 1749,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:5h5skpilec4l": {
@@ -372,6 +555,29 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Les Granges de la Vallée Étroite",
+          "lat": 45.067214,
+          "lon": 6.62877,
+          "ele": 1755,
+          "source": "c2c"
+        },
+        {
+          "name": "Plampinet",
+          "lat": 45.00359,
+          "lon": 6.66218,
+          "ele": 1490,
+          "source": "c2c"
+        },
+        {
+          "name": "Bardonecchia",
+          "lat": 45.076449,
+          "lon": 6.709755,
+          "ele": 1330,
+          "source": "c2c"
+        }
       ]
     },
     "RP-laval": {
@@ -384,6 +590,22 @@
           "ele": 1600,
           "topos": 1,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Névache - Ville Haute",
+          "lat": 45.019031,
+          "lon": 6.607358,
+          "ele": 1600,
+          "source": "c2c"
+        },
+        {
+          "name": "Névache - Laval",
+          "lat": 45.059444,
+          "lon": 6.525278,
+          "ele": 2024,
+          "source": "c2c"
         }
       ]
     },
@@ -422,6 +644,22 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Névache - Fontcouverte",
+          "lat": 45.034017,
+          "lon": 6.54534,
+          "ele": 1861,
+          "source": "c2c"
+        },
+        {
+          "name": "Névache - Ville Haute",
+          "lat": 45.019031,
+          "lon": 6.607358,
+          "ele": 1600,
+          "source": "c2c"
+        }
       ]
     },
     "RP-terzo-alpini": {
@@ -434,6 +672,15 @@
           "ele": 1450,
           "topos": 1,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Les Granges de la Vallée Étroite",
+          "lat": 45.067214,
+          "lon": 6.62877,
+          "ele": 1755,
+          "source": "c2c"
         }
       ]
     },
@@ -456,6 +703,22 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Bramans",
+          "lat": 45.220603,
+          "lon": 6.777714,
+          "ele": 1290,
+          "source": "c2c"
+        },
+        {
+          "name": "Maroqua",
+          "lat": 45.185019,
+          "lon": 6.8726,
+          "ele": 2000,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:xxx5u8838n0j": {
@@ -476,6 +739,15 @@
           "ele": 1240,
           "topos": 3,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Argentière",
+          "lat": 45.984293,
+          "lon": 6.929289,
+          "ele": 1240,
+          "source": "c2c"
         }
       ]
     },
@@ -530,6 +802,22 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Hameau d'Avérole : Plan du Pré",
+          "lat": 45.30018,
+          "lon": 7.080194,
+          "ele": 2080,
+          "source": "c2c"
+        },
+        {
+          "name": "Bessans - La Bessannaise",
+          "lat": 45.32904,
+          "lon": 7.01117,
+          "ele": 1737,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:xxxl0tm6umg": {
@@ -558,6 +846,22 @@
           "ele": 1800,
           "topos": 1,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Hameau d'Avérole : Plan du Pré",
+          "lat": 45.30018,
+          "lon": 7.080194,
+          "ele": 2080,
+          "source": "c2c"
+        },
+        {
+          "name": "Bessans - La Bessannaise",
+          "lat": 45.32904,
+          "lon": 7.01117,
+          "ele": 1737,
+          "source": "c2c"
         }
       ]
     },
@@ -597,6 +901,15 @@
           "topos": 2,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Les granges d'Astau",
+          "lat": 42.7647,
+          "lon": 0.5017,
+          "ele": 1139,
+          "source": "c2c"
+        }
       ]
     },
     "OPRF-38259": {
@@ -622,6 +935,29 @@
           "topos": 2,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Cauterets - Pont d'Espagne",
+          "lat": 42.851794,
+          "lon": -0.136551,
+          "ele": 1450,
+          "source": "c2c"
+        },
+        {
+          "name": "Barrage d'Ossoue",
+          "lat": 42.757222,
+          "lon": -0.093469,
+          "ele": 1834,
+          "source": "c2c"
+        },
+        {
+          "name": "Cauterets - La Fruitière",
+          "lat": 42.852778,
+          "lon": -0.098611,
+          "ele": 1371,
+          "source": "c2c"
+        }
       ]
     },
     "OPRF-128664": {
@@ -643,6 +979,29 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "L'Érigné",
+          "lat": 46.149798,
+          "lon": 6.75214,
+          "ele": 1166,
+          "source": "c2c"
+        },
+        {
+          "name": "Les Allamands (Plan des Arches - Samoëns)",
+          "lat": 46.112566,
+          "lon": 6.750192,
+          "ele": 1096,
+          "source": "c2c"
+        },
+        {
+          "name": "Samoëns",
+          "lat": 46.08309,
+          "lon": 6.723738,
+          "ele": 700,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:113": {
@@ -656,6 +1015,15 @@
           "topos": 6,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Le Garet - Caderolles",
+          "lat": 42.917022,
+          "lon": 0.209474,
+          "ele": 1430,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:xxx5u8934wt7": {
@@ -668,6 +1036,15 @@
           "ele": 1410,
           "topos": 6,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Le Garet - Caderolles",
+          "lat": 42.917022,
+          "lon": 0.209474,
+          "ele": 1430,
+          "source": "c2c"
         }
       ]
     },
@@ -698,6 +1075,15 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Parking du Ministre",
+          "lat": 44.83557,
+          "lon": 6.282586,
+          "ele": 1570,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:97": {
@@ -719,6 +1105,22 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Fouillouse",
+          "lat": 44.525833,
+          "lon": 6.804444,
+          "ele": 1900,
+          "source": "c2c"
+        },
+        {
+          "name": "Saint-Paul-sur-Ubaye",
+          "lat": 44.515,
+          "lon": 6.75,
+          "ele": 1466,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:91": {
@@ -731,6 +1133,22 @@
           "ele": 1500,
           "topos": 8,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Saint-Martin-Vésubie - Village",
+          "lat": 44.06989,
+          "lon": 7.25634,
+          "ele": 950,
+          "source": "c2c"
+        },
+        {
+          "name": "Le Boréon - Centre nordique",
+          "lat": 44.11411,
+          "lon": 7.28947,
+          "ele": 1630,
+          "source": "c2c"
         }
       ]
     },
@@ -745,6 +1163,15 @@
           "topos": 6,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Le Désert en Valjouffrey",
+          "lat": 44.86883,
+          "lon": 6.08716,
+          "ele": 1250,
+          "source": "c2c"
+        }
       ]
     },
     "OPRF-38255": {
@@ -758,6 +1185,22 @@
           "topos": 2,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Arvieux",
+          "lat": 44.76618,
+          "lon": 6.73956,
+          "ele": 1543,
+          "source": "c2c"
+        },
+        {
+          "name": "Pont de Bramousse",
+          "lat": 44.71173,
+          "lon": 6.74295,
+          "ele": 1185,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:94": {
@@ -770,6 +1213,15 @@
           "ele": 1500,
           "topos": 3,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Saint Dalmas le Selvage",
+          "lat": 44.28392,
+          "lon": 6.86617,
+          "ele": 1500,
+          "source": "c2c"
         }
       ]
     },
@@ -792,6 +1244,36 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Les Troncs",
+          "lat": 45.9489,
+          "lon": 6.5114,
+          "ele": 1180,
+          "source": "c2c"
+        },
+        {
+          "name": "Col des Annes",
+          "lat": 45.97038,
+          "lon": 6.52317,
+          "ele": 1710,
+          "source": "c2c"
+        },
+        {
+          "name": "Le Reposoir",
+          "lat": 45.734101,
+          "lon": 6.168451,
+          "ele": 1085,
+          "source": "c2c"
+        },
+        {
+          "name": "Le Grand-Bornand",
+          "lat": 45.942067,
+          "lon": 6.427166,
+          "ele": 923,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:xxx5u8nnte7d": {
@@ -812,6 +1294,36 @@
           "ele": 1291,
           "topos": 1,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Les Troncs",
+          "lat": 45.9489,
+          "lon": 6.5114,
+          "ele": 1180,
+          "source": "c2c"
+        },
+        {
+          "name": "Col des Annes",
+          "lat": 45.97038,
+          "lon": 6.52317,
+          "ele": 1710,
+          "source": "c2c"
+        },
+        {
+          "name": "Le Reposoir",
+          "lat": 45.734101,
+          "lon": 6.168451,
+          "ele": 1085,
+          "source": "c2c"
+        },
+        {
+          "name": "Le Grand-Bornand",
+          "lat": 45.942067,
+          "lon": 6.427166,
+          "ele": 923,
+          "source": "c2c"
         }
       ]
     },
@@ -847,6 +1359,15 @@
           "topos": 2,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Chamonix-Mont-Blanc",
+          "lat": 45.922875,
+          "lon": 6.873701,
+          "ele": 1030,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:90": {
@@ -859,6 +1380,22 @@
           "ele": 1690,
           "topos": 6,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Vallée de la Gordolasque",
+          "lat": 44.0739,
+          "lon": 7.40056,
+          "ele": 1702,
+          "source": "c2c"
+        },
+        {
+          "name": "Roquebilière",
+          "lat": 44.012973,
+          "lon": 7.310465,
+          "ele": 600,
+          "source": "c2c"
         }
       ]
     },
@@ -873,6 +1410,22 @@
           "topos": 6,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Vallée de la Gordolasque",
+          "lat": 44.0739,
+          "lon": 7.40056,
+          "ele": 1702,
+          "source": "c2c"
+        },
+        {
+          "name": "Roquebilière",
+          "lat": 44.012973,
+          "lon": 7.310465,
+          "ele": 600,
+          "source": "c2c"
+        }
       ]
     },
     "OPRF-93151": {
@@ -885,6 +1438,29 @@
           "ele": 1475,
           "topos": 5,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Champagny le Haut",
+          "lat": 45.458769,
+          "lon": 6.744184,
+          "ele": 1465,
+          "source": "c2c"
+        },
+        {
+          "name": "Le Laisonnay d'en Bas",
+          "lat": 45.44993,
+          "lon": 6.77711,
+          "ele": 1559,
+          "source": "c2c"
+        },
+        {
+          "name": "Champagny-en-Vanoise",
+          "lat": 45.455546,
+          "lon": 6.694916,
+          "ele": 1200,
+          "source": "c2c"
         }
       ]
     },
@@ -910,6 +1486,15 @@
           "ele": 2305,
           "topos": 2,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Route du Suffet / Bellecombe",
+          "lat": 45.32888,
+          "lon": 6.829157,
+          "ele": 2307,
+          "source": "c2c"
         }
       ]
     },
@@ -958,6 +1543,22 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Anéou - Col du Pourtalet",
+          "lat": 42.814722,
+          "lon": -0.418333,
+          "ele": 1730,
+          "source": "c2c"
+        },
+        {
+          "name": "Caillou de Soques",
+          "lat": 42.836111,
+          "lon": -0.383056,
+          "ele": 1400,
+          "source": "c2c"
+        }
       ]
     },
     "OPRF-93152": {
@@ -970,6 +1571,22 @@
           "ele": 1930,
           "topos": 4,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Pont Saint Charles (le Fornet)",
+          "lat": 45.454868,
+          "lon": 7.036793,
+          "ele": 2055,
+          "source": "c2c"
+        },
+        {
+          "name": "Val d'Isère",
+          "lat": 45.447701,
+          "lon": 6.98148,
+          "ele": 1840,
+          "source": "c2c"
         }
       ]
     },
@@ -984,6 +1601,36 @@
           "topos": 3,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Forand",
+          "lat": 45.610763,
+          "lon": 6.67711,
+          "ele": 1620,
+          "source": "c2c"
+        },
+        {
+          "name": "Roselend - Treicol",
+          "lat": 45.66022,
+          "lon": 6.634839,
+          "ele": 1695,
+          "source": "c2c"
+        },
+        {
+          "name": "Chalet du Mont Rosset",
+          "lat": 45.6095,
+          "lon": 6.65926,
+          "ele": 2117,
+          "source": "c2c"
+        },
+        {
+          "name": "Beaufort",
+          "lat": 45.717724,
+          "lon": 6.574631,
+          "ele": 740,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:xxx5u8xp8y6e": {
@@ -996,6 +1643,36 @@
           "ele": 1410,
           "topos": 3,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Forand",
+          "lat": 45.610763,
+          "lon": 6.67711,
+          "ele": 1620,
+          "source": "c2c"
+        },
+        {
+          "name": "Roselend - Treicol",
+          "lat": 45.66022,
+          "lon": 6.634839,
+          "ele": 1695,
+          "source": "c2c"
+        },
+        {
+          "name": "Chalet du Mont Rosset",
+          "lat": 45.6095,
+          "lon": 6.65926,
+          "ele": 2117,
+          "source": "c2c"
+        },
+        {
+          "name": "Beaufort",
+          "lat": 45.717724,
+          "lon": 6.574631,
+          "ele": 740,
+          "source": "c2c"
         }
       ]
     },
@@ -1010,6 +1687,15 @@
           "topos": 2,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Pralognan - les Prioux",
+          "lat": 45.346608,
+          "lon": 6.701429,
+          "ele": 1764,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:xxx5u8mon63z": {
@@ -1022,6 +1708,15 @@
           "ele": 1410,
           "topos": 2,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Pralognan - les Prioux",
+          "lat": 45.346608,
+          "lon": 6.701429,
+          "ele": 1764,
+          "source": "c2c"
         }
       ]
     },
@@ -1095,6 +1790,15 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "La Bérarde",
+          "lat": 44.932679,
+          "lon": 6.291862,
+          "ele": 1700,
+          "source": "c2c"
+        }
       ]
     },
     "RP-refuge-de-terre-rouge": {
@@ -1108,6 +1812,15 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Valmeinier",
+          "lat": 45.170469,
+          "lon": 6.496124,
+          "ele": 1800,
+          "source": "c2c"
+        }
       ]
     },
     "OPRF-93145": {
@@ -1120,6 +1833,15 @@
           "ele": 1610,
           "topos": 3,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "La Gurraz",
+          "lat": 45.544524,
+          "lon": 6.899424,
+          "ele": 1580,
+          "source": "c2c"
         }
       ]
     },
@@ -1150,6 +1872,43 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Bionnassay - le Crozat",
+          "lat": 45.866944,
+          "lon": 6.760556,
+          "ele": 1410,
+          "source": "c2c"
+        },
+        {
+          "name": "Gare supérieure du téléphérique de Bellevue - station TMB de Bellevue",
+          "lat": 45.873333,
+          "lon": 6.779167,
+          "ele": 1801,
+          "source": "c2c"
+        },
+        {
+          "name": "Le Nid d'Aigle - arrivée du TMB",
+          "lat": 45.858333,
+          "lon": 6.798611,
+          "ele": 2372,
+          "source": "c2c"
+        },
+        {
+          "name": "Saint-Gervais les Bains",
+          "lat": 45.89533,
+          "lon": 6.71415,
+          "ele": 850,
+          "source": "c2c"
+        },
+        {
+          "name": "Les Houches - Gare SNCF",
+          "lat": 45.894131,
+          "lon": 6.797919,
+          "ele": 990,
+          "source": "c2c"
+        }
       ]
     },
     "OPRF-92996": {
@@ -1162,6 +1921,22 @@
           "ele": 1690,
           "topos": 5,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Lanslevillard - Le Mas",
+          "lat": 45.296499,
+          "lon": 6.931446,
+          "ele": 1650,
+          "source": "c2c"
+        },
+        {
+          "name": "Le Collet / Col de la Madeleine",
+          "lat": 45.302778,
+          "lon": 6.948333,
+          "ele": 1758,
+          "source": "c2c"
         }
       ]
     },
@@ -1176,6 +1951,22 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Hospital de Benasque - La Besurta",
+          "lat": 42.678078,
+          "lon": 0.650474,
+          "ele": 1900,
+          "source": "c2c"
+        },
+        {
+          "name": "Hospice de France",
+          "lat": 42.721446,
+          "lon": 0.653612,
+          "ele": 1385,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:xxx5u8xycgku": {
@@ -1188,6 +1979,22 @@
           "ele": 1385,
           "topos": 1,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Hospital de Benasque - La Besurta",
+          "lat": 42.678078,
+          "lon": 0.650474,
+          "ele": 1900,
+          "source": "c2c"
+        },
+        {
+          "name": "Hospice de France",
+          "lat": 42.721446,
+          "lon": 0.653612,
+          "ele": 1385,
+          "source": "c2c"
         }
       ]
     },
@@ -1210,6 +2017,29 @@
           "topos": 3,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Villar d'Arène",
+          "lat": 45.042251,
+          "lon": 6.336815,
+          "ele": 1650,
+          "source": "c2c"
+        },
+        {
+          "name": "Villar d'Arène - Pont d'Arsine",
+          "lat": 45.020292,
+          "lon": 6.370525,
+          "ele": 1720,
+          "source": "c2c"
+        },
+        {
+          "name": "Villar d'Arène - Pont des Brebis",
+          "lat": 45.032319,
+          "lon": 6.358573,
+          "ele": 1662,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:xxx5u84snc9p": {
@@ -1230,6 +2060,29 @@
           "ele": 1630,
           "topos": 3,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Villar d'Arène",
+          "lat": 45.042251,
+          "lon": 6.336815,
+          "ele": 1650,
+          "source": "c2c"
+        },
+        {
+          "name": "Villar d'Arène - Pont d'Arsine",
+          "lat": 45.020292,
+          "lon": 6.370525,
+          "ele": 1720,
+          "source": "c2c"
+        },
+        {
+          "name": "Villar d'Arène - Pont des Brebis",
+          "lat": 45.032319,
+          "lon": 6.358573,
+          "ele": 1662,
+          "source": "c2c"
         }
       ]
     },
@@ -1259,6 +2112,22 @@
           "ele": 1522,
           "topos": 1,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Villar d'Arène",
+          "lat": 45.042251,
+          "lon": 6.336815,
+          "ele": 1650,
+          "source": "c2c"
+        },
+        {
+          "name": "Villar d'Arène - Pont d'Arsine",
+          "lat": 45.020292,
+          "lon": 6.370525,
+          "ele": 1720,
+          "source": "c2c"
         }
       ]
     },
@@ -1309,6 +2178,15 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Centrale de Pradière",
+          "lat": 42.7142,
+          "lon": 1.490436,
+          "ele": 1183,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:127": {
@@ -1329,6 +2207,15 @@
           "ele": 1580,
           "topos": 1,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "L'Artigue",
+          "lat": 42.7105,
+          "lon": 1.42461,
+          "ele": 1185,
+          "source": "c2c"
         }
       ]
     },
@@ -1371,6 +2258,22 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Col de la Croix de Fer",
+          "lat": 45.227623,
+          "lon": 6.20274,
+          "ele": 2064,
+          "source": "c2c"
+        },
+        {
+          "name": "Saint Sorlin d'Arves",
+          "lat": 45.220216,
+          "lon": 6.22306,
+          "ele": 1570,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:70": {
@@ -1383,6 +2286,15 @@
           "ele": 1100,
           "topos": 4,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "La Chapelle en Valgaudemar",
+          "lat": 44.81637,
+          "lon": 6.19534,
+          "ele": 1100,
+          "source": "c2c"
         }
       ]
     },
@@ -1413,6 +2325,22 @@
           "topos": 2,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Porte de l'Orgère",
+          "lat": 45.23023,
+          "lon": 6.67278,
+          "ele": 1950,
+          "source": "c2c"
+        },
+        {
+          "name": "Saint-André",
+          "lat": 45.200171,
+          "lon": 6.62459,
+          "ele": 1088,
+          "source": "c2c"
+        }
       ]
     },
     "OPRF-38260": {
@@ -1426,6 +2354,22 @@
           "topos": 6,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Saint-Véran - Pierre Belle",
+          "lat": 44.69965,
+          "lon": 6.86622,
+          "ele": 1970,
+          "source": "c2c"
+        },
+        {
+          "name": "Col Agnel (parking)",
+          "lat": 44.685063,
+          "lon": 6.980363,
+          "ele": 2730,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:112": {
@@ -1438,6 +2382,22 @@
           "ele": 1856,
           "topos": 2,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Col de Tentes",
+          "lat": 42.713613,
+          "lon": -0.050683,
+          "ele": 2208,
+          "source": "c2c"
+        },
+        {
+          "name": "Gavarnie Village",
+          "lat": 42.73483,
+          "lon": -0.008626,
+          "ele": 1375,
+          "source": "c2c"
         }
       ]
     },
@@ -1468,6 +2428,22 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Cormet d'Arêches",
+          "lat": 45.618252,
+          "lon": 6.605671,
+          "ele": 2109,
+          "source": "c2c"
+        },
+        {
+          "name": "Granier",
+          "lat": 45.580538,
+          "lon": 6.65255,
+          "ele": 1410,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:52": {
@@ -1488,6 +2464,22 @@
           "ele": 1498,
           "topos": 1,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Aussois - Plan d'Amont",
+          "lat": 45.254337,
+          "lon": 6.7229,
+          "ele": 2050,
+          "source": "c2c"
+        },
+        {
+          "name": "Aussois - Village",
+          "lat": 45.23307,
+          "lon": 6.74179,
+          "ele": 1530,
+          "source": "c2c"
         }
       ]
     },
@@ -1521,6 +2513,15 @@
           "ele": 1343,
           "topos": 1,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Route du Suffet / Bellecombe",
+          "lat": 45.32888,
+          "lon": 6.829157,
+          "ele": 2307,
+          "source": "c2c"
         }
       ]
     },
@@ -1562,6 +2563,22 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Le Laisonnay d'en Bas",
+          "lat": 45.44993,
+          "lon": 6.77711,
+          "ele": 1559,
+          "source": "c2c"
+        },
+        {
+          "name": "Champagny-en-Vanoise",
+          "lat": 45.455546,
+          "lon": 6.694916,
+          "ele": 1200,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:139": {
@@ -1575,6 +2592,15 @@
           "topos": 3,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Le Lienz / Vallon de la Glère",
+          "lat": 42.872882,
+          "lon": 0.085766,
+          "ele": 1676,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:76": {
@@ -1587,6 +2613,15 @@
           "ele": 1560,
           "topos": 16,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Champhorent",
+          "lat": 44.935587,
+          "lon": 6.199683,
+          "ele": 1580,
+          "source": "c2c"
         }
       ]
     },
@@ -1609,6 +2644,22 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Route du Suffet / Bellecombe",
+          "lat": 45.32888,
+          "lon": 6.829157,
+          "ele": 2307,
+          "source": "c2c"
+        },
+        {
+          "name": "Tignes",
+          "lat": 45.456779,
+          "lon": 6.898229,
+          "ele": 2105,
+          "source": "c2c"
+        }
       ]
     },
     "OPRF-93146": {
@@ -1621,6 +2672,29 @@
           "ele": 1610,
           "topos": 1,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "La Gurraz",
+          "lat": 45.544524,
+          "lon": 6.899424,
+          "ele": 1580,
+          "source": "c2c"
+        },
+        {
+          "name": "Les Brévières",
+          "lat": 45.508055,
+          "lon": 6.917438,
+          "ele": 1580,
+          "source": "c2c"
+        },
+        {
+          "name": "Tignes - Les Boisses",
+          "lat": 45.496488,
+          "lon": 6.922309,
+          "ele": 1800,
+          "source": "c2c"
         }
       ]
     },
@@ -1659,6 +2733,22 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Chamrousse - Le Recoin",
+          "lat": 45.126006,
+          "lon": 5.879114,
+          "ele": 1680,
+          "source": "c2c"
+        },
+        {
+          "name": "Freydière - Pré Raymond / les Quatre Chemins",
+          "lat": 45.186674,
+          "lon": 5.912889,
+          "ele": 1372,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:xxx5u8l09uta": {
@@ -1696,6 +2786,22 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Chamrousse - Le Recoin",
+          "lat": 45.126006,
+          "lon": 5.879114,
+          "ele": 1680,
+          "source": "c2c"
+        },
+        {
+          "name": "Freydière - Pré Raymond / les Quatre Chemins",
+          "lat": 45.186674,
+          "lon": 5.912889,
+          "ele": 1372,
+          "source": "c2c"
+        }
       ]
     },
     "MANUAL-selle": {
@@ -1724,6 +2830,15 @@
           "ele": 1522,
           "topos": 1,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Saint-Christophe-en-Oisans - Les Prés",
+          "lat": 44.9631,
+          "lon": 6.17809,
+          "ele": 1639,
+          "source": "c2c"
         }
       ]
     },
@@ -1754,6 +2869,15 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Route du Pré de l'Arc (Prabert) - Parking du Muret",
+          "lat": 45.225112,
+          "lon": 5.998278,
+          "ele": 1350,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:5a1novae31ez": {
@@ -1774,6 +2898,22 @@
           "ele": 1410,
           "topos": 1,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Pralognan - Village",
+          "lat": 45.381984,
+          "lon": 6.720936,
+          "ele": 1410,
+          "source": "c2c"
+        },
+        {
+          "name": "Pralognan - les Prioux",
+          "lat": 45.346608,
+          "lon": 6.701429,
+          "ele": 1764,
+          "source": "c2c"
         }
       ]
     },
@@ -1848,6 +2988,15 @@
           "topos": 2,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Valloire",
+          "lat": 45.163976,
+          "lon": 6.424492,
+          "ele": 1428,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:68": {
@@ -1860,6 +3009,15 @@
           "ele": 1625,
           "topos": 6,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Entre Les Aygues",
+          "lat": 44.830833,
+          "lon": 6.402222,
+          "ele": 1604,
+          "source": "c2c"
         }
       ]
     },
@@ -1874,6 +3032,29 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Col de Puymorens - Station de Porté-Puymorens",
+          "lat": 42.5599,
+          "lon": 1.81036,
+          "ele": 1920,
+          "source": "c2c"
+        },
+        {
+          "name": "L'Hospitalet-près-l'Andorre",
+          "lat": 42.586352,
+          "lon": 1.795996,
+          "ele": 1429,
+          "source": "c2c"
+        },
+        {
+          "name": "Mérens-les-Vals - En Haut - Vives",
+          "lat": 42.655301,
+          "lon": 1.845925,
+          "ele": 1190,
+          "source": "c2c"
+        }
       ]
     },
     "OPRF-101222": {
@@ -1886,6 +3067,15 @@
           "ele": 1760,
           "topos": 8,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Station de Formiguères",
+          "lat": 42.622778,
+          "lon": 2.070278,
+          "ele": 1740,
+          "source": "c2c"
         }
       ]
     },
@@ -1908,6 +3098,22 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Le Cugnon",
+          "lat": 45.812222,
+          "lon": 6.730278,
+          "ele": 1180,
+          "source": "c2c"
+        },
+        {
+          "name": "Les Contamines Montjoie",
+          "lat": 45.822167,
+          "lon": 6.727097,
+          "ele": 1160,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:129": {
@@ -1920,6 +3126,29 @@
           "ele": 842,
           "topos": 1,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Los Masos de Valmanya",
+          "lat": 42.531389,
+          "lon": 2.519167,
+          "ele": 1014,
+          "source": "c2c"
+        },
+        {
+          "name": "Col des Millères",
+          "lat": 42.566111,
+          "lon": 2.42,
+          "ele": 842,
+          "source": "c2c"
+        },
+        {
+          "name": "Ras dels Cortalets",
+          "lat": 42.539167,
+          "lon": 2.467222,
+          "ele": 2055,
+          "source": "c2c"
         }
       ]
     },
@@ -1966,6 +3195,22 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Névache - Ville Haute",
+          "lat": 45.019031,
+          "lon": 6.607358,
+          "ele": 1600,
+          "source": "c2c"
+        },
+        {
+          "name": "Névache - Laval",
+          "lat": 45.059444,
+          "lon": 6.525278,
+          "ele": 2024,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:82": {
@@ -1995,6 +3240,15 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Pré de Madame Carle",
+          "lat": 44.91717,
+          "lon": 6.41619,
+          "ele": 1874,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:47": {
@@ -2008,6 +3262,22 @@
           "topos": 13,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Bonneval sur Arc - Village",
+          "lat": 45.373823,
+          "lon": 7.052846,
+          "ele": 1810,
+          "source": "c2c"
+        },
+        {
+          "name": "Bonneval sur Arc - L'Écot",
+          "lat": 45.380952,
+          "lon": 7.090284,
+          "ele": 2030,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:xxxualkeru9": {
@@ -2020,6 +3290,22 @@
           "ele": 1800,
           "topos": 13,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Bonneval sur Arc - Village",
+          "lat": 45.373823,
+          "lon": 7.052846,
+          "ele": 1810,
+          "source": "c2c"
+        },
+        {
+          "name": "Bonneval sur Arc - L'Écot",
+          "lat": 45.380952,
+          "lon": 7.090284,
+          "ele": 2030,
+          "source": "c2c"
         }
       ]
     },
@@ -2075,6 +3361,15 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "les Fonts de Cervières",
+          "lat": 44.84498,
+          "lon": 6.81579,
+          "ele": 2045,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:28": {
@@ -2087,6 +3382,22 @@
           "ele": 1230,
           "topos": 1,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Plan de l'Aiguille",
+          "lat": 45.901389,
+          "lon": 6.884722,
+          "ele": 2317,
+          "source": "c2c"
+        },
+        {
+          "name": "Chamonix-Mont-Blanc",
+          "lat": 45.922875,
+          "lon": 6.873701,
+          "ele": 1030,
+          "source": "c2c"
         }
       ]
     },
@@ -2101,6 +3412,22 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Plan de l'Aiguille",
+          "lat": 45.901389,
+          "lon": 6.884722,
+          "ele": 2317,
+          "source": "c2c"
+        },
+        {
+          "name": "Chamonix-Mont-Blanc",
+          "lat": 45.922875,
+          "lon": 6.873701,
+          "ele": 1030,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:95": {
@@ -2113,6 +3440,15 @@
           "ele": 1350,
           "topos": 3,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Saint Étienne de Tinée",
+          "lat": 44.256721,
+          "lon": 6.924921,
+          "ele": 1147,
+          "source": "c2c"
         }
       ]
     },
@@ -2152,6 +3488,15 @@
           "ele": 1380,
           "topos": 1,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "St-Dalmas-de-Tende",
+          "lat": 44.055819,
+          "lon": 7.583438,
+          "ele": 696,
+          "source": "c2c"
         }
       ]
     },
@@ -2208,6 +3553,15 @@
           "topos": 2,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Villar-Loubière",
+          "lat": 44.8265,
+          "lon": 6.145,
+          "ele": 1040,
+          "source": "c2c"
+        }
       ]
     },
     "OPRF-93150": {
@@ -2241,6 +3595,36 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Bonneval sur Arc - Village",
+          "lat": 45.373823,
+          "lon": 7.052846,
+          "ele": 1810,
+          "source": "c2c"
+        },
+        {
+          "name": "Bonneval sur Arc - L'Écot",
+          "lat": 45.380952,
+          "lon": 7.090284,
+          "ele": 2030,
+          "source": "c2c"
+        },
+        {
+          "name": "Pont de l'Oulietta (Col de l'Iseran)",
+          "lat": 45.39923,
+          "lon": 7.0434,
+          "ele": 2476,
+          "source": "c2c"
+        },
+        {
+          "name": "Lago Serrù",
+          "lat": 45.462222,
+          "lon": 7.133056,
+          "ele": 2275,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:xxx5ualjg1ab": {
@@ -2261,6 +3645,36 @@
           "ele": 1930,
           "topos": 1,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Bonneval sur Arc - Village",
+          "lat": 45.373823,
+          "lon": 7.052846,
+          "ele": 1810,
+          "source": "c2c"
+        },
+        {
+          "name": "Bonneval sur Arc - L'Écot",
+          "lat": 45.380952,
+          "lon": 7.090284,
+          "ele": 2030,
+          "source": "c2c"
+        },
+        {
+          "name": "Pont de l'Oulietta (Col de l'Iseran)",
+          "lat": 45.39923,
+          "lon": 7.0434,
+          "ele": 2476,
+          "source": "c2c"
+        },
+        {
+          "name": "Lago Serrù",
+          "lat": 45.462222,
+          "lon": 7.133056,
+          "ele": 2275,
+          "source": "c2c"
         }
       ]
     },
@@ -2291,6 +3705,29 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Névache - Fontcouverte",
+          "lat": 45.034017,
+          "lon": 6.54534,
+          "ele": 1861,
+          "source": "c2c"
+        },
+        {
+          "name": "Névache - Ville Haute",
+          "lat": 45.019031,
+          "lon": 6.607358,
+          "ele": 1600,
+          "source": "c2c"
+        },
+        {
+          "name": "Névache - Pont de la Souchère",
+          "lat": 45.024008,
+          "lon": 6.564964,
+          "ele": 1815,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:67": {
@@ -2303,6 +3740,15 @@
           "ele": 1571,
           "topos": 1,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "le Rif du Sap",
+          "lat": 44.826884,
+          "lon": 6.261164,
+          "ele": 1420,
+          "source": "c2c"
         }
       ]
     },
@@ -2344,6 +3790,15 @@
           "topos": 3,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Pralognan - les Fontanettes",
+          "lat": 45.382133,
+          "lon": 6.736865,
+          "ele": 1640,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:xxx5snuwv3sr": {
@@ -2364,6 +3819,15 @@
           "ele": 1410,
           "topos": 3,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Pralognan - les Fontanettes",
+          "lat": 45.382133,
+          "lon": 6.736865,
+          "ele": 1640,
+          "source": "c2c"
         }
       ]
     },
@@ -2398,6 +3862,15 @@
           "topos": 4,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Chamonix-Mont-Blanc",
+          "lat": 45.922875,
+          "lon": 6.873701,
+          "ele": 1030,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:xxx5u8jh7i7h": {
@@ -2419,6 +3892,15 @@
           "topos": 4,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Chamonix-Mont-Blanc",
+          "lat": 45.922875,
+          "lon": 6.873701,
+          "ele": 1030,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:51": {
@@ -2431,6 +3913,22 @@
           "ele": 1530,
           "topos": 2,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Aussois - Plan d'Amont",
+          "lat": 45.254337,
+          "lon": 6.7229,
+          "ele": 2050,
+          "source": "c2c"
+        },
+        {
+          "name": "Aussois - Village",
+          "lat": 45.23307,
+          "lon": 6.74179,
+          "ele": 1530,
+          "source": "c2c"
         }
       ]
     },
@@ -2452,6 +3950,15 @@
           "ele": 1970,
           "topos": 1,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Val d'Isère - le Manchet",
+          "lat": 45.417573,
+          "lon": 6.969402,
+          "ele": 1990,
+          "source": "c2c"
         }
       ]
     },
@@ -2486,6 +3993,15 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Pré de Madame Carle",
+          "lat": 44.91717,
+          "lon": 6.41619,
+          "ele": 1874,
+          "source": "c2c"
+        }
       ]
     },
     "OPRF-130844": {
@@ -2506,6 +4022,22 @@
           "ele": 1875,
           "topos": 2,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "La Grave",
+          "lat": 45.045738,
+          "lon": 6.305938,
+          "ele": 1400,
+          "source": "c2c"
+        },
+        {
+          "name": "Hameau de Valfroide",
+          "lat": 45.066364,
+          "lon": 6.336059,
+          "ele": 1800,
+          "source": "c2c"
         }
       ]
     },
@@ -2610,6 +4142,15 @@
           "topos": 2,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Auberge du Lis / Les Echarts (Luchon)",
+          "lat": 42.735278,
+          "lon": 0.555556,
+          "ele": 1130,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:38": {
@@ -2657,6 +4198,29 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Valfréjus - le Lavoir",
+          "lat": 45.147001,
+          "lon": 6.630992,
+          "ele": 1905,
+          "source": "c2c"
+        },
+        {
+          "name": "Les Granges de la Vallée Étroite",
+          "lat": 45.067214,
+          "lon": 6.62877,
+          "ele": 1755,
+          "source": "c2c"
+        },
+        {
+          "name": "Modane",
+          "lat": 45.192389,
+          "lon": 6.65607,
+          "ele": 1100,
+          "source": "c2c"
+        }
       ]
     },
     "MANUAL-nant-du-beurre": {
@@ -2669,6 +4233,22 @@
           "ele": 1310,
           "topos": 1,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Grand Naves",
+          "lat": 45.558449,
+          "lon": 6.52411,
+          "ele": 1330,
+          "source": "c2c"
+        },
+        {
+          "name": "Le Tovet",
+          "lat": 45.553102,
+          "lon": 6.531515,
+          "ele": 1554,
+          "source": "c2c"
         }
       ]
     },
@@ -2683,6 +4263,43 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Chalet de l'Anglettaz",
+          "lat": 45.963333,
+          "lon": 6.243611,
+          "ele": 1515,
+          "source": "c2c"
+        },
+        {
+          "name": "Cornet",
+          "lat": 45.911581,
+          "lon": 6.231844,
+          "ele": 740,
+          "source": "c2c"
+        },
+        {
+          "name": "La Blonnière - le Saugy",
+          "lat": 45.9349,
+          "lon": 6.2332,
+          "ele": 1040,
+          "source": "c2c"
+        },
+        {
+          "name": "Usillon, Les Molliets",
+          "lat": 45.961217,
+          "lon": 6.289821,
+          "ele": 805,
+          "source": "c2c"
+        },
+        {
+          "name": "Villaz",
+          "lat": 45.951368,
+          "lon": 6.196418,
+          "ele": 705,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:84": {
@@ -2696,6 +4313,22 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Villar d'Arène",
+          "lat": 45.042251,
+          "lon": 6.336815,
+          "ele": 1650,
+          "source": "c2c"
+        },
+        {
+          "name": "Villar d'Arène - Pont d'Arsine",
+          "lat": 45.020292,
+          "lon": 6.370525,
+          "ele": 1720,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:xxx5u8mnoqrq": {
@@ -2708,6 +4341,22 @@
           "ele": 1720,
           "topos": 1,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Villar d'Arène",
+          "lat": 45.042251,
+          "lon": 6.336815,
+          "ele": 1650,
+          "source": "c2c"
+        },
+        {
+          "name": "Villar d'Arène - Pont d'Arsine",
+          "lat": 45.020292,
+          "lon": 6.370525,
+          "ele": 1720,
+          "source": "c2c"
         }
       ]
     },
@@ -2738,6 +4387,15 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Ailefroide",
+          "lat": 44.88434,
+          "lon": 6.45069,
+          "ele": 1500,
+          "source": "c2c"
+        }
       ]
     },
     "OPRF-127248": {
@@ -2751,6 +4409,22 @@
           "topos": 2,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Le Chazelet - Pont du Pertus",
+          "lat": 45.060474,
+          "lon": 6.2808,
+          "ele": 1810,
+          "source": "c2c"
+        },
+        {
+          "name": "La Grave",
+          "lat": 45.045738,
+          "lon": 6.305938,
+          "ele": 1400,
+          "source": "c2c"
+        }
       ]
     },
     "OPRF-47925": {
@@ -2763,6 +4437,22 @@
           "ele": 1450,
           "topos": 1,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "La Grave",
+          "lat": 45.045738,
+          "lon": 6.305938,
+          "ele": 1400,
+          "source": "c2c"
+        },
+        {
+          "name": "La Grave - Gare intermédiaire de Peyrou d'Amont",
+          "lat": 45.025714,
+          "lon": 6.289072,
+          "ele": 2416,
+          "source": "c2c"
         }
       ]
     },
@@ -2785,6 +4475,15 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Chalet du Gioberney",
+          "lat": 44.841168,
+          "lon": 6.281104,
+          "ele": 1642,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:40": {
@@ -2797,6 +4496,22 @@
           "ele": 1475,
           "topos": 2,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Champagny le Haut",
+          "lat": 45.458769,
+          "lon": 6.744184,
+          "ele": 1465,
+          "source": "c2c"
+        },
+        {
+          "name": "Champagny-en-Vanoise",
+          "lat": 45.455546,
+          "lon": 6.694916,
+          "ele": 1200,
+          "source": "c2c"
         }
       ]
     },
@@ -2811,6 +4526,22 @@
           "topos": 2,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Champagny le Haut",
+          "lat": 45.458769,
+          "lon": 6.744184,
+          "ele": 1465,
+          "source": "c2c"
+        },
+        {
+          "name": "Champagny-en-Vanoise",
+          "lat": 45.455546,
+          "lon": 6.694916,
+          "ele": 1200,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:109": {
@@ -2823,6 +4554,15 @@
           "ele": 1135,
           "topos": 1,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Les granges d'Astau",
+          "lat": 42.7647,
+          "lon": 0.5017,
+          "ele": 1139,
+          "source": "c2c"
         }
       ]
     },
@@ -2845,6 +4585,22 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "La Bérarde",
+          "lat": 44.932679,
+          "lon": 6.291862,
+          "ele": 1700,
+          "source": "c2c"
+        },
+        {
+          "name": "La Grave - Gare intermédiaire de Peyrou d'Amont",
+          "lat": 45.025714,
+          "lon": 6.289072,
+          "ele": 2416,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:xxx5u8xqew2j": {
@@ -2865,6 +4621,22 @@
           "ele": 3211,
           "topos": 1,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "La Bérarde",
+          "lat": 44.932679,
+          "lon": 6.291862,
+          "ele": 1700,
+          "source": "c2c"
+        },
+        {
+          "name": "La Grave - Gare intermédiaire de Peyrou d'Amont",
+          "lat": 45.025714,
+          "lon": 6.289072,
+          "ele": 2416,
+          "source": "c2c"
         }
       ]
     },
@@ -2902,6 +4674,15 @@
           "ele": 1475,
           "topos": 1,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Les Baumes - Les Auberts",
+          "lat": 44.73765,
+          "lon": 6.2484,
+          "ele": 1500,
+          "source": "c2c"
         }
       ]
     },
@@ -2944,6 +4725,22 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Pralognan - Village",
+          "lat": 45.381984,
+          "lon": 6.720936,
+          "ele": 1410,
+          "source": "c2c"
+        },
+        {
+          "name": "Pralognan - les Prioux",
+          "lat": 45.346608,
+          "lon": 6.701429,
+          "ele": 1764,
+          "source": "c2c"
+        }
       ]
     },
     "OPRF-135180": {
@@ -2972,6 +4769,22 @@
           "ele": 1770,
           "topos": 1,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "La Savonne",
+          "lat": 45.617995,
+          "lon": 6.919169,
+          "ele": 1725,
+          "source": "c2c"
+        },
+        {
+          "name": "Sainte Foy Tarentaise",
+          "lat": 45.591705,
+          "lon": 6.884969,
+          "ele": 1030,
+          "source": "c2c"
         }
       ]
     },
@@ -3002,6 +4815,36 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Barrage de Laparan - Pla de las Peyres",
+          "lat": 42.6494,
+          "lon": 1.70351,
+          "ele": 1696,
+          "source": "c2c"
+        },
+        {
+          "name": "Plateau de Beille",
+          "lat": 42.725793,
+          "lon": 1.690196,
+          "ele": 1800,
+          "source": "c2c"
+        },
+        {
+          "name": "Soldeu - La Baladosa (Vallée d'Inclès)",
+          "lat": 42.602219,
+          "lon": 1.688333,
+          "ele": 1845,
+          "source": "c2c"
+        },
+        {
+          "name": "Barrage de Laparan - Rieutort",
+          "lat": 42.673049,
+          "lon": 1.708589,
+          "ele": 1545,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:5a1nww29smum": {
@@ -3014,6 +4857,15 @@
           "ele": 1681,
           "topos": 2,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Méribel",
+          "lat": 45.392016,
+          "lon": 6.567872,
+          "ele": 1440,
+          "source": "c2c"
         }
       ]
     },
@@ -3036,6 +4888,15 @@
           "topos": 1,
           "source": "skitour"
         }
+      ],
+      "fallback": [
+        {
+          "name": "Ailefroide",
+          "lat": 44.88434,
+          "lon": 6.45069,
+          "ele": 1500,
+          "source": "c2c"
+        }
       ]
     },
     "BK_STRUCTURE:96": {
@@ -3048,6 +4909,22 @@
           "ele": 1701,
           "topos": 4,
           "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Roche écroulée",
+          "lat": 44.736716,
+          "lon": 6.996495,
+          "ele": 1776,
+          "source": "c2c"
+        },
+        {
+          "name": "L'Échalp",
+          "lat": 44.756588,
+          "lon": 6.992127,
+          "ele": 1685,
+          "source": "c2c"
         }
       ]
     },

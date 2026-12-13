@@ -189,6 +189,34 @@ class TestTransit < Minitest::Test
     end
   end
 
+  def test_plan_all_falls_back_on_camptocamp_only_when_nothing_is_reached
+    Dir.mktmpdir do |dir|
+      net = network(dir)
+      nowhere = [{ "name" => "La Bérarde", "lat" => 44.0, "lon" => 3.0, "topos" => 1, "source" => "skitour" }]
+      c2c = [{ "name" => "Le Fornet", "lat" => 45.4258, "lon" => 7.0158, "source" => "c2c" }]
+      p = Transit.plan_all(nowhere, net, fallback: c2c, walker: WALK, roader: ROAD)
+      assert_equal "Le Fornet", p["dep"]["name"]
+      assert_equal [{ "dep" => { "name" => "La Bérarde" } }], p["others"], "the Skitour departure stays, unreachable"
+      orée = [{ "name" => "L'Orée", "lat" => 45.2201, "lon" => 6.2301, "topos" => 1, "source" => "skitour" }]
+      p = Transit.plan_all(orée, net, fallback: c2c, walker: WALK, roader: ROAD)
+      assert_equal "L'Orée", p["dep"]["name"]
+      assert_nil p["others"], "Skitour reached: Camptocamp is not used"
+    end
+  end
+
+  def test_active_services_need_a_weekend_day
+    Dir.mktmpdir do |dir|
+      File.write(File.join(dir, "calendar.txt"), <<~CSV)
+        service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date
+        SCHOOL,1,1,0,1,1,0,0,20261203,20270425
+        DAILY,1,1,1,1,1,1,1,20261203,20270425
+        FEB,0,0,0,0,0,0,0,20261203,20270425
+      CSV
+      File.write(File.join(dir, "calendar_dates.txt"), "service_id,date,exception_type\nFEB,20270213,1\n")
+      assert_equal Set["DAILY", "FEB"], Transit.active_services(dir, *WINTER), "a weekday-only service is a school bus"
+    end
+  end
+
   def test_gain_ignores_small_wiggles
     assert_equal [100, 0], Transit.gain([1000, 1001, 1000, 1002, 1050, 1049, 1100])
     assert_equal [20, 30], Transit.gain([1000, 1020, 990])

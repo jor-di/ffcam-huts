@@ -333,6 +333,9 @@
   .tc-prof .line { fill:none; stroke:var(--bus); stroke-width:1.5; stroke-linejoin:round; }
   .tc-prof text { font:500 10.5px var(--body); fill:var(--ink-2); }
   .tc-note { margin:10px 0 0; color:#8a5414; font-size:12.5px; }
+  .tc-src { margin-top:8px; font-size:11.5px; color:var(--ink-2); }
+  .tc-src a { color:var(--bus); text-decoration:none; }
+  @media (hover:hover) { .tc-src a:hover { text-decoration:underline; text-underline-offset:2px; } }
   /* « Autres départs »: one row each (name, altitude, what reaches it), the row a button to show that departure */
   .tc-others { margin-top:12px; padding-top:8px; border-top:1px dashed var(--rule); }
   .tc-others h5 { margin:0 0 3px; font:700 11px/1.2 var(--body); color:var(--ink-2); text-transform:uppercase; letter-spacing:.05em; }
@@ -835,6 +838,9 @@ function tcSlopes(p) {
 }
 const tcDur = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`;
 // the detail (variant A of the mockups): the station, three equal ways up from it, the departure, then the coach route
+// where the timetables come from: under the coach's line map, and in train mode (the walk and road come from the IGN,
+// credited on « À propos »)
+const TC_SRC = '<div class="tc-src">Horaires : <a href="https://transport.data.gouv.fr/" target="_blank" rel="noopener">transport.data.gouv.fr</a></div>';
 // the coach part as a line map: each line on a solid segment (its badge, ride time, booking), the stop where it is left
 // (hollow dot), the walk on a dotted segment, the departure at the end
 function tcRide(t) {
@@ -845,7 +851,7 @@ function tcRide(t) {
   });
   if (t.walk && t.walk.m >= 50) rows.push(`<li class="walk">${TC_ICON.walk}à pied, ${tcWalk(t.walk)} · <span class="dur">${tcDur(tcWalkMin(t.walk))}</span></li>`);
   rows.push(`<li class="end">${TC_ICON.ski}<b>${esc(t.dep.name)}</b></li>`);
-  return `<ol class="tc-ride">${rows.join('')}</ol>`;
+  return `<ol class="tc-ride">${rows.join('')}</ol>${TC_SRC}`;
 }
 // the hut's departures, each with its way there: the one chosen by bin/refresh-transit first, then "others"
 const tcDeps = h => [h.transit, ...(h.transit.others || [])];
@@ -900,7 +906,7 @@ function tcDetail(h, k = 0) {
     ${ways.map((w, i) => w[4] ? `<div class="tc-pane" role="tabpanel" data-i="${i}"${i === on ? '' : ' hidden'}>${w[4]}</div>` : '').join('')}` : '';
   const note = t.mode === 'road' ? '' : t.stale ? '<p class="tc-note">Horaires de l\'hiver dernier : à confirmer auprès de l\'exploitant.</p>' : '';
   const walkOnly = t.mode === 'train' ? `<div class="tc-then">${t.walk.m >= 50 ? `puis à pied jusqu'au départ : ${tcWalk(t.walk)}` : 'le départ est à la gare'}</div>` : '';
-  return `<div class="tc-route">${station}${tabs}${walkOnly}</div>${note}${tcOthers(h, k)}`;
+  return `<div class="tc-route">${station}${tabs}${walkOnly}</div>${t.mode === 'train' ? TC_SRC : ''}${note}${tcOthers(h, k)}`;
 }
 function tcTab(btn, i) {
   const box = btn.closest('.tc-body');
