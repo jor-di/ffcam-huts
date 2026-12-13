@@ -787,6 +787,19 @@ function tcTaxi(m) {
   const lo = five(3 + 2.3 * km), hi = Math.max(five(4.5 + 2.6 * km), lo + 5);
   return `environ ${lo} à ${hi} € de jour (estimation).`;
 }
+// average and steepest grade of the bike's climbs, from the profile (41 points: steps of distance / 40, so the steepest
+// grade is over ~500 m on a 20 km road)
+function tcSlopes(p) {
+  if (!p || p.length < 2) return '';
+  let up = 0, run = 0, max = 0;
+  for (let i = 1; i < p.length; i++) {
+    const d = (p[i][0] - p[i - 1][0]) * 1000, z = p[i][1] - p[i - 1][1];
+    if (d <= 0 || z <= 0) continue;
+    up += z; run += d; max = Math.max(max, z / d);
+  }
+  if (!run) return '';
+  return ` Pente moyenne : ${Math.round(100 * up / run)} % ; pente max : ${Math.round(100 * max)} %.`;
+}
 const tcDur = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`;
 // the detail (variant A of the mockups): the station, three equal ways up from it, the departure, then the coach route
 // the detail: the station, the ways up as tabs (coach, taxi or stop, bike: each opens its pane below), the departure
@@ -804,7 +817,7 @@ function tcDetail(h) {
   if (t.mode !== 'train') {
     const r = t.road;
     ways.push(r ? [TC_ICON.car, 'Stop', `${r.min} min`, tcKm(r.m), `<p>${tcDur(r.min)} en stop depuis la gare si t'es chanceux.</p><p class="tc-alt">Ou en taxi : ${tcTaxi(r.m)}</p>`] : [TC_ICON.car, 'Stop', '', '–', null]);
-    ways.push(r ? [TC_ICON.bike, 'Vélo', `${tcNum(r.bike.up)} D+`, tcKm(r.bike.m), `<p>Par la route la plus courte depuis la gare${r.bike.down >= 50 ? `, avec ${tcNum(r.bike.down)} m de descente en chemin` : ''}. Profil en altitude :</p>${r.bike.profile && r.bike.profile.length > 1 ? tcProfile(r.bike.profile) : ''}`] : [TC_ICON.bike, 'Vélo', '', '–', null]);
+    ways.push(r ? [TC_ICON.bike, 'Vélo', `${tcNum(r.bike.up)} D+`, tcKm(r.bike.m), `<p>Par la route depuis la gare.${tcSlopes(r.bike.profile)}</p>${r.bike.profile && r.bike.profile.length > 1 ? tcProfile(r.bike.profile) : ''}`] : [TC_ICON.bike, 'Vélo', '', '–', null]);
   }
   const on = ways.findIndex(w => w[4]);
   const tabs = ways.length ? `<div class="tc-opts" role="tablist">${ways.map((w, i) => `<button type="button" role="tab" class="tc-opt${w[4] ? '' : ' no'}" aria-selected="${i === on}"${w[4] ? '' : ' disabled'} onclick="tcTab(this, ${i})"><span class="t">${w[0]}${w[1]}</span>${w[2] ? `<span class="v">${w[2]}</span>` : ''}<span class="s">${w[3]}</span></button>`).join('')}</div>
