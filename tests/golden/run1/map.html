@@ -291,7 +291,8 @@
   @media (prefers-reduced-motion:reduce) { .tc-above, .tc-below, .tc-acc, .tc-strip .go, .tc-opt { transition:none; } .tc-pane:not([hidden]) { animation:none; } }
   /* the detail: the station, three equal ways up, the departure */
   .tc-route { position:relative; padding-left:26px; }
-  .tc-route::before { content:""; position:absolute; left:8px; top:14px; bottom:22px; width:2px; background:var(--bus); border-radius:2px; }
+  .tc-station { position:relative; }
+  .tc-station::before { content:""; position:absolute; left:-18px; top:10px; bottom:-11px; width:2px; background:var(--bus); border-radius:2px; } /* from the station to « puis » */
   .tc-route .node { position:absolute; left:0; top:4px; width:18px; height:18px; border-radius:50%; background:var(--bus); color:#fff; display:grid; place-items:center; }
   .tc-route .node svg { width:11px; height:11px; }
   .tc-station small { display:block; font:500 11.5px/1.2 var(--body); color:var(--ink-2); }
@@ -307,6 +308,24 @@
   .tc-opt:disabled { cursor:default; }
   .tc-pane { margin-top:6px; padding:8px 10px; background:var(--paper); border:1px solid color-mix(in srgb, var(--bus) 25%, transparent); border-radius:8px; font-size:13px; }
   .tc-pane p { margin:0; }
+  /* the coach part, as a small line map */
+  .tc-ride { list-style:none; margin:0; padding:0 0 0 18px; position:relative; font-size:13px; line-height:1.35; }
+  .tc-ride li { position:relative; }
+  .tc-ride li::before { content:""; position:absolute; left:-13px; top:-2px; bottom:-2px; width:2px; background:var(--bus); }
+  .tc-ride .seg { padding:5px 0; }
+  .tc-ride .seg:first-child::before { top:0; }
+  .tc-ride .dur { color:var(--ink-2); font-size:12px; }
+  .tc-ride .book { font:600 11px/1.4 var(--body); color:#8a5414; background:#f6e7cf; border-radius:4px; padding:0 5px; }
+  .tc-ride .stop { padding:2px 0; font-weight:600; }
+  .tc-ride .stop::after { content:""; position:absolute; left:-17px; top:5px; width:10px; height:10px; border-radius:50%; background:var(--paper); border:2px solid var(--bus); box-sizing:border-box; }
+  .tc-ride .walk { padding:5px 0; color:var(--ink-2); display:flex; gap:4px; align-items:center; }
+  .tc-ride .walk svg, .tc-ride .end svg { width:14px; height:14px; color:var(--bus); flex:none; }
+  .tc-ride .walk::before { background:none; border-left:2px dotted var(--bus); width:0; }
+  .tc-ride .end { padding:2px 0 0; display:flex; gap:5px; align-items:center; }
+  .tc-ride .end::before { display:none; }
+  .tc-ride .end svg { position:absolute; left:-19px; top:2px; width:14px; height:14px; }
+  .tc-ride .end b { font-weight:600; }
+  .tc-ride .stop:has(+ .end)::before { bottom:50%; }
   .tc-pane .tc-alt { margin-top:6px; padding-top:6px; border-top:1px dashed var(--rule); color:var(--ink-2); }
   .tc-opt .t { display:flex; gap:4px; align-items:center; font:600 12px/1.2 var(--body); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .tc-opt .t svg { width:15px; height:15px; color:var(--bus); flex:none; }
@@ -816,6 +835,18 @@ function tcSlopes(p) {
 }
 const tcDur = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`;
 // the detail (variant A of the mockups): the station, three equal ways up from it, the departure, then the coach route
+// the coach part as a line map: each line on a solid segment (its badge, ride time, booking), the stop where it is left
+// (hollow dot), the walk on a dotted segment, the departure at the end
+function tcRide(t) {
+  const legs = t.legs || [], rows = [];
+  legs.forEach((l, i) => {
+    rows.push(`<li class="seg"><span class="tc-line">${esc(l.line)}</span>${l.min ? ` <span class="dur">${tcDur(l.min)}</span>` : ''}${l.booking ? ' <span class="book">sur réservation</span>' : ''}</li>`);
+    rows.push(`<li class="stop${i < legs.length - 1 ? ' change' : ''}">${esc(l.to || '')}${i < legs.length - 1 ? ' <span class="dur">correspondance</span>' : ''}</li>`);
+  });
+  if (t.walk && t.walk.m >= 50) rows.push(`<li class="walk">${TC_ICON.walk}à pied, ${tcWalk(t.walk)}</li>`);
+  rows.push(`<li class="end">${TC_ICON.ski}<b>${esc(t.dep.name)}</b></li>`);
+  return `<ol class="tc-ride">${rows.join('')}</ol>`;
+}
 // the detail: the station, the ways up as tabs (coach, taxi or stop, bike: each opens its pane below), the departure
 function tcDetail(h) {
   const t = h.transit, dep = t.dep;
@@ -826,8 +857,8 @@ function tcDetail(h) {
   const walk = t.walk && t.walk.m >= 50 ? `puis ${tcWalk(t.walk)} à pied` : 'au départ';
   const ways = []; // [icon, title, value, sub, pane or null]
   if (t.mode === 'bus') {
-    const route = `${legs.map(l => `${/^navette/i.test(l.line) ? '' : l.kind === 'navette' ? 'Navette ' : 'Car '}<span class="tc-line">${esc(l.line)}</span>${l.booking ? ' (sur réservation)' : ''} jusqu'à ${esc(l.to || '')}`).join(', puis ')}${t.walk.m >= 50 ? `, puis ${tcWalk(t.walk)} à pied` : ''}.`;
-    ways.push([TC_ICON.bus, legs.every(l => l.kind === 'navette') ? 'Navette' : 'Car', t.ride_min ? tcDur(t.ride_min) : '', t.ride_min ? '' : walk, `<p>${route}</p>`]);
+    const route = tcRide(t);
+    ways.push([TC_ICON.bus, legs.every(l => l.kind === 'navette') ? 'Navette' : 'Car', t.ride_min ? tcDur(t.ride_min) : '', t.ride_min ? '' : walk, route]);
   } else if (t.mode === 'road') ways.push([TC_ICON.bus, 'Car', '', 'aucune desserte', null]);
   if (t.mode !== 'train') {
     const r = t.road;
