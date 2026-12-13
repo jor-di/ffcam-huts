@@ -268,6 +268,13 @@
   .mapbar .row .chk { margin-left:auto; width:18px; height:18px; flex:none; border-radius:5px; border:1.5px solid #b9b2a3; display:grid; place-items:center; color:#fff; font-size:12px; }
   .mapbar .row[aria-checked=true] .chk { background:var(--pine); border-color:var(--pine); }
   .mapbar .sep { height:1px; margin:5px 4px; background:rgba(36,73,58,.12); }
+  .mapbar .ovl-opt { padding:2px 8px 8px 46px; font:500 12px/1.2 var(--body); color:var(--ink-2); }
+  .mapbar .legend { display:flex; gap:8px; margin:2px 0 8px; }
+  .mapbar .legend span { display:flex; align-items:center; gap:3px; font:500 11px/1 var(--mono); }
+  .mapbar .legend i { width:10px; height:10px; border-radius:3px; }
+  .mapbar .ovl-opt label { display:flex; align-items:center; gap:8px; }
+  .mapbar .ovl-opt input { flex:1; min-width:0; accent-color:var(--pine); height:24px; margin:0; }
+  .mapbar .ovl-opt output { width:3.2em; text-align:right; font:600 11px/1 var(--mono); color:var(--ink); }
   @media (prefers-reduced-motion: reduce) { .mapbar .pop, .mapbar .needle { transition:none; } }
   .maplibregl-popup-content { border-radius:var(--radius); box-shadow:var(--shadow); background:var(--paper); color:var(--ink); padding:0; overflow:hidden; border:1px solid var(--rule); width:300px; font:inherit; }
   .maplibregl-popup-close-button { color:var(--ink-2); top:8px; right:8px; font-size:20px; }
@@ -550,7 +557,10 @@ const map = L.map('map', { layers:[layers['Topo clair (Esri)']], zoomControl:fal
 // overlays (ticks in the base map list of the toolbar), drawn on top of any base map
 const overlays = {
   'Traces ski de rando (IGN)': L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=TRACES.RANDO.HIVERNALE&STYLE=normal&TILEMATRIXSET=PM_6_16&FORMAT=image/png&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
-    { minZoom:6, maxNativeZoom:16, maxZoom:20, opacity:0.9, attribution:'Traces de randonnée hivernale &copy; IGN' }),
+    { minZoom:6, maxNativeZoom:16, maxZoom:20, opacity:0.9, zIndex:3, attribution:'Traces de randonnée hivernale &copy; IGN' }),
+  // slopes over 30° (classes 30-35, 35-40, 40-45, 45+), from the LiDAR HD terrain; opacity set in the toolbar's list
+  'Carte des pentes (IGN)': L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.SLOPES.MOUNTAIN&STYLE=normal&TILEMATRIXSET=PM_0_16&FORMAT=image/png&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
+    { maxNativeZoom:16, maxZoom:20, zIndex:2, attribution:'Carte des pentes &copy; IGN' }),
 };
 L.control.scale({ imperial:false, position:'bottomright' }).addTo(map);
 
@@ -559,8 +569,16 @@ L.control.scale({ imperial:false, position:'bottomright' }).addTo(map);
    and cards, same base map (the default topo one becomes the IGN aerial photos). The Leaflet map follows the 3D one
    underneath (the list counts the huts of its view), and takes over again on « 3D » off. The toolbar drives
    whichever map is shown. */
-let base = 'Topo clair (Esri)', ski = false;
-const SKI = 'Traces ski de rando (IGN)';
+let base = 'Topo clair (Esri)';
+// overlays shown in the toolbar's list, under the base maps; in 3D a MapLibre layer each, slopes under the traces
+const OVL = {
+  slope: { name:'Carte des pentes (IGN)', label:'Pentes > 30°', on:false, minzoom:0 },
+  ski: { name:'Traces ski de rando (IGN)', label:'Traces ski de rando', on:false, minzoom:6 },
+};
+// the slopes' opacity, remembered in the browser
+let slopeOp = (() => { try { return +localStorage.getItem('dc-slope-op') || .6; } catch { return .6; } })();
+overlays[OVL.slope.name].setOpacity(slopeOp);
+const ovlOpacity = k => (k === 'slope' ? slopeOp : .9);
 const MAPLIBRE = 'https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.1/';
 let map3d = null, markers3d = [], popup3d = null, loading3d = null;
 const load3d = () => loading3d ||= new Promise((ok, ko) => {
@@ -623,7 +641,7 @@ async function enter3d(btn) {
   map3d = new maplibregl.Map({ container:el, style:style3d(name), center:[c.lng, c.lat], zoom:map.getZoom() - 1,
     pitch:0, maxPitch:80, attributionControl:{ compact:true } });
   map3d.on('rotate', () => { needle.style.transform = `rotate(${-map3d.getBearing()}deg)`; });
-  map3d.once('style.load', () => { if (ski) addSki3d(); });
+  map3d.once('style.load', () => Object.keys(OVL).forEach(k => OVL[k].on && addOverlay3d(k)));
   map3d.easeTo({ pitch:62, bearing:-15, zoom:Math.max(map3d.getZoom(), 9), duration:1500 }); // tilt in: the relief rises
   map3d.on('moveend', sync2d);
   draw3dMarkers();
@@ -644,18 +662,29 @@ function setBase(name) {
   map.removeLayer(layers[base]); map.addLayer(layers[name]); base = name;
   if (map3d) {
     map3d.removeLayer('base'); map3d.removeSource('base');
-    map3d.addSource('base', rasterSource(name)); map3d.addLayer({ id:'base', type:'raster', source:'base' }, map3d.getLayer('ski') ? 'ski' : undefined);
+    map3d.addSource('base', rasterSource(name)); map3d.addLayer({ id:'base', type:'raster', source:'base' }, Object.keys(OVL).find(k => map3d.getLayer(k)));
     map3d.setLayoutProperty('under', 'visibility', underVis(name));
   }
   drawLayerList();
 }
-const addSki3d = () => { map3d.addSource('ski', { ...rasterSource(SKI), minzoom:6, maxzoom:16 }); map3d.addLayer({ id:'ski', type:'raster', source:'ski', paint:{ 'raster-opacity':.9 } }); };
-function setSki(on) {
-  ski = on;
-  map[on ? 'addLayer' : 'removeLayer'](overlays[SKI]);
-  if (map3d) { if (on) addSki3d(); else { map3d.removeLayer('ski'); map3d.removeSource('ski'); } }
+function addOverlay3d(k) {
+  map3d.addSource(k, { ...rasterSource(OVL[k].name), minzoom:OVL[k].minzoom, maxzoom:16 });
+  const above = Object.keys(OVL).slice(Object.keys(OVL).indexOf(k) + 1).find(o => map3d.getLayer(o)); // keep OVL's order
+  map3d.addLayer({ id:k, type:'raster', source:k, paint:{ 'raster-opacity':ovlOpacity(k) } }, above);
+}
+function setOverlay(k, on) {
+  OVL[k].on = on;
+  map[on ? 'addLayer' : 'removeLayer'](overlays[OVL[k].name]);
+  if (map3d) { if (on) addOverlay3d(k); else { map3d.removeLayer(k); map3d.removeSource(k); } }
   drawLayerList();
 }
+function setSlopeOpacity(v) {
+  slopeOp = v;
+  overlays[OVL.slope.name].setOpacity(v);
+  if (map3d?.getLayer('slope')) map3d.setPaintProperty('slope', 'raster-opacity', v);
+  try { localStorage.setItem('dc-slope-op', v); } catch { /* private window: not remembered */ }
+}
+const SLOPE_LEGEND = [['#f1e70b', '30°'], ['#f86f21', '35°'], ['#f80000', '40°'], ['#cb87ba', '45°']];
 // thumbnails: each layer's own tile over the Mont Blanc (zoom 10)
 const thumb = name => { const l = layers[name] || overlays[name]; return l._url.replace('{s}', (l.options.subdomains || 'abc')[0]).replace('{z}', 10).replace('{x}', 531).replace('{y}', 365); };
 const shortBase = name => name.replace(/ \(.*\)$/, '');
@@ -670,7 +699,10 @@ let pop, layersBtn, northBtn, needle;
 function drawLayerList() {
   if (!pop?.classList.contains('open')) return; // drawn when opened: the thumbnails load then
   pop.innerHTML = Object.keys(layers).map(n => `<button type="button" class="row" data-base="${esc(n)}" aria-pressed="${n === base}"><img src="${esc(thumb(n))}" alt="" loading="lazy">${esc(shortBase(n))}</button>`).join('')
-    + `<div class="sep"></div><button type="button" class="row" data-ski role="menuitemcheckbox" aria-checked="${ski}"><img src="${esc(thumb(SKI))}" alt="" loading="lazy" style="background:#e8ece4">Traces ski de rando<span class="chk">${ski ? '✓' : ''}</span></button>`;
+    + '<div class="sep"></div>' + Object.entries(OVL).map(([k, o]) => `<button type="button" class="row" data-ovl="${k}" role="menuitemcheckbox" aria-checked="${o.on}"><img src="${esc(thumb(o.name))}" alt="" loading="lazy" style="background:#e8ece4">${o.label}<span class="chk">${o.on ? '✓' : ''}</span></button>`
+      + (k === 'slope' && o.on ? `<div class="ovl-opt"><div class="legend">${SLOPE_LEGEND.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>
+        <label>Opacité <input type="range" min="20" max="100" step="5" value="${Math.round(slopeOp * 100)}" aria-label="Opacité des pentes"><output>${Math.round(slopeOp * 100)} %</output></label></div>` : '')).join('');
+  pop.querySelector('.ovl-opt input')?.addEventListener('input', e => { setSlopeOpacity(e.target.value / 100); e.target.nextElementSibling.textContent = `${e.target.value} %`; });
 }
 function toggleLayers(open = !pop.classList.contains('open')) {
   pop.classList.toggle('open', open); layersBtn.setAttribute('aria-expanded', open);
@@ -698,7 +730,7 @@ mapbar.onAdd = () => {
     else if (act === '3d') map3d ? exit3d(b) : enter3d(b);
     else if (act === 'layers') toggleLayers();
     else if (b.dataset.base) setBase(b.dataset.base);
-    else if ('ski' in b.dataset) setSki(!ski);
+    else if (b.dataset.ovl) setOverlay(b.dataset.ovl, !OVL[b.dataset.ovl].on);
   });
   return box;
 };
