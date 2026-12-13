@@ -49,6 +49,27 @@ def download(res, cache)
   path
 end
 
+# The coach ride of each plan, from the timetables: "min" on each leg (median time from the stop by the station to the
+# stop where the leg ends) and "ride_min" on the plan (the legs added, without the wait at a change). One more reading of
+# stop_times.txt per feed, for its lines on the map only. The legs' "ride" ([line, board, alight]) is dropped.
+def add_ride_times(plans, zips, from, to)
+  legs = plans.flat_map { |p| p.fetch("legs", []) }.select { |l| l["ride"] }
+  legs.group_by { |l| l["ride"][0].split(":", 2)[0] }.each do |key, ls|
+    path, stale = zips[key]
+    next unless path
+    raw = ->(id) { id.split(":", 2)[1] }
+    want = ->(l) { line, board, alight = l["ride"]; [raw[line], board.map(&raw), alight.map(&raw)] }
+    wanted = ls.map(&want).uniq
+    minutes = stale ? Transit.ride_minutes(path, wanted, from: from << 12, to: to << 12) : Transit.ride_minutes(path, wanted, from: from, to: to)
+    ls.each { |l| (m = minutes[want[l]]) && l["min"] = m }
+  end
+  plans.each do |p|
+    ls = p.fetch("legs", [])
+    ls.each { |l| l.delete("ride") }
+    p["ride_min"] = ls.sum { |l| l["min"] } if ls.any? && ls.all? { |l| l["min"] }
+  end
+end
+
 def main
   cache = File.join(Couchette::ROOT, "cache", "gtfs")
   only = nil
@@ -68,6 +89,7 @@ def main
   datasets = JSON.parse(Couchette.utf8(Couchette.fetch(DATASETS, nil, Couchette::HEADERS, 120)[1]))
   net = Transit::Network.new
   used = []
+  zips = {} # feed key -> [zip, stale]
   resolve(feeds, datasets).each do |res|
     path = download(res, cache)
     data = Transit.read_feed(path, feed: res["key"], from: from, to: to)
@@ -81,6 +103,7 @@ def main
       next
     end
     net.add(data, kind: res["feed"]["kind"], stale: stale)
+    zips[res["key"]] = [path, stale]
     used << { "slug" => res["slug"], "url" => res["url"], "title" => res["title"], "updated" => res["updated"], "stops" => data["stops"].size, "stale" => stale || nil }.compact
     warn "  #{res['title']}: #{data['stops'].size} stops served#{stale ? ' (last winter)' : ''}"
   end
@@ -99,6 +122,7 @@ def main
     [id, previous[id]]
   end
   ign.save
+  add_ride_times(plans.map(&:last).compact, zips, from, to)
   huts = only ? previous.merge(plans.to_h) : plans.to_h
   huts.compact!
   data = { "_comment" => "Made by bin/refresh-transit (lib/transit.rb): how to reach each hut's ski departure by train and coach this winter. mode bus: legs from the station to the stop, then walk to the departure; train: the station is at the departure; road: no coach, the road from the nearest station (taxi time, bike D+).",

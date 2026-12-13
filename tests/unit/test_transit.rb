@@ -136,6 +136,15 @@ class TestTransit < Minitest::Test
     end
   end
 
+  def test_ride_minutes
+    Dir.mktmpdir do |dir|
+      gtfs(dir)
+      want = [["S32", %w[GR GR2], ["ORE"]], ["S82", ["VDI"], ["BSMGR"]]]
+      assert_equal({ want[0] => 60, want[1] => nil }, Transit.ride_minutes(dir, want, from: WINTER[0], to: WINTER[1]),
+                   "S32: 09:00 → 10:00; S82 never runs from Val d'Isère to Bourg in this feed")
+    end
+  end
+
   def test_gain_ignores_small_wiggles
     assert_equal [100, 0], Transit.gain([1000, 1001, 1000, 1002, 1050, 1049, 1100])
     assert_equal [20, 30], Transit.gain([1000, 1020, 990])
@@ -156,7 +165,7 @@ class TestTransit < Minitest::Test
       refute p["dep"]["main"]
       assert_equal 3, p["dep"]["count"]
       assert_equal "Saint-Jean-de-Maurienne", p["station"]
-      assert_equal [{ "line" => "S32", "kind" => "car", "to" => "L'Orée des Pistes" }], p["legs"]
+      assert_equal [{ "line" => "S32", "kind" => "car", "to" => "L'Orée des Pistes", "ride" => ["f:S32", ["f:GR"], ["f:ORE"]] }], p["legs"]
       assert_equal 24_600, p["road"]["m"]
       assert_equal "Saint-Jean-de-Maurienne", p["road"]["from"]
     end
@@ -165,8 +174,8 @@ class TestTransit < Minitest::Test
   def test_plan_two_legs_names_the_change
     Dir.mktmpdir do |dir|
       p = Transit.plan([{ "name" => "Le Fornet", "lat" => 45.4251, "lon" => 7.0151, "topos" => 4 }], network(dir), walker: WALK, roader: ROAD)
-      assert_equal [{ "line" => "S82", "kind" => "car", "to" => "Val d'Isère Gare routière" },
-                    { "line" => "Train rouge", "kind" => "car", "to" => "Téléphérique du Fornet" }], p["legs"]
+      assert_equal [{ "line" => "S82", "kind" => "car", "to" => "Val d'Isère Gare routière", "ride" => ["f:S82", ["f:BSMGR"], ["f:VDI"]] },
+                    { "line" => "Train rouge", "kind" => "car", "to" => "Téléphérique du Fornet", "ride" => ["f:RT", ["f:VDI2"], ["f:FOR"]] }], p["legs"]
     end
   end
 

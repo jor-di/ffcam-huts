@@ -137,6 +137,37 @@ module Transit
     route["route_type"] == "715" || route["network_id"].to_s.match?(/flexo|\Atad/i) || "#{route['route_long_name']} #{route['route_desc']}".match?(/sur réservation|à la demande|\bTAD\b/i)
   end
 
+  # Median ride time in minutes of each wanted [route_id, board_stops, alight_stops] (raw GTFS ids; a stop is often two
+  # platforms, one per direction) on the trips running in [from, to]: {wanted => minutes or nil}. A trip counts when it
+  # passes one of the board stops, then one of the alight stops. A second reading of stop_times.txt, for the few lines
+  # shown on the map.
+  def ride_minutes(source, wanted, from:, to:)
+    services = active_services(source, from, to)
+    routes = wanted.map(&:first).to_set
+    trips = {}
+    each_row(source, "trips.txt") { |r| trips[r["trip_id"]] = r["route_id"] if routes.include?(r["route_id"]) && services.include?(r["service_id"]) }
+    ends = wanted.flat_map { |_, a, b| a + b }.to_set
+    seen = Hash.new { |h, k| h[k] = [] } # trip -> [[sequence, stop, seconds]]
+    each_row(source, "stop_times.txt") do |r|
+      next unless trips.key?(r["trip_id"]) && ends.include?(r["stop_id"])
+      time = r["departure_time"].to_s.empty? ? r["arrival_time"] : r["departure_time"]
+      next if time.to_s.empty?
+      h, m, s = time.split(":").map(&:to_i)
+      seen[r["trip_id"]] << [r["stop_sequence"].to_i, r["stop_id"], h * 3600 + m * 60 + s]
+    end
+    wanted.to_h do |w|
+      route, board, alight = w
+      rides = seen.filter_map do |trip, at|
+        next unless trips[trip] == route
+        at = at.sort
+        a = at.find { |_, sid, _| board.include?(sid) } or next
+        b = at.reverse.find { |seq, sid, _| alight.include?(sid) && seq > a[0] } or next
+        (b[2] - a[2]) / 60.0
+      end.sort
+      [w, rides.empty? ? nil : rides[rides.size / 2].round]
+    end
+  end
+
   # The stops of a feed served in [from, to], with their lines: {"stops" => [{id, name, lat, lon, rail, lines}],
   # "lines" => {route_id => {label, rail, stops}}}. Stops and lines get ids prefixed by `feed` (unique across feeds).
   def read_feed(source, feed:, from:, to:)
@@ -214,31 +245,38 @@ module Transit
       found.sort_by(&:first)
     end
 
+    # The stops of `line` within `radius` metres of stop `id` (itself included): the platforms of both directions.
+    def platforms(line, id, radius = CHANGE_M)
+      s = @stops[id] or return [id]
+      @lines[line]["stops"].select { |o| (t = @stops[o]) && Transit.distance_m(s["lat"], s["lon"], t["lat"], t["lon"]) <= radius }
+    end
+
     def station_near(lat, lon, radius = STATION_NEAR_M) = near(lat, lon, radius).find { |_, s| s["rail"] }&.last
 
-    # The station a coach line goes to (one of its stops within STATION_NEAR_M of a station), nil if none. When it
-    # serves several, the one nearest to `toward` ([lat, lon]).
+    # The station a coach line goes to (one of its stops within STATION_NEAR_M of a station): [station, that stop], nil
+    # if none. When it serves several, the one nearest to `toward` ([lat, lon]).
     def station_of(line, toward)
       @station_of ||= {}
       found = @station_of[line] ||= @lines[line]["stops"].filter_map do |sid|
         s = @stops[sid] or next
-        station_near(s["lat"], s["lon"])
-      end.uniq { |s| s["name"] }
-      found.min_by { |s| Transit.distance_m(toward[0], toward[1], s["lat"], s["lon"]) }
+        (st = station_near(s["lat"], s["lon"])) && [st, s]
+      end.uniq { |st, _| st["name"] }
+      found.min_by { |st, _| Transit.distance_m(toward[0], toward[1], st["lat"], st["lon"]) }
     end
 
-    # How to come from a station to `stop`: [station, [line, ...]] with one line (direct) or two (one change, the first
-    # line going to the station); nil if no station is reachable with at most one change.
+    # How to come from a station to `stop`: [station, [line, ...], [[board, alight], ...]] with one line (direct) or
+    # two (one change, the first line going to the station), and the stop ids where each is taken and left; nil if no
+    # station is reachable with at most one change.
     def from_station(stop, toward)
       coach = stop["lines"].reject { |l| @lines[l]["rail"] }
-      coach.each { |l| (st = station_of(l, toward)) and return [st, [l]] }
+      coach.each { |l| (st, b = station_of(l, toward)) and return [st, [l], [[b["id"], stop["id"]]]] }
       coach.each do |l|
         @lines[l]["stops"].each do |sid|
           s = @stops[sid] or next
           near(s["lat"], s["lon"], CHANGE_M).each do |_, t|
             (t["lines"] - coach).each do |l2|
-              next if @lines[l2]["rail"]
-              st = station_of(l2, toward) and return [st, [l2, l]]
+              next if @lines[l2]["rail"] || !@lines[l2]["stops"].include?(t["id"])
+              (st, b = station_of(l2, toward)) and return [st, [l2, l], [[b["id"], t["id"]], [s["id"], stop["id"]]]]
             end
           end
         end
@@ -366,17 +404,19 @@ module Transit
       if stop["rail"]
         out.merge!("mode" => "train", "station" => stop["name"], "legs" => [])
       else
-        station, lines = net.from_station(stop, [dep["lat"], dep["lon"]])
+        station, lines, boards = net.from_station(stop, [dep["lat"], dep["lon"]])
         line = lines&.last || stop["lines"].find { |l| !net.lines[l]["rail"] }
-        legs = (lines || [line]).map { |l| { "line" => net.lines[l]["label"], "kind" => net.kind(l), "booking" => net.lines[l]["booking"] || nil }.compact }
+        legs = (lines || [line]).each_with_index.map do |l, i|
+          info = net.lines[l]
+          leg = { "line" => info["label"], "kind" => net.kind(l), "booking" => info["booking"] || nil }.compact
+          leg["to"] = net.stops[boards[i][1]]["name"] if boards
+          # [line, board platforms, alight platforms]: read by bin/refresh-transit for the ride time, then dropped
+          leg["ride"] = [l, net.platforms(l, boards[i][0]), net.platforms(l, boards[i][1])] if boards
+          leg
+        end
         last = net.lines[(lines || [line]).last]
         legs.last["booking"] = true if last["ask"]&.include?(stop["id"])
         legs.last["to"] = stop["name"]
-        if lines && lines.size == 2
-          via = net.lines[lines[0]]["stops"].filter_map { |sid| net.stops[sid] }
-                   .select { |s| net.lines[lines[1]]["stops"].any? { |t| (u = net.stops[t]) && distance_m(s["lat"], s["lon"], u["lat"], u["lon"]) <= CHANGE_M } }
-          legs.first["to"] = via.first["name"] if via.any?
-        end
         out.merge!("mode" => "bus", "legs" => legs)
         out["station"] = station["name"] if station
         out["stale"] = true if (lines || [line]).any? { |l| net.stale?(l) }

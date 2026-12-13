@@ -316,7 +316,14 @@ Où se fait la réconciliation : **uniquement à la construction de la carte**. 
 Pour chaque refuge, comment rejoindre en hiver son départ de ski de rando en train, car ou navette. La carte le montre à deux endroits :
 
 - **dans la liste**, un tracé comme un plan de métro, après « type · altitude ». Trait épais : train. Trait fin : car ou navette, avec un rond creux par correspondance. Pointillés : la marche, ou la route quand aucun car ne passe. ▲ : le départ. Le chiffre bleu donne la distance après le dernier véhicule : la marche jusqu'au départ, ou la route depuis la gare ;
-- **dans la fiche**, la tuile « Y aller sans voiture » montre les étapes en frise : 🚆 gare › 🚌 ligne(s) › 🚶 marche › ⛷ départ. Sans car, la frise devient 🚆 gare › 🚗🚲 km › ⛷ départ. Un clic ouvre le détail par-dessus le corps de la fiche, sans l'allonger : les étapes, « Sans attendre le car » (taxi ou stop : km et minutes ; vélo : D+), le nombre de départs sur Skitour et la source. « Masquer ✕ » ou Échap referme le détail.
+- **dans la fiche**, la tuile « Y aller sans voiture » montre le trajet en pictos seuls : 🚆 › 🚌 (un par ligne) › 🚶 › ⛷. Sans car, ce sont 🚆 › 🚗🚲 › ⛷. Un clic ouvre le détail par-dessus le corps de la fiche, sans l'allonger. On y trouve, dans l'ordre :
+  - la gare, l'information qui décide ;
+  - trois cases égales : car (durée du trajet, puis la marche), taxi ou stop (minutes, km), vélo (D+, km) ;
+  - le départ nommé, avec son altitude ;
+  - le trajet du car (lignes, arrêts, correspondance, « sur réservation ») ;
+  - le nombre de départs sur Skitour et les sources.
+
+  « Masquer ✕ » ou Échap referme le détail. La fiche ne donne ni fréquence ni lien d'horaires. La fréquence induirait en erreur, puisqu'elle change entre le vendredi, le samedi et le dimanche. Les fiches d'horaires par ligne sont absentes des flux : seul Lignes d'Azur donne des PDF (`route_url`).
 - un filtre, l'interrupteur « Départ en transport en commun », ne garde que les refuges dont un car, une navette ou un train passe cet hiver à moins de 5 km à pied d'un départ. Les refuges en mode `road` ne comptent pas.
 
 Formats affichés : `1,5 km, 240 D+` ; les milliers avec une espace insécable (`1 283 D+`) ; la marche sans D+ sous 20 m.
@@ -329,6 +336,7 @@ Formats affichés : `1,5 km, 240 D+` ; les milliers avec une espace insécable (
 | 2. Arrêts desservis cet hiver | `bin/refresh-transit` | horaires GTFS de transport.data.gouv.fr (`catalog/manual/transit_feeds.json`). Tous les fichiers GTFS d'un jeu sont lus : la Savoie publie à part ses « lignes touristiques », les cars S32, S66 et S82 vers les stations. un arrêt compte si un de ses services roule au moins un jour entre la date du relevé (au plus tôt le 15/12) et le 15/04 (`calendar.txt` + `calendar_dates.txt`) | en mémoire ; zips dans `cache/gtfs/` (ignoré par git) |
 | 3. Arrêt le plus proche | idem | parmi les départs retenus, celui qui a l'arrêt desservi le plus proche à vol d'oiseau (≤ 5 km). Une gare située au plus 300 m plus loin que cet arrêt passe devant lui : c'est alors le mode `train`, sans car ni « sans attendre le car » | |
 | 4. Lien avec une gare | idem | une ligne de l'arrêt passe à ≤ 300 m d'une gare desservie (gare routière à côté de la gare SNCF), directement ou avec **une** correspondance entre deux lignes de car ou navette dont des arrêts sont à ≤ 250 m (Prariond : S82 jusqu'à Val d'Isère, puis la navette Train rouge) | `legs`, `station` |
+| 4 bis. Durée du car | idem | une deuxième lecture de `stop_times.txt`, pour les seules lignes retenues : durée médiane, cet hiver, entre l'arrêt de la gare et l'arrêt d'arrivée (tous les quais à moins de 250 m, un par sens), additionnée sur les deux lignes s'il y a une correspondance, sans compter l'attente. Il manque la durée quand aucun car ne fait ce trajet dans ce sens (8 sur 93 au 13/12/2026) | `legs[].min`, `ride_min` |
 | 5. Marche de l'arrêt au départ | idem | IGN Géoplateforme, itinéraire piéton `bdtopo-osrm` (`shortest`), puis altitudes RGE ALTI le long du tracé (D+ / D− avec 3 m d'hystérésis) ; au-delà de 5 km, l'arrêt ne compte pas | `walk` |
 | 6. Sans car : la route depuis la gare | idem | gare la plus proche du départ principal. À moins de 3 km à vol d'oiseau, c'est la marche (mode `train`). Sinon, IGN voiture `fastest` (taxi ou stop : km, minutes) et `shortest` (vélo : km, D+ ; l'IGN n'a pas de profil vélo). La route compte entre 3 et 40 km, sinon rien : sous 3 km, elle s'arrête avant le départ (le Montenvers, par le train à crémaillère) | `mode: road`, `road` |
 | 7. « Sans attendre le car » | idem | la même route, depuis la gare d'où part le car (de 3 à 60 km) | `road` d'un `mode: bus` |

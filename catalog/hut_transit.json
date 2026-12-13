@@ -296,12 +296,14 @@
         {
           "line": "P46",
           "kind": "car",
-          "to": "Eglise"
+          "to": "Eglise",
+          "min": 79
         },
         {
           "line": "P45",
           "kind": "car",
-          "to": "Station - Sancy"
+          "to": "Station - Sancy",
+          "min": 25
         }
       ],
       "station": "Clermont-Ferrand",
@@ -314,7 +316,8 @@
           "down": 437
         },
         "from": "Clermont-Ferrand"
-      }
+      },
+      "ride_min": 104
     },
     "BK_STRUCTURE:103": {
       "dep": {
@@ -335,12 +338,14 @@
         {
           "line": "663",
           "kind": "car",
-          "to": "Clermont-L'Herault - Gare Routiere"
+          "to": "Gignac - Pem",
+          "min": 80
         },
         {
           "line": "668",
           "kind": "car",
-          "to": "Saint-Guilhem-Le-Desert - Centre"
+          "to": "Saint-Guilhem-Le-Desert - Centre",
+          "min": 15
         }
       ],
       "station": "Bédarieux",
@@ -353,7 +358,8 @@
           "down": 551
         },
         "from": "Bédarieux"
-      }
+      },
+      "ride_min": 95
     },
     "BK_STRUCTURE:108": {
       "mode": "road",
@@ -463,12 +469,14 @@
         {
           "line": "968",
           "kind": "car",
-          "to": "LUZ-SAINT-SAUVEUR - Place 8 Mai 1945"
+          "to": "LUZ-SAINT-SAUVEUR - Place 8 Mai 1945",
+          "min": 56
         },
         {
           "line": "Luz Saint Sauveur Gavarnie",
           "kind": "car",
-          "to": "GAVARNIE - station"
+          "to": "GAVARNIE - station",
+          "min": 60
         }
       ],
       "station": "Lourdes",
@@ -481,7 +489,8 @@
           "down": 215
         },
         "from": "Lourdes"
-      }
+      },
+      "ride_min": 116
     },
     "BK_STRUCTURE:113": {
       "dep": {
@@ -503,12 +512,14 @@
         {
           "line": "960",
           "kind": "car",
-          "to": "BAGNÈRES-DE-BIGORRE - Ancienne Gare SNCF"
+          "to": "LA MONGIE - Pic du Midi - Office du tourisme",
+          "min": 90
         },
         {
           "line": "SKIBUS Bagnères-de-Bigorre <> La Mongie",
           "kind": "navette",
-          "to": "Artigues - Artigues"
+          "to": "Artigues - Artigues",
+          "min": 10
         }
       ],
       "station": "Tarbes",
@@ -521,7 +532,8 @@
           "down": 4
         },
         "from": "Tarbes"
-      }
+      },
+      "ride_min": 100
     },
     "BK_STRUCTURE:116": {
       "dep": {
@@ -542,12 +554,14 @@
         {
           "line": "968",
           "kind": "car",
-          "to": "LUZ-SAINT-SAUVEUR - Place 8 Mai 1945"
+          "to": "LUZ-SAINT-SAUVEUR - Place 8 Mai 1945",
+          "min": 56
         },
         {
           "line": "Luz Saint Sauveur Gavarnie",
           "kind": "car",
-          "to": "GAVARNIE-GÈDRE - Office de Tourisme"
+          "to": "GAVARNIE-GÈDRE - Office de Tourisme",
+          "min": 40
         }
       ],
       "station": "Lourdes",
@@ -560,7 +574,8 @@
           "down": 240
         },
         "from": "Lourdes"
-      }
+      },
+      "ride_min": 96
     },
     "BK_STRUCTURE:125": {
       "dep": {
@@ -582,7 +597,8 @@
         {
           "line": "560",
           "kind": "car",
-          "to": "PORTÉ-PUYMORENS - Castel Izard"
+          "to": "PORTÉ-PUYMORENS - Castel Izard",
+          "min": 24
         }
       ],
       "station": "Latour-de-Carol - Enveitg",
@@ -595,7 +611,8 @@
           "down": 10
         },
         "from": "Latour-de-Carol - Enveitg"
-      }
+      },
+      "ride_min": 24
     },
     "BK_STRUCTURE:127": {
       "mode": "road",
@@ -638,15 +655,18 @@
         {
           "line": "454",
           "kind": "car",
-          "to": "SAINT-GIRONS - Cité Scolaire"
+          "to": "SAINT-GIRONS - PEM (ancienne Gare)",
+          "min": 76
         },
         {
           "line": "455",
           "kind": "car",
-          "to": "SENTEIN - Place"
+          "to": "SENTEIN - Place",
+          "min": 42
         }
       ],
-      "station": "Foix"
+      "station": "Foix",
+      "ride_min": 118
     },
     "BK_STRUCTURE:129": {
       "dep": {
@@ -668,7 +688,8 @@
         {
           "line": "520",
           "kind": "car",
-          "to": "VERNET-LES-BAINS - Av du Dr Jalibert"
+          "to": "VERNET-LES-BAINS - Av du Dr Jalibert",
+          "min": 20
         }
       ],
       "station": "Prades - Molitg-les-Bains",
@@ -681,7 +702,8 @@
           "down": 30
         },
         "from": "Prades - Molitg-les-Bains"
-      }
+      },
+      "ride_min": 20
     },
     "BK_STRUCTURE:13": {
       "mode": "road",
@@ -724,12 +746,14 @@
         {
           "line": "968",
           "kind": "car",
-          "to": "LUZ-SAINT-SAUVEUR - Place 8 Mai 1945"
+          "to": "LUZ-SAINT-SAUVEUR - Place 8 Mai 1945",
+          "min": 56
         },
         {
           "line": "Luz Saint Sauveur Bareges",
           "kind": "car",
-          "to": "BARÈGES - Place de la mairie"
+          "to": "BARÈGES - Place de la mairie",
+          "min": 15
         }
       ],
       "station": "Lourdes",
@@ -742,7 +766,8 @@
           "down": 224
         },
         "from": "Lourdes"
-      }
+      },
+      "ride_min": 71
     },
     "BK_STRUCTURE:15": {
       "dep": {
@@ -763,12 +788,14 @@
         {
           "line": "Y92",
           "kind": "car",
-          "to": "Gare Routière"
+          "to": "Les Perrières",
+          "min": 32
         },
         {
           "line": "Navette - Balad'Aulps Bus",
           "kind": "car",
-          "to": "Chef-lieu"
+          "to": "Chef-lieu",
+          "min": 24
         }
       ],
       "station": "Cluses",
@@ -781,7 +808,8 @@
           "down": 359
         },
         "from": "Cluses"
-      }
+      },
+      "ride_min": 56
     },
     "BK_STRUCTURE:17": {
       "mode": "road",
@@ -847,8 +875,9 @@
         {
           "line": "812",
           "kind": "car",
+          "to": "METZERAL - Steinabruck",
           "booking": true,
-          "to": "METZERAL - Steinabruck"
+          "min": 18
         }
       ],
       "station": "Muhlbach-sur-Munster Mairie",
@@ -861,7 +890,8 @@
           "down": 0
         },
         "from": "Muhlbach-sur-Munster Mairie"
-      }
+      },
+      "ride_min": 18
     },
     "BK_STRUCTURE:22": {
       "dep": {
@@ -883,10 +913,12 @@
         {
           "line": "02",
           "kind": "navette",
-          "to": "Le Tour"
+          "to": "Le Tour",
+          "min": 4
         }
       ],
-      "station": "Montroc le Planet"
+      "station": "Montroc le Planet",
+      "ride_min": 4
     },
     "BK_STRUCTURE:26": {
       "dep": {
@@ -926,7 +958,8 @@
         {
           "line": "02",
           "kind": "navette",
-          "to": "Centre Technique"
+          "to": "Centre Technique",
+          "min": 6
         }
       ],
       "station": "Les Pélerins",
@@ -939,7 +972,8 @@
           "down": 24
         },
         "from": "Les Pélerins"
-      }
+      },
+      "ride_min": 6
     },
     "BK_STRUCTURE:34": {
       "dep": {
@@ -961,8 +995,8 @@
         {
           "line": "Y84",
           "kind": "car",
-          "booking": true,
-          "to": "Le Barattet"
+          "to": "Le Barattet",
+          "booking": true
         }
       ],
       "station": "Saint-Gervais-les-Bains-Le Fayet",
@@ -1062,7 +1096,8 @@
         {
           "line": "S66",
           "kind": "car",
-          "to": "Office du Tourisme"
+          "to": "Office du Tourisme",
+          "min": 40
         }
       ],
       "station": "Moûtiers-Salins-Brides-les-B.",
@@ -1075,7 +1110,8 @@
           "down": 132
         },
         "from": "Moûtiers-Salins-Brides-les-B."
-      }
+      },
+      "ride_min": 40
     },
     "BK_STRUCTURE:44": {
       "dep": {
@@ -1096,7 +1132,8 @@
         {
           "line": "S66",
           "kind": "car",
-          "to": "Bouquetin"
+          "to": "Bouquetin",
+          "min": 65
         }
       ],
       "station": "Moûtiers-Salins-Brides-les-B.",
@@ -1109,7 +1146,8 @@
           "down": 153
         },
         "from": "Moûtiers-Salins-Brides-les-B."
-      }
+      },
+      "ride_min": 65
     },
     "BK_STRUCTURE:45": {
       "dep": {
@@ -1131,7 +1169,8 @@
         {
           "line": "S66",
           "kind": "car",
-          "to": "La Grande Cordée"
+          "to": "La Grande Cordée",
+          "min": 70
         }
       ],
       "station": "Moûtiers-Salins-Brides-les-B.",
@@ -1144,7 +1183,8 @@
           "down": 169
         },
         "from": "Moûtiers-Salins-Brides-les-B."
-      }
+      },
+      "ride_min": 70
     },
     "BK_STRUCTURE:46": {
       "dep": {
@@ -1165,7 +1205,8 @@
         {
           "line": "S53",
           "kind": "car",
-          "to": "Patinoire"
+          "to": "Patinoire",
+          "min": 80
         }
       ],
       "station": "Modane",
@@ -1178,7 +1219,8 @@
           "down": 170
         },
         "from": "Modane"
-      }
+      },
+      "ride_min": 80
     },
     "BK_STRUCTURE:47": {
       "dep": {
@@ -1200,7 +1242,8 @@
         {
           "line": "S53",
           "kind": "car",
-          "to": "Patinoire"
+          "to": "Patinoire",
+          "min": 80
         }
       ],
       "station": "Modane",
@@ -1213,7 +1256,8 @@
           "down": 170
         },
         "from": "Modane"
-      }
+      },
+      "ride_min": 80
     },
     "BK_STRUCTURE:47ntr9jg1dif": {
       "dep": {
@@ -1234,7 +1278,8 @@
         {
           "line": "542",
           "kind": "car",
-          "to": "École Saint-Antoine"
+          "to": "École Saint-Antoine",
+          "min": 18
         }
       ],
       "station": "L'Argentière les Écrins",
@@ -1247,7 +1292,8 @@
           "down": 41
         },
         "from": "L'Argentière les Écrins"
-      }
+      },
+      "ride_min": 18
     },
     "BK_STRUCTURE:48": {
       "dep": {
@@ -1269,7 +1315,8 @@
         {
           "line": "S53",
           "kind": "car",
-          "to": "Patinoire"
+          "to": "Patinoire",
+          "min": 80
         }
       ],
       "station": "Modane",
@@ -1282,7 +1329,8 @@
           "down": 170
         },
         "from": "Modane"
-      }
+      },
+      "ride_min": 80
     },
     "BK_STRUCTURE:4m2wkebwwg2f": {
       "dep": {
@@ -1303,8 +1351,9 @@
         {
           "line": "Y84",
           "kind": "car",
+          "to": "Chef-lieu",
           "booking": true,
-          "to": "Chef-lieu"
+          "min": 29
         }
       ],
       "station": "Saint-Gervais-les-Bains-Le Fayet",
@@ -1317,7 +1366,8 @@
           "down": 37
         },
         "from": "Saint-Gervais-les-Bains-Le Fayet"
-      }
+      },
+      "ride_min": 29
     },
     "BK_STRUCTURE:5": {
       "mode": "road",
@@ -1360,7 +1410,8 @@
         {
           "line": "S66",
           "kind": "car",
-          "to": "Pont du Vah"
+          "to": "Pont du Vah",
+          "min": 65
         }
       ],
       "station": "Moûtiers-Salins-Brides-les-B.",
@@ -1373,7 +1424,8 @@
           "down": 150
         },
         "from": "Moûtiers-Salins-Brides-les-B."
-      }
+      },
+      "ride_min": 65
     },
     "BK_STRUCTURE:51": {
       "dep": {
@@ -1395,7 +1447,8 @@
         {
           "line": "S52",
           "kind": "car",
-          "to": "Le Coin"
+          "to": "Le Coin",
+          "min": 30
         }
       ],
       "station": "Modane",
@@ -1408,7 +1461,8 @@
           "down": 7
         },
         "from": "Modane"
-      }
+      },
+      "ride_min": 30
     },
     "BK_STRUCTURE:52": {
       "dep": {
@@ -1430,7 +1484,8 @@
         {
           "line": "S52",
           "kind": "car",
-          "to": "Le Coin"
+          "to": "Le Coin",
+          "min": 30
         }
       ],
       "station": "Modane",
@@ -1443,7 +1498,8 @@
           "down": 7
         },
         "from": "Modane"
-      }
+      },
+      "ride_min": 30
     },
     "BK_STRUCTURE:53": {
       "dep": {
@@ -1465,7 +1521,8 @@
         {
           "line": "S53",
           "kind": "car",
-          "to": "La Bessannaise"
+          "to": "La Bessannaise",
+          "min": 69
         }
       ],
       "station": "Modane",
@@ -1478,7 +1535,8 @@
           "down": 164
         },
         "from": "Modane"
-      }
+      },
+      "ride_min": 69
     },
     "BK_STRUCTURE:54": {
       "mode": "road",
@@ -1522,13 +1580,15 @@
         {
           "line": "C9",
           "kind": "car",
-          "to": "Domène, Domène Mairie"
+          "to": "Domène, Domène Mairie",
+          "min": 14
         },
         {
           "line": "58",
           "kind": "car",
           "booking": true,
-          "to": "Revel, Le Geymond"
+          "to": "Revel, Le Geymond",
+          "min": 19
         }
       ],
       "station": "Lancey",
@@ -1541,7 +1601,8 @@
           "down": 56
         },
         "from": "Lancey"
-      }
+      },
+      "ride_min": 33
     },
     "BK_STRUCTURE:57": {
       "dep": {
@@ -1563,7 +1624,8 @@
         {
           "line": "S32",
           "kind": "car",
-          "to": "L'Oree des pistes"
+          "to": "L'Oree des pistes",
+          "min": 70
         }
       ],
       "station": "Saint-Jean-de-Maurienne Arvan",
@@ -1576,7 +1638,8 @@
           "down": 127
         },
         "from": "Saint-Jean-de-Maurienne Arvan"
-      }
+      },
+      "ride_min": 70
     },
     "BK_STRUCTURE:58": {
       "dep": {
@@ -1598,7 +1661,8 @@
         {
           "line": "S40",
           "kind": "car",
-          "to": "Les Verneys"
+          "to": "Les Verneys",
+          "min": 60
         }
       ],
       "station": "Saint-Michel - Valloire",
@@ -1611,7 +1675,8 @@
           "down": 165
         },
         "from": "Saint-Michel - Valloire"
-      }
+      },
+      "ride_min": 60
     },
     "BK_STRUCTURE:59": {
       "dep": {
@@ -1633,7 +1698,8 @@
         {
           "line": "7",
           "kind": "car",
-          "to": "Nevache - Ville Haute - OT"
+          "to": "Nevache - Ville Haute - OT",
+          "min": 40
         }
       ],
       "station": "Briançon",
@@ -1646,7 +1712,8 @@
           "down": 38
         },
         "from": "Briançon"
-      }
+      },
+      "ride_min": 40
     },
     "BK_STRUCTURE:5a1mymmzijik": {
       "dep": {
@@ -1667,7 +1734,8 @@
         {
           "line": "S53",
           "kind": "car",
-          "to": "Office de Tourisme"
+          "to": "Office de Tourisme",
+          "min": 18
         }
       ],
       "station": "Modane",
@@ -1680,7 +1748,8 @@
           "down": 7
         },
         "from": "Modane"
-      }
+      },
+      "ride_min": 18
     },
     "BK_STRUCTURE:5a1ngkc39duv": {
       "dep": {
@@ -1701,7 +1770,8 @@
         {
           "line": "S53",
           "kind": "car",
-          "to": "Office de Tourisme"
+          "to": "Office de Tourisme",
+          "min": 18
         }
       ],
       "station": "Modane",
@@ -1714,7 +1784,8 @@
           "down": 7
         },
         "from": "Modane"
-      }
+      },
+      "ride_min": 18
     },
     "BK_STRUCTURE:5a1njyztnljl": {
       "dep": {
@@ -1736,7 +1807,8 @@
         {
           "line": "S66",
           "kind": "car",
-          "to": "Pont du Vah"
+          "to": "Pont du Vah",
+          "min": 65
         }
       ],
       "station": "Moûtiers-Salins-Brides-les-B.",
@@ -1749,7 +1821,8 @@
           "down": 150
         },
         "from": "Moûtiers-Salins-Brides-les-B."
-      }
+      },
+      "ride_min": 65
     },
     "BK_STRUCTURE:5a1novae31ez": {
       "dep": {
@@ -1771,7 +1844,8 @@
         {
           "line": "S66",
           "kind": "car",
-          "to": "Pont du Vah"
+          "to": "Pont du Vah",
+          "min": 65
         }
       ],
       "station": "Moûtiers-Salins-Brides-les-B.",
@@ -1784,7 +1858,8 @@
           "down": 150
         },
         "from": "Moûtiers-Salins-Brides-les-B."
-      }
+      },
+      "ride_min": 65
     },
     "BK_STRUCTURE:5a1nrby5i831": {
       "dep": {
@@ -1806,7 +1881,8 @@
         {
           "line": "S51",
           "kind": "car",
-          "to": "LE BOURGET Mairie"
+          "to": "LE BOURGET Mairie",
+          "min": 20
         }
       ],
       "station": "Modane",
@@ -1819,7 +1895,8 @@
           "down": 3
         },
         "from": "Modane"
-      }
+      },
+      "ride_min": 20
     },
     "BK_STRUCTURE:5a1nww29smum": {
       "dep": {
@@ -1841,12 +1918,14 @@
         {
           "line": "S64",
           "kind": "car",
-          "to": "MERIBEL Centre"
+          "to": "MERIBEL Mottaret Office du Tourisme",
+          "min": 53
         },
         {
           "line": "D",
           "kind": "navette",
-          "to": "Mottaret le Chatelet"
+          "to": "Mottaret le Chatelet",
+          "min": 2
         }
       ],
       "station": "Moûtiers-Salins-Brides-les-B.",
@@ -1859,7 +1938,8 @@
           "down": 7
         },
         "from": "Moûtiers-Salins-Brides-les-B."
-      }
+      },
+      "ride_min": 55
     },
     "BK_STRUCTURE:5h5skpilec4l": {
       "dep": {
@@ -1880,7 +1960,8 @@
         {
           "line": "S53",
           "kind": "car",
-          "to": "Termignon - Maison Vanoise"
+          "to": "Termignon - Maison Vanoise",
+          "min": 25
         }
       ],
       "station": "Modane",
@@ -1893,7 +1974,8 @@
           "down": 66
         },
         "from": "Modane"
-      }
+      },
+      "ride_min": 25
     },
     "BK_STRUCTURE:60": {
       "dep": {
@@ -1915,7 +1997,8 @@
         {
           "line": "S50",
           "kind": "car",
-          "to": "Valfrejus"
+          "to": "Valfrejus",
+          "min": 30
         }
       ],
       "station": "Modane",
@@ -1928,7 +2011,8 @@
           "down": 15
         },
         "from": "Modane"
-      }
+      },
+      "ride_min": 30
     },
     "BK_STRUCTURE:61": {
       "mode": "road",
@@ -2016,12 +2100,14 @@
         {
           "line": "55",
           "kind": "car",
-          "to": "Mairie"
+          "to": "Les Agneaux",
+          "min": 75
         },
         {
           "line": "N5",
           "kind": "car",
-          "to": "Villar d'Arene - Arsine Domaine Nordique"
+          "to": "Villar d'Arene - Arsine Domaine Nordique",
+          "min": 15
         }
       ],
       "station": "Briançon",
@@ -2034,7 +2120,8 @@
           "down": 410
         },
         "from": "Briançon"
-      }
+      },
+      "ride_min": 90
     },
     "BK_STRUCTURE:75": {
       "dep": {
@@ -2056,12 +2143,14 @@
         {
           "line": "55",
           "kind": "car",
-          "to": "Mairie"
+          "to": "Les Agneaux",
+          "min": 75
         },
         {
           "line": "N5",
           "kind": "car",
-          "to": "Villar d'Arene - Arsine Domaine Nordique"
+          "to": "Villar d'Arene - Arsine Domaine Nordique",
+          "min": 15
         }
       ],
       "station": "Briançon",
@@ -2074,7 +2163,8 @@
           "down": 410
         },
         "from": "Briançon"
-      }
+      },
+      "ride_min": 90
     },
     "BK_STRUCTURE:78": {
       "dep": {
@@ -2096,7 +2186,8 @@
         {
           "line": "542",
           "kind": "car",
-          "to": "Tunnel des Claux"
+          "to": "Tunnel des Claux",
+          "min": 20
         }
       ],
       "station": "L'Argentière les Écrins",
@@ -2109,7 +2200,8 @@
           "down": 44
         },
         "from": "L'Argentière les Écrins"
-      }
+      },
+      "ride_min": 20
     },
     "BK_STRUCTURE:79": {
       "dep": {
@@ -2131,7 +2223,8 @@
         {
           "line": "543",
           "kind": "car",
-          "to": "Station"
+          "to": "Station",
+          "min": 21
         }
       ],
       "station": "L'Argentière les Écrins",
@@ -2144,7 +2237,8 @@
           "down": 53
         },
         "from": "L'Argentière les Écrins"
-      }
+      },
+      "ride_min": 21
     },
     "BK_STRUCTURE:80": {
       "dep": {
@@ -2166,7 +2260,8 @@
         {
           "line": "542",
           "kind": "car",
-          "to": "Tunnel des Claux"
+          "to": "Tunnel des Claux",
+          "min": 20
         }
       ],
       "station": "L'Argentière les Écrins",
@@ -2179,7 +2274,8 @@
           "down": 44
         },
         "from": "L'Argentière les Écrins"
-      }
+      },
+      "ride_min": 20
     },
     "BK_STRUCTURE:82": {
       "mode": "road",
@@ -2223,7 +2319,8 @@
         {
           "line": "55",
           "kind": "car",
-          "to": "Mairie"
+          "to": "Les Agneaux",
+          "min": 75
         },
         {
           "line": "N5",
@@ -2302,10 +2399,12 @@
         {
           "line": "100% Neige Auron - Vauban",
           "kind": "car",
-          "to": "Collège Jean Franco"
+          "to": "Collège Jean Franco",
+          "min": 71
         }
       ],
-      "station": "Plan du Var - Gare"
+      "station": "Plan du Var - Gare",
+      "ride_min": 71
     },
     "BK_STRUCTURE:94": {
       "dep": {
@@ -2327,16 +2426,19 @@
         {
           "line": "91",
           "kind": "car",
-          "to": "Saint-Etienne-de-Tinée"
+          "to": "Saint-Etienne-de-Tinée",
+          "min": 73
         },
         {
           "line": "C34",
           "kind": "car",
           "booking": true,
-          "to": "Saint-Dalmas Village"
+          "to": "Saint-Dalmas Village",
+          "min": 30
         }
       ],
-      "station": "Le Chaudan"
+      "station": "Le Chaudan",
+      "ride_min": 103
     },
     "BK_STRUCTURE:95": {
       "dep": {
@@ -2358,16 +2460,19 @@
         {
           "line": "91",
           "kind": "car",
-          "to": "Saint-Etienne-de-Tinée"
+          "to": "Saint-Etienne-de-Tinée",
+          "min": 73
         },
         {
           "line": "C34",
           "kind": "car",
           "booking": true,
-          "to": "Saint-Dalmas Village"
+          "to": "Saint-Dalmas Village",
+          "min": 30
         }
       ],
-      "station": "Le Chaudan"
+      "station": "Le Chaudan",
+      "ride_min": 103
     },
     "BK_STRUCTURE:96": {
       "dep": {
@@ -2389,12 +2494,14 @@
         {
           "line": "P5",
           "kind": "train",
-          "to": "Château-Ville-Vieille Gare Routière"
+          "to": "Château-Ville-Vieille Gare Routière",
+          "min": 48
         },
         {
           "line": "Navette Haut-Guil",
           "kind": "navette",
-          "to": "L'Echalp"
+          "to": "L'Echalp",
+          "min": 30
         }
       ],
       "station": "Mont-Dauphin - Guillestre",
@@ -2408,7 +2515,8 @@
           "down": 258
         },
         "from": "Mont-Dauphin - Guillestre"
-      }
+      },
+      "ride_min": 78
     },
     "BK_STRUCTURE:97": {
       "mode": "road",
@@ -2452,7 +2560,8 @@
         {
           "line": "S66",
           "kind": "car",
-          "to": "La Grande Cordée"
+          "to": "La Grande Cordée",
+          "min": 70
         }
       ],
       "station": "Moûtiers-Salins-Brides-les-B.",
@@ -2465,7 +2574,8 @@
           "down": 169
         },
         "from": "Moûtiers-Salins-Brides-les-B."
-      }
+      },
+      "ride_min": 70
     },
     "BK_STRUCTURE:xxx5u84snc9p": {
       "dep": {
@@ -2487,7 +2597,8 @@
         {
           "line": "55",
           "kind": "car",
-          "to": "Mairie"
+          "to": "Les Agneaux",
+          "min": 75
         },
         {
           "line": "N5",
@@ -2527,10 +2638,12 @@
         {
           "line": "02",
           "kind": "navette",
-          "to": "Le Tour"
+          "to": "Le Tour",
+          "min": 4
         }
       ],
-      "station": "Montroc le Planet"
+      "station": "Montroc le Planet",
+      "ride_min": 4
     },
     "BK_STRUCTURE:xxx5u8838n0j": {
       "dep": {
@@ -2571,12 +2684,14 @@
         {
           "line": "960",
           "kind": "car",
-          "to": "BAGNÈRES-DE-BIGORRE - Ancienne Gare SNCF"
+          "to": "LA MONGIE - Pic du Midi - Office du tourisme",
+          "min": 90
         },
         {
           "line": "SKIBUS Bagnères-de-Bigorre <> La Mongie",
           "kind": "navette",
-          "to": "Artigues - Artigues"
+          "to": "Artigues - Artigues",
+          "min": 10
         }
       ],
       "station": "Tarbes",
@@ -2589,7 +2704,8 @@
           "down": 4
         },
         "from": "Tarbes"
-      }
+      },
+      "ride_min": 100
     },
     "BK_STRUCTURE:xxx5u8jmexys": {
       "dep": {
@@ -2628,7 +2744,8 @@
         {
           "line": "S66",
           "kind": "car",
-          "to": "Bouquetin"
+          "to": "Bouquetin",
+          "min": 65
         }
       ],
       "station": "Moûtiers-Salins-Brides-les-B.",
@@ -2641,7 +2758,8 @@
           "down": 153
         },
         "from": "Moûtiers-Salins-Brides-les-B."
-      }
+      },
+      "ride_min": 65
     },
     "BK_STRUCTURE:xxx5u8kr9qqd": {
       "dep": {
@@ -2663,7 +2781,8 @@
         {
           "line": "02",
           "kind": "navette",
-          "to": "Centre Technique"
+          "to": "Centre Technique",
+          "min": 6
         }
       ],
       "station": "Les Pélerins",
@@ -2676,7 +2795,8 @@
           "down": 24
         },
         "from": "Les Pélerins"
-      }
+      },
+      "ride_min": 6
     },
     "BK_STRUCTURE:xxx5u8l09uta": {
       "dep": {
@@ -2698,13 +2818,15 @@
         {
           "line": "C9",
           "kind": "car",
-          "to": "Domène, Domène Mairie"
+          "to": "Domène, Domène Mairie",
+          "min": 14
         },
         {
           "line": "58",
           "kind": "car",
           "booking": true,
-          "to": "Revel, Le Geymond"
+          "to": "Revel, Le Geymond",
+          "min": 19
         }
       ],
       "station": "Lancey",
@@ -2717,7 +2839,8 @@
           "down": 56
         },
         "from": "Lancey"
-      }
+      },
+      "ride_min": 33
     },
     "BK_STRUCTURE:xxx5u8l3ommd": {
       "mode": "road",
@@ -2761,7 +2884,8 @@
         {
           "line": "S66",
           "kind": "car",
-          "to": "Pont du Vah"
+          "to": "Pont du Vah",
+          "min": 65
         }
       ],
       "station": "Moûtiers-Salins-Brides-les-B.",
@@ -2774,7 +2898,8 @@
           "down": 150
         },
         "from": "Moûtiers-Salins-Brides-les-B."
-      }
+      },
+      "ride_min": 65
     },
     "BK_STRUCTURE:xxx5u8mtbofr": {
       "mode": "road",
@@ -2818,7 +2943,8 @@
         {
           "line": "S66",
           "kind": "car",
-          "to": "Office du Tourisme"
+          "to": "Office du Tourisme",
+          "min": 40
         }
       ],
       "station": "Moûtiers-Salins-Brides-les-B.",
@@ -2831,7 +2957,8 @@
           "down": 132
         },
         "from": "Moûtiers-Salins-Brides-les-B."
-      }
+      },
+      "ride_min": 40
     },
     "BK_STRUCTURE:xxx5u8nmpryk": {
       "dep": {
@@ -2852,8 +2979,9 @@
         {
           "line": "Y85",
           "kind": "car",
+          "to": "Plaine Joux",
           "booking": true,
-          "to": "Plaine Joux"
+          "min": 46
         }
       ],
       "station": "Chedde",
@@ -2866,7 +2994,8 @@
           "down": 14
         },
         "from": "Chedde"
-      }
+      },
+      "ride_min": 46
     },
     "BK_STRUCTURE:xxx5u8nnte7d": {
       "mode": "road",
@@ -2932,12 +3061,14 @@
         {
           "line": "55",
           "kind": "car",
-          "to": "Mairie"
+          "to": "Les Agneaux",
+          "min": 75
         },
         {
           "line": "N5",
           "kind": "car",
-          "to": "Villar d'Arene - Arsine Domaine Nordique"
+          "to": "Villar d'Arene - Arsine Domaine Nordique",
+          "min": 15
         }
       ],
       "station": "Briançon",
@@ -2950,7 +3081,8 @@
           "down": 410
         },
         "from": "Briançon"
-      }
+      },
+      "ride_min": 90
     },
     "BK_STRUCTURE:xxx5u8xxgiou": {
       "dep": {
@@ -3012,7 +3144,8 @@
         {
           "line": "S53",
           "kind": "car",
-          "to": "Patinoire"
+          "to": "Patinoire",
+          "min": 80
         }
       ],
       "station": "Modane",
@@ -3025,7 +3158,8 @@
           "down": 170
         },
         "from": "Modane"
-      }
+      },
+      "ride_min": 80
     },
     "BK_STRUCTURE:xxx5wd7n2ct0": {
       "dep": {
@@ -3065,10 +3199,12 @@
         {
           "line": "N1",
           "kind": "navette",
-          "to": "Les Houches - Bellevue"
+          "to": "Les Houches - Bellevue",
+          "min": 3
         }
       ],
-      "station": "Les Houches"
+      "station": "Les Houches",
+      "ride_min": 3
     },
     "BK_STRUCTURE:xxx5ybjcpt6a": {
       "dep": {
@@ -3090,12 +3226,14 @@
         {
           "line": "968",
           "kind": "car",
-          "to": "LUZ-SAINT-SAUVEUR - Place 8 Mai 1945"
+          "to": "LUZ-SAINT-SAUVEUR - Place 8 Mai 1945",
+          "min": 56
         },
         {
           "line": "Luz Saint Sauveur Bareges",
           "kind": "car",
-          "to": "BARÈGES - Tournaboup"
+          "to": "BARÈGES - Tournaboup",
+          "min": 25
         }
       ],
       "station": "Lourdes",
@@ -3108,7 +3246,8 @@
           "down": 194
         },
         "from": "Lourdes"
-      }
+      },
+      "ride_min": 81
     },
     "BK_STRUCTURE:xxxl0tm6umg": {
       "dep": {
@@ -3130,7 +3269,8 @@
         {
           "line": "S53",
           "kind": "car",
-          "to": "La Bessannaise"
+          "to": "La Bessannaise",
+          "min": 69
         }
       ],
       "station": "Modane",
@@ -3143,7 +3283,8 @@
           "down": 164
         },
         "from": "Modane"
-      }
+      },
+      "ride_min": 69
     },
     "BK_STRUCTURE:xxxld3htkpn": {
       "dep": {
@@ -3164,7 +3305,8 @@
         {
           "line": "S53",
           "kind": "car",
-          "to": "Termignon - Maison Vanoise"
+          "to": "Termignon - Maison Vanoise",
+          "min": 25
         }
       ],
       "station": "Modane",
@@ -3177,7 +3319,8 @@
           "down": 66
         },
         "from": "Modane"
-      }
+      },
+      "ride_min": 25
     },
     "BK_STRUCTURE:xxxualkeru9": {
       "dep": {
@@ -3199,7 +3342,8 @@
         {
           "line": "S53",
           "kind": "car",
-          "to": "Patinoire"
+          "to": "Patinoire",
+          "min": 80
         }
       ],
       "station": "Modane",
@@ -3212,7 +3356,8 @@
           "down": 170
         },
         "from": "Modane"
-      }
+      },
+      "ride_min": 80
     },
     "MANUAL-aiguebelle": {
       "mode": "road",
@@ -3313,7 +3458,8 @@
         {
           "line": "S66",
           "kind": "car",
-          "to": "Office du Tourisme"
+          "to": "Office du Tourisme",
+          "min": 40
         }
       ],
       "station": "Moûtiers-Salins-Brides-les-B.",
@@ -3326,7 +3472,8 @@
           "down": 132
         },
         "from": "Moûtiers-Salins-Brides-les-B."
-      }
+      },
+      "ride_min": 40
     },
     "OPRF-127248": {
       "dep": {
@@ -3348,12 +3495,14 @@
         {
           "line": "55",
           "kind": "car",
-          "to": "Mairie"
+          "to": "Les Agneaux",
+          "min": 75
         },
         {
           "line": "N5",
           "kind": "car",
-          "to": "La Grave la Meije - le Chazelet Arret Navette"
+          "to": "La Grave la Meije - le Chazelet Arret Navette",
+          "min": 42
         }
       ],
       "station": "Briançon",
@@ -3366,7 +3515,8 @@
           "down": 633
         },
         "from": "Briançon"
-      }
+      },
+      "ride_min": 117
     },
     "OPRF-128664": {
       "dep": {
@@ -3388,15 +3538,18 @@
         {
           "line": "Y02",
           "kind": "car",
-          "to": "Grand Massif Express"
+          "to": "Grand Massif Express",
+          "min": 68
         },
         {
           "line": "L3TURQUOISE",
           "kind": "navette",
-          "to": "Samoens - les Fontaines"
+          "to": "Samoens - les Fontaines",
+          "min": 24
         }
       ],
-      "station": "Annemasse"
+      "station": "Annemasse",
+      "ride_min": 92
     },
     "OPRF-130670": {
       "dep": {
@@ -3418,7 +3571,8 @@
         {
           "line": "Navette Savign'Ax",
           "kind": "car",
-          "to": "AX-LES-THERMES - Résidence de tourisme"
+          "to": "AX-LES-THERMES - Résidence de tourisme",
+          "min": 9
         }
       ],
       "station": "Ax-les-Thermes",
@@ -3431,7 +3585,8 @@
           "down": 43
         },
         "from": "Ax-les-Thermes"
-      }
+      },
+      "ride_min": 9
     },
     "OPRF-130844": {
       "dep": {
@@ -3453,12 +3608,14 @@
         {
           "line": "55",
           "kind": "car",
-          "to": "Mairie"
+          "to": "Les Agneaux",
+          "min": 75
         },
         {
           "line": "N5",
           "kind": "car",
-          "to": "La Grave la Meije - les Hieres"
+          "to": "La Grave la Meije - les Hieres",
+          "min": 30
         }
       ],
       "station": "Briançon",
@@ -3471,7 +3628,8 @@
           "down": 587
         },
         "from": "Briançon"
-      }
+      },
+      "ride_min": 105
     },
     "OPRF-135092": {
       "dep": {
@@ -3511,7 +3669,8 @@
         {
           "line": "S82",
           "kind": "car",
-          "to": "Chef Lieu"
+          "to": "Chef Lieu",
+          "min": 15
         }
       ],
       "station": "Bourg-Saint-Maurice",
@@ -3524,7 +3683,8 @@
           "down": 73
         },
         "from": "Bourg-Saint-Maurice"
-      }
+      },
+      "ride_min": 15
     },
     "OPRF-38255": {
       "dep": {
@@ -3546,12 +3706,14 @@
         {
           "line": "P5",
           "kind": "train",
-          "to": "Château-Ville-Vieille Gare Routière"
+          "to": "Arvieux la Mueratière",
+          "min": 68
         },
         {
           "line": "574",
           "kind": "car",
-          "to": "La Ville"
+          "to": "La Ville",
+          "min": 6
         }
       ],
       "station": "Mont-Dauphin - Guillestre",
@@ -3564,7 +3726,8 @@
           "down": 243
         },
         "from": "Mont-Dauphin - Guillestre"
-      }
+      },
+      "ride_min": 74
     },
     "OPRF-38259": {
       "mode": "road",
@@ -3607,7 +3770,8 @@
         {
           "line": "P5",
           "kind": "train",
-          "to": "Saint-Véran Beauregard"
+          "to": "Saint-Véran Beauregard",
+          "min": 68
         }
       ],
       "station": "Mont-Dauphin - Guillestre",
@@ -3620,7 +3784,8 @@
           "down": 241
         },
         "from": "Mont-Dauphin - Guillestre"
-      }
+      },
+      "ride_min": 68
     },
     "OPRF-38263": {
       "mode": "road",
@@ -3664,12 +3829,14 @@
         {
           "line": "P5",
           "kind": "train",
-          "to": "Molines-en-Queyras Station"
+          "to": "Molines-en-Queyras Station",
+          "min": 60
         },
         {
           "line": "Navette Molines",
           "kind": "navette",
-          "to": "Fontgillarde"
+          "to": "Fontgillarde",
+          "min": 25
         }
       ],
       "station": "Mont-Dauphin - Guillestre",
@@ -3683,7 +3850,8 @@
           "down": 245
         },
         "from": "Mont-Dauphin - Guillestre"
-      }
+      },
+      "ride_min": 85
     },
     "OPRF-47925": {
       "dep": {
@@ -3705,12 +3873,14 @@
         {
           "line": "55",
           "kind": "car",
-          "to": "Mairie"
+          "to": "Les Agneaux",
+          "min": 75
         },
         {
           "line": "N5",
           "kind": "car",
-          "to": "La Grave la Meije - Telepherique"
+          "to": "La Grave la Meije - Telepherique",
+          "min": 12
         }
       ],
       "station": "Briançon",
@@ -3723,7 +3893,8 @@
           "down": 612
         },
         "from": "Briançon"
-      }
+      },
+      "ride_min": 87
     },
     "OPRF-48837": {
       "dep": {
@@ -3744,15 +3915,18 @@
         {
           "line": "Y02",
           "kind": "car",
-          "to": "Grand Massif Express"
+          "to": "Grand Massif Express",
+          "min": 68
         },
         {
           "line": "L8ROUGE",
           "kind": "navette",
-          "to": "Sixt Fer a Cheval - Maison de la Montagne"
+          "to": "Sixt Fer a Cheval - Maison de la Montagne",
+          "min": 23
         }
       ],
-      "station": "Annemasse"
+      "station": "Annemasse",
+      "ride_min": 91
     },
     "OPRF-65730": {
       "mode": "road",
@@ -3794,15 +3968,18 @@
         {
           "line": "Y02",
           "kind": "car",
-          "to": "Grand Massif Express"
+          "to": "Grand Massif Express",
+          "min": 68
         },
         {
           "line": "L8ROUGE",
           "kind": "navette",
-          "to": "Sixt Fer a Cheval - Maison de la Montagne"
+          "to": "Sixt Fer a Cheval - Maison de la Montagne",
+          "min": 23
         }
       ],
-      "station": "Annemasse"
+      "station": "Annemasse",
+      "ride_min": 91
     },
     "OPRF-71503": {
       "dep": {
@@ -3823,15 +4000,18 @@
         {
           "line": "Y02",
           "kind": "car",
-          "to": "Grand Massif Express"
+          "to": "Grand Massif Express",
+          "min": 68
         },
         {
           "line": "L8ROUGE",
           "kind": "navette",
-          "to": "Sixt Fer a Cheval - Maison de la Montagne"
+          "to": "Sixt Fer a Cheval - Maison de la Montagne",
+          "min": 23
         }
       ],
-      "station": "Annemasse"
+      "station": "Annemasse",
+      "ride_min": 91
     },
     "OPRF-92948": {
       "dep": {
@@ -3853,7 +4033,8 @@
         {
           "line": "S82",
           "kind": "car",
-          "to": "Val Claret - Ecrin des neiges"
+          "to": "Val Claret - Ecrin des neiges",
+          "min": 80
         }
       ],
       "station": "Bourg-Saint-Maurice",
@@ -3866,7 +4047,8 @@
           "down": 70
         },
         "from": "Bourg-Saint-Maurice"
-      }
+      },
+      "ride_min": 80
     },
     "OPRF-92949": {
       "mode": "road",
@@ -3944,7 +4126,8 @@
         {
           "line": "S53",
           "kind": "car",
-          "to": "Lanslevillard - Télécabine le Haut"
+          "to": "Lanslevillard - Télécabine le Haut",
+          "min": 51
         }
       ],
       "station": "Modane",
@@ -3957,7 +4140,8 @@
           "down": 100
         },
         "from": "Modane"
-      }
+      },
+      "ride_min": 51
     },
     "OPRF-93145": {
       "mode": "road",
@@ -4056,7 +4240,8 @@
         {
           "line": "S82",
           "kind": "car",
-          "to": "Le Lac"
+          "to": "Le Lac",
+          "min": 75
         },
         {
           "line": "2100",
@@ -4116,7 +4301,8 @@
         {
           "line": "S66",
           "kind": "car",
-          "to": "Office du Tourisme"
+          "to": "Office du Tourisme",
+          "min": 40
         }
       ],
       "station": "Moûtiers-Salins-Brides-les-B.",
@@ -4129,7 +4315,8 @@
           "down": 132
         },
         "from": "Moûtiers-Salins-Brides-les-B."
-      }
+      },
+      "ride_min": 40
     },
     "OPRF-93151": {
       "dep": {
@@ -4151,7 +4338,8 @@
         {
           "line": "S66",
           "kind": "car",
-          "to": "Office du Tourisme"
+          "to": "Office du Tourisme",
+          "min": 40
         }
       ],
       "station": "Moûtiers-Salins-Brides-les-B.",
@@ -4164,7 +4352,8 @@
           "down": 132
         },
         "from": "Moûtiers-Salins-Brides-les-B."
-      }
+      },
+      "ride_min": 40
     },
     "OPRF-93152": {
       "dep": {
@@ -4186,12 +4375,14 @@
         {
           "line": "S82",
           "kind": "car",
-          "to": "Gare Routière"
+          "to": "Gare Routière",
+          "min": 40
         },
         {
           "line": "Train rouge",
           "kind": "navette",
-          "to": "Téléphérique du Fornet n°14"
+          "to": "Téléphérique du Fornet n°14",
+          "min": 20
         }
       ],
       "station": "Bourg-Saint-Maurice",
@@ -4204,7 +4395,8 @@
           "down": 195
         },
         "from": "Bourg-Saint-Maurice"
-      }
+      },
+      "ride_min": 60
     },
     "RP-chardonnet": {
       "dep": {
@@ -4226,7 +4418,8 @@
         {
           "line": "7",
           "kind": "car",
-          "to": "Nevache - Ville Haute - OT"
+          "to": "Nevache - Ville Haute - OT",
+          "min": 40
         }
       ],
       "station": "Briançon",
@@ -4239,7 +4432,8 @@
           "down": 38
         },
         "from": "Briançon"
-      }
+      },
+      "ride_min": 40
     },
     "RP-galibier": {
       "mode": "road",
@@ -4282,7 +4476,8 @@
         {
           "line": "7",
           "kind": "car",
-          "to": "Nevache - Ville Haute - OT"
+          "to": "Nevache - Ville Haute - OT",
+          "min": 40
         }
       ],
       "station": "Briançon",
@@ -4295,7 +4490,8 @@
           "down": 38
         },
         "from": "Briançon"
-      }
+      },
+      "ride_min": 40
     },
     "RP-marches": {
       "dep": {
@@ -4316,7 +4512,8 @@
         {
           "line": "S40",
           "kind": "car",
-          "to": "Lumière des neiges"
+          "to": "Lumière des neiges",
+          "min": 40
         }
       ],
       "station": "Saint-Michel - Valloire",
@@ -4329,7 +4526,8 @@
           "down": 15
         },
         "from": "Saint-Michel - Valloire"
-      }
+      },
+      "ride_min": 40
     },
     "RP-re-magi": {
       "mode": "road",
@@ -4373,7 +4571,8 @@
         {
           "line": "7",
           "kind": "car",
-          "to": "Nevache - Ville Haute - OT"
+          "to": "Nevache - Ville Haute - OT",
+          "min": 40
         }
       ],
       "station": "Briançon",
@@ -4386,7 +4585,8 @@
           "down": 38
         },
         "from": "Briançon"
-      }
+      },
+      "ride_min": 40
     },
     "RP-refuge-du-clot-des-vaches": {
       "dep": {
@@ -4442,7 +4642,8 @@
         {
           "line": "7",
           "kind": "car",
-          "to": "Nevache - Ville Haute - OT"
+          "to": "Nevache - Ville Haute - OT",
+          "min": 40
         }
       ],
       "station": "Briançon",
@@ -4455,7 +4656,8 @@
           "down": 38
         },
         "from": "Briançon"
-      }
+      },
+      "ride_min": 40
     },
     "RP-rifugio-guido-rey": {
       "dep": {
