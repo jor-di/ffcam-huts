@@ -773,11 +773,12 @@ function toggleHist(row) {
 const tcOk = h => h.transit && h.transit.mode !== 'road';
 const tcKm = m => m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1).replace('.', ',')} km`;
 const tcNum = v => String(v).replace(/\B(?=(\d{3})+$)/g, ' ');
-// walking time, by the hikers' rule (DIN 33466): 4 km/h on the flat, 300 m/h up, 500 m/h down, the larger of the
-// distance and climb times plus half the smaller; rounded to 5 min, none under 50 m
+// walking time, as the hikers' rule (DIN 33466: the larger of the distance and climb times plus half the smaller) at a
+// ski tourer's pace, not its 4 km/h and 300 m/h: 5 km/h on the flat, 450 m/h up, 1000 m/h down; rounded to 5 min,
+// none under 50 m
 const tcWalkMin = w => {
   if (!w || w.m < 50) return 0;
-  const flat = w.m / 4000 * 60, climb = (w.up || 0) / 300 * 60 + (w.down || 0) / 500 * 60;
+  const flat = w.m / 5000 * 60, climb = (w.up || 0) / 450 * 60 + (w.down || 0) / 1000 * 60;
   return Math.max(5, Math.round((Math.max(flat, climb) + Math.min(flat, climb) / 2) / 5) * 5);
 };
 const tcWalk = w => w.up >= 20 ? `${tcKm(w.m)}, ${tcNum(w.up)} D+` : tcKm(w.m);
