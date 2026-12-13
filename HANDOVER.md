@@ -82,8 +82,23 @@ Les places viennent de quatre systèmes de réservation, lus là où les refuges
 | Nominatim (OSM) | recherche ponctuelle d'un refuge introuvable | sans clé | Utilisé à la main pour remplir `catalog/manual/coordinates_overrides.json`. |
 | [Camptocamp](https://www.camptocamp.org) | lien fiche refuge | API publique | Recherche dans un rayon de 1,5 km, acceptée si < 400 m ou nom proche. 168/174 trouvés. |
 | [Skitour](https://skitour.fr/api/) | lien fiche refuge | clé perso (gratuite, 1000 req/j) | `GET /api/refuges` avec en-tête `cle`. 140/174 trouvés. Les conditions demandent un lien vers skitour.fr. |
-| IGN Géoplateforme | fonds Plan IGN, traces ski de rando | sans clé | Couche `TRACES.RANDO.HIVERNALE` (rouge, recolorée en bleu en CSS). SCAN 25 = clé privée : code prêt, jamais testé. |
+| IGN Géoplateforme | fonds Plan IGN et photo aérienne, traces ski de rando | sans clé | Détail par couche : [fonds et calques](#fonds-et-calques-de-la-carte). SCAN 25 = clé privée : code prêt, jamais testé. |
 | Esri, OpenTopoMap, OSM France | fonds de carte | sans clé | `tile.openstreetmap.org` refuse les pages sans `Referer` (fichier local) : on utilise OSM France. CARTO exige désormais une clé : abandonné. |
+
+### Fonds et calques de la carte
+
+Tous en tuiles 256 px, chargées par le navigateur du visiteur (rien ne passe par le serveur). L'attribution de chacun s'affiche en bas à droite quand il est actif. Relevé le 13/12/2026.
+
+| Couche | Fournisseur et données | Netteté | Couverture | Accès | Remarques |
+| --- | --- | --- | --- | --- | --- |
+| Topo clair (défaut) | Esri World Topo Map (Esri, HERE, Garmin, OpenStreetMap) | zoom 19 | monde | sans clé | |
+| Satellite | Esri World Imagery : mosaïque surtout Maxar (satellite), Earthstar Geographics aux petites échelles, photos aériennes nationales par endroits | ~30–50 cm/pixel dans les Alpes, zoom 18 | monde | sans clé | Dates de prise de vue variables selon la zone, souvent plusieurs années ; attribution Esri obligatoire. |
+| Photo aérienne IGN | IGN Géoplateforme, `ORTHOIMAGERY.ORTHOPHOTOS` (BD ORTHO, avion) | ~20 cm/pixel, zoom 19 | France seulement | sans clé | Bien plus nette que le satellite Esri en montagne ; mise à jour par département tous les 3 ans environ. Vide (gris) en Suisse et en Italie. |
+| Plan IGN | IGN Géoplateforme, `GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2` | zoom 19 | France (monde aux petites échelles) | sans clé | |
+| Relief | OpenTopoMap (OpenStreetMap + relief SRTM), CC-BY-SA | zoom 17 | monde | sans clé | |
+| OpenStreetMap France | tuiles d'OSM France | zoom 20 | monde | sans clé | Remplace `tile.openstreetmap.org`, qui refuse les pages sans `Referer`. |
+| IGN SCAN 25 | IGN Géoplateforme, `GEOGRAPHICALGRIDSYSTEMS.MAPS.SCAN25TOUR` (cartes papier 1:25 000) | zoom 16 | France | clé IGN privée (`--ign-key`) | Code prêt, jamais testé ; la clé finit dans la page. |
+| Calque « Traces ski de rando » | IGN Géoplateforme, `TRACES.RANDO.HIVERNALE` | zooms 6 à 16 | France | sans clé | Servies en bleu (constaté le 13/12/2026 ; elles l'étaient en rouge, d'où un filtre CSS qui les recolorait, retiré ce jour-là). |
 
 ## Récupérer les disponibilités : les requêtes
 
@@ -270,7 +285,7 @@ Une seule page HTML (`templates/map.html` + les données injectées par `bin/bui
   - **Site du refuge** : le vrai site du refuge, champ `website` de `catalog/manual/manual_huts.json` (refuges Refuge Pro, Coire, Selle), sinon le site FFCAM (`<nom>.ffcam.fr`), Open System ou OSM. Jamais refuge-pro.com : sans `website`, pas de bouton. Les 11 refuges Refuge Pro ont un `website` (Marches et Chardonnet : leur page sur refugesclareethabor.com ; le Chardonnet a aussi un site en construction, refugechardonnet.wpcomstaging.com, à reprendre quand il aura une vraie adresse).
   - **Résa (icône calendrier)** (vérifié le 23/11/2026) : d'abord `catalog/manual/booking_links.json` (fait à la main : 19 refuges dont on ne peut pas deviner la page) ; sinon `<nom>.ffcam.fr/reservation.html` (widget de la centrale, refuge déjà choisi ; 80 sites sur 85 ; Platé, Étang Fourcat, Brèche de Roland, Lavey : page d'information ou fermeture pour travaux) ; pour une partie « Non Gardé », `reservation-hg.html` sur le site de son refuge gardé (widget `mode:'FORM_BOOK_HG'` avec l'id du **gardé**, que la centrale traduit en id de la partie non gardée ; alias `reservation-hors-gardiennage.html`) ; le calendrier Refuge Pro ou la page WP Booking System (`site` de `catalog/huts.json`) ; le site Open System (widget sur l'accueil) ; rien pour les refuges `MANUAL` ; en dernier recours le **lien direct de la centrale** `https://centrale.ffcam.fr/index.php?structure=<id>&mode=FORM&_lang=FR&init=1` (+ `&apporigin=VANOISE|NEOUVIELLE|BOREON` hors portail FFCAM ; marche pour tout id, page brute faite pour une iframe). Quand la nuit choisie montre la partie non gardée d'un refuge fusionné, le bouton mène à sa réservation (`winterBooking`).
   - `catalog/manual/booking_links.json` contient : Goûter et Tête Rousse non gardés (`montblanc.ffcam.fr/reservation-hg-vnmb.html`, page commune de la voie normale), Argentière et Leschaux non gardés (leur refuge gardé n'est pas dans la centrale ; `refugeleschaux`, pas `refugedeleschaux`), le site de l'Alpe de Villar d'Arène, le Sancy (pas de `reservation.html` : lien direct), et les fiches des portails Vanoise (refuges-vanoise.com), Néouvielle (visit-neouvielle.com) et Boréon (giteduboreon.com), qui portent le widget avec l'id du refuge (souvent sans le préfixe `BK_STRUCTURE:`).
-- Fonds : Topo clair Esri (défaut), OpenTopoMap, satellite Esri, Plan IGN, OSM France ; calque « Traces ski de rando (IGN) » ; SCAN 25 si clé IGN.
+- Fonds : Topo clair Esri (défaut), OpenTopoMap, satellite Esri, photo aérienne IGN, Plan IGN, OSM France ; calque « Traces ski de rando (IGN) » ; SCAN 25 si clé IGN. Sources et netteté : [fonds et calques](#fonds-et-calques-de-la-carte).
 - Vue de départ : Alpes, du Léman aux Hautes-Alpes.
 
 **Nuits affichées** : lundi–vendredi = vendredi, samedi, dimanche à venir ; samedi = ce soir + dimanche ; dès le dimanche = vendredi, samedi, dimanche du week-end suivant.
