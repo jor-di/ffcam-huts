@@ -296,13 +296,13 @@
         {
           "line": "P46",
           "kind": "car",
-          "to": "Eglise",
+          "to": "La Bourboule, Eglise",
           "min": 79
         },
         {
           "line": "P45",
           "kind": "car",
-          "to": "Station - Sancy",
+          "to": "Mont-Dore, Station - Sancy",
           "min": 25
         }
       ],
@@ -338,7 +338,7 @@
         {
           "line": "663",
           "kind": "car",
-          "to": "Gignac - Pem",
+          "to": "Gignac - PEM",
           "min": 80
         },
         {
@@ -458,7 +458,7 @@
         "count": 1,
         "source": "skitour"
       },
-      "stop": "GAVARNIE - station",
+      "stop": "Gavarnie - station",
       "walk": {
         "m": 587,
         "up": 49,
@@ -469,13 +469,13 @@
         {
           "line": "968",
           "kind": "car",
-          "to": "LUZ-SAINT-SAUVEUR - Place 8 Mai 1945",
+          "to": "Luz-Saint-Sauveur - Place 8 Mai 1945",
           "min": 56
         },
         {
           "line": "Luz Saint Sauveur Gavarnie",
           "kind": "car",
-          "to": "GAVARNIE - station",
+          "to": "Gavarnie-Gèdre, Gavarnie - station",
           "min": 60
         }
       ],
@@ -512,13 +512,13 @@
         {
           "line": "960",
           "kind": "car",
-          "to": "LA MONGIE - Pic du Midi - Office du tourisme",
+          "to": "Bagnères-de-Bigorre, La Mongie - Pic du Midi - Office du tourisme",
           "min": 90
         },
         {
-          "line": "SKIBUS Bagnères-de-Bigorre <> La Mongie",
+          "line": "Skibus Bagnères-de-Bigorre <> La Mongie",
           "kind": "navette",
-          "to": "Artigues - Artigues",
+          "to": "Campan, Artigues - Artigues",
           "min": 10
         }
       ],
@@ -543,7 +543,7 @@
         "count": 2,
         "source": "c2c"
       },
-      "stop": "GAVARNIE-GÈDRE - Office de Tourisme",
+      "stop": "Gavarnie-Gèdre - Office de Tourisme",
       "walk": {
         "m": 265,
         "up": 15,
@@ -554,13 +554,13 @@
         {
           "line": "968",
           "kind": "car",
-          "to": "LUZ-SAINT-SAUVEUR - Place 8 Mai 1945",
+          "to": "Luz-Saint-Sauveur - Place 8 Mai 1945",
           "min": 56
         },
         {
           "line": "Luz Saint Sauveur Gavarnie",
           "kind": "car",
-          "to": "GAVARNIE-GÈDRE - Office de Tourisme",
+          "to": "Gavarnie-Gèdre - Office de Tourisme",
           "min": 40
         }
       ],
@@ -586,7 +586,7 @@
         "count": 1,
         "source": "skitour"
       },
-      "stop": "PORTÉ-PUYMORENS - Castel Izard",
+      "stop": "Porté-Puymorens - Castel Izard",
       "walk": {
         "m": 2044,
         "up": 294,
@@ -597,7 +597,7 @@
         {
           "line": "560",
           "kind": "car",
-          "to": "PORTÉ-PUYMORENS - Castel Izard",
+          "to": "Porté-Puymorens - Castel Izard",
           "min": 24
         }
       ],
@@ -644,7 +644,7 @@
         "count": 1,
         "source": "c2c"
       },
-      "stop": "SENTEIN - Place",
+      "stop": "Sentein - Place",
       "walk": {
         "m": 2917,
         "up": 95,
@@ -655,13 +655,13 @@
         {
           "line": "454",
           "kind": "car",
-          "to": "SAINT-GIRONS - PEM (ancienne Gare)",
+          "to": "Saint-Girons - PEM (ancienne Gare)",
           "min": 76
         },
         {
           "line": "455",
           "kind": "car",
-          "to": "SENTEIN - Place",
+          "to": "Sentein - Place",
           "min": 42
         }
       ],
@@ -677,7 +677,7 @@
         "count": 1,
         "source": "skitour"
       },
-      "stop": "VERNET-LES-BAINS - Av du Dr Jalibert",
+      "stop": "Vernet-Les-Bains - Av du Dr Jalibert",
       "walk": {
         "m": 4483,
         "up": 298,
@@ -688,7 +688,7 @@
         {
           "line": "520",
           "kind": "car",
-          "to": "VERNET-LES-BAINS - Av du Dr Jalibert",
+          "to": "Vernet-Les-Bains - Av du Dr Jalibert",
           "min": 20
         }
       ],
@@ -735,7 +735,7 @@
         "count": 1,
         "source": "skitour"
       },
-      "stop": "BARÈGES - Place de la mairie",
+      "stop": "Barèges - Place de la mairie",
       "walk": {
         "m": 2397,
         "up": 306,
@@ -746,13 +746,13 @@
         {
           "line": "968",
           "kind": "car",
-          "to": "LUZ-SAINT-SAUVEUR - Place 8 Mai 1945",
+          "to": "Luz-Saint-Sauveur - Place 8 Mai 1945",
           "min": 56
         },
         {
           "line": "Luz Saint Sauveur Bareges",
           "kind": "car",
-          "to": "BARÈGES - Place de la mairie",
+          "to": "Barèges - Place de la mairie",
           "min": 15
         }
       ],
@@ -788,13 +788,13 @@
         {
           "line": "Y92",
           "kind": "car",
-          "to": "Les Perrières",
+          "to": "Les Gets, Les Perrières",
           "min": 32
         },
         {
           "line": "Navette - Balad'Aulps Bus",
           "kind": "car",
-          "to": "Chef-lieu",
+          "to": "Essert-Romand, Chef-lieu",
           "min": 24
         }
       ],
@@ -864,7 +864,7 @@
         "count": 1,
         "source": "skitour"
       },
-      "stop": "METZERAL - Steinabruck",
+      "stop": "Metzeral - Steinabruck",
       "walk": {
         "m": 4961,
         "up": 522,
@@ -875,7 +875,7 @@
         {
           "line": "812",
           "kind": "car",
-          "to": "METZERAL - Steinabruck",
+          "to": "Metzeral - Steinabruck",
           "booking": true,
           "min": 18
         }
@@ -913,7 +913,7 @@
         {
           "line": "02",
           "kind": "navette",
-          "to": "Le Tour",
+          "to": "Chamonix-Mont-Blanc, Le Tour",
           "min": 4
         }
       ],
@@ -958,7 +958,7 @@
         {
           "line": "02",
           "kind": "navette",
-          "to": "Centre Technique",
+          "to": "Chamonix-Mont-Blanc, Centre Technique",
           "min": 6
         }
       ],
@@ -995,7 +995,7 @@
         {
           "line": "Y84",
           "kind": "car",
-          "to": "Le Barattet",
+          "to": "Les Contamines-Montjoie, Le Barattet",
           "booking": true
         }
       ],
@@ -1096,7 +1096,7 @@
         {
           "line": "S66",
           "kind": "car",
-          "to": "Office du Tourisme",
+          "to": "Champagny-en-Vanoise, Office du Tourisme",
           "min": 40
         }
       ],
@@ -1132,7 +1132,7 @@
         {
           "line": "S66",
           "kind": "car",
-          "to": "Bouquetin",
+          "to": "Pralognan-la-Vanoise, Bouquetin",
           "min": 65
         }
       ],
@@ -1169,7 +1169,7 @@
         {
           "line": "S66",
           "kind": "car",
-          "to": "La Grande Cordée",
+          "to": "Pralognan-la-Vanoise, La Grande Cordée",
           "min": 70
         }
       ],
@@ -1205,7 +1205,7 @@
         {
           "line": "S53",
           "kind": "car",
-          "to": "Patinoire",
+          "to": "Bonneval-sur-Arc, Patinoire",
           "min": 80
         }
       ],
@@ -1242,7 +1242,7 @@
         {
           "line": "S53",
           "kind": "car",
-          "to": "Patinoire",
+          "to": "Bonneval-sur-Arc, Patinoire",
           "min": 80
         }
       ],
@@ -1278,7 +1278,7 @@
         {
           "line": "542",
           "kind": "car",
-          "to": "École Saint-Antoine",
+          "to": "Vallouise-Pelvoux, École Saint-Antoine",
           "min": 18
         }
       ],
@@ -1315,7 +1315,7 @@
         {
           "line": "S53",
           "kind": "car",
-          "to": "Patinoire",
+          "to": "Bonneval-sur-Arc, Patinoire",
           "min": 80
         }
       ],
@@ -1351,7 +1351,7 @@
         {
           "line": "Y84",
           "kind": "car",
-          "to": "Chef-lieu",
+          "to": "Les Contamines-Montjoie, Chef-lieu",
           "booking": true,
           "min": 29
         }
@@ -1410,7 +1410,7 @@
         {
           "line": "S66",
           "kind": "car",
-          "to": "Pont du Vah",
+          "to": "Pralognan-la-Vanoise, Pont du Vah",
           "min": 65
         }
       ],
@@ -1447,7 +1447,7 @@
         {
           "line": "S52",
           "kind": "car",
-          "to": "Le Coin",
+          "to": "Aussois, Le Coin",
           "min": 30
         }
       ],
@@ -1484,7 +1484,7 @@
         {
           "line": "S52",
           "kind": "car",
-          "to": "Le Coin",
+          "to": "Aussois, Le Coin",
           "min": 30
         }
       ],
@@ -1521,7 +1521,7 @@
         {
           "line": "S53",
           "kind": "car",
-          "to": "La Bessannaise",
+          "to": "Bessans, La Bessannaise",
           "min": 69
         }
       ],
@@ -1624,7 +1624,7 @@
         {
           "line": "S32",
           "kind": "car",
-          "to": "L'Oree des pistes",
+          "to": "Saint-Sorlin-d'Arves, L'Oree des pistes",
           "min": 70
         }
       ],
@@ -1661,7 +1661,7 @@
         {
           "line": "S40",
           "kind": "car",
-          "to": "Les Verneys",
+          "to": "Valloire, Les Verneys",
           "min": 60
         }
       ],
@@ -1734,7 +1734,7 @@
         {
           "line": "S53",
           "kind": "car",
-          "to": "Office de Tourisme",
+          "to": "Aussois, Office de Tourisme",
           "min": 18
         }
       ],
@@ -1770,7 +1770,7 @@
         {
           "line": "S53",
           "kind": "car",
-          "to": "Office de Tourisme",
+          "to": "Aussois, Office de Tourisme",
           "min": 18
         }
       ],
@@ -1807,7 +1807,7 @@
         {
           "line": "S66",
           "kind": "car",
-          "to": "Pont du Vah",
+          "to": "Pralognan-la-Vanoise, Pont du Vah",
           "min": 65
         }
       ],
@@ -1844,7 +1844,7 @@
         {
           "line": "S66",
           "kind": "car",
-          "to": "Pont du Vah",
+          "to": "Pralognan-la-Vanoise, Pont du Vah",
           "min": 65
         }
       ],
@@ -1870,7 +1870,7 @@
         "count": 3,
         "source": "skitour"
       },
-      "stop": "LE BOURGET Mairie",
+      "stop": "Le Bourget Mairie",
       "walk": {
         "m": 389,
         "up": 54,
@@ -1881,7 +1881,7 @@
         {
           "line": "S51",
           "kind": "car",
-          "to": "LE BOURGET Mairie",
+          "to": "Villarodin-Bourget, Le Bourget Mairie",
           "min": 20
         }
       ],
@@ -1918,13 +1918,13 @@
         {
           "line": "S64",
           "kind": "car",
-          "to": "MERIBEL Mottaret Office du Tourisme",
+          "to": "Les Allues, Meribel Mottaret Office du Tourisme",
           "min": 53
         },
         {
           "line": "D",
           "kind": "navette",
-          "to": "Mottaret le Chatelet",
+          "to": "Les Allues, Mottaret le Chatelet",
           "min": 2
         }
       ],
@@ -1960,7 +1960,7 @@
         {
           "line": "S53",
           "kind": "car",
-          "to": "Termignon - Maison Vanoise",
+          "to": "Val-Cenis, Termignon - Maison Vanoise",
           "min": 25
         }
       ],
@@ -1997,7 +1997,7 @@
         {
           "line": "S50",
           "kind": "car",
-          "to": "Valfrejus",
+          "to": "Modane, Valfrejus",
           "min": 30
         }
       ],
@@ -2100,7 +2100,7 @@
         {
           "line": "55",
           "kind": "car",
-          "to": "Les Agneaux",
+          "to": "Villar-d'Arêne, Les Agneaux",
           "min": 75
         },
         {
@@ -2143,7 +2143,7 @@
         {
           "line": "55",
           "kind": "car",
-          "to": "Les Agneaux",
+          "to": "Villar-d'Arêne, Les Agneaux",
           "min": 75
         },
         {
@@ -2186,7 +2186,7 @@
         {
           "line": "542",
           "kind": "car",
-          "to": "Tunnel des Claux",
+          "to": "Vallouise-Pelvoux, Tunnel des Claux",
           "min": 20
         }
       ],
@@ -2223,7 +2223,7 @@
         {
           "line": "543",
           "kind": "car",
-          "to": "Station",
+          "to": "Vallouise-Pelvoux, Station",
           "min": 21
         }
       ],
@@ -2260,7 +2260,7 @@
         {
           "line": "542",
           "kind": "car",
-          "to": "Tunnel des Claux",
+          "to": "Vallouise-Pelvoux, Tunnel des Claux",
           "min": 20
         }
       ],
@@ -2319,7 +2319,7 @@
         {
           "line": "55",
           "kind": "car",
-          "to": "Les Agneaux",
+          "to": "Villar-d'Arêne, Les Agneaux",
           "min": 75
         },
         {
@@ -2399,7 +2399,7 @@
         {
           "line": "100% Neige Auron - Vauban",
           "kind": "car",
-          "to": "Collège Jean Franco",
+          "to": "Saint-Étienne-de-Tinée, Collège Jean Franco",
           "min": 71
         }
       ],
@@ -2433,7 +2433,7 @@
           "line": "C34",
           "kind": "car",
           "booking": true,
-          "to": "Saint-Dalmas Village",
+          "to": "Saint-Dalmas-le-Selvage, Saint-Dalmas Village",
           "min": 30
         }
       ],
@@ -2467,7 +2467,7 @@
           "line": "C34",
           "kind": "car",
           "booking": true,
-          "to": "Saint-Dalmas Village",
+          "to": "Saint-Dalmas-le-Selvage, Saint-Dalmas Village",
           "min": 30
         }
       ],
@@ -2500,7 +2500,7 @@
         {
           "line": "Navette Haut-Guil",
           "kind": "navette",
-          "to": "L'Echalp",
+          "to": "Abriès-Ristolas, L'Echalp",
           "min": 30
         }
       ],
@@ -2560,7 +2560,7 @@
         {
           "line": "S66",
           "kind": "car",
-          "to": "La Grande Cordée",
+          "to": "Pralognan-la-Vanoise, La Grande Cordée",
           "min": 70
         }
       ],
@@ -2597,7 +2597,7 @@
         {
           "line": "55",
           "kind": "car",
-          "to": "Les Agneaux",
+          "to": "Villar-d'Arêne, Les Agneaux",
           "min": 75
         },
         {
@@ -2638,7 +2638,7 @@
         {
           "line": "02",
           "kind": "navette",
-          "to": "Le Tour",
+          "to": "Chamonix-Mont-Blanc, Le Tour",
           "min": 4
         }
       ],
@@ -2684,13 +2684,13 @@
         {
           "line": "960",
           "kind": "car",
-          "to": "LA MONGIE - Pic du Midi - Office du tourisme",
+          "to": "Bagnères-de-Bigorre, La Mongie - Pic du Midi - Office du tourisme",
           "min": 90
         },
         {
-          "line": "SKIBUS Bagnères-de-Bigorre <> La Mongie",
+          "line": "Skibus Bagnères-de-Bigorre <> La Mongie",
           "kind": "navette",
-          "to": "Artigues - Artigues",
+          "to": "Campan, Artigues - Artigues",
           "min": 10
         }
       ],
@@ -2744,7 +2744,7 @@
         {
           "line": "S66",
           "kind": "car",
-          "to": "Bouquetin",
+          "to": "Pralognan-la-Vanoise, Bouquetin",
           "min": 65
         }
       ],
@@ -2781,7 +2781,7 @@
         {
           "line": "02",
           "kind": "navette",
-          "to": "Centre Technique",
+          "to": "Chamonix-Mont-Blanc, Centre Technique",
           "min": 6
         }
       ],
@@ -2884,7 +2884,7 @@
         {
           "line": "S66",
           "kind": "car",
-          "to": "Pont du Vah",
+          "to": "Pralognan-la-Vanoise, Pont du Vah",
           "min": 65
         }
       ],
@@ -2943,7 +2943,7 @@
         {
           "line": "S66",
           "kind": "car",
-          "to": "Office du Tourisme",
+          "to": "Champagny-en-Vanoise, Office du Tourisme",
           "min": 40
         }
       ],
@@ -2979,7 +2979,7 @@
         {
           "line": "Y85",
           "kind": "car",
-          "to": "Plaine Joux",
+          "to": "Passy, Plaine Joux",
           "booking": true,
           "min": 46
         }
@@ -3061,7 +3061,7 @@
         {
           "line": "55",
           "kind": "car",
-          "to": "Les Agneaux",
+          "to": "Villar-d'Arêne, Les Agneaux",
           "min": 75
         },
         {
@@ -3144,7 +3144,7 @@
         {
           "line": "S53",
           "kind": "car",
-          "to": "Patinoire",
+          "to": "Bonneval-sur-Arc, Patinoire",
           "min": 80
         }
       ],
@@ -3215,7 +3215,7 @@
         "count": 1,
         "source": "skitour"
       },
-      "stop": "BARÈGES - Tournaboup",
+      "stop": "Barèges - Tournaboup",
       "walk": {
         "m": 46,
         "up": 0,
@@ -3226,13 +3226,13 @@
         {
           "line": "968",
           "kind": "car",
-          "to": "LUZ-SAINT-SAUVEUR - Place 8 Mai 1945",
+          "to": "Luz-Saint-Sauveur - Place 8 Mai 1945",
           "min": 56
         },
         {
           "line": "Luz Saint Sauveur Bareges",
           "kind": "car",
-          "to": "BARÈGES - Tournaboup",
+          "to": "Barèges - Tournaboup",
           "min": 25
         }
       ],
@@ -3269,7 +3269,7 @@
         {
           "line": "S53",
           "kind": "car",
-          "to": "La Bessannaise",
+          "to": "Bessans, La Bessannaise",
           "min": 69
         }
       ],
@@ -3305,7 +3305,7 @@
         {
           "line": "S53",
           "kind": "car",
-          "to": "Termignon - Maison Vanoise",
+          "to": "Val-Cenis, Termignon - Maison Vanoise",
           "min": 25
         }
       ],
@@ -3342,7 +3342,7 @@
         {
           "line": "S53",
           "kind": "car",
-          "to": "Patinoire",
+          "to": "Bonneval-sur-Arc, Patinoire",
           "min": 80
         }
       ],
@@ -3412,7 +3412,7 @@
         "count": 1,
         "source": "skitour"
       },
-      "stop": "FORMIGUÈRES - Place",
+      "stop": "Formiguères - Place",
       "walk": {
         "m": 3144,
         "up": 239,
@@ -3423,7 +3423,7 @@
         {
           "line": "569",
           "kind": "car",
-          "to": "FORMIGUÈRES - Place"
+          "to": "Formiguères - Place"
         }
       ],
       "station": "Bena Fanes",
@@ -3458,7 +3458,7 @@
         {
           "line": "S66",
           "kind": "car",
-          "to": "Office du Tourisme",
+          "to": "Champagny-en-Vanoise, Office du Tourisme",
           "min": 40
         }
       ],
@@ -3495,7 +3495,7 @@
         {
           "line": "55",
           "kind": "car",
-          "to": "Les Agneaux",
+          "to": "Villar-d'Arêne, Les Agneaux",
           "min": 75
         },
         {
@@ -3538,7 +3538,7 @@
         {
           "line": "Y02",
           "kind": "car",
-          "to": "Grand Massif Express",
+          "to": "Samoëns, Grand Massif Express",
           "min": 68
         },
         {
@@ -3560,7 +3560,7 @@
         "count": 3,
         "source": "skitour"
       },
-      "stop": "AX-LES-THERMES - Résidence de tourisme",
+      "stop": "Ax-Les-Thermes - Résidence de tourisme",
       "walk": {
         "m": 4559,
         "up": 644,
@@ -3571,7 +3571,7 @@
         {
           "line": "Navette Savign'Ax",
           "kind": "car",
-          "to": "AX-LES-THERMES - Résidence de tourisme",
+          "to": "Ax-Les-Thermes - Résidence de tourisme",
           "min": 9
         }
       ],
@@ -3608,7 +3608,7 @@
         {
           "line": "55",
           "kind": "car",
-          "to": "Les Agneaux",
+          "to": "Villar-d'Arêne, Les Agneaux",
           "min": 75
         },
         {
@@ -3669,7 +3669,7 @@
         {
           "line": "S82",
           "kind": "car",
-          "to": "Chef Lieu",
+          "to": "Sainte-Foy-Tarentaise, Chef Lieu",
           "min": 15
         }
       ],
@@ -3712,7 +3712,7 @@
         {
           "line": "574",
           "kind": "car",
-          "to": "La Ville",
+          "to": "Arvieux, La Ville",
           "min": 6
         }
       ],
@@ -3835,7 +3835,7 @@
         {
           "line": "Navette Molines",
           "kind": "navette",
-          "to": "Fontgillarde",
+          "to": "Molines-en-Queyras, Fontgillarde",
           "min": 25
         }
       ],
@@ -3873,7 +3873,7 @@
         {
           "line": "55",
           "kind": "car",
-          "to": "Les Agneaux",
+          "to": "Villar-d'Arêne, Les Agneaux",
           "min": 75
         },
         {
@@ -3904,7 +3904,7 @@
         "count": 3,
         "source": "c2c"
       },
-      "stop": "Sixt Fer a Cheval - Maison de la Montagne",
+      "stop": "Sixt Fer A Cheval - Maison de la Montagne",
       "walk": {
         "m": 13,
         "up": 0,
@@ -3915,13 +3915,13 @@
         {
           "line": "Y02",
           "kind": "car",
-          "to": "Grand Massif Express",
+          "to": "Samoëns, Grand Massif Express",
           "min": 68
         },
         {
           "line": "L8ROUGE",
           "kind": "navette",
-          "to": "Sixt Fer a Cheval - Maison de la Montagne",
+          "to": "Sixt Fer A Cheval - Maison de la Montagne",
           "min": 23
         }
       ],
@@ -3957,7 +3957,7 @@
         "count": 3,
         "source": "c2c"
       },
-      "stop": "Sixt Fer a Cheval - Maison de la Montagne",
+      "stop": "Sixt Fer A Cheval - Maison de la Montagne",
       "walk": {
         "m": 13,
         "up": 0,
@@ -3968,13 +3968,13 @@
         {
           "line": "Y02",
           "kind": "car",
-          "to": "Grand Massif Express",
+          "to": "Samoëns, Grand Massif Express",
           "min": 68
         },
         {
           "line": "L8ROUGE",
           "kind": "navette",
-          "to": "Sixt Fer a Cheval - Maison de la Montagne",
+          "to": "Sixt Fer A Cheval - Maison de la Montagne",
           "min": 23
         }
       ],
@@ -3989,7 +3989,7 @@
         "count": 4,
         "source": "c2c"
       },
-      "stop": "Sixt Fer a Cheval - Maison de la Montagne",
+      "stop": "Sixt Fer A Cheval - Maison de la Montagne",
       "walk": {
         "m": 13,
         "up": 0,
@@ -4000,13 +4000,13 @@
         {
           "line": "Y02",
           "kind": "car",
-          "to": "Grand Massif Express",
+          "to": "Samoëns, Grand Massif Express",
           "min": 68
         },
         {
           "line": "L8ROUGE",
           "kind": "navette",
-          "to": "Sixt Fer a Cheval - Maison de la Montagne",
+          "to": "Sixt Fer A Cheval - Maison de la Montagne",
           "min": 23
         }
       ],
@@ -4033,7 +4033,7 @@
         {
           "line": "S82",
           "kind": "car",
-          "to": "Val Claret - Ecrin des neiges",
+          "to": "Tignes, Val Claret - Ecrin des neiges",
           "min": 80
         }
       ],
@@ -4092,7 +4092,7 @@
         {
           "line": "J",
           "kind": "navette",
-          "to": "Châtelard n°6"
+          "to": "Val-d'Isère, Châtelard n°6"
         }
       ],
       "road": {
@@ -4126,7 +4126,7 @@
         {
           "line": "S53",
           "kind": "car",
-          "to": "Lanslevillard - Télécabine le Haut",
+          "to": "Val-Cenis, Lanslevillard - Télécabine le Haut",
           "min": 51
         }
       ],
@@ -4207,7 +4207,7 @@
         {
           "line": "J",
           "kind": "navette",
-          "to": "Châtelard n°6"
+          "to": "Val-d'Isère, Châtelard n°6"
         }
       ],
       "road": {
@@ -4240,13 +4240,13 @@
         {
           "line": "S82",
           "kind": "car",
-          "to": "Le Lac",
+          "to": "Tignes, Le Lac",
           "min": 75
         },
         {
           "line": "2100",
           "kind": "navette",
-          "to": "Les Platières (11)"
+          "to": "Tignes, Les Platières (11)"
         }
       ],
       "station": "Bourg-Saint-Maurice",
@@ -4301,7 +4301,7 @@
         {
           "line": "S66",
           "kind": "car",
-          "to": "Office du Tourisme",
+          "to": "Champagny-en-Vanoise, Office du Tourisme",
           "min": 40
         }
       ],
@@ -4338,7 +4338,7 @@
         {
           "line": "S66",
           "kind": "car",
-          "to": "Office du Tourisme",
+          "to": "Champagny-en-Vanoise, Office du Tourisme",
           "min": 40
         }
       ],
@@ -4375,13 +4375,13 @@
         {
           "line": "S82",
           "kind": "car",
-          "to": "Gare Routière",
+          "to": "Val-d'Isère, Gare Routière",
           "min": 40
         },
         {
           "line": "Train rouge",
           "kind": "navette",
-          "to": "Téléphérique du Fornet n°14",
+          "to": "Val-d'Isère, Téléphérique du Fornet n°14",
           "min": 20
         }
       ],
@@ -4512,7 +4512,7 @@
         {
           "line": "S40",
           "kind": "car",
-          "to": "Lumière des neiges",
+          "to": "Valmeinier, Lumière des neiges",
           "min": 40
         }
       ],
@@ -4607,7 +4607,7 @@
         {
           "line": "55",
           "kind": "car",
-          "to": "Le Lauzet (Direction Briançon)"
+          "to": "Le Monêtier-les-Bains, Le Lauzet (Direction Briançon)"
         }
       ],
       "station": "Briançon",

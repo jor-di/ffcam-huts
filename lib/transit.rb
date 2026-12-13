@@ -95,15 +95,15 @@ module Transit
   end
 
   SMALL_WORDS = %w[de du des la le les et en sur sous a à au aux].freeze
-  ACRONYMS = %w[SNCF OT EDF TGV TER ZA ZI ZAC RN RD CD SMC].freeze
+  ACRONYMS = %w[SNCF OT EDF TGV TER ZA ZI ZAC RN RD CD SMC PEM].freeze
 
-  # A name written in capitals made readable: « NEVACHE- VILLE HAUTE- OT » → « Nevache - Ville Haute - OT ». Names
-  # with lower case letters are kept; codes (with digits) and ACRONYMS stay in capitals.
+  # A name written in capitals made readable, word by word: « NEVACHE- VILLE HAUTE- OT » → « Nevache - Ville Haute -
+  # OT », « LE BOURGET Mairie » → « Le Bourget Mairie », « LUZ-SAINT-SAUVEUR - Place » → « Luz-Saint-Sauveur - Place ».
+  # Words with lower case letters are kept; codes (with digits) and ACRONYMS stay in capitals.
   def tidy(name)
     name = name.to_s.squeeze(" ").strip.gsub(/\s*-\s+|\s+-\s*/, " - ")
-    return name if name.match?(/\p{Ll}/) || name.scan(/\p{L}/).size < 4
     name.split(" ").each_with_index.map do |w, i|
-      if w.match?(/\d/) || ACRONYMS.include?(w) then w
+      if w.match?(/\d|\p{Ll}/) || ACRONYMS.include?(w) || w.scan(/\p{L}/).size < 2 then w
       elsif i.positive? && SMALL_WORDS.include?(w.downcase) then w.downcase
       else w.downcase.gsub(/(\A|[-'’])(\p{L})/) { "#{$1}#{$2.upcase}" }.sub(/\A([DL])'/i) { "#{$1.downcase}'" }
       end
@@ -302,6 +302,7 @@ module Transit
   # ---------- IGN ----------
   IGN_ROUTE = "https://data.geopf.fr/navigation/itineraire"
   IGN_ALTI = "https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest/elevation.json"
+  IGN_REVERSE = "https://data.geopf.fr/geocodage/reverse"
 
   def ign_json(url)
     Couchette.with_retries(3) { Couchette.polite(url) { JSON.parse(Couchette.utf8(Couchette.fetch(url, nil, Couchette::HEADERS, 20)[1])) } }
@@ -315,6 +316,21 @@ module Transit
                             "geometryFormat" => "geojson", "getSteps" => "false")
     r = ign_json("#{IGN_ROUTE}?#{q}")
     { "m" => r["distance"].to_f.round, "min" => (r["duration"].to_f / 60).round, "line" => r["geometry"]["coordinates"] }
+  end
+
+  # The commune of a point (IGN reverse geocoding, nearest address within 1 km), nil if none (abroad).
+  def commune(lat, lon)
+    q = URI.encode_www_form("lon" => format("%.6f", lon), "lat" => format("%.6f", lat), "index" => "address", "limit" => "1")
+    f = ign_json("#{IGN_REVERSE}?#{q}").fetch("features", []).first
+    f && f.dig("properties", "distance").to_f <= 1000 ? f.dig("properties", "city") : nil
+  end
+
+  # A stop's name with its commune in front (« Champagny-en-Vanoise, Office du Tourisme »), unless the name already
+  # holds it (« Domène, Domène Mairie », « Gare de Bourg-Saint-Maurice ») or the commune is unknown.
+  def with_commune(name, commune)
+    key = ->(s) { s.to_s.unicode_normalize(:nfkd).gsub(/\p{Mn}/, "").downcase.gsub(/[^a-z0-9]+/, " ").strip }
+    return name if commune.to_s.empty? || key[name].include?(key[commune])
+    "#{commune}, #{name}"
   end
 
   # Ground altitude along a line (at most ~150 points, 100 per request), from the RGE ALTI.
@@ -376,6 +392,7 @@ module Transit
 
     def walker = ->(a, b) { fetch("walk", a, b) { Transit.walk(a, b) } }
     def roader = ->(a, b) { fetch("road", a, b) { Transit.road(a, b) } }
+    def namer = ->(lat, lon) { fetch("commune", [lat, lon], [0, 0]) { Transit.commune(lat, lon) } }
 
     def save
       @lock.synchronize { File.write(@path, JSON.generate(@data)) }
@@ -384,8 +401,10 @@ module Transit
 
   # ---------- one hut ----------
   # How to reach a hut without a car, from its departures and the network: the hash written to hut_transit.json, or
-  # nil. `walker` / `roader` stand for Transit.walk / Transit.road (tests pass fakes).
-  def plan(departures, net, walker: method(:walk), roader: method(:road))
+  # nil. `walker` / `roader` / `namer` stand for Transit.walk / Transit.road / Transit.commune (tests pass fakes; without
+  # a namer, stop names stay as the feeds write them).
+  def plan(departures, net, walker: method(:walk), roader: method(:road), namer: nil)
+    place = ->(s) { namer ? with_commune(s["name"], namer.call(s["lat"], s["lon"])) : s["name"] }
     return nil if departures.nil? || departures.empty?
     main = departures.max_by { |d| d["topos"].to_i }
     count = departures.size
@@ -409,14 +428,14 @@ module Transit
         legs = (lines || [line]).each_with_index.map do |l, i|
           info = net.lines[l]
           leg = { "line" => info["label"], "kind" => net.kind(l), "booking" => info["booking"] || nil }.compact
-          leg["to"] = net.stops[boards[i][1]]["name"] if boards
+          leg["to"] = place[net.stops[boards[i][1]]] if boards
           # [line, board platforms, alight platforms]: read by bin/refresh-transit for the ride time, then dropped
           leg["ride"] = [l, net.platforms(l, boards[i][0]), net.platforms(l, boards[i][1])] if boards
           leg
         end
         last = net.lines[(lines || [line]).last]
         legs.last["booking"] = true if last["ask"]&.include?(stop["id"])
-        legs.last["to"] = stop["name"]
+        legs.last["to"] = place[stop]
         out.merge!("mode" => "bus", "legs" => legs)
         out["station"] = station["name"] if station
         out["stale"] = true if (lines || [line]).any? { |l| net.stale?(l) }

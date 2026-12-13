@@ -103,6 +103,9 @@ class TestTransit < Minitest::Test
     assert_equal "Les Houches - Gare SNCF", Transit.tidy("LES HOUCHES - GARE SNCF")
     assert_equal "L'Orée des Pistes", Transit.tidy("L'ORÉE DES PISTES")
     assert_equal "Val d'Isère", Transit.tidy("Val d'Isère")
+    assert_equal "Le Bourget Mairie", Transit.tidy("LE BOURGET Mairie")
+    assert_equal "Luz-Saint-Sauveur - Place 8 Mai 1945", Transit.tidy("LUZ-SAINT-SAUVEUR - Place 8 Mai 1945")
+    assert_equal "Saint-Girons - PEM (ancienne Gare)", Transit.tidy("SAINT-GIRONS - PEM (ancienne Gare)")
   end
 
   def test_active_services_and_winter_stops
@@ -142,6 +145,21 @@ class TestTransit < Minitest::Test
       want = [["S32", %w[GR GR2], ["ORE"]], ["S82", ["VDI"], ["BSMGR"]]]
       assert_equal({ want[0] => 60, want[1] => nil }, Transit.ride_minutes(dir, want, from: WINTER[0], to: WINTER[1]),
                    "S32: 09:00 → 10:00; S82 never runs from Val d'Isère to Bourg in this feed")
+    end
+  end
+
+  def test_with_commune
+    assert_equal "Champagny-en-Vanoise, Office du Tourisme", Transit.with_commune("Office du Tourisme", "Champagny-en-Vanoise")
+    assert_equal "Domène, Domène Mairie", Transit.with_commune("Domène, Domène Mairie", "Domène")
+    assert_equal "Val d'Isère Gare routière", Transit.with_commune("Val d'Isère Gare routière", "Val-d'Isère"), "accents, hyphens and case ignored"
+    assert_equal "L'Orée des Pistes", Transit.with_commune("L'Orée des Pistes", nil), "abroad: no commune"
+  end
+
+  def test_plan_names_the_commune_of_the_stops
+    Dir.mktmpdir do |dir|
+      namer = ->(lat, _lon) { lat > 45.4 ? "Val-d'Isère" : "Saint-Sorlin-d'Arves" }
+      p = Transit.plan([{ "name" => "Le Fornet", "lat" => 45.4251, "lon" => 7.0151, "topos" => 4 }], network(dir), walker: WALK, roader: ROAD, namer: namer)
+      assert_equal ["Val d'Isère Gare routière", "Val-d'Isère, Téléphérique du Fornet"], p["legs"].map { |l| l["to"] }
     end
   end
 
