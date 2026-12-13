@@ -1,0 +1,3067 @@
+{
+  "_comment": "Made by bin/refresh-departures: ski departures of each hut, from Skitour (topos counted) or else Camptocamp (access points). Read by bin/refresh-transit.",
+  "updated": "2026-12-13",
+  "huts": {
+    "BK_STRUCTURE:47ntr9jg1dif": {
+      "name": "Chalet alpin l'Eychauda  (FFCAM)",
+      "departures": [
+        {
+          "name": "Pelvoux",
+          "lat": 44.87,
+          "lon": 6.486,
+          "ele": 1250,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:46": {
+      "name": "Chalet de Bonneval sur Arc  (FFCAM)",
+      "departures": [
+        {
+          "name": "Bonneval sur Arc - Village",
+          "lat": 45.373823,
+          "lon": 7.052846,
+          "ele": 1810,
+          "source": "c2c"
+        },
+        {
+          "name": "Bonneval sur Arc - L'Écot",
+          "lat": 45.380952,
+          "lon": 7.090284,
+          "ele": 2030,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:98": {
+      "name": "Chalet de Maljasset  (FFCAM)",
+      "departures": [
+        {
+          "name": "Maljasset",
+          "lat": 44.593,
+          "lon": 6.8424,
+          "ele": 1900,
+          "topos": 7,
+          "source": "skitour"
+        },
+        {
+          "name": "Pont Vouté",
+          "lat": 44.5537,
+          "lon": 6.80431,
+          "ele": 1660,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:103": {
+      "name": "Chalet de Saint Guilhem le Désert  (FFCAM)",
+      "departures": [
+        {
+          "name": "Saint Guilhem Le Désert (P3)",
+          "lat": 43.736422,
+          "lon": 3.547614,
+          "ele": 79,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:87": {
+      "name": "Chalet de la Madone de Fenestre  (FFCAM)",
+      "departures": [
+        {
+          "name": "Madone de Fenestre",
+          "lat": 44.0919,
+          "lon": 7.35611,
+          "ele": 1840,
+          "topos": 6,
+          "source": "skitour"
+        },
+        {
+          "name": "Nice, Promenade des Anglais",
+          "lat": 43.6952,
+          "lon": 7.26815,
+          "ele": 0,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:100": {
+      "name": "Chalet de la Maline - Verdon  (FFCAM)",
+      "departures": [
+        {
+          "name": "Parking du Chalet de la Maline",
+          "lat": 43.747493,
+          "lon": 6.346025,
+          "ele": 893,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:4m2wkebwwg2f": {
+      "name": "Chalet des Contamines  (FFCAM)",
+      "departures": [
+        {
+          "name": "Les Contamines Montjoie",
+          "lat": 45.822167,
+          "lon": 6.727097,
+          "ele": 1160,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:9": {
+      "name": "Chalet des Tuffes  (FFCAM)",
+      "departures": [
+        {
+          "name": "Lélex",
+          "lat": 0.0,
+          "lon": 0.0,
+          "ele": 900,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:15": {
+      "name": "Chalet du Graydon  (FFCAM)",
+      "departures": [
+        {
+          "name": "Essert-Romand",
+          "lat": 46.201389,
+          "lon": 6.666111,
+          "ele": 1000,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:5": {
+      "name": "Chalet du Langenberg  (FFCAM)",
+      "departures": [
+        {
+          "name": "Roche du Cerf",
+          "lat": 47.780397,
+          "lon": 6.833819,
+          "ele": 566,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:36": {
+      "name": "Chalet du Plan de la Lai  (FFCAM)",
+      "departures": [
+        {
+          "name": "Cormet de Roselend (Plan de la Laie)",
+          "lat": 45.6933,
+          "lon": 6.66866,
+          "ele": 1820,
+          "topos": 4,
+          "source": "skitour"
+        },
+        {
+          "name": "Cormet de Roselend",
+          "lat": 45.6912,
+          "lon": 6.6904,
+          "ele": 1967,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxx5u8mtbofr": {
+      "name": "Chalet du Plan de la Lai Non Gardé (FFCAM)",
+      "departures": [
+        {
+          "name": "Cormet de Roselend (Plan de la Laie)",
+          "lat": 45.6933,
+          "lon": 6.66866,
+          "ele": 1820,
+          "topos": 4,
+          "source": "skitour"
+        },
+        {
+          "name": "Cormet de Roselend",
+          "lat": 45.6912,
+          "lon": 6.6904,
+          "ele": 1967,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:101": {
+      "name": "Chalet du Sancy  (FFCAM)",
+      "departures": [
+        {
+          "name": "Mont-Dore (station)",
+          "lat": 45.542,
+          "lon": 2.81659,
+          "ele": 1350,
+          "topos": 7,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:116": {
+      "name": "Chalet la Grange de Holle  (FFCAM)",
+      "departures": [
+        {
+          "name": "Col de Tentes",
+          "lat": 42.713613,
+          "lon": -0.050683,
+          "ele": 2208,
+          "source": "c2c"
+        },
+        {
+          "name": "Gavarnie Village",
+          "lat": 42.73483,
+          "lon": -0.008626,
+          "ele": 1375,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:2": {
+      "name": "Chalet-refuge des Trois-Fours  (FFCAM)",
+      "departures": [
+        {
+          "name": "Le Gaschney",
+          "lat": 48.0342,
+          "lon": 7.04572,
+          "ele": 1011,
+          "topos": 2,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:5e92vrpttey6": {
+      "name": "Gîte du Boréon",
+      "departures": [
+        {
+          "name": "Le Boréon (Parking d'hiver du col de Salèse)",
+          "lat": 44.12,
+          "lon": 7.27398,
+          "ele": 1580,
+          "topos": 2,
+          "source": "skitour"
+        },
+        {
+          "name": "Le Boréon (parking de ski de fond)",
+          "lat": 44.1133,
+          "lon": 7.28947,
+          "ele": 1500,
+          "topos": 2,
+          "source": "skitour"
+        }
+      ]
+    },
+    "OPRF-38275": {
+      "name": "Refuge Agnel",
+      "departures": [
+        {
+          "name": "Pont de Lariane (Molines En Queyras, Fontgillarde)",
+          "lat": 44.7189,
+          "lon": 6.90379,
+          "ele": 2020,
+          "topos": 11,
+          "source": "skitour"
+        },
+        {
+          "name": "Chianale (route du col Agnel)",
+          "lat": 44.6476,
+          "lon": 6.99866,
+          "ele": 1810,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:22": {
+      "name": "Refuge Albert 1er  (FFCAM)",
+      "departures": [
+        {
+          "name": "Le Tour",
+          "lat": 46.0037,
+          "lon": 6.9467,
+          "ele": 1453,
+          "topos": 9,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxx5u87ub79d": {
+      "name": "Refuge Albert 1er Non Gardé (FFCAM)",
+      "departures": [
+        {
+          "name": "Le Tour",
+          "lat": 46.0037,
+          "lon": 6.9467,
+          "ele": 1453,
+          "topos": 9,
+          "source": "skitour"
+        }
+      ]
+    },
+    "OPRF-48837": {
+      "name": "Refuge Alfred Wills",
+      "departures": [
+        {
+          "name": "Le Lignon",
+          "lat": 46.020833,
+          "lon": 6.768611,
+          "ele": 1180,
+          "source": "c2c"
+        },
+        {
+          "name": "La Feulatière",
+          "lat": 46.041229,
+          "lon": 6.774627,
+          "ele": 895,
+          "source": "c2c"
+        },
+        {
+          "name": "Sixt - Fer à Cheval",
+          "lat": 46.055301,
+          "lon": 6.775445,
+          "ele": 760,
+          "source": "c2c"
+        }
+      ]
+    },
+    "RP-refuge-buffere": {
+      "name": "Refuge Buffère",
+      "departures": [
+        {
+          "name": "Névache",
+          "lat": 45.0194,
+          "lon": 6.60699,
+          "ele": 1600,
+          "topos": 8,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:5h5skpilec4l": {
+      "name": "Refuge Entre-Deux-Eaux",
+      "departures": [
+        {
+          "name": "Route du Suffet / Bellecombe",
+          "lat": 45.32888,
+          "lon": 6.829157,
+          "ele": 2307,
+          "source": "c2c"
+        },
+        {
+          "name": "Termignon",
+          "lat": 45.276765,
+          "lon": 6.817436,
+          "ele": 1300,
+          "source": "c2c"
+        }
+      ]
+    },
+    "RP-re-magi": {
+      "name": "Refuge I Re Magi",
+      "departures": [
+        {
+          "name": "Pian del Colle",
+          "lat": 45.05,
+          "lon": 6.67059,
+          "ele": 1450,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "RP-laval": {
+      "name": "Refuge Laval",
+      "departures": [
+        {
+          "name": "Névache",
+          "lat": 45.0194,
+          "lon": 6.60699,
+          "ele": 1600,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "RP-ricou": {
+      "name": "Refuge Ricou",
+      "departures": [
+        {
+          "name": "Névache",
+          "lat": 45.0194,
+          "lon": 6.60699,
+          "ele": 1600,
+          "topos": 2,
+          "source": "skitour"
+        },
+        {
+          "name": "Refuge des Drayères",
+          "lat": 0.0,
+          "lon": 0.0,
+          "ele": 2167,
+          "topos": 1,
+          "source": "skitour"
+        },
+        {
+          "name": "Les Granges de la Vallée Etroite",
+          "lat": 45.07,
+          "lon": 6.6235,
+          "ele": 1765,
+          "topos": 1,
+          "source": "skitour"
+        },
+        {
+          "name": "Pont de l'Alpe",
+          "lat": 45.0181,
+          "lon": 6.4663,
+          "ele": 1710,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "RP-terzo-alpini": {
+      "name": "Refuge Terzo Alpini",
+      "departures": [
+        {
+          "name": "Pian del Colle",
+          "lat": 45.05,
+          "lon": 6.67059,
+          "ele": 1450,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:54": {
+      "name": "Refuge d'Ambin  (FFCAM)",
+      "departures": [
+        {
+          "name": "Refuge du Suffet (Vallon d'Ambin)",
+          "lat": 45.2068,
+          "lon": 6.84482,
+          "ele": 1690,
+          "topos": 5,
+          "source": "skitour"
+        },
+        {
+          "name": "Refuge d'Ambin&nbsp;",
+          "lat": 45.1636,
+          "lon": 6.86516,
+          "ele": 2250,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxx5u8838n0j": {
+      "name": "Refuge d'Argentière Non Gardé (FFCAM)",
+      "departures": [
+        {
+          "name": "Argentière (Grands Montets)",
+          "lat": 45.9784,
+          "lon": 6.9266,
+          "ele": 3295,
+          "topos": 14,
+          "source": "skitour"
+        },
+        {
+          "name": "Argentière",
+          "lat": 45.9785,
+          "lon": 6.92628,
+          "ele": 1240,
+          "topos": 3,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:124": {
+      "name": "Refuge d'Arrémoulit  (FFCAM)",
+      "departures": [
+        {
+          "name": "Caillou de Soques",
+          "lat": 42.836111,
+          "lon": -0.383056,
+          "ele": 1400,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxx5u884qc8h": {
+      "name": "Refuge d'Arrémoulit Non Gardé (FFCAM)",
+      "departures": [
+        {
+          "name": "Caillou de Soques",
+          "lat": 42.836111,
+          "lon": -0.383056,
+          "ele": 1400,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:53": {
+      "name": "Refuge d'Averole  (FFCAM)",
+      "departures": [
+        {
+          "name": "Bessans (La Bessanaise)",
+          "lat": 45.329,
+          "lon": 7.011,
+          "ele": 1737,
+          "topos": 15,
+          "source": "skitour"
+        },
+        {
+          "name": "Plan du Pré (Avérole)",
+          "lat": 45.3008,
+          "lon": 7.08007,
+          "ele": 2080,
+          "topos": 2,
+          "source": "skitour"
+        },
+        {
+          "name": "Bonneval sur Arc",
+          "lat": 45.3738,
+          "lon": 7.0528,
+          "ele": 1800,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxxl0tm6umg": {
+      "name": "Refuge d'Averole Non Gardé (FFCAM)",
+      "departures": [
+        {
+          "name": "Bessans (La Bessanaise)",
+          "lat": 45.329,
+          "lon": 7.011,
+          "ele": 1737,
+          "topos": 15,
+          "source": "skitour"
+        },
+        {
+          "name": "Plan du Pré (Avérole)",
+          "lat": 45.3008,
+          "lon": 7.08007,
+          "ele": 2080,
+          "topos": 2,
+          "source": "skitour"
+        },
+        {
+          "name": "Bonneval sur Arc",
+          "lat": 45.3738,
+          "lon": 7.0528,
+          "ele": 1800,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxx5ybjcpt6a": {
+      "name": "Refuge d'Aygues-Cluses",
+      "departures": [
+        {
+          "name": "Barèges (parking Tournaboup)",
+          "lat": 42.9034,
+          "lon": 0.101408,
+          "ele": 1452,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "OPRF-65730": {
+      "name": "Refuge d'En Beys",
+      "departures": [
+        {
+          "name": "Orlu - le Fanguil",
+          "lat": 42.678926,
+          "lon": 1.94947,
+          "ele": 1135,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:111": {
+      "name": "Refuge d'Espingo  (FFCAM)",
+      "departures": [
+        {
+          "name": "Les Granges d'Astau",
+          "lat": 42.7642,
+          "lon": 0.501894,
+          "ele": 1135,
+          "topos": 2,
+          "source": "skitour"
+        }
+      ]
+    },
+    "OPRF-38259": {
+      "name": "Refuge de Basse Rua",
+      "departures": [
+        {
+          "name": "Val d'Escreins",
+          "lat": 44.62142,
+          "lon": 6.72,
+          "ele": 1781,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:107": {
+      "name": "Refuge de Bayssellance  (FFCAM)",
+      "departures": [
+        {
+          "name": "Gavarnie (barrage d'Ossoue)",
+          "lat": 42.757,
+          "lon": -0.09362,
+          "ele": 1835,
+          "topos": 2,
+          "source": "skitour"
+        }
+      ]
+    },
+    "OPRF-128664": {
+      "name": "Refuge de Bostan",
+      "departures": [
+        {
+          "name": "Les Allamands",
+          "lat": 46.1125,
+          "lon": 6.7503,
+          "ele": 1096,
+          "topos": 7,
+          "source": "skitour"
+        },
+        {
+          "name": "L'Erigné devant",
+          "lat": 46.1494,
+          "lon": 6.7543,
+          "ele": 1186,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:113": {
+      "name": "Refuge de Campana de Cloutou  (FFCAM)",
+      "departures": [
+        {
+          "name": "Artigues (téléphérique EDF)",
+          "lat": 42.917,
+          "lon": 0.209469,
+          "ele": 1410,
+          "topos": 6,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxx5u8934wt7": {
+      "name": "Refuge de Campana de Cloutou Non Gardé (FFCAM)",
+      "departures": [
+        {
+          "name": "Artigues (téléphérique EDF)",
+          "lat": 42.917,
+          "lon": 0.209469,
+          "ele": 1410,
+          "topos": 6,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:63": {
+      "name": "Refuge de Chabourneou  (FFCAM)",
+      "departures": [
+        {
+          "name": "Chalet du Gioberney (sentier du Ministre)",
+          "lat": 44.8354,
+          "lon": 6.2822,
+          "ele": 1571,
+          "topos": 7,
+          "source": "skitour"
+        },
+        {
+          "name": "Le Casset (Valgaudmar)",
+          "lat": 44.8233,
+          "lon": 6.22472,
+          "ele": 1150,
+          "topos": 1,
+          "source": "skitour"
+        },
+        {
+          "name": "les Baumes",
+          "lat": 44.7379,
+          "lon": 6.2479,
+          "ele": 1350,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:97": {
+      "name": "Refuge de Chambeyron  (FFCAM)",
+      "departures": [
+        {
+          "name": "Pont Vouté",
+          "lat": 44.5537,
+          "lon": 6.80431,
+          "ele": 1660,
+          "topos": 1,
+          "source": "skitour"
+        },
+        {
+          "name": "Fouillouse",
+          "lat": 44.5254,
+          "lon": 6.79993,
+          "ele": 1885,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:91": {
+      "name": "Refuge de Cougourde  (FFCAM)",
+      "departures": [
+        {
+          "name": "Le Boréon (parking de ski de fond)",
+          "lat": 44.1133,
+          "lon": 7.28947,
+          "ele": 1500,
+          "topos": 8,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:71": {
+      "name": "Refuge de Font Turbat  (FFCAM)",
+      "departures": [
+        {
+          "name": "le Désert en Valjouffrey",
+          "lat": 44.8687,
+          "lon": 6.09229,
+          "ele": 1260,
+          "topos": 6,
+          "source": "skitour"
+        }
+      ]
+    },
+    "OPRF-38255": {
+      "name": "Refuge de Furfande",
+      "departures": [
+        {
+          "name": "Arvieux",
+          "lat": 44.7679,
+          "lon": 6.73802,
+          "ele": 1540,
+          "topos": 2,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:94": {
+      "name": "Refuge de Gialorgues  (FFCAM)",
+      "departures": [
+        {
+          "name": "St Dalmas le Selvage",
+          "lat": 44.2834,
+          "lon": 6.86678,
+          "ele": 1500,
+          "topos": 3,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:18": {
+      "name": "Refuge de La Pointe Percée - Gramusset (FFCAM)",
+      "departures": [
+        {
+          "name": "Le Reposoir",
+          "lat": 46.0018,
+          "lon": 6.5408,
+          "ele": 1040,
+          "topos": 1,
+          "source": "skitour"
+        },
+        {
+          "name": "Romme",
+          "lat": 46.0296,
+          "lon": 6.5727,
+          "ele": 1291,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxx5u8nnte7d": {
+      "name": "Refuge de La Pointe Percée - Gramusset Non Gardé (FFCAM)",
+      "departures": [
+        {
+          "name": "Le Reposoir",
+          "lat": 46.0018,
+          "lon": 6.5408,
+          "ele": 1040,
+          "topos": 1,
+          "source": "skitour"
+        },
+        {
+          "name": "Romme",
+          "lat": 46.0296,
+          "lon": 6.5727,
+          "ele": 1291,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:121": {
+      "name": "Refuge de Larribet  (FFCAM)",
+      "departures": [
+        {
+          "name": "Arrens porte du parc",
+          "lat": 42.8829,
+          "lon": -0.27045,
+          "ele": 1470,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxx5u8l3ommd": {
+      "name": "Refuge de Leschaux Non Gardé (FFCAM)",
+      "departures": [
+        {
+          "name": "Chamonix (Aiguille du Midi)",
+          "lat": 45.8791,
+          "lon": 6.887,
+          "ele": 3842,
+          "topos": 3,
+          "source": "skitour"
+        },
+        {
+          "name": "Chamonix (Montenvers)",
+          "lat": 45.9328,
+          "lon": 6.9176,
+          "ele": 1913,
+          "topos": 2,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:90": {
+      "name": "Refuge de Nice  (FFCAM)",
+      "departures": [
+        {
+          "name": "Pont du Countet",
+          "lat": 44.0739,
+          "lon": 7.40056,
+          "ele": 1690,
+          "topos": 6,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxx5u8mjvfvz": {
+      "name": "Refuge de Nice Non Gardé (FFCAM)",
+      "departures": [
+        {
+          "name": "Pont du Countet",
+          "lat": 44.0739,
+          "lon": 7.40056,
+          "ele": 1690,
+          "topos": 6,
+          "source": "skitour"
+        }
+      ]
+    },
+    "OPRF-93151": {
+      "name": "Refuge de Plaisance",
+      "departures": [
+        {
+          "name": "Champagny-le-Haut",
+          "lat": 45.459,
+          "lon": 6.7442,
+          "ele": 1475,
+          "topos": 5,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:5a1mymmzijik": {
+      "name": "Refuge de Plan Sec",
+      "departures": [
+        {
+          "name": "Aussois - Village",
+          "lat": 45.23307,
+          "lon": 6.74179,
+          "ele": 1530,
+          "source": "c2c"
+        }
+      ]
+    },
+    "OPRF-92949": {
+      "name": "Refuge de Plan du Lac",
+      "departures": [
+        {
+          "name": "Bellecombe (Parking)",
+          "lat": 45.3287,
+          "lon": 6.82946,
+          "ele": 2305,
+          "topos": 2,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxx5u8nmpryk": {
+      "name": "Refuge de Platé Non Gardé (FFCAM)",
+      "departures": [
+        {
+          "name": "Plaine Joux (Passy)",
+          "lat": 45.950833,
+          "lon": 6.739722,
+          "ele": 1360,
+          "source": "c2c"
+        },
+        {
+          "name": "Sallanches",
+          "lat": 45.936111,
+          "lon": 6.630278,
+          "ele": 594,
+          "source": "c2c"
+        },
+        {
+          "name": "Le Fayet - Les gares",
+          "lat": 45.906308,
+          "lon": 6.702182,
+          "ele": 575,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:106": {
+      "name": "Refuge de Pombie  (FFCAM)",
+      "departures": [
+        {
+          "name": "Caillou de Soques",
+          "lat": 42.8351,
+          "lon": -0.38357,
+          "ele": 1400,
+          "topos": 2,
+          "source": "skitour"
+        },
+        {
+          "name": "Parking Anéou",
+          "lat": 42.8151,
+          "lon": -0.41805,
+          "ele": 1715,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "OPRF-93152": {
+      "name": "Refuge de Prariond",
+      "departures": [
+        {
+          "name": "Val d'Isère (Le Fornet)",
+          "lat": 45.4506,
+          "lon": 7.01144,
+          "ele": 1930,
+          "topos": 4,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:37": {
+      "name": "Refuge de Presset  (FFCAM)",
+      "departures": [
+        {
+          "name": "Les Pars (foyer ski de fond)",
+          "lat": 45.5924,
+          "lon": 6.6708,
+          "ele": 1410,
+          "topos": 3,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxx5u8xp8y6e": {
+      "name": "Refuge de Presset Non Gardé (FFCAM)",
+      "departures": [
+        {
+          "name": "Les Pars (foyer ski de fond)",
+          "lat": 45.5924,
+          "lon": 6.6708,
+          "ele": 1410,
+          "topos": 3,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:50": {
+      "name": "Refuge de Péclet-Polset",
+      "departures": [
+        {
+          "name": "Pralognan la Vanoise (le Plan)",
+          "lat": 45.3817,
+          "lon": 6.7153,
+          "ele": 1410,
+          "topos": 2,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxx5u8mon63z": {
+      "name": "Refuge de Péclet-Polset Non Gardé",
+      "departures": [
+        {
+          "name": "Pralognan la Vanoise (le Plan)",
+          "lat": 45.3817,
+          "lon": 6.7153,
+          "ele": 1410,
+          "topos": 2,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:93": {
+      "name": "Refuge de Rabuons  (FFCAM)",
+      "departures": [
+        {
+          "name": "Saint Étienne de Tinée",
+          "lat": 44.256721,
+          "lon": 6.924921,
+          "ele": 1147,
+          "source": "c2c"
+        }
+      ]
+    },
+    "OPRF-93149": {
+      "name": "Refuge de Rosuel",
+      "departures": [
+        {
+          "name": "Porte de Rosuel",
+          "lat": 45.518842,
+          "lon": 6.803327,
+          "ele": 1550,
+          "source": "c2c"
+        },
+        {
+          "name": "Peisey-Nancroix",
+          "lat": 45.547284,
+          "lon": 6.76649,
+          "ele": 1650,
+          "source": "c2c"
+        }
+      ]
+    },
+    "OPRF-102187": {
+      "name": "Refuge de Sant Guillem",
+      "departures": [
+        {
+          "name": "Saint-Guillem",
+          "lat": 42.453889,
+          "lon": 2.496944,
+          "ele": 1300,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:80": {
+      "name": "Refuge de Temple Ecrins  (FFCAM)",
+      "departures": [
+        {
+          "name": "la Bérarde",
+          "lat": 44.9326,
+          "lon": 6.29254,
+          "ele": 1720,
+          "topos": 3,
+          "source": "skitour"
+        },
+        {
+          "name": "Ailefroide",
+          "lat": 44.8822,
+          "lon": 6.4431,
+          "ele": 1522,
+          "topos": 1,
+          "source": "skitour"
+        },
+        {
+          "name": "Pré de Madame Carle",
+          "lat": 44.9165,
+          "lon": 6.41724,
+          "ele": 1874,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "RP-refuge-de-terre-rouge": {
+      "name": "Refuge de Terre Rouge",
+      "departures": [
+        {
+          "name": "Valmeinier, les Deserts",
+          "lat": 0.0,
+          "lon": 0.0,
+          "ele": 1667,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "OPRF-93145": {
+      "name": "Refuge de Turia",
+      "departures": [
+        {
+          "name": "La Gurraz",
+          "lat": 45.5446,
+          "lon": 6.8994,
+          "ele": 1610,
+          "topos": 3,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxx5wdwmtq8a": {
+      "name": "Refuge de Tête Rousse Non Gardé (FFCAM)",
+      "departures": [
+        {
+          "name": "Nid-D'Aigle",
+          "lat": 45.8585,
+          "lon": 6.79834,
+          "ele": 2370,
+          "topos": 2,
+          "source": "skitour"
+        },
+        {
+          "name": "Bionnassay",
+          "lat": 45.8674,
+          "lon": 6.76172,
+          "ele": 1400,
+          "topos": 1,
+          "source": "skitour"
+        },
+        {
+          "name": "Les Houches (téléphérique de Bellevue)",
+          "lat": 45.8899,
+          "lon": 6.7889,
+          "ele": 1801,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "OPRF-92996": {
+      "name": "Refuge de Vallonbrun",
+      "departures": [
+        {
+          "name": "Lanslevillard, Pré Clos",
+          "lat": 45.2997,
+          "lon": 6.9359,
+          "ele": 1690,
+          "topos": 5,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:108": {
+      "name": "Refuge de Vénasque  (FFCAM)",
+      "departures": [
+        {
+          "name": "Hospice de France",
+          "lat": 42.7214,
+          "lon": 0.6539,
+          "ele": 1385,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxx5u8xycgku": {
+      "name": "Refuge de Vénasque Non Gardé (FFCAM)",
+      "departures": [
+        {
+          "name": "Hospice de France",
+          "lat": 42.7214,
+          "lon": 0.6539,
+          "ele": 1385,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:85": {
+      "name": "Refuge de l'Aigle (FFCAM)",
+      "departures": [
+        {
+          "name": "Villar d'Arêne (Pont d'Arsine)",
+          "lat": 45.0206,
+          "lon": 6.36941,
+          "ele": 1667,
+          "topos": 3,
+          "source": "skitour"
+        },
+        {
+          "name": "Villar d'Arêne (village)",
+          "lat": 45.0422,
+          "lon": 6.336,
+          "ele": 1630,
+          "topos": 3,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxx5u84snc9p": {
+      "name": "Refuge de l'Aigle Non Gardé (FFCAM)",
+      "departures": [
+        {
+          "name": "Villar d'Arêne (Pont d'Arsine)",
+          "lat": 45.0206,
+          "lon": 6.36941,
+          "ele": 1667,
+          "topos": 3,
+          "source": "skitour"
+        },
+        {
+          "name": "Villar d'Arêne (village)",
+          "lat": 45.0422,
+          "lon": 6.336,
+          "ele": 1630,
+          "topos": 3,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:74": {
+      "name": "Refuge de l'Alpe de Villar d'Arène (FFCAM)",
+      "departures": [
+        {
+          "name": "Villar d'Arêne (Pont d'Arsine)",
+          "lat": 45.0206,
+          "lon": 6.36941,
+          "ele": 1667,
+          "topos": 22,
+          "source": "skitour"
+        },
+        {
+          "name": "le Casset",
+          "lat": 44.9874,
+          "lon": 6.4816,
+          "ele": 1520,
+          "topos": 2,
+          "source": "skitour"
+        },
+        {
+          "name": "Ailefroide",
+          "lat": 44.8822,
+          "lon": 6.4431,
+          "ele": 1522,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxxld3htkpn": {
+      "name": "Refuge de l'Arpont",
+      "departures": [
+        {
+          "name": "Termignon",
+          "lat": 45.276765,
+          "lon": 6.817436,
+          "ele": 1300,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:26": {
+      "name": "Refuge de l'Envers des Aiguilles  (FFCAM)",
+      "departures": [
+        {
+          "name": "Chamonix-Mont-Blanc",
+          "lat": 45.922875,
+          "lon": 6.873701,
+          "ele": 1030,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxx5u8jmexys": {
+      "name": "Refuge de l'Envers des Aiguilles Non Gardé (FFCAM)",
+      "departures": [
+        {
+          "name": "Chamonix-Mont-Blanc",
+          "lat": 45.922875,
+          "lon": 6.873701,
+          "ele": 1030,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:126": {
+      "name": "Refuge de l'Etang Fourcat  (FFCAM)",
+      "departures": [
+        {
+          "name": "Station de ski d'Arcalis . Andorre",
+          "lat": 42.6245,
+          "lon": 1.49302,
+          "ele": 1940,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:127": {
+      "name": "Refuge de l'Etang Pinet  (FFCAM)",
+      "departures": [
+        {
+          "name": "L'Artigue",
+          "lat": 42.7105,
+          "lon": 1.42587,
+          "ele": 1170,
+          "topos": 3,
+          "source": "skitour"
+        },
+        {
+          "name": "Barrage de Soulcem",
+          "lat": 42.6762,
+          "lon": 1.45218,
+          "ele": 1580,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:128": {
+      "name": "Refuge de l'Etang d'Araing  (FFCAM)",
+      "departures": [
+        {
+          "name": "Frechendech",
+          "lat": 42.8678,
+          "lon": 0.927776,
+          "ele": 820,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:57": {
+      "name": "Refuge de l'Etendard  (FFCAM)",
+      "departures": [
+        {
+          "name": "Col de la Croix de Fer",
+          "lat": 45.2276,
+          "lon": 6.2029,
+          "ele": 2064,
+          "topos": 6,
+          "source": "skitour"
+        },
+        {
+          "name": "Saint Sorlin d'Arves",
+          "lat": 45.2198,
+          "lon": 6.217,
+          "ele": 1648,
+          "topos": 2,
+          "source": "skitour"
+        },
+        {
+          "name": "le Plan du Suet",
+          "lat": 45.2344,
+          "lon": 6.1711,
+          "ele": 1790,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:70": {
+      "name": "Refuge de l'Olan  (FFCAM)",
+      "departures": [
+        {
+          "name": "la Chapelle en Valgaudemar (sentier de l'Olan)",
+          "lat": 44.8204,
+          "lon": 6.2004,
+          "ele": 1100,
+          "topos": 4,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:5a1nrby5i831": {
+      "name": "Refuge de l'Orgère",
+      "departures": [
+        {
+          "name": "Le Bourget",
+          "lat": 45.2159,
+          "lon": 6.69501,
+          "ele": 1209,
+          "topos": 6,
+          "source": "skitour"
+        },
+        {
+          "name": "L'Orgère",
+          "lat": 45.2306,
+          "lon": 6.67333,
+          "ele": 1935,
+          "topos": 2,
+          "source": "skitour"
+        },
+        {
+          "name": "Les Buissonnées",
+          "lat": 45.2047,
+          "lon": 6.63793,
+          "ele": 1445,
+          "topos": 2,
+          "source": "skitour"
+        }
+      ]
+    },
+    "OPRF-38260": {
+      "name": "Refuge de la Blanche",
+      "departures": [
+        {
+          "name": "Saint Véran",
+          "lat": 44.6997,
+          "lon": 6.86596,
+          "ele": 2000,
+          "topos": 6,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:112": {
+      "name": "Refuge de la Brèche de Roland - Les Sarradets (FFCAM)",
+      "departures": [
+        {
+          "name": "Gavarnie (station des Espécières)",
+          "lat": 42.7291,
+          "lon": -0.02971,
+          "ele": 1856,
+          "topos": 2,
+          "source": "skitour"
+        }
+      ]
+    },
+    "WPBS-coire": {
+      "name": "Refuge de la Coire",
+      "departures": [
+        {
+          "name": "Granier (parking du téléski)",
+          "lat": 45.5805,
+          "lon": 6.6526,
+          "ele": 1390,
+          "topos": 5,
+          "source": "skitour"
+        },
+        {
+          "name": "Arêches (Le Mappa)",
+          "lat": 45.6756,
+          "lon": 6.5784,
+          "ele": 1282,
+          "topos": 3,
+          "source": "skitour"
+        },
+        {
+          "name": "Les Pars (foyer ski de fond)",
+          "lat": 45.5924,
+          "lon": 6.6708,
+          "ele": 1410,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:52": {
+      "name": "Refuge de la Dent Parrachée",
+      "departures": [
+        {
+          "name": "Aussois",
+          "lat": 45.2332,
+          "lon": 6.7421,
+          "ele": 1530,
+          "topos": 7,
+          "source": "skitour"
+        },
+        {
+          "name": "Sardières",
+          "lat": 45.244,
+          "lon": 6.7809,
+          "ele": 1498,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:13": {
+      "name": "Refuge de la Dent d'Oche  (FFCAM)",
+      "departures": [
+        {
+          "name": "La Fétiuère",
+          "lat": 46.345556,
+          "lon": 6.708333,
+          "ele": 1206,
+          "source": "c2c"
+        }
+      ]
+    },
+    "OPRF-92951": {
+      "name": "Refuge de la Femma",
+      "departures": [
+        {
+          "name": "Val d'Isère (Le Châtelard)",
+          "lat": 45.4392,
+          "lon": 6.9747,
+          "ele": 1885,
+          "topos": 2,
+          "source": "skitour"
+        },
+        {
+          "name": "Termignon: Pont du Villard",
+          "lat": 45.2983,
+          "lon": 6.8163,
+          "ele": 1343,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:5a1ngkc39duv": {
+      "name": "Refuge de la Fournache",
+      "departures": [
+        {
+          "name": "Aussois - Plan d'Amont",
+          "lat": 45.254337,
+          "lon": 6.7229,
+          "ele": 2050,
+          "source": "c2c"
+        },
+        {
+          "name": "Aussois - Village",
+          "lat": 45.23307,
+          "lon": 6.74179,
+          "ele": 1530,
+          "source": "c2c"
+        }
+      ]
+    },
+    "OPRF-118005": {
+      "name": "Refuge de la Glière",
+      "departures": [
+        {
+          "name": "Champagny-le-Haut",
+          "lat": 45.459,
+          "lon": 6.7442,
+          "ele": 1475,
+          "topos": 9,
+          "source": "skitour"
+        },
+        {
+          "name": "Pralognan la Vanoise (Les Fontanettes)",
+          "lat": 45.3811,
+          "lon": 6.7352,
+          "ele": 1644,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:139": {
+      "name": "Refuge de la Glère  (FFCAM)",
+      "departures": [
+        {
+          "name": "Barèges (chez Louisette)",
+          "lat": 42.8948,
+          "lon": 0.078725,
+          "ele": 1500,
+          "topos": 3,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:76": {
+      "name": "Refuge de la Lavey  (FFCAM)",
+      "departures": [
+        {
+          "name": "Champhorent",
+          "lat": 44.9354,
+          "lon": 6.19994,
+          "ele": 1560,
+          "topos": 16,
+          "source": "skitour"
+        }
+      ]
+    },
+    "OPRF-92948": {
+      "name": "Refuge de la Leisse",
+      "departures": [
+        {
+          "name": "Tignes Val Claret",
+          "lat": 45.4585,
+          "lon": 6.89906,
+          "ele": 2120,
+          "topos": 4,
+          "source": "skitour"
+        },
+        {
+          "name": "Val d'Isère (Le Châtelard)",
+          "lat": 45.4392,
+          "lon": 6.9747,
+          "ele": 1885,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "OPRF-93146": {
+      "name": "Refuge de la Martin",
+      "departures": [
+        {
+          "name": "La Gurraz",
+          "lat": 45.5446,
+          "lon": 6.8994,
+          "ele": 1610,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:56": {
+      "name": "Refuge de la Pra  (FFCAM)",
+      "departures": [
+        {
+          "name": "Freydières",
+          "lat": 45.187,
+          "lon": 5.8994,
+          "ele": 1130,
+          "topos": 19,
+          "source": "skitour"
+        },
+        {
+          "name": "Col de Pré Long",
+          "lat": 45.2016,
+          "lon": 5.91787,
+          "ele": 1170,
+          "topos": 2,
+          "source": "skitour"
+        },
+        {
+          "name": "Chamrousse (Roche Béranger)",
+          "lat": 45.1075,
+          "lon": 5.87538,
+          "ele": 1750,
+          "topos": 1,
+          "source": "skitour"
+        },
+        {
+          "name": "La Gorge",
+          "lat": 45.2044,
+          "lon": 5.94607,
+          "ele": 906,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxx5u8l09uta": {
+      "name": "Refuge de la Pra Non Gardé",
+      "departures": [
+        {
+          "name": "Freydières",
+          "lat": 45.187,
+          "lon": 5.8994,
+          "ele": 1130,
+          "topos": 19,
+          "source": "skitour"
+        },
+        {
+          "name": "Col de Pré Long",
+          "lat": 45.2016,
+          "lon": 5.91787,
+          "ele": 1170,
+          "topos": 2,
+          "source": "skitour"
+        },
+        {
+          "name": "Chamrousse (Roche Béranger)",
+          "lat": 45.1075,
+          "lon": 5.87538,
+          "ele": 1750,
+          "topos": 1,
+          "source": "skitour"
+        },
+        {
+          "name": "La Gorge",
+          "lat": 45.2044,
+          "lon": 5.94607,
+          "ele": 906,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "MANUAL-selle": {
+      "name": "Refuge de la Selle",
+      "departures": [
+        {
+          "name": "Saint Christophe en Oisans (Les Prés)",
+          "lat": 44.9631,
+          "lon": 6.17812,
+          "ele": 1639,
+          "topos": 4,
+          "source": "skitour"
+        },
+        {
+          "name": "La Grave",
+          "lat": 45.0447,
+          "lon": 6.30389,
+          "ele": 1450,
+          "topos": 1,
+          "source": "skitour"
+        },
+        {
+          "name": "Ailefroide",
+          "lat": 44.8822,
+          "lon": 6.4431,
+          "ele": 1522,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "MANUAL-aiguebelle": {
+      "name": "Habert d'Aiguebelle",
+      "departures": [
+        {
+          "name": "Prabert",
+          "lat": 45.2327,
+          "lon": 5.98874,
+          "ele": 1220,
+          "topos": 20,
+          "source": "skitour"
+        },
+        {
+          "name": "Le Pleynet",
+          "lat": 45.2703,
+          "lon": 6.05497,
+          "ele": 1430,
+          "topos": 1,
+          "source": "skitour"
+        },
+        {
+          "name": "Chamrousse (Roche Béranger)",
+          "lat": 45.1075,
+          "lon": 5.87538,
+          "ele": 1750,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:5a1novae31ez": {
+      "name": "Refuge de la Valette",
+      "departures": [
+        {
+          "name": "Pralognan la Vanoise (Les Prioux)",
+          "lat": 45.3746,
+          "lon": 6.7178,
+          "ele": 1710,
+          "topos": 3,
+          "source": "skitour"
+        },
+        {
+          "name": "Pralognan la Vanoise (le Plan)",
+          "lat": 45.3817,
+          "lon": 6.7153,
+          "ele": 1410,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:89": {
+      "name": "Refuge de la Valmasque  (FFCAM)",
+      "departures": [
+        {
+          "name": "Castérino",
+          "lat": 44.09646,
+          "lon": 7.50813,
+          "ele": 1550,
+          "source": "c2c"
+        },
+        {
+          "name": "St-Dalmas-de-Tende",
+          "lat": 44.055819,
+          "lon": 7.583438,
+          "ele": 696,
+          "source": "c2c"
+        },
+        {
+          "name": "Parking de la Valmasque (Casterino)",
+          "lat": 44.113611,
+          "lon": 7.495278,
+          "ele": 1719,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxx5u8xxgiou": {
+      "name": "Refuge de la Valmasque Non Gardé (FFCAM)",
+      "departures": [
+        {
+          "name": "Castérino",
+          "lat": 44.09646,
+          "lon": 7.50813,
+          "ele": 1550,
+          "source": "c2c"
+        },
+        {
+          "name": "St-Dalmas-de-Tende",
+          "lat": 44.055819,
+          "lon": 7.583438,
+          "ele": 696,
+          "source": "c2c"
+        },
+        {
+          "name": "Parking de la Valmasque (Casterino)",
+          "lat": 44.113611,
+          "lon": 7.495278,
+          "ele": 1719,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:58": {
+      "name": "Refuge des Aiguilles d'Arves  (FFCAM)",
+      "departures": [
+        {
+          "name": "Bonnenuit",
+          "lat": 45.1207,
+          "lon": 6.41735,
+          "ele": 1670,
+          "topos": 14,
+          "source": "skitour"
+        },
+        {
+          "name": "Le Chalmieu",
+          "lat": 45.1854,
+          "lon": 6.316,
+          "ele": 1580,
+          "topos": 2,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:68": {
+      "name": "Refuge des Bans  (FFCAM)",
+      "departures": [
+        {
+          "name": "Entre les Aygues",
+          "lat": 44.8305,
+          "lon": 6.4044,
+          "ele": 1625,
+          "topos": 6,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:125": {
+      "name": "Refuge des Bésines  (FFCAM)",
+      "departures": [
+        {
+          "name": "Col du Puymorens",
+          "lat": 42.5598,
+          "lon": 1.81025,
+          "ele": 1915,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "OPRF-101222": {
+      "name": "Refuge des Camporells",
+      "departures": [
+        {
+          "name": "Formiguères (Station de ski)",
+          "lat": 42.6233,
+          "lon": 2.0708,
+          "ele": 1760,
+          "topos": 8,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:34": {
+      "name": "Refuge des Conscrits  (FFCAM)",
+      "departures": [
+        {
+          "name": "Les Contamines (Cugnon)",
+          "lat": 45.8123,
+          "lon": 6.73045,
+          "ele": 1200,
+          "topos": 11,
+          "source": "skitour"
+        },
+        {
+          "name": "Les Contamines (Notre Dame de la Gorge)",
+          "lat": 45.796,
+          "lon": 6.71743,
+          "ele": 1200,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:129": {
+      "name": "Refuge des Cortalets  (FFCAM)",
+      "departures": [
+        {
+          "name": "Col de Millères",
+          "lat": 42.5661,
+          "lon": 2.42,
+          "ele": 842,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:59": {
+      "name": "Refuge des Drayères  (FFCAM)",
+      "departures": [
+        {
+          "name": "Névache",
+          "lat": 45.0194,
+          "lon": 6.60699,
+          "ele": 1600,
+          "topos": 3,
+          "source": "skitour"
+        },
+        {
+          "name": "Refuge des Drayères",
+          "lat": 0.0,
+          "lon": 0.0,
+          "ele": 2167,
+          "topos": 1,
+          "source": "skitour"
+        },
+        {
+          "name": "Chalets de Laval",
+          "lat": 45.06,
+          "lon": 6.52,
+          "ele": 2030,
+          "topos": 1,
+          "source": "skitour"
+        },
+        {
+          "name": "L'Archaz",
+          "lat": 45.1617,
+          "lon": 6.43694,
+          "ele": 1550,
+          "topos": 1,
+          "source": "skitour"
+        },
+        {
+          "name": "Pont de l'Alpe",
+          "lat": 45.0181,
+          "lon": 6.4663,
+          "ele": 1710,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:82": {
+      "name": "Refuge des Ecrins (FFCAM)",
+      "departures": [
+        {
+          "name": "Pré de Madame Carle",
+          "lat": 44.9165,
+          "lon": 6.41724,
+          "ele": 1874,
+          "topos": 4,
+          "source": "skitour"
+        },
+        {
+          "name": "Ailefroide",
+          "lat": 44.8822,
+          "lon": 6.4431,
+          "ele": 1522,
+          "topos": 1,
+          "source": "skitour"
+        },
+        {
+          "name": "la Bérarde",
+          "lat": 44.9326,
+          "lon": 6.29254,
+          "ele": 1720,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:47": {
+      "name": "Refuge des Evettes  (FFCAM)",
+      "departures": [
+        {
+          "name": "Bonneval sur Arc",
+          "lat": 45.3738,
+          "lon": 7.0528,
+          "ele": 1800,
+          "topos": 13,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxxualkeru9": {
+      "name": "Refuge des Evettes Non Gardé (FFCAM)",
+      "departures": [
+        {
+          "name": "Bonneval sur Arc",
+          "lat": 45.3738,
+          "lon": 7.0528,
+          "ele": 1800,
+          "topos": 13,
+          "source": "skitour"
+        }
+      ]
+    },
+    "OPRF-71503": {
+      "name": "Refuge des Fonts",
+      "departures": [
+        {
+          "name": "Salvagny",
+          "lat": 46.041634,
+          "lon": 6.770872,
+          "ele": 925,
+          "source": "c2c"
+        },
+        {
+          "name": "Les Fardelay",
+          "lat": 46.024271,
+          "lon": 6.775764,
+          "ele": 1040,
+          "source": "c2c"
+        },
+        {
+          "name": "La Feulatière",
+          "lat": 46.041229,
+          "lon": 6.774627,
+          "ele": 895,
+          "source": "c2c"
+        },
+        {
+          "name": "Sixt - Fer à Cheval",
+          "lat": 46.055301,
+          "lon": 6.775445,
+          "ele": 760,
+          "source": "c2c"
+        }
+      ]
+    },
+    "OPRF-38263": {
+      "name": "Refuge des Fonts de Cervières",
+      "departures": [
+        {
+          "name": "Les Fonts de Cervières",
+          "lat": 44.8442,
+          "lon": 6.81672,
+          "ele": 2045,
+          "topos": 4,
+          "source": "skitour"
+        },
+        {
+          "name": "Cervières",
+          "lat": 44.8701,
+          "lon": 6.72585,
+          "ele": 1636,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:28": {
+      "name": "Refuge des Grands Mulets",
+      "departures": [
+        {
+          "name": "Chamonix (Tunnel du Mont-Blanc)",
+          "lat": 45.9018,
+          "lon": 6.8606,
+          "ele": 1230,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxx5u8kr9qqd": {
+      "name": "Refuge des Grands Mulets Non Gardé",
+      "departures": [
+        {
+          "name": "Chamonix (Tunnel du Mont-Blanc)",
+          "lat": 45.9018,
+          "lon": 6.8606,
+          "ele": 1230,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:95": {
+      "name": "Refuge des Lacs de Vens  (FFCAM)",
+      "departures": [
+        {
+          "name": "Pont de la Liberté (aussi appelé le Pont Haut)",
+          "lat": 44.2867,
+          "lon": 6.89924,
+          "ele": 1350,
+          "topos": 3,
+          "source": "skitour"
+        }
+      ]
+    },
+    "RP-marches": {
+      "name": "Refuge des Marches",
+      "departures": [
+        {
+          "name": "Valfréjus - village",
+          "lat": 45.168958,
+          "lon": 6.650217,
+          "ele": 1550,
+          "source": "c2c"
+        },
+        {
+          "name": "Valmeinier",
+          "lat": 45.170469,
+          "lon": 6.496124,
+          "ele": 1800,
+          "source": "c2c"
+        },
+        {
+          "name": "Modane",
+          "lat": 45.192389,
+          "lon": 6.65607,
+          "ele": 1100,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:88": {
+      "name": "Refuge des Merveilles  (FFCAM)",
+      "departures": [
+        {
+          "name": "les Mesches",
+          "lat": 44.07,
+          "lon": 7.52177,
+          "ele": 1380,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:117": {
+      "name": "Refuge des Oulettes de Gaube  (FFCAM)",
+      "departures": [
+        {
+          "name": "Cauterets (Pont d'Espagne)",
+          "lat": 42.8528,
+          "lon": -0.13417,
+          "ele": 1459,
+          "topos": 4,
+          "source": "skitour"
+        },
+        {
+          "name": "Gavarnie (barrage d'Ossoue)",
+          "lat": 42.757,
+          "lon": -0.09362,
+          "ele": 1835,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxx5u8mmakxx": {
+      "name": "Refuge des Oulettes de Gaube Non Gardé (FFCAM)",
+      "departures": [
+        {
+          "name": "Cauterets (Pont d'Espagne)",
+          "lat": 42.8528,
+          "lon": -0.13417,
+          "ele": 1459,
+          "topos": 4,
+          "source": "skitour"
+        },
+        {
+          "name": "Gavarnie (barrage d'Ossoue)",
+          "lat": 42.757,
+          "lon": -0.09362,
+          "ele": 1835,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:65": {
+      "name": "Refuge des Souffles  (FFCAM)",
+      "departures": [
+        {
+          "name": "Villar-Loubière",
+          "lat": 44.8265,
+          "lon": 6.145,
+          "ele": 1040,
+          "topos": 2,
+          "source": "skitour"
+        }
+      ]
+    },
+    "OPRF-93150": {
+      "name": "Refuge du Bois",
+      "departures": [
+        {
+          "name": "Champagny le Haut",
+          "lat": 45.458769,
+          "lon": 6.744184,
+          "ele": 1465,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:48": {
+      "name": "Refuge du Carro  (FFCAM)",
+      "departures": [
+        {
+          "name": "Bonneval sur Arc",
+          "lat": 45.3738,
+          "lon": 7.0528,
+          "ele": 1800,
+          "topos": 9,
+          "source": "skitour"
+        },
+        {
+          "name": "Val d'Isère (Le Fornet)",
+          "lat": 45.4506,
+          "lon": 7.01144,
+          "ele": 1930,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxx5ualjg1ab": {
+      "name": "Refuge du Carro Non Gardé (FFCAM)",
+      "departures": [
+        {
+          "name": "Bonneval sur Arc",
+          "lat": 45.3738,
+          "lon": 7.0528,
+          "ele": 1800,
+          "topos": 9,
+          "source": "skitour"
+        },
+        {
+          "name": "Val d'Isère (Le Fornet)",
+          "lat": 45.4506,
+          "lon": 7.01144,
+          "ele": 1930,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "RP-chardonnet": {
+      "name": "Refuge du Chardonnet",
+      "departures": [
+        {
+          "name": "Névache",
+          "lat": 45.0194,
+          "lon": 6.60699,
+          "ele": 1600,
+          "topos": 5,
+          "source": "skitour"
+        },
+        {
+          "name": "Le Monêtier les Bains",
+          "lat": 44.9802,
+          "lon": 6.5063,
+          "ele": 1500,
+          "topos": 1,
+          "source": "skitour"
+        },
+        {
+          "name": "Pont de l'Alpe",
+          "lat": 45.0181,
+          "lon": 6.4663,
+          "ele": 1710,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:67": {
+      "name": "Refuge du Clot - Xavier Blanc  (FFCAM)",
+      "departures": [
+        {
+          "name": "Chalet du Gioberney (sentier du Ministre)",
+          "lat": 44.8354,
+          "lon": 6.2822,
+          "ele": 1571,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "RP-refuge-du-clot-des-vaches": {
+      "name": "Refuge du Clôt des Vaches",
+      "departures": [
+        {
+          "name": "le Pont de l'Alpe",
+          "lat": 45.018041,
+          "lon": 6.466121,
+          "ele": 1710,
+          "source": "c2c"
+        },
+        {
+          "name": "Le Lauzet",
+          "lat": 45.014457,
+          "lon": 6.46687,
+          "ele": 1684,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:45": {
+      "name": "Refuge du Col de la Vanoise",
+      "departures": [
+        {
+          "name": "Pralognan la Vanoise (Les Fontanettes)",
+          "lat": 45.3811,
+          "lon": 6.7352,
+          "ele": 1644,
+          "topos": 12,
+          "source": "skitour"
+        },
+        {
+          "name": "Pralognan la Vanoise (le Plan)",
+          "lat": 45.3817,
+          "lon": 6.7153,
+          "ele": 1410,
+          "topos": 3,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxx5snuwv3sr": {
+      "name": "Refuge du Col de la Vanoise Non Gardé",
+      "departures": [
+        {
+          "name": "Pralognan la Vanoise (Les Fontanettes)",
+          "lat": 45.3811,
+          "lon": 6.7352,
+          "ele": 1644,
+          "topos": 12,
+          "source": "skitour"
+        },
+        {
+          "name": "Pralognan la Vanoise (le Plan)",
+          "lat": 45.3817,
+          "lon": 6.7153,
+          "ele": 1410,
+          "topos": 3,
+          "source": "skitour"
+        }
+      ]
+    },
+    "OPRF-93148": {
+      "name": "Refuge du Col du Palet",
+      "departures": [
+        {
+          "name": "Tignes",
+          "lat": 45.456779,
+          "lon": 6.898229,
+          "ele": 2105,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:24": {
+      "name": "Refuge du Couvercle  (FFCAM)",
+      "departures": [
+        {
+          "name": "Chamonix (Montenvers)",
+          "lat": 45.9328,
+          "lon": 6.9176,
+          "ele": 1913,
+          "topos": 5,
+          "source": "skitour"
+        },
+        {
+          "name": "Chamonix (Aiguille du Midi)",
+          "lat": 45.8791,
+          "lon": 6.887,
+          "ele": 3842,
+          "topos": 4,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxx5u8jh7i7h": {
+      "name": "Refuge du Couvercle Non Gardé (FFCAM)",
+      "departures": [
+        {
+          "name": "Chamonix (Montenvers)",
+          "lat": 45.9328,
+          "lon": 6.9176,
+          "ele": 1913,
+          "topos": 5,
+          "source": "skitour"
+        },
+        {
+          "name": "Chamonix (Aiguille du Midi)",
+          "lat": 45.8791,
+          "lon": 6.887,
+          "ele": 3842,
+          "topos": 4,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:51": {
+      "name": "Refuge du Fond d'Aussois",
+      "departures": [
+        {
+          "name": "Aussois",
+          "lat": 45.2332,
+          "lon": 6.7421,
+          "ele": 1530,
+          "topos": 2,
+          "source": "skitour"
+        }
+      ]
+    },
+    "OPRF-93147": {
+      "name": "Refuge du Fond des Fours",
+      "departures": [
+        {
+          "name": "Val d'Isère (Le Châtelard)",
+          "lat": 45.4392,
+          "lon": 6.9747,
+          "ele": 1885,
+          "topos": 4,
+          "source": "skitour"
+        },
+        {
+          "name": "Le Manchet",
+          "lat": 45.4195,
+          "lon": 6.97205,
+          "ele": 1970,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "RP-galibier": {
+      "name": "Refuge du Galibier",
+      "departures": [
+        {
+          "name": "Col du Galibier",
+          "lat": 45.064179,
+          "lon": 6.40769,
+          "ele": 2642,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:72": {
+      "name": "Refuge du Glacier Blanc  (FFCAM)",
+      "departures": [
+        {
+          "name": "Pré de Madame Carle",
+          "lat": 44.9165,
+          "lon": 6.41724,
+          "ele": 1874,
+          "topos": 4,
+          "source": "skitour"
+        },
+        {
+          "name": "Le Monêtier-les-Bains",
+          "lat": 44.9704,
+          "lon": 6.4998,
+          "ele": 1470,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "OPRF-130844": {
+      "name": "Refuge du Goléon",
+      "departures": [
+        {
+          "name": "Les Hières",
+          "lat": 45.0583,
+          "lon": 6.3162,
+          "ele": 1780,
+          "topos": 12,
+          "source": "skitour"
+        },
+        {
+          "name": "Le pré rond/La Grave",
+          "lat": 45.0662,
+          "lon": 6.33568,
+          "ele": 1875,
+          "topos": 2,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxx5wd7n2ct0": {
+      "name": "Refuge du Goûter Non Gardé (FFCAM)",
+      "departures": [
+        {
+          "name": "Le Nid d'Aigle - arrivée du TMB",
+          "lat": 45.858333,
+          "lon": 6.798611,
+          "ele": 2372,
+          "source": "c2c"
+        },
+        {
+          "name": "Saint-Gervais les Bains",
+          "lat": 45.89533,
+          "lon": 6.71415,
+          "ele": 850,
+          "source": "c2c"
+        },
+        {
+          "name": "Les Houches - Gare SNCF",
+          "lat": 45.894131,
+          "lon": 6.797919,
+          "ele": 990,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:44": {
+      "name": "Refuge du Grand Bec  (FFCAM)",
+      "departures": [
+        {
+          "name": "Chambéranger",
+          "lat": 45.427612,
+          "lon": 6.716556,
+          "ele": 1800,
+          "source": "c2c"
+        },
+        {
+          "name": "Pralognan - Village",
+          "lat": 45.381984,
+          "lon": 6.720936,
+          "ele": 1410,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxx5u8koph3e": {
+      "name": "Refuge du Grand Bec Non Gardé (FFCAM)",
+      "departures": [
+        {
+          "name": "Chambéranger",
+          "lat": 45.427612,
+          "lon": 6.716556,
+          "ele": 1800,
+          "source": "c2c"
+        },
+        {
+          "name": "Pralognan - Village",
+          "lat": 45.381984,
+          "lon": 6.720936,
+          "ele": 1410,
+          "source": "c2c"
+        }
+      ]
+    },
+    "OPRF-70785": {
+      "name": "Refuge du Grenairon",
+      "departures": [
+        {
+          "name": "Passy (Sixt)",
+          "lat": 46.048292,
+          "lon": 6.779948,
+          "ele": 1050,
+          "source": "c2c"
+        },
+        {
+          "name": "La Feulatière",
+          "lat": 46.041229,
+          "lon": 6.774627,
+          "ele": 895,
+          "source": "c2c"
+        },
+        {
+          "name": "Sixt - Fer à Cheval",
+          "lat": 46.055301,
+          "lon": 6.775445,
+          "ele": 760,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:110": {
+      "name": "Refuge du Maupas (FFCAM)",
+      "departures": [
+        {
+          "name": "Pont du Lis",
+          "lat": 42.7354,
+          "lon": 0.555539,
+          "ele": 1132,
+          "topos": 2,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:38": {
+      "name": "Refuge du Mont Pourri  (FFCAM)",
+      "departures": [
+        {
+          "name": "Les Arcs",
+          "lat": 45.571493,
+          "lon": 6.833492,
+          "ele": 2120,
+          "source": "c2c"
+        },
+        {
+          "name": "Les Lanches",
+          "lat": 45.524171,
+          "lon": 6.790539,
+          "ele": 1530,
+          "source": "c2c"
+        },
+        {
+          "name": "Peisey-Nancroix",
+          "lat": 45.547284,
+          "lon": 6.76649,
+          "ele": 1650,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:60": {
+      "name": "Refuge du Mont Thabor  (FFCAM)",
+      "departures": [
+        {
+          "name": "Valfréjus",
+          "lat": 45.1704,
+          "lon": 6.6515,
+          "ele": 1600,
+          "topos": 6,
+          "source": "skitour"
+        },
+        {
+          "name": "Refuge du Mont Thabor",
+          "lat": 0.0,
+          "lon": 0.0,
+          "ele": 2505,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "MANUAL-nant-du-beurre": {
+      "name": "Refuge du Nant du Beurre",
+      "departures": [
+        {
+          "name": "Grand Naves",
+          "lat": 45.559,
+          "lon": 6.5241,
+          "ele": 1310,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:17": {
+      "name": "Refuge du Parmelan  (FFCAM)",
+      "departures": [
+        {
+          "name": "Aviernoz",
+          "lat": 45.9672,
+          "lon": 6.22976,
+          "ele": 1040,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:84": {
+      "name": "Refuge du Pavé  (FFCAM)",
+      "departures": [
+        {
+          "name": "la Bérarde",
+          "lat": 44.9326,
+          "lon": 6.29254,
+          "ele": 1720,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxx5u8mnoqrq": {
+      "name": "Refuge du Pavé Non Gardé (FFCAM)",
+      "departures": [
+        {
+          "name": "la Bérarde",
+          "lat": 44.9326,
+          "lon": 6.29254,
+          "ele": 1720,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:79": {
+      "name": "Refuge du Pelvoux  (FFCAM)",
+      "departures": [
+        {
+          "name": "Ailefroide",
+          "lat": 44.8822,
+          "lon": 6.4431,
+          "ele": 1522,
+          "topos": 2,
+          "source": "skitour"
+        },
+        {
+          "name": "Entre les Aygues",
+          "lat": 44.8305,
+          "lon": 6.4044,
+          "ele": 1625,
+          "topos": 1,
+          "source": "skitour"
+        },
+        {
+          "name": "Pelvoux (Saint Antoine)",
+          "lat": 44.8651,
+          "lon": 6.4862,
+          "ele": 1240,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "OPRF-127248": {
+      "name": "Refuge du Pic du Mas de la Grave",
+      "departures": [
+        {
+          "name": "Le Chazelet",
+          "lat": 45.0541,
+          "lon": 6.2846,
+          "ele": 1804,
+          "topos": 2,
+          "source": "skitour"
+        }
+      ]
+    },
+    "OPRF-47925": {
+      "name": "Refuge Evariste Chancel",
+      "departures": [
+        {
+          "name": "La Grave",
+          "lat": 45.0447,
+          "lon": 6.30389,
+          "ele": 1450,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:69": {
+      "name": "Refuge du Pigeonnier  (FFCAM)",
+      "departures": [
+        {
+          "name": "la Bérarde",
+          "lat": 44.9326,
+          "lon": 6.29254,
+          "ele": 1720,
+          "topos": 1,
+          "source": "skitour"
+        },
+        {
+          "name": "Chalet du Gioberney",
+          "lat": 44.8414,
+          "lon": 6.28146,
+          "ele": 1642,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:40": {
+      "name": "Refuge du Plan des Gouilles  (FFCAM)",
+      "departures": [
+        {
+          "name": "Champagny-le-Haut",
+          "lat": 45.459,
+          "lon": 6.7442,
+          "ele": 1475,
+          "topos": 2,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxx5u8mueov1": {
+      "name": "Refuge du Plan des Gouilles Non Gardé (FFCAM)",
+      "departures": [
+        {
+          "name": "Champagny-le-Haut",
+          "lat": 45.459,
+          "lon": 6.7442,
+          "ele": 1475,
+          "topos": 2,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:109": {
+      "name": "Refuge du Portillon  (FFCAM)",
+      "departures": [
+        {
+          "name": "Les Granges d'Astau",
+          "lat": 42.7642,
+          "lon": 0.501894,
+          "ele": 1135,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:75": {
+      "name": "Refuge du Promontoire  (FFCAM)",
+      "departures": [
+        {
+          "name": "Villar d'Arêne (Pont d'Arsine)",
+          "lat": 45.0206,
+          "lon": 6.36941,
+          "ele": 1667,
+          "topos": 1,
+          "source": "skitour"
+        },
+        {
+          "name": "La Grave (Col des Ruillans)",
+          "lat": 45.0101,
+          "lon": 6.2637,
+          "ele": 3211,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:xxx5u8xqew2j": {
+      "name": "Refuge du Promontoire Non Gardé (FFCAM)",
+      "departures": [
+        {
+          "name": "Villar d'Arêne (Pont d'Arsine)",
+          "lat": 45.0206,
+          "lon": 6.36941,
+          "ele": 1667,
+          "topos": 1,
+          "source": "skitour"
+        },
+        {
+          "name": "La Grave (Col des Ruillans)",
+          "lat": 45.0101,
+          "lon": 6.2637,
+          "ele": 3211,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:61": {
+      "name": "Refuge du Pré la Chaumette  (FFCAM)",
+      "departures": [
+        {
+          "name": "les Baumes",
+          "lat": 44.7379,
+          "lon": 6.2479,
+          "ele": 1350,
+          "topos": 4,
+          "source": "skitour"
+        },
+        {
+          "name": "Le Casset (Valgaudmar)",
+          "lat": 44.8233,
+          "lon": 6.22472,
+          "ele": 1150,
+          "topos": 1,
+          "source": "skitour"
+        },
+        {
+          "name": "Orcières-Merlette",
+          "lat": 44.697,
+          "lon": 6.3225,
+          "ele": 1800,
+          "topos": 1,
+          "source": "skitour"
+        },
+        {
+          "name": "Route de Champoléon",
+          "lat": 44.76,
+          "lon": 6.28,
+          "ele": 1475,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "OPRF-135092": {
+      "name": "Refuge du Requin",
+      "departures": [
+        {
+          "name": "Chamonix-Mont-Blanc",
+          "lat": 45.922875,
+          "lon": 6.873701,
+          "ele": 1030,
+          "source": "c2c"
+        }
+      ]
+    },
+    "BK_STRUCTURE:5a1njyztnljl": {
+      "name": "Refuge du Roc",
+      "departures": [
+        {
+          "name": "Pralognan la Vanoise (le Plan)",
+          "lat": 45.3817,
+          "lon": 6.7153,
+          "ele": 1410,
+          "topos": 1,
+          "source": "skitour"
+        },
+        {
+          "name": "Pralognan (Isertan)",
+          "lat": 45.3746,
+          "lon": 6.71775,
+          "ele": 1447,
+          "topos": 1,
+          "source": "skitour"
+        },
+        {
+          "name": "Pralognan la Vanoise (Les Prioux)",
+          "lat": 45.3746,
+          "lon": 6.7178,
+          "ele": 1710,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "OPRF-135180": {
+      "name": "Refuge du Ruitor",
+      "departures": [
+        {
+          "name": "La Masure",
+          "lat": 45.6009,
+          "lon": 6.89222,
+          "ele": 1203,
+          "topos": 7,
+          "source": "skitour"
+        },
+        {
+          "name": "La Thuile (Villaret Dessous)",
+          "lat": 45.707,
+          "lon": 6.95671,
+          "ele": 1490,
+          "topos": 1,
+          "source": "skitour"
+        },
+        {
+          "name": "La Savonne",
+          "lat": 45.6194,
+          "lon": 6.91776,
+          "ele": 1770,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "OPRF-130670": {
+      "name": "Refuge du Rulhe",
+      "departures": [
+        {
+          "name": "Pla de las Peyres",
+          "lat": 42.6507,
+          "lon": 1.70305,
+          "ele": 1696,
+          "topos": 2,
+          "source": "skitour"
+        },
+        {
+          "name": "station d'Ax 3 domaines",
+          "lat": 42.6994,
+          "lon": 1.81189,
+          "ele": 1380,
+          "topos": 1,
+          "source": "skitour"
+        },
+        {
+          "name": "Barrage de Laparan",
+          "lat": 42.6772,
+          "lon": 1.70453,
+          "ele": 1500,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:5a1nww29smum": {
+      "name": "Refuge du Saut",
+      "departures": [
+        {
+          "name": "Méribel - Mottaret (Plan de Tueda)",
+          "lat": 45.3682,
+          "lon": 6.5846,
+          "ele": 1681,
+          "topos": 2,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:78": {
+      "name": "Refuge du Sélé  (FFCAM)",
+      "departures": [
+        {
+          "name": "Ailefroide",
+          "lat": 44.8822,
+          "lon": 6.4431,
+          "ele": 1522,
+          "topos": 7,
+          "source": "skitour"
+        },
+        {
+          "name": "Entre les Aygues",
+          "lat": 44.8305,
+          "lon": 6.4044,
+          "ele": 1625,
+          "topos": 1,
+          "source": "skitour"
+        }
+      ]
+    },
+    "BK_STRUCTURE:96": {
+      "name": "Refuge du Viso  (FFCAM)",
+      "departures": [
+        {
+          "name": "l'Echalp",
+          "lat": 44.7569,
+          "lon": 6.9926,
+          "ele": 1701,
+          "topos": 4,
+          "source": "skitour"
+        }
+      ]
+    },
+    "RP-rifugio-guido-rey": {
+      "name": "Rifugio Guido Rey",
+      "departures": [
+        {
+          "name": "Château Beaulard",
+          "lat": 45.031072,
+          "lon": 6.772651,
+          "ele": 1380,
+          "source": "c2c"
+        }
+      ]
+    }
+  }
+}

@@ -15,6 +15,7 @@ Dernière couchette est une carte des places libres dans les refuges de montagne
 - [Sources de données](#sources-de-données)
 - [Récupérer les disponibilités : les requêtes](#récupérer-les-disponibilités--les-requêtes)
 - [La carte](#la-carte)
+- [Y aller sans voiture](#y-aller-sans-voiture)
 - [Historique des disponibilités](#historique-des-disponibilités)
 - [Mise en ligne](#mise-en-ligne)
 - [Maintenance](#maintenance)
@@ -310,6 +311,68 @@ Où se fait la réconciliation : **uniquement à la construction de la carte**. 
 
 **Catégorie « Sur demande »** (violet, affichée par défaut avec les réservables) : nuits FFCAM en liste d'attente (marqueur sablier) ou à réserver par téléphone / mail (`☎`), refuges `MANUAL` de `catalog/manual/manual_huts.json` (`☎`), et nuits WP Booking System réservables sans nombre de places affiché. La fiche donne le téléphone et l'email quand on les connaît. Les chiffres clés comptent « réservables / places » ; tous les refuges sont affichés, complets et fermés compris : les fermés, inutiles pour réserver, en petits points gris sous les autres marqueurs et en fin de liste, après les complets.
 
+## Y aller sans voiture
+
+Pour chaque refuge, comment rejoindre en hiver son départ de ski de rando en train, car ou navette. La carte le montre à deux endroits :
+
+- **dans la liste**, un tracé comme un plan de métro, après « type · altitude ». Trait épais : train. Trait fin : car ou navette, avec un rond creux par correspondance. Pointillés : la marche, ou la route quand aucun car ne passe. ▲ : le départ. Le chiffre bleu donne la distance après le dernier véhicule : la marche jusqu'au départ, ou la route depuis la gare ;
+- **dans la fiche**, la tuile « Y aller sans voiture » montre les étapes en frise : 🚆 gare › 🚌 ligne(s) › 🚶 marche › ⛷ départ. Sans car, la frise devient 🚆 gare › 🚗🚲 km › ⛷ départ. Un clic ouvre le détail par-dessus le corps de la fiche, sans l'allonger : les étapes, « Sans attendre le car » (taxi ou stop : km et minutes ; vélo : D+), le nombre de départs sur Skitour et la source. « Masquer ✕ » ou Échap referme le détail.
+- un filtre, l'interrupteur « Départ en transport en commun », ne garde que les refuges dont un car, une navette ou un train passe cet hiver à moins de 5 km à pied d'un départ. Les refuges en mode `road` ne comptent pas.
+
+Formats affichés : `1,5 km, 240 D+` ; les milliers avec une espace insécable (`1 283 D+`) ; la marche sans D+ sous 20 m.
+
+### La chaîne, de bout en bout
+
+| Étape | Script | Source | Écrit |
+| --- | --- | --- | --- |
+| 1. Départs de chaque refuge | `bin/refresh-departures` | Skitour, `/api/topos?r=<id refuge>` : le `depart` de chaque topo (nom, position, altitude), compté. Sinon les points d'accès (`waypoint_type: access`) liés à la page Camptocamp du refuge | `catalog/hut_departures.json` |
+| 2. Arrêts desservis cet hiver | `bin/refresh-transit` | horaires GTFS de transport.data.gouv.fr (`catalog/manual/transit_feeds.json`). Tous les fichiers GTFS d'un jeu sont lus : la Savoie publie à part ses « lignes touristiques », les cars S32, S66 et S82 vers les stations. un arrêt compte si un de ses services roule au moins un jour entre la date du relevé (au plus tôt le 15/12) et le 15/04 (`calendar.txt` + `calendar_dates.txt`) | en mémoire ; zips dans `cache/gtfs/` (ignoré par git) |
+| 3. Arrêt le plus proche | idem | parmi les départs retenus, celui qui a l'arrêt desservi le plus proche à vol d'oiseau (≤ 5 km). Une gare située au plus 300 m plus loin que cet arrêt passe devant lui : c'est alors le mode `train`, sans car ni « sans attendre le car » | |
+| 4. Lien avec une gare | idem | une ligne de l'arrêt passe à ≤ 300 m d'une gare desservie (gare routière à côté de la gare SNCF), directement ou avec **une** correspondance entre deux lignes de car ou navette dont des arrêts sont à ≤ 250 m (Prariond : S82 jusqu'à Val d'Isère, puis la navette Train rouge) | `legs`, `station` |
+| 5. Marche de l'arrêt au départ | idem | IGN Géoplateforme, itinéraire piéton `bdtopo-osrm` (`shortest`), puis altitudes RGE ALTI le long du tracé (D+ / D− avec 3 m d'hystérésis) ; au-delà de 5 km, l'arrêt ne compte pas | `walk` |
+| 6. Sans car : la route depuis la gare | idem | gare la plus proche du départ principal. À moins de 3 km à vol d'oiseau, c'est la marche (mode `train`). Sinon, IGN voiture `fastest` (taxi ou stop : km, minutes) et `shortest` (vélo : km, D+ ; l'IGN n'a pas de profil vélo). La route compte entre 3 et 40 km, sinon rien : sous 3 km, elle s'arrête avant le départ (le Montenvers, par le train à crémaillère) | `mode: road`, `road` |
+| 7. « Sans attendre le car » | idem | la même route, depuis la gare d'où part le car (de 3 à 60 km) | `road` d'un `mode: bus` |
+| 8. La carte | `bin/build-site` | `MapData.attach_transit` met `transit` sur chaque refuge, celui du refuge gardé ou sinon celui de sa partie non gardée (`winterId`) | `DATA.huts[].transit` |
+
+Le code se trouve dans `lib/transit.rb` : lecture des GTFS, réseau, choix du départ, appels IGN. Les tests sont dans `tests/unit/test_transit.rb`, sur un petit réseau GTFS écrit dans le test. Tout ce qui touche au réseau est hors de tests/check.sh.
+
+**Choix du départ.** Skitour liste souvent plusieurs départs par refuge (L'Étendard : Saint-Sorlin, col de la Croix de Fer, Plan du Suet). On retient le départ principal, celui qui a le plus de topos, ainsi que ceux qui ont au moins 30 % de ses topos (`MIN_TOPO_SHARE`). Parmi eux, on prend celui dont l'arrêt desservi est le plus près, et à distance égale celui qui a le plus de topos. Les points Camptocamp n'ont pas de compte : on les garde tous. La fiche précise quand le départ affiché n'est pas le principal. Il n'y a pas de correction pour un départ « de vallée » loin du refuge : décision du 13/12/2026, la méthode reste simple.
+
+**Les lignes.** `kind` vient du flux (`car` ou `navette`), et toute ligne de type ferroviaire (GTFS `route_type` 2, 100 à 117) est un train. Le nom affiché est le `route_short_name` quand il ressemble à un numéro (S32, 55, T77), sinon le `route_long_name` (« Direction Le Fornet : Train rouge » donne « Train rouge »).
+
+### Cadence
+
+| Quoi | Quand | Commande |
+| --- | --- | --- |
+| Départs | une fois, puis quand des refuges entrent au catalogue ou que leurs liens Skitour / Camptocamp changent. Environ 3 min : 1,1 s entre deux appels Skitour (limite de 60 par minute, et de 1 000 par 24 h) | `bin/refresh-departures` (clé `SKITOUR_API_KEY` dans `secrets.env` ; sans clé, il garde les départs Skitour du dernier relevé) |
+| Horaires d'hiver | **mi-décembre**, quand les stations ont publié leurs navettes, puis **début janvier** pour celles qui publient tard. Au premier lancement : environ 12 min, et 180 Mo de GTFS. Ensuite, 1 à 2 min : les zips restent dans `cache/gtfs/` tant que leur date ne change pas, et les marches et routes IGN restent dans `cache/ign.json`. Supprimer ce fichier pour tout remesurer | `bin/refresh-transit` (`--only id1,id2` pour quelques refuges) |
+
+Ensuite on relit le diff de `catalog/hut_transit.json`, puis commit et push. Le site se reconstruit à chaque relevé et reprend le fichier tel quel. Aucun workflow GitHub ne lance ces deux scripts. Les automatiser serait possible, avec la clé Skitour en secret et le cache GTFS en `actions/cache`, mais l'IGN et Skitour ont des limites : le calcul reste à la main.
+
+**Premier relevé (13/12/2026).** 168 refuges ont un départ, 128 via Skitour et 40 via Camptocamp. 138 ont un accès :
+
+- 91 en car ou navette (`bus`), dont 89 avec la gare d'où part le car ;
+- 9 avec une gare au départ ou à moins de 3 km (`train`) ;
+- 38 par la route depuis la gare (`road`).
+
+Sur les 30 sans accès, la gare est à plus de 40 km de route, ou le départ se fait par un train à crémaillère (Couvercle). Certaines navettes n'ont pas de gare à une correspondance près, comme à Val d'Isère, où la navette « J » ne passe pas à la gare routière : la fiche montre la navette sans gare.
+
+### Quand un flux manque ou vieillit
+
+- **Flux pas encore publié pour l'hiver** : le script relit le même flux sur les dates de l'hiver précédent. Les lignes trouvées ainsi portent `stale` et la fiche affiche « Horaires de l'hiver dernier : à confirmer auprès de l'exploitant ». Au 13/12/2026, c'est le cas des navettes Vaï (Hautes-Alpes) et du Giffre. Les flux des 2 Alpes et de Courchevel ne couraient alors que jusqu'à mi-décembre : à relancer début janvier.
+- **Jeu de données disparu ou renommé** : le script affiche `feed not found on transport.data.gouv.fr: <slug>`. Il faut chercher le nouveau slug (`https://transport.data.gouv.fr/api/datasets`, la liste complète, sans clé). Les flux republiés chaque saison sous un autre slug sont repérés par `title` (une regex sur le titre).
+- **Un refuge n'a pas de car alors qu'il en a un** : un réseau manque dans `transit_feeds.json`. Il faut chercher son slug dans la liste des datasets, puis l'ajouter avec son `kind`.
+- **À vérifier** : Chamrousse Roche Béranger, un départ d'Aiguebelle. L'arrêt d'hiver trouvé était Rioupéroux, en vallée. Il faut voir si la navette de Chamrousse est dans un flux. Pour l'instant, Aiguebelle passe par la route depuis Brignoud vers Prabert, son départ principal (20 topos sur 22), et Chamrousse ne pèse pas dans le choix.
+- **IGN lent ou en panne** : le 13/12/2026, un itinéraire a mis 2 min à revenir pendant un quart d'heure. Les appels ont 20 s de délai et 3 essais. Un refuge en échec garde son résultat précédent. Le cache permet de relancer sans tout refaire.
+- **Libellés** : le nom court d'une ligne est gardé quand c'est un code (« S32 », « LIGNE 7 » devient « 7 », « D »). Sinon, c'est le nom long. « Navette hivernale station » avec le nom court « Arvieux » donne « Navette Arvieux ». Les noms tout en capitales sont remis en casse normale (`Transit.tidy`), sauf les sigles de `ACRONYMS` (SNCF, OT…).
+- Navitia, qui alimente Camptocamp, demande une clé, que nous n'avons pas. La distance « à l'arrêt » de Camptocamp n'est pas mesurée : c'est une durée Navitia multipliée par 1,12 m/s. Elle n'est donc pas utilisée.
+
+### Limites connues
+
+- L'IGN ne connaît ni les routes fermées l'hiver (col de la Croix de Fer…) ni la neige. La marche de l'arrêt au départ suit le chemin d'été. Le D+ du vélo est celui de la route la plus courte.
+- Un car qui ne roule que quelques jours de l'hiver compte comme desservi. Le détail des horaires reste chez l'exploitant (« Horaires de l'hiver (transport.data.gouv.fr) »).
+- Licences : Skitour est en CC BY-SA, avec un lien vers skitour.fr obligatoire (la fiche le donne). Les GTFS de transport.data.gouv.fr sont sous licence ouverte ou ODbL selon le réseau. L'IGN Géoplateforme est sous licence Etalab.
+
 ## Suivi des relevés (`/releves/`)
 
 Une page réservée au mot de passe admin (voir [Accès](#accès-mot-de-passe-public-ou-admin)), [dernierecouchette.fr/releves/](https://dernierecouchette.fr/releves/) (lien depuis la carte pour l'admin seulement : la date « màj », un simple texte pour les autres, suivie de « ✓ 148/149 », les refuges de la carte relevés sans problème sur ceux de la carte, comptés par point comme « N refuges » : un refuge est ok si son id et celui de sa partie non gardée fusionnée sont ok, ou skip pour un refuge réservable seulement par téléphone ou mail), dit si la récupération des places s'est bien passée pour chaque refuge au dernier relevé.
@@ -391,6 +454,7 @@ Au quotidien, rien à faire : tout tourne seul et les problèmes arrivent par ma
 | --- | --- | --- |
 | Relevé des places, historique, alerte « Relevés en erreur », publication du site | toutes les heures de décembre à avril, une fois par jour le reste de l'année ; après chaque push sur `main` | `update.yml` (cron-job.org) |
 | Liens des fiches (`bin/check-links`), refuges d'hiver (`bin/check-winter-rooms`), listes des portails (`bin/check-catalog`) | chaque lundi à 6 h ; après un push qui touche `catalog/`, `templates/` ou ces scripts | `links.yml` (cron-job.org) |
+| Accès sans voiture (`bin/refresh-transit`) | mi-décembre et début janvier ; `bin/refresh-departures` avant, quand des refuges ont été ajoutés | à la main, en local ; voir [Y aller sans voiture](#y-aller-sans-voiture) |
 | Catalogue (`bin/refresh-huts && bin/refresh-coordinates && bin/refresh-links`) | à l'issue « Catalogue des refuges », sinon quelques fois par an ; puis relire le diff (un refuge seulement masqué pour la saison serait retiré : le remettre), commit + push des JSON | à la main, en local (Overpass peut prendre plusieurs minutes ; clé Skitour dans `secrets.env`) |
 
 ### Fichiers de données
@@ -402,6 +466,8 @@ Au quotidien, rien à faire : tout tourne seul et les problèmes arrivent par ma
 | `catalog/huts.json` | 173 refuges : id, nom, type, portail, site (dont 29 « Non Gardé » FFCAM, fusionnés sur la carte : 149 marqueurs) | `bin/refresh-huts` | `bin/check-catalog` (issue « Catalogue des refuges ») |
 | `catalog/hut_coordinates.json` | GPS, altitude, id OSM, site OSM | `bin/refresh-coordinates` | aucun |
 | `catalog/hut_links.json` | liens Camptocamp et Skitour | `bin/refresh-links` | `bin/check-links` |
+| `catalog/hut_departures.json` | départs de ski de chaque refuge (Skitour, comptés ; sinon Camptocamp) | `bin/refresh-departures` | aucun |
+| `catalog/hut_transit.json` | accès sans voiture : gare, lignes, marche, route | `bin/refresh-transit` | aucun |
 
 **Tenus à la main** (`catalog/manual/`, branche `main`) : lus par les scripts ou la carte ; chaque fichier porte un `_comment` qui dit son rôle.
 

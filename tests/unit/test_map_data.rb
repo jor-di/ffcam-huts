@@ -27,6 +27,21 @@ class TestMapData < Minitest::Test
     assert_equal({ "opening" => "CLOSE", "winter" => { "opening" => "OPEN", "free" => 20 } }, huts["G"]["nights"]["d1"])
   end
 
+  def test_attach_transit
+    huts = [hut("G", "A", "refuge", {}), hut("L", "B", "refuge", {}), hut("N", "C", "refuge", {})].to_h
+    huts["L"]["winterId"] = "LW"
+    Dir.mktmpdir do |dir|
+      file = File.join(dir, "hut_transit.json")
+      MapData.attach_transit(huts, file) # no file: nothing added
+      refute huts["G"].key?("transit")
+      File.write(file, JSON.generate({ "huts" => { "G" => { "mode" => "bus" }, "LW" => { "mode" => "road" } } }))
+      MapData.attach_transit(huts, file)
+      assert_equal "bus", huts["G"]["transit"]["mode"]
+      assert_equal "road", huts["L"]["transit"]["mode"], "the winter room's entry when the guarded hut has none"
+      refute huts["N"].key?("transit")
+    end
+  end
+
   def test_drop_centrale_capacity
     huts = [
       hut("W", "Refuge de la Pra Non Gardé", "refuge_non_garde", { "d1" => { "opening" => "OPEN", "free" => 8, "capacity" => 8 } }),

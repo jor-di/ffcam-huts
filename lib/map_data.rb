@@ -10,6 +10,7 @@ module MapData
   BOOKING_LINKS_FILE = File.join(Couchette::MANUAL_DIR, "booking_links.json")
   TYPE_OVERRIDES_FILE = File.join(Couchette::MANUAL_DIR, "type_overrides.json")
   FREE_ACCESS_FILE = File.join(Couchette::MANUAL_DIR, "free_access_huts.json")
+  TRANSIT_FILE = File.join(Couchette::CATALOG_DIR, "hut_transit.json")
 
   # The hut's FFCAM site; else its OSM website (only FFCAM ones for FFCAM huts: OSM may list other
   # sites). The `hut_url` column of the availability CSV.
@@ -51,6 +52,19 @@ module MapData
       next unless huts.key?(id)
       huts[id]["freeAccess"] = true
       huts[id]["freeBeds"] = o["beds"] if o["beds"]
+    end
+    huts
+  end
+
+  # « Y aller sans voiture » (catalog/hut_transit.json, bin/refresh-transit): "transit" on each hut that has one, the
+  # guarded hut's entry or else its winter room's (winterId). No file: nothing added. Run after merge_winter_rooms.
+  def attach_transit(huts, file = TRANSIT_FILE)
+    return huts unless File.exist?(file)
+    data = JSON.parse(File.read(file, encoding: "UTF-8"))
+    by_id = data.fetch("huts", {})
+    huts.each_value do |h|
+      t = by_id[h["id"]] || (h["winterId"] && by_id[h["winterId"]])
+      h["transit"] = t if t
     end
     huts
   end

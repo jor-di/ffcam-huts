@@ -1,0 +1,387 @@
+# « Y aller sans voiture »: how to reach each hut's ski departure by train, coach or shuttle in winter (used by
+# bin/refresh-departures, bin/refresh-transit and bin/build-site).
+#
+#   1. Departures (bin/refresh-departures, once): the ski-touring starts of each hut, from Skitour (its topos and
+#      their « départ », counted), else the access points of the hut's Camptocamp page.
+#   2. Transit (bin/refresh-transit, each winter): the GTFS timetables of transport.data.gouv.fr
+#      (catalog/manual/transit_feeds.json) give the stops served between mid-December and mid-April and their lines;
+#      for the chosen departure, the nearest served stop, the line that brings people there from a station (directly
+#      or with one change), and the IGN walk (distance, D+) from the stop to the departure. Without a coach, the
+#      nearest station and the road from there (taxi / hitchhiking time, bike D+).
+#
+# GTFS zips are read with `unzip -p` (no zip library in Ruby's standard library), line by line: stop_times.txt of a
+# region weighs hundreds of MB once unzipped.
+
+require "csv"
+require "date"
+require "json"
+require "set"
+require "uri"
+require_relative "couchette"
+
+module Transit
+  module_function
+
+  FEEDS_FILE = File.join(Couchette::MANUAL_DIR, "transit_feeds.json")
+  DEPARTURES_FILE = File.join(Couchette::CATALOG_DIR, "hut_departures.json")
+  OUTPUT = File.join(Couchette::CATALOG_DIR, "hut_transit.json")
+
+  STOP_MAX_M = 5000       # a served stop further than this (straight line) from the departure is not looked at
+  WALK_MAX_M = 5000       # IGN walk from the stop to the departure: beyond, the stop does not count
+  STATION_NEAR_M = 300    # a coach stop this close to a station is « at the station » (gare routière next to the SNCF)
+  CHANGE_M = 250          # two stops this close make a change between two lines
+  ROAD_MAX_M = 40_000     # without a coach, the road from the station is shown up to this distance
+  ROAD_MIN_M = 3000       # « sans attendre le car »: not worth showing for a station this close
+  STATION_EDGE_M = 300    # a station at most this much further than the nearest stop is taken instead (train mode)
+  MIN_TOPO_SHARE = 0.3    # a departure needs this share of the main departure's topos to be chosen
+  RAIL_TYPES = [2, 100, 101, 102, 103, 105, 106, 107, 108, 109, 116, 117].freeze # GTFS route_type of trains
+
+  def distance_m(lat1, lon1, lat2, lon2)
+    p = Math::PI / 180
+    a = Math.sin((lat2 - lat1) * p / 2)**2 + Math.cos(lat1 * p) * Math.cos(lat2 * p) * Math.sin((lon2 - lon1) * p / 2)**2
+    12_742_000 * Math.asin(Math.sqrt(a))
+  end
+
+  # The winter to look at for a run on `today`: [from, to]. From the run date (or mid-December, whichever is later)
+  # to mid-April; a run in summer looks at the coming winter.
+  def winter_window(today)
+    year = today.month >= 7 ? today.year : today.year - 1
+    from = [today, Date.new(year, 12, 15)].max
+    [from, Date.new(year + 1, 4, 15)]
+  end
+
+  # ---------- GTFS ----------
+  # Each row of a GTFS file as a Hash. `source`: a .zip, or a folder (tests). A missing file yields nothing.
+  def each_row(source, name)
+    return enum_for(:each_row, source, name) unless block_given?
+    if File.directory?(source)
+      path = File.join(source, name)
+      return unless File.exist?(path)
+      File.open(path, "r:bom|utf-8") { |io| rows(io) { |r| yield r } }
+    else
+      IO.popen(["unzip", "-p", source, name], "r:bom|utf-8", err: File::NULL) { |io| rows(io) { |r| yield r } }
+    end
+  end
+
+  # CSV rows of an IO, fast: a line without quotes is split on commas, the others go through CSV.
+  def rows(io)
+    header = nil
+    io.each_line do |line|
+      line = line.chomp
+      next if line.empty?
+      cells = line.include?('"') ? CSV.parse_line(line) : line.split(",", -1)
+      if header.nil?
+        header = cells.map { |c| c.to_s.strip.delete_prefix("﻿") }
+        next
+      end
+      yield header.zip(cells).to_h
+    end
+  end
+
+  # service_id of the feed running at least one day of [from, to] (calendar.txt and calendar_dates.txt).
+  def active_services(source, from, to)
+    days = Hash.new { |h, k| h[k] = Set.new }
+    each_row(source, "calendar.txt") do |r|
+      s, e = Date.strptime(r["start_date"], "%Y%m%d"), Date.strptime(r["end_date"], "%Y%m%d")
+      week = %w[monday tuesday wednesday thursday friday saturday sunday].map { |k| r[k] == "1" }
+      ([s, from].max..[e, to].min).each { |d| days[r["service_id"]] << d if week[d.cwday - 1] }
+    end
+    each_row(source, "calendar_dates.txt") do |r|
+      d = Date.strptime(r["date"], "%Y%m%d")
+      next unless d.between?(from, to)
+      r["exception_type"] == "1" ? days[r["service_id"]] << d : days[r["service_id"]].delete(d)
+    end
+    days.select { |_, ds| ds.any? }.keys.to_set
+  end
+
+  SMALL_WORDS = %w[de du des la le les et en sur sous a à au aux].freeze
+  ACRONYMS = %w[SNCF OT EDF TGV TER ZA ZI ZAC RN RD CD SMC].freeze
+
+  # A name written in capitals made readable: « NEVACHE- VILLE HAUTE- OT » → « Nevache - Ville Haute - OT ». Names
+  # with lower case letters are kept; codes (with digits) and ACRONYMS stay in capitals.
+  def tidy(name)
+    name = name.to_s.squeeze(" ").strip.gsub(/\s*-\s+|\s+-\s*/, " - ")
+    return name if name.match?(/\p{Ll}/) || name.scan(/\p{L}/).size < 4
+    name.split(" ").each_with_index.map do |w, i|
+      if w.match?(/\d/) || ACRONYMS.include?(w) then w
+      elsif i.positive? && SMALL_WORDS.include?(w.downcase) then w.downcase
+      else w.downcase.gsub(/(\A|[-'’])(\p{L})/) { "#{$1}#{$2.upcase}" }.sub(/\A([DL])'/i) { "#{$1.downcase}'" }
+      end
+    end.join(" ").sub(/\A\p{Ll}/, &:upcase)
+  end
+
+  # The name shown for a line: its short name when it is a code (« S32 », « 55 », « D », « LIGNE 7 » → « 7 »), else
+  # the long name (« Direction Le Fornet : Train rouge » → « Train rouge »); « Navette Arvieux » when the long name
+  # is a generic « Navette hivernale station » and the short one a place.
+  def line_label(short, long)
+    short = short.to_s.strip.sub(/\Aligne\s+/i, "")
+    long = long.to_s.squeeze(" ").strip
+    long = long.split(" : ").last.strip if long.include?(" : ")
+    return short if short.match?(/\A(?:[A-Z]{0,4}\d+[A-Z]?|[A-Z])\z/i)
+    return "Navette #{short}" if long.match?(/\Anavette\b/i) && !short.empty? && short.match?(/\p{Ll}/) && !long.downcase.include?(short.downcase)
+    return tidy(long[0, 40].strip) unless long.empty?
+    short
+  end
+
+  # The stops of a feed served in [from, to], with their lines: {"stops" => [{id, name, lat, lon, rail, lines}],
+  # "lines" => {route_id => {label, rail, stops}}}. Stops and lines get ids prefixed by `feed` (unique across feeds).
+  def read_feed(source, feed:, from:, to:)
+    services = active_services(source, from, to)
+    return nil if services.empty?
+    lines = {}
+    each_row(source, "routes.txt") do |r|
+      lines[r["route_id"]] = { "label" => line_label(r["route_short_name"], r["route_long_name"]),
+                               "rail" => RAIL_TYPES.include?(r["route_type"].to_i), "stops" => Set.new }
+    end
+    trips = {}
+    each_row(source, "trips.txt") { |r| trips[r["trip_id"]] = r["route_id"] if services.include?(r["service_id"]) && lines.key?(r["route_id"]) }
+    each_row(source, "stop_times.txt") do |r|
+      route = trips[r["trip_id"]] or next
+      lines[route]["stops"] << r["stop_id"]
+    end
+    lines.reject! { |_, l| l["stops"].empty? }
+    by_stop = Hash.new { |h, k| h[k] = [] }
+    lines.each { |rid, l| l["stops"].each { |s| by_stop[s] << rid } }
+    stops = []
+    each_row(source, "stops.txt") do |s|
+      rids = by_stop[s["stop_id"]]
+      next if rids.empty? || s["stop_lat"].to_s.empty?
+      stops << { "id" => "#{feed}:#{s['stop_id']}", "name" => tidy(s["stop_name"]), "lat" => s["stop_lat"].to_f, "lon" => s["stop_lon"].to_f,
+                 "rail" => rids.any? { |rid| lines[rid]["rail"] }, "lines" => rids.map { |rid| "#{feed}:#{rid}" } }
+    end
+    { "stops" => stops, "lines" => lines.to_h { |rid, l| ["#{feed}:#{rid}", { "label" => l["label"], "rail" => l["rail"], "stops" => l["stops"].map { |s| "#{feed}:#{s}" } }] } }
+  end
+
+  # ---------- the network: every served stop of every feed, with a grid to find what is near ----------
+  class Network
+    attr_reader :stops, :lines
+
+    CELL = 0.02 # degrees, ~2 km north-south
+
+    def initialize
+      @stops, @lines, @kind, @stale = {}, {}, {}, Set.new
+      @grid = Hash.new { |h, k| h[k] = [] }
+    end
+
+    # Add a feed read by Transit.read_feed. kind: "car" / "navette" / "train"; stale: last winter's timetable.
+    def add(data, kind:, stale: false)
+      data["lines"].each do |id, l|
+        @lines[id] = l
+        @kind[id] = l["rail"] ? "train" : kind
+        @stale << id if stale
+      end
+      data["stops"].each do |s|
+        @stops[s["id"]] = s
+        @grid[cell(s["lat"], s["lon"])] << s
+      end
+      self
+    end
+
+    def kind(line) = @kind[line]
+    def stale?(line) = @stale.include?(line)
+
+    def cell(lat, lon) = [(lat / CELL).floor, (lon / CELL).floor]
+
+    # Served stops within `radius` metres of a point, nearest first: [[distance, stop]].
+    def near(lat, lon, radius)
+      n = (radius / 1500.0).ceil # cells are >= 1.5 km wide at these latitudes
+      cy, cx = cell(lat, lon)
+      found = []
+      (cy - n..cy + n).each do |y|
+        (cx - n..cx + n).each do |x|
+          @grid.fetch([y, x], []).each do |s|
+            d = Transit.distance_m(lat, lon, s["lat"], s["lon"])
+            found << [d, s] if d <= radius
+          end
+        end
+      end
+      found.sort_by(&:first)
+    end
+
+    def station_near(lat, lon, radius = STATION_NEAR_M) = near(lat, lon, radius).find { |_, s| s["rail"] }&.last
+
+    # The station a coach line goes to (one of its stops within STATION_NEAR_M of a station), nil if none. When it
+    # serves several, the one nearest to `toward` ([lat, lon]).
+    def station_of(line, toward)
+      @station_of ||= {}
+      found = @station_of[line] ||= @lines[line]["stops"].filter_map do |sid|
+        s = @stops[sid] or next
+        station_near(s["lat"], s["lon"])
+      end.uniq { |s| s["name"] }
+      found.min_by { |s| Transit.distance_m(toward[0], toward[1], s["lat"], s["lon"]) }
+    end
+
+    # How to come from a station to `stop`: [station, [line, ...]] with one line (direct) or two (one change, the first
+    # line going to the station); nil if no station is reachable with at most one change.
+    def from_station(stop, toward)
+      coach = stop["lines"].reject { |l| @lines[l]["rail"] }
+      coach.each { |l| (st = station_of(l, toward)) and return [st, [l]] }
+      coach.each do |l|
+        @lines[l]["stops"].each do |sid|
+          s = @stops[sid] or next
+          near(s["lat"], s["lon"], CHANGE_M).each do |_, t|
+            (t["lines"] - coach).each do |l2|
+              next if @lines[l2]["rail"]
+              st = station_of(l2, toward) and return [st, [l2, l]]
+            end
+          end
+        end
+      end
+      nil
+    end
+
+    # The nearest station to a point within `radius` metres.
+    def nearest_station(lat, lon, radius = 60_000)
+      near(lat, lon, radius).find { |_, s| s["rail"] }&.last
+    end
+  end
+
+  # ---------- departures ----------
+  # The departures worth looking at: the main one (most topos) and those with at least MIN_TOPO_SHARE of its topos.
+  # Camptocamp's access points have no topo count: all are kept.
+  def eligible(departures)
+    top = departures.map { |d| d["topos"].to_i }.max.to_i
+    return departures if top.zero?
+    departures.select { |d| d["topos"].to_i >= top * MIN_TOPO_SHARE }
+  end
+
+  # ---------- IGN ----------
+  IGN_ROUTE = "https://data.geopf.fr/navigation/itineraire"
+  IGN_ALTI = "https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest/elevation.json"
+
+  def ign_json(url)
+    Couchette.with_retries(3) { Couchette.polite(url) { JSON.parse(Couchette.utf8(Couchette.fetch(url, nil, Couchette::HEADERS, 20)[1])) } }
+  end
+
+  # IGN route from a to b ([lat, lon]): {"m", "min", "line" => [[lon, lat], ...]}. profile pedestrian / car,
+  # optimization shortest / fastest.
+  def ign_route(a, b, profile, optimization)
+    q = URI.encode_www_form("resource" => "bdtopo-osrm", "profile" => profile, "optimization" => optimization,
+                            "start" => format("%.6f,%.6f", a[1], a[0]), "end" => format("%.6f,%.6f", b[1], b[0]),
+                            "geometryFormat" => "geojson", "getSteps" => "false")
+    r = ign_json("#{IGN_ROUTE}?#{q}")
+    { "m" => r["distance"].to_f.round, "min" => (r["duration"].to_f / 60).round, "line" => r["geometry"]["coordinates"] }
+  end
+
+  # Ground altitude along a line (at most ~150 points, 100 per request), from the RGE ALTI.
+  def ign_altitudes(line)
+    step = [1, line.size / 150].max
+    pts = line.each_slice(step).map(&:first)
+    pts << line.last unless pts.last == line.last
+    pts.each_slice(100).flat_map do |chunk|
+      q = URI.encode_www_form("lon" => chunk.map { |p| format("%.6f", p[0]) }.join("|"), "lat" => chunk.map { |p| format("%.6f", p[1]) }.join("|"),
+                              "resource" => "ign_rge_alti_wld", "zonly" => "true")
+      ign_json("#{IGN_ALTI}?#{q}")["elevations"].map(&:to_f)
+    end
+  end
+
+  # Climb and descent of a profile, ignoring wiggles under `threshold` metres (noise of the elevation model).
+  def gain(z, threshold = 3)
+    up = down = 0.0
+    ref = z.first
+    z.drop(1).each do |v|
+      if v - ref >= threshold then up += v - ref; ref = v
+      elsif ref - v >= threshold then down += ref - v; ref = v
+      end
+    end
+    [up.round, down.round]
+  end
+
+  # Walk from a to b: {"m", "up", "down"}.
+  def walk(a, b)
+    r = ign_route(a, b, "pedestrian", "shortest")
+    up, down = gain(ign_altitudes(r["line"]))
+    { "m" => r["m"], "up" => up, "down" => down }
+  end
+
+  # Road from a station to a departure: taxi / hitchhiking (fastest car route: distance, minutes), and bike (the
+  # shortest car route, with its D+ and D-; the IGN has no bike profile).
+  def road(a, b)
+    fast = ign_route(a, b, "car", "fastest")
+    short = ign_route(a, b, "car", "shortest")
+    up, down = gain(ign_altitudes(short["line"]))
+    { "m" => fast["m"], "min" => fast["min"], "bike" => { "m" => short["m"], "up" => up, "down" => down } }
+  end
+
+  # Walk and road results kept in a JSON file between runs (cache/ign.json), keyed by profile and both ends: a rerun
+  # after an IGN outage only asks for what is missing. Thread-safe; saved by #save.
+  class IgnCache
+    def initialize(path)
+      @path, @lock = path, Mutex.new
+      @data = File.exist?(path) ? JSON.parse(File.read(path)) : {}
+    end
+
+    def fetch(kind, a, b)
+      key = format("%s %.5f,%.5f %.5f,%.5f", kind, *a, *b)
+      hit = @lock.synchronize { @data[key] }
+      return hit if hit
+      value = yield
+      @lock.synchronize { @data[key] = value }
+      value
+    end
+
+    def walker = ->(a, b) { fetch("walk", a, b) { Transit.walk(a, b) } }
+    def roader = ->(a, b) { fetch("road", a, b) { Transit.road(a, b) } }
+
+    def save
+      @lock.synchronize { File.write(@path, JSON.generate(@data)) }
+    end
+  end
+
+  # ---------- one hut ----------
+  # How to reach a hut without a car, from its departures and the network: the hash written to hut_transit.json, or
+  # nil. `walker` / `roader` stand for Transit.walk / Transit.road (tests pass fakes).
+  def plan(departures, net, walker: method(:walk), roader: method(:road))
+    return nil if departures.nil? || departures.empty?
+    main = departures.max_by { |d| d["topos"].to_i }
+    count = departures.size
+    cands = eligible(departures).filter_map do |d|
+      near = net.near(d["lat"], d["lon"], STOP_MAX_M)
+      d_, s = near.first
+      next unless s
+      rail = near.find { |_, x| x["rail"] } # a station next to the departure beats a shuttle stop in front of it
+      d_, s = rail if rail && rail[0] <= d_ + STATION_EDGE_M
+      [d_, d, s]
+    end.sort_by { |d_, d, _| [d_, -d["topos"].to_i] }
+    cands.each do |_, dep, stop|
+      w = walker.call([stop["lat"], stop["lon"]], [dep["lat"], dep["lon"]])
+      next if w["m"] > WALK_MAX_M
+      out = { "dep" => dep_info(dep, main, count), "stop" => stop["name"], "walk" => w }
+      if stop["rail"]
+        out.merge!("mode" => "train", "station" => stop["name"], "legs" => [])
+      else
+        station, lines = net.from_station(stop, [dep["lat"], dep["lon"]])
+        line = lines&.last || stop["lines"].find { |l| !net.lines[l]["rail"] }
+        legs = (lines || [line]).map { |l| { "line" => net.lines[l]["label"], "kind" => net.kind(l) } }
+        legs.last["to"] = stop["name"]
+        if lines && lines.size == 2
+          via = net.lines[lines[0]]["stops"].filter_map { |sid| net.stops[sid] }
+                   .select { |s| net.lines[lines[1]]["stops"].any? { |t| (u = net.stops[t]) && distance_m(s["lat"], s["lon"], u["lat"], u["lon"]) <= CHANGE_M } }
+          legs.first["to"] = via.first["name"] if via.any?
+        end
+        out.merge!("mode" => "bus", "legs" => legs)
+        out["station"] = station["name"] if station
+        out["stale"] = true if (lines || [line]).any? { |l| net.stale?(l) }
+        st = station || net.nearest_station(dep["lat"], dep["lon"])
+        if st
+          r = roader.call([st["lat"], st["lon"]], [dep["lat"], dep["lon"]])
+          out["road"] = r.merge("from" => st["name"]) if r["m"].between?(ROAD_MIN_M, 60_000)
+        end
+      end
+      return out
+    end
+    # no coach: the nearest station, then the road to the main departure
+    st = net.nearest_station(main["lat"], main["lon"]) or return nil
+    if distance_m(st["lat"], st["lon"], main["lat"], main["lon"]) < ROAD_MIN_M # the station is a walk away
+      w = walker.call([st["lat"], st["lon"]], [main["lat"], main["lon"]])
+      return { "mode" => "train", "dep" => dep_info(main, main, count), "stop" => st["name"], "station" => st["name"], "walk" => w, "legs" => [] } if w["m"] <= WALK_MAX_M
+    end
+    r = roader.call([st["lat"], st["lon"]], [main["lat"], main["lon"]])
+    return nil unless r["m"].between?(ROAD_MIN_M, ROAD_MAX_M) # under: the road stops short of the departure (Montenvers, by rack railway)
+    { "mode" => "road", "dep" => dep_info(main, main, count), "station" => st["name"], "road" => r.merge("from" => st["name"]) }
+  end
+
+  def dep_info(dep, main, count)
+    { "name" => dep["name"], "ele" => dep["ele"], "topos" => dep["topos"], "main" => dep.equal?(main), "count" => count, "source" => dep["source"] }.compact
+  end
+end

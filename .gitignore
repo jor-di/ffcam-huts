@@ -16,3 +16,6 @@ site/
 # old name (before bin/fetch-availability)
 /ffcam_*.csv
 .playwright-mcp/
+
+# GTFS timetables downloaded by bin/refresh-transit
+/cache/

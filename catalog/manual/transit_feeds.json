@@ -1,0 +1,37 @@
+{
+  "_comment": "GTFS timetables read by bin/refresh-transit (« Y aller sans voiture »), from transport.data.gouv.fr. Each feed: its dataset, by `slug` or, for those published under a new name each season, by `title` (a regex on the dataset title, the most recently updated match wins); every GTFS file of the dataset is read (Savoie publishes its coaches to the resorts as a second file); `kind` names the coaches of the feed on the map: car (interurban, urban network) or navette (a resort's shuttles); trains are found by their route type. A feed whose timetable does not cover the coming winter is read on last winter's dates and its lines are shown « à confirmer ». Add a network here when a hut's departure has a coach that the map misses.",
+  "feeds": [
+    { "slug": "horaires-sncf", "kind": "train", "note": "SNCF: TGV, Intercités, TER" },
+    { "slug": "trains-zou-en-provence-alpes-cote-dazur", "kind": "train", "note": "trains régionaux ZOU !" },
+
+    { "slug": "reseau-interurbain-cars-region-savoie-73", "kind": "car" },
+    { "slug": "reseau-interurbain-cars-region-haute-savoie-74", "kind": "car" },
+    { "slug": "reseau-interurbain-cars-region-isere-38-1", "kind": "car" },
+    { "slug": "reseau-interurbain-cars-region-ain-01", "kind": "car" },
+    { "slug": "reseau-interurbain-cars-region-puy-de-dome-63", "kind": "car" },
+    { "slug": "lignes-des-reseaux-transport-zou-provence-alpes-cote-d-azur-express-3-3", "kind": "car" },
+    { "slug": "lignes-des-reseaux-transport-zou-provence-alpes-cote-d-azur-proximite-3-3", "kind": "car" },
+    { "slug": "donnees-statiques-et-dynamiques-du-reseau-de-transport-lignes-dazur", "kind": "car", "note": "Lignes d'Azur: Vésubie, Tinée" },
+    { "slug": "donnees-de-transport-en-commun-reseau-altigo-communaute-de-communes-du-brianconnais-format-gtfs", "kind": "car", "note": "Altigo: Briançonnais, Névache" },
+    { "slug": "reseau-lio-occitanie", "kind": "car", "note": "liO: Pyrénées de l'Ariège, de la Haute-Garonne, des Hautes-Pyrénées, des Pyrénées-Orientales" },
+    { "slug": "arrets-horaires-et-parcours-theoriques-des-reseaux-naq-pat-nva-m-1", "kind": "car", "note": "Pyrénées-Atlantiques" },
+    { "slug": "offre-du-reseau-de-transport-interurbain-fluo-grand-est", "kind": "car", "note": "Fluo: Vosges, Haut-Rhin" },
+    { "slug": "reseau-de-transport-interurbain-mobigo-en-bourgogne-franche-comte", "kind": "car", "note": "Mobigo: Jura, Côte-d'Or" },
+
+    { "slug": "desserte-des-stations-de-ski-iseroises-transaltitude-38", "kind": "navette" },
+    { "slug": "gtfs-reseau-chamonix-mobilite", "kind": "navette" },
+    { "slug": "navettes-val-disere", "kind": "navette" },
+    { "slug": "navettes-tignes", "kind": "navette" },
+    { "slug": "navettes-bourg-saint-maurice", "kind": "navette" },
+    { "slug": "meribus-ete", "kind": "navette", "note": "Méribus, été et hiver malgré son nom" },
+    { "slug": "skibus-courchevel-hiver", "kind": "navette" },
+    { "slug": "skibus-vallee-des-belleville", "kind": "navette" },
+    { "slug": "horaires-theoriques-et-temps-reel-de-la-station-de-ski-valmorel-gtfs-gtfs-rt", "kind": "navette" },
+    { "slug": "horaires-theoriques-et-temps-reel-des-navettes-hivernales-de-lalpe-dhuez-gtfs-gtfs-rt", "kind": "navette" },
+    { "slug": "reseau-de-transports-collectifs-de-la-ccgq", "kind": "navette", "note": "Guillestrois et Queyras" },
+    { "slug": "horaires-theoriques-et-temps-reel-des-navettes-de-la-ligne-bagneres-la-mongie-gtfs-gtfs-rt", "kind": "navette" },
+    { "title": "^Navettes hivernales des 2 Alpes", "kind": "navette" },
+    { "title": "^Navettes hivernales réseau Vaï", "kind": "navette" },
+    { "title": "^Navettes du Giffre", "kind": "navette" }
+  ]
+}

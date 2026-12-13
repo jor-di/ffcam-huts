@@ -1,0 +1,111 @@
+#!/usr/bin/env ruby
+# « Y aller sans voiture »: for each hut, how to reach its ski departure by train and coach this winter, written to
+# catalog/hut_transit.json (shown by bin/build-site in the list and the hut's card). See lib/transit.rb.
+#
+#   1. The GTFS timetables of catalog/manual/transit_feeds.json, downloaded from transport.data.gouv.fr into
+#      cache/gtfs/ (a few hundred MB, kept between runs, ignored by git); the stops served this winter (run date or
+#      15/12 → 15/04) and their lines. A feed without this winter's dates is read on last winter's (« à confirmer »).
+#   2. For each hut of catalog/hut_departures.json (bin/refresh-departures): the departure with the nearest served
+#      stop, the line from a station (direct or one change), the IGN walk from the stop (distance, D+); without a
+#      coach, the nearest station and the road (taxi time, bike D+). About 6 IGN requests per hut: 5 to 10 minutes.
+#      Walks and roads are kept in cache/ign.json: a rerun (after an IGN outage, or the next winter) asks only for
+#      new ones. Delete the file to measure everything again.
+#
+# Run each winter, once the resorts have published their shuttles (mid-December), and again early January.
+#
+# Usage:
+#   bin/refresh-transit [--cache DIR] [--only ID,...]
+
+require "fileutils"
+require "optparse"
+require_relative "../lib/couchette"
+require_relative "../lib/transit"
+
+DATASETS = "https://transport.data.gouv.fr/api/datasets"
+
+# The GTFS files of each feed: [{feed, key, slug, title, url, updated}], one per GTFS resource of the dataset (Savoie
+# publishes its regular lines and its « lignes touristiques », the coaches to the resorts, as two files). By title, the
+# most recently updated matching dataset. Warns when a dataset is gone.
+def resolve(feeds, datasets)
+  feeds.flat_map do |f|
+    matches = datasets.select { |d| f["slug"] ? d["slug"] == f["slug"] : d["title"].to_s.match?(Regexp.new(f["title"])) }
+    d = matches.max_by { |m| m.fetch("resources", []).map { |r| r["updated"].to_s }.max.to_s }
+    res = d ? d.fetch("resources", []).select { |r| r["format"].to_s.upcase == "GTFS" && r["url"] }.sort_by { |r| r["url"] } : []
+    warn "  feed not found on transport.data.gouv.fr: #{f['slug'] || f['title']}" if res.empty?
+    res.each_with_index.map do |r, i|
+      { "feed" => f, "key" => "#{d['slug']}--r#{i}", "slug" => d["slug"], "title" => res.size > 1 ? "#{d['title']} (#{r['title']})" : d["title"],
+        "url" => r["url"], "updated" => r["updated"].to_s[0, 10] }
+    end
+  end
+end
+
+# Download a GTFS file into the cache (named after its dataset, rank and update date: kept while it does not change).
+def download(res, cache)
+  path = File.join(cache, "#{res['key']}--#{res['updated']}.zip")
+  return path if File.exist?(path) && File.size(path).positive?
+  Dir[File.join(cache, "#{res['key']}--*.zip")].each { |old| File.delete(old) }
+  body = Couchette.with_retries(3) { Couchette.polite(res["url"]) { Couchette.fetch(res["url"], nil, Couchette::HEADERS, 300)[1] } }
+  File.binwrite(path, body)
+  path
+end
+
+def main
+  cache = File.join(Couchette::ROOT, "cache", "gtfs")
+  only = nil
+  parser = OptionParser.new do |o|
+    o.banner = "Usage: bin/refresh-transit [--cache DIR] [--only ID,...]"
+    o.on("--cache DIR", "where GTFS zips are kept (default: cache/gtfs)") { |v| cache = v }
+    o.on("--only IDS", "only these huts (comma-separated ids), the others kept from the previous run") { |v| only = v.split(",") }
+  end
+  Couchette.parse_args(parser)
+  abort("#{Transit::DEPARTURES_FILE} not found: run bin/refresh-departures first.") unless File.exist?(Transit::DEPARTURES_FILE)
+  departures = JSON.parse(File.read(Transit::DEPARTURES_FILE, encoding: "UTF-8"))["huts"]
+  feeds = JSON.parse(File.read(Transit::FEEDS_FILE, encoding: "UTF-8"))["feeds"]
+  FileUtils.mkdir_p(cache)
+
+  from, to = Transit.winter_window(Couchette.local_today)
+  warn "Winter #{from} → #{to}. transport.data.gouv.fr: #{feeds.size} feeds..."
+  datasets = JSON.parse(Couchette.utf8(Couchette.fetch(DATASETS, nil, Couchette::HEADERS, 120)[1]))
+  net = Transit::Network.new
+  used = []
+  resolve(feeds, datasets).each do |res|
+    path = download(res, cache)
+    data = Transit.read_feed(path, feed: res["key"], from: from, to: to)
+    stale = false
+    if data.nil? # not yet published for this winter: last winter's timetable
+      data = Transit.read_feed(path, feed: res["key"], from: from << 12, to: to << 12)
+      stale = !data.nil?
+    end
+    if data.nil?
+      warn "  #{res['title']}: no service this winter nor last winter, skipped"
+      next
+    end
+    net.add(data, kind: res["feed"]["kind"], stale: stale)
+    used << { "slug" => res["slug"], "url" => res["url"], "title" => res["title"], "updated" => res["updated"], "stops" => data["stops"].size, "stale" => stale || nil }.compact
+    warn "  #{res['title']}: #{data['stops'].size} stops served#{stale ? ' (last winter)' : ''}"
+  end
+
+  previous = File.exist?(Transit::OUTPUT) ? JSON.parse(File.read(Transit::OUTPUT, encoding: "UTF-8")).fetch("huts", {}) : {}
+  todo = departures.keys.select { |id| only.nil? || only.include?(id) }
+  warn "#{todo.size} huts: IGN walks and roads..."
+  ign = Transit::IgnCache.new(File.join(cache, "..", "ign.json"))
+  done = 0
+  plans = Couchette.pool_map(todo, 2) do |id|
+    plan = Transit.plan(departures[id]["departures"], net, walker: ign.walker, roader: ign.roader)
+    ign.save if ((done += 1) % 10).zero?
+    [id, plan]
+  rescue StandardError => e
+    warn "  #{departures[id]['name']}: #{Couchette.error_text(e)}, kept from the previous run"
+    [id, previous[id]]
+  end
+  ign.save
+  huts = only ? previous.merge(plans.to_h) : plans.to_h
+  huts.compact!
+  data = { "_comment" => "Made by bin/refresh-transit (lib/transit.rb): how to reach each hut's ski departure by train and coach this winter. mode bus: legs from the station to the stop, then walk to the departure; train: the station is at the departure; road: no coach, the road from the nearest station (taxi time, bike D+).",
+           "updated" => Couchette.local_today.to_s, "winter" => [from.to_s, to.to_s], "feeds" => used, "huts" => huts.sort.to_h }
+  File.write(Transit::OUTPUT, Py.dumps(data, ensure_ascii: false, indent: 2) + "\n")
+  modes = huts.values.group_by { |h| h["mode"] }.transform_values(&:size)
+  warn "Wrote #{Transit::OUTPUT}: #{huts.size}/#{departures.size} huts (#{modes.map { |k, v| "#{k} #{v}" }.join(', ')})"
+end
+
+main if $PROGRAM_NAME == __FILE__

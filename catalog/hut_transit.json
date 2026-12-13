@@ -1,0 +1,4469 @@
+{
+  "_comment": "Made by bin/refresh-transit (lib/transit.rb): how to reach each hut's ski departure by train and coach this winter. mode bus: legs from the station to the stop, then walk to the departure; train: the station is at the departure; road: no coach, the road from the nearest station (taxi time, bike D+).",
+  "updated": "2026-12-13",
+  "winter": [
+    "2026-12-15",
+    "2027-04-15"
+  ],
+  "feeds": [
+    {
+      "slug": "horaires-sncf",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/9ae758ec-cd7a-40cd-a890-bb3963224942",
+      "title": "Réseau SNCF TGV, Intercités et TER",
+      "updated": "2026-12-12",
+      "stops": 4943
+    },
+    {
+      "slug": "trains-zou-en-provence-alpes-cote-dazur",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/0a554ecc-a9b7-490c-a4ad-bbd8a0dc0ded",
+      "title": "Trains régionaux ZOU ! (Trains ZOU ( Format GTFS))",
+      "updated": "2026-04-17",
+      "stops": 267
+    },
+    {
+      "slug": "trains-zou-en-provence-alpes-cote-dazur",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/305e9881-044a-4bfd-92c0-3ad18225e193",
+      "title": "Trains régionaux ZOU ! (Trains ZOU ( Format GTFS))",
+      "updated": "2026-12-02",
+      "stops": 241
+    },
+    {
+      "slug": "reseau-interurbain-cars-region-savoie-73",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/3f74ea07-5385-467c-be4c-74bca2404333",
+      "title": "Réseau interurbain - Savoie (73) (GTFS - Cars Région Savoie lignes touristiques (73))",
+      "updated": "2026-12-04",
+      "stops": 435
+    },
+    {
+      "slug": "reseau-interurbain-cars-region-savoie-73",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/4b74f1b9-fcc0-4e59-bf48-7ed4102e5222",
+      "title": "Réseau interurbain - Savoie (73) (GTFS - Car Région Savoie lignes régulières (73))",
+      "updated": "2026-12-12",
+      "stops": 167
+    },
+    {
+      "slug": "reseau-interurbain-cars-region-haute-savoie-74",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/71926816-92f8-4620-8b8f-e1804f645e26",
+      "title": "Réseau interurbain - Haute-Savoie (74)",
+      "updated": "2026-12-12",
+      "stops": 859
+    },
+    {
+      "slug": "reseau-interurbain-cars-region-isere-38-1",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/40ee9d6c-3bb9-409e-b670-986212de63f2",
+      "title": "Réseau interurbain - Isère (38)",
+      "updated": "2026-12-10",
+      "stops": 6433
+    },
+    {
+      "slug": "reseau-interurbain-cars-region-ain-01",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/723f0cc2-476a-464c-a40e-bf8686f7bd8d",
+      "title": "Réseau interurbain - Ain (01)",
+      "updated": "2026-12-12",
+      "stops": 955
+    },
+    {
+      "slug": "reseau-interurbain-cars-region-puy-de-dome-63",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/fff9c08f-6172-4c94-b46e-c0144ae0bd10",
+      "title": "Réseau interurbain - Puy-de-Dôme (63)",
+      "updated": "2026-11-26",
+      "stops": 2921
+    },
+    {
+      "slug": "lignes-des-reseaux-transport-zou-provence-alpes-cote-d-azur-express-3-3",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/1164d75b-4a9f-4c5a-b765-31d861b34fda",
+      "title": "Réseau interurbain Express ZOU !",
+      "updated": "2026-12-12",
+      "stops": 732
+    },
+    {
+      "slug": "lignes-des-reseaux-transport-zou-provence-alpes-cote-d-azur-proximite-3-3",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/9c8116cb-2f1a-4045-b149-c5bf6cae6bef",
+      "title": "Réseau interurbain bus Proximité ZOU !",
+      "updated": "2026-12-12",
+      "stops": 3918
+    },
+    {
+      "slug": "donnees-statiques-et-dynamiques-du-reseau-de-transport-lignes-dazur",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/f5678ab2-c863-4b48-ba1f-9021c7d97634",
+      "title": "Réseau urbain Lignes d'Azur",
+      "updated": "2026-12-11",
+      "stops": 2873
+    },
+    {
+      "slug": "donnees-de-transport-en-commun-reseau-altigo-communaute-de-communes-du-brianconnais-format-gtfs",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/3ee23301-f454-4175-ba53-4734c30d5245",
+      "title": "Réseau urbain et interurbain Altigo",
+      "updated": "2026-12-08",
+      "stops": 238
+    },
+    {
+      "slug": "reseau-lio-occitanie",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/d747fe79-2915-4cdd-8cc5-51a810baaca5",
+      "title": "Réseau interurbain liO Occitanie",
+      "updated": "2026-12-12",
+      "stops": 7321
+    },
+    {
+      "slug": "arrets-horaires-et-parcours-theoriques-des-reseaux-naq-pat-nva-m-1",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/44806d1e-0798-40e6-8e7e-21d0ddfe81d2",
+      "title": "Réseau interurbain - Pyrénées-Atlantiques (64)",
+      "updated": "2026-12-11",
+      "stops": 478
+    },
+    {
+      "slug": "offre-du-reseau-de-transport-interurbain-fluo-grand-est",
+      "url": "https://transport.data.gouv.fr/resources/83635/download",
+      "title": "Réseau interurbain Fluo Grand-Est",
+      "updated": "2026-12-12",
+      "stops": 10251
+    },
+    {
+      "slug": "reseau-de-transport-interurbain-mobigo-en-bourgogne-franche-comte",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/151b2c7b-e8a9-4873-909e-d376eaeeb1e0",
+      "title": "Réseau interurbain Mobigo (Données du réseau Mobigo en Côte d'Or - 21)",
+      "updated": "2026-09-11",
+      "stops": 777
+    },
+    {
+      "slug": "reseau-de-transport-interurbain-mobigo-en-bourgogne-franche-comte",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/27cc46db-561f-42c4-8ab2-8436e64c9921",
+      "title": "Réseau interurbain Mobigo (Données du réseau Mobigo en Haute-Saône - 70)",
+      "updated": "2026-11-24",
+      "stops": 217
+    },
+    {
+      "slug": "reseau-de-transport-interurbain-mobigo-en-bourgogne-franche-comte",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/28d3c8bf-97f7-40ed-be9f-00e737f74757",
+      "title": "Réseau interurbain Mobigo (Données au format GTFS des lignes régulières de la Région)",
+      "updated": "2026-06-24",
+      "stops": 266
+    },
+    {
+      "slug": "reseau-de-transport-interurbain-mobigo-en-bourgogne-franche-comte",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/2ccfe3e5-8e1d-47a6-9d68-a2e3d16f63b1",
+      "title": "Réseau interurbain Mobigo (Données du réseau Mobigo en Saône et Loire - 71)",
+      "updated": "2026-11-09",
+      "stops": 244
+    },
+    {
+      "slug": "reseau-de-transport-interurbain-mobigo-en-bourgogne-franche-comte",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/4001fba7-6078-4345-8859-f424b787c3a7",
+      "title": "Réseau interurbain Mobigo (Données du réseau Mobigo dans le Jura - 39)",
+      "updated": "2026-09-30",
+      "stops": 265
+    },
+    {
+      "slug": "reseau-de-transport-interurbain-mobigo-en-bourgogne-franche-comte",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/5c995d2c-8e79-4e40-b4a6-c0583c647201",
+      "title": "Réseau interurbain Mobigo (Données du Réseau Mobigo dans l'Yonne - 89)",
+      "updated": "2026-10-21",
+      "stops": 181
+    },
+    {
+      "slug": "reseau-de-transport-interurbain-mobigo-en-bourgogne-franche-comte",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/6f4787d8-30d8-4a75-845a-1e1dfb71c15a",
+      "title": "Réseau interurbain Mobigo (Données du réseau Mobigo dans la Nièvre - 58)",
+      "updated": "2026-11-05",
+      "stops": 380
+    },
+    {
+      "slug": "reseau-de-transport-interurbain-mobigo-en-bourgogne-franche-comte",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/a5f952a8-e0d1-439d-9881-b98fb6c202bb",
+      "title": "Réseau interurbain Mobigo (Données du Réseau Mobigo dans le Doubs - 25)",
+      "updated": "2026-09-02",
+      "stops": 94
+    },
+    {
+      "slug": "desserte-des-stations-de-ski-iseroises-transaltitude-38",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/932fb155-53d5-4717-87e0-b42fe3aa538b",
+      "title": "Navettes saisonnières Transaltitude - Isère",
+      "updated": "2026-12-10",
+      "stops": 57
+    },
+    {
+      "slug": "gtfs-reseau-chamonix-mobilite",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/83a2f241-a0a4-4901-b77b-8a71572a9f6a",
+      "title": "Réseau urbain Chamonix",
+      "updated": "2026-12-07",
+      "stops": 269
+    },
+    {
+      "slug": "navettes-val-disere",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/d6c3eae8-fab6-4ff2-adc2-32bb2d213dd7",
+      "title": "Navettes saisonnières Val d'Isère",
+      "updated": "2026-10-20",
+      "stops": 44
+    },
+    {
+      "slug": "navettes-tignes",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/9f5669e6-202f-4166-99e4-0e15586e1473",
+      "title": "Navettes saisonnières Tignes",
+      "updated": "2026-12-05",
+      "stops": 29
+    },
+    {
+      "slug": "meribus-ete",
+      "url": "https://transport.data.gouv.fr/resources/82682/download",
+      "title": "Navette saisonnière Méribus",
+      "updated": "2026-11-23",
+      "stops": 63
+    },
+    {
+      "slug": "skibus-courchevel-hiver",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/cefefa57-65ca-4f9e-94be-c1fd3dc5551a",
+      "title": "Navettes hivernales Skibus Courchevel",
+      "updated": "2026-11-30",
+      "stops": 85
+    },
+    {
+      "slug": "skibus-vallee-des-belleville",
+      "url": "https://transport.data.gouv.fr/resources/83787/download",
+      "title": "Navettes Skibus Vallée des Belleville",
+      "updated": "2026-12-03",
+      "stops": 118
+    },
+    {
+      "slug": "horaires-theoriques-et-temps-reel-des-navettes-hivernales-de-lalpe-dhuez-gtfs-gtfs-rt",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/c3fa69f0-f8b1-4324-be67-be72baf80ceb",
+      "title": "Navettes hivernales de l'Alpe d'Huez",
+      "updated": "2026-12-05",
+      "stops": 26
+    },
+    {
+      "slug": "reseau-de-transports-collectifs-de-la-ccgq",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/bf92984d-4441-4cad-9879-b7209acba875",
+      "title": "Navettes saisonnières de la CC du Guillestrois et du Queyras",
+      "updated": "2026-08-17",
+      "stops": 94,
+      "stale": true
+    },
+    {
+      "slug": "horaires-theoriques-et-temps-reel-des-navettes-de-la-ligne-bagneres-la-mongie-gtfs-gtfs-rt",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/2a189c2d-7ccd-4b2e-bca0-40df0734fe0a",
+      "title": "Navettes Bagnères-de-Bigorre - La Mongie",
+      "updated": "2026-12-05",
+      "stops": 20
+    },
+    {
+      "slug": "gtfs-les-2alpes-saison-hiver-2026-2027",
+      "url": "https://transport.data.gouv.fr/resources/83989/download",
+      "title": "Navettes hivernales des 2 Alpes",
+      "updated": "2026-12-01",
+      "stops": 45
+    },
+    {
+      "slug": "navettes-stations-hiver-2025-2026-reseau-vai",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/f8a8d797-035b-4adf-a447-a8624639232e",
+      "title": "Navettes hivernales réseau Vaï",
+      "updated": "2025-12-30",
+      "stops": 64,
+      "stale": true
+    },
+    {
+      "slug": "les-navettes-du-giffre-horaires-hiver-2023-2024",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/58b67800-a341-44f8-9a31-864d578b9757",
+      "title": "Navettes du Giffre",
+      "updated": "2024-01-19",
+      "stops": 75
+    }
+  ],
+  "huts": {
+    "BK_STRUCTURE:101": {
+      "dep": {
+        "name": "Mont-Dore (station)",
+        "ele": 1350,
+        "topos": 7,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "Station - Sancy",
+      "walk": {
+        "m": 47,
+        "up": 3,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "P46",
+          "kind": "car",
+          "to": "Eglise"
+        },
+        {
+          "line": "P45",
+          "kind": "car",
+          "to": "Station - Sancy"
+        }
+      ],
+      "station": "Clermont-Ferrand",
+      "road": {
+        "m": 49920,
+        "min": 67,
+        "bike": {
+          "m": 48561,
+          "up": 1405,
+          "down": 437
+        },
+        "from": "Clermont-Ferrand"
+      }
+    },
+    "BK_STRUCTURE:103": {
+      "dep": {
+        "name": "Saint Guilhem Le Désert (P3)",
+        "ele": 79,
+        "main": true,
+        "count": 1,
+        "source": "c2c"
+      },
+      "stop": "Saint-Guilhem-Le-Desert - Centre",
+      "walk": {
+        "m": 981,
+        "up": 41,
+        "down": 9
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "663",
+          "kind": "car",
+          "to": "Clermont-L'Herault - Gare Routiere"
+        },
+        {
+          "line": "668",
+          "kind": "car",
+          "to": "Saint-Guilhem-Le-Desert - Centre"
+        }
+      ],
+      "station": "Bédarieux",
+      "road": {
+        "m": 59125,
+        "min": 65,
+        "bike": {
+          "m": 48141,
+          "up": 458,
+          "down": 551
+        },
+        "from": "Bédarieux"
+      }
+    },
+    "BK_STRUCTURE:108": {
+      "mode": "road",
+      "dep": {
+        "name": "Hospice de France",
+        "ele": 1385,
+        "topos": 1,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "station": "Bagnères-de-Luchon Lycée",
+      "road": {
+        "m": 11973,
+        "min": 17,
+        "bike": {
+          "m": 11973,
+          "up": 784,
+          "down": 32
+        },
+        "from": "Bagnères-de-Luchon Lycée"
+      }
+    },
+    "BK_STRUCTURE:109": {
+      "mode": "road",
+      "dep": {
+        "name": "Les Granges d'Astau",
+        "ele": 1135,
+        "topos": 1,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "station": "Bagnères-de-Luchon Lycée",
+      "road": {
+        "m": 13356,
+        "min": 22,
+        "bike": {
+          "m": 13345,
+          "up": 604,
+          "down": 90
+        },
+        "from": "Bagnères-de-Luchon Lycée"
+      }
+    },
+    "BK_STRUCTURE:110": {
+      "mode": "road",
+      "dep": {
+        "name": "Pont du Lis",
+        "ele": 1132,
+        "topos": 2,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "station": "Bagnères-de-Luchon Lycée",
+      "road": {
+        "m": 11221,
+        "min": 16,
+        "bike": {
+          "m": 11221,
+          "up": 509,
+          "down": 5
+        },
+        "from": "Bagnères-de-Luchon Lycée"
+      }
+    },
+    "BK_STRUCTURE:111": {
+      "mode": "road",
+      "dep": {
+        "name": "Les Granges d'Astau",
+        "ele": 1135,
+        "topos": 2,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "station": "Bagnères-de-Luchon Lycée",
+      "road": {
+        "m": 13356,
+        "min": 22,
+        "bike": {
+          "m": 13345,
+          "up": 604,
+          "down": 90
+        },
+        "from": "Bagnères-de-Luchon Lycée"
+      }
+    },
+    "BK_STRUCTURE:112": {
+      "dep": {
+        "name": "Gavarnie (station des Espécières)",
+        "ele": 1856,
+        "topos": 2,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "GAVARNIE - station",
+      "walk": {
+        "m": 587,
+        "up": 49,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "968",
+          "kind": "car",
+          "to": "LUZ-SAINT-SAUVEUR - Place 8 Mai 1945"
+        },
+        {
+          "line": "Luz Saint Sauveur Gavarnie",
+          "kind": "car",
+          "to": "GAVARNIE - station"
+        }
+      ],
+      "station": "Lourdes",
+      "road": {
+        "m": 55516,
+        "min": 68,
+        "bike": {
+          "m": 54570,
+          "up": 1635,
+          "down": 215
+        },
+        "from": "Lourdes"
+      }
+    },
+    "BK_STRUCTURE:113": {
+      "dep": {
+        "name": "Artigues (téléphérique EDF)",
+        "ele": 1410,
+        "topos": 6,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "Artigues - Artigues",
+      "walk": {
+        "m": 2579,
+        "up": 215,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "960",
+          "kind": "car",
+          "to": "BAGNÈRES-DE-BIGORRE - Ancienne Gare SNCF"
+        },
+        {
+          "line": "SKIBUS Bagnères-de-Bigorre <> La Mongie",
+          "kind": "navette",
+          "to": "Artigues - Artigues"
+        }
+      ],
+      "station": "Tarbes",
+      "road": {
+        "m": 43775,
+        "min": 77,
+        "bike": {
+          "m": 42688,
+          "up": 1117,
+          "down": 4
+        },
+        "from": "Tarbes"
+      }
+    },
+    "BK_STRUCTURE:116": {
+      "dep": {
+        "name": "Gavarnie Village",
+        "ele": 1375,
+        "main": false,
+        "count": 2,
+        "source": "c2c"
+      },
+      "stop": "GAVARNIE-GÈDRE - Office de Tourisme",
+      "walk": {
+        "m": 265,
+        "up": 15,
+        "down": 3
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "968",
+          "kind": "car",
+          "to": "LUZ-SAINT-SAUVEUR - Place 8 Mai 1945"
+        },
+        {
+          "line": "Luz Saint Sauveur Gavarnie",
+          "kind": "car",
+          "to": "GAVARNIE-GÈDRE - Office de Tourisme"
+        }
+      ],
+      "station": "Lourdes",
+      "road": {
+        "m": 49427,
+        "min": 61,
+        "bike": {
+          "m": 48537,
+          "up": 1185,
+          "down": 240
+        },
+        "from": "Lourdes"
+      }
+    },
+    "BK_STRUCTURE:125": {
+      "dep": {
+        "name": "Col du Puymorens",
+        "ele": 1915,
+        "topos": 1,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "PORTÉ-PUYMORENS - Castel Izard",
+      "walk": {
+        "m": 2044,
+        "up": 294,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "560",
+          "kind": "car",
+          "to": "PORTÉ-PUYMORENS - Castel Izard"
+        }
+      ],
+      "station": "Latour-de-Carol - Enveitg",
+      "road": {
+        "m": 20142,
+        "min": 22,
+        "bike": {
+          "m": 20074,
+          "up": 693,
+          "down": 10
+        },
+        "from": "Latour-de-Carol - Enveitg"
+      }
+    },
+    "BK_STRUCTURE:127": {
+      "mode": "road",
+      "dep": {
+        "name": "L'Artigue",
+        "ele": 1170,
+        "topos": 3,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "station": "Ussat les Bains",
+      "road": {
+        "m": 26949,
+        "min": 38,
+        "bike": {
+          "m": 26938,
+          "up": 737,
+          "down": 44
+        },
+        "from": "Ussat les Bains"
+      }
+    },
+    "BK_STRUCTURE:128": {
+      "dep": {
+        "name": "Frechendech",
+        "ele": 820,
+        "main": true,
+        "count": 1,
+        "source": "c2c"
+      },
+      "stop": "SENTEIN - Place",
+      "walk": {
+        "m": 2917,
+        "up": 95,
+        "down": 7
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "454",
+          "kind": "car",
+          "to": "SAINT-GIRONS - Cité Scolaire"
+        },
+        {
+          "line": "455",
+          "kind": "car",
+          "to": "SENTEIN - Place"
+        }
+      ],
+      "station": "Foix"
+    },
+    "BK_STRUCTURE:129": {
+      "dep": {
+        "name": "Col de Millères",
+        "ele": 842,
+        "topos": 1,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "VERNET-LES-BAINS - Av du Dr Jalibert",
+      "walk": {
+        "m": 4483,
+        "up": 298,
+        "down": 83
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "520",
+          "kind": "car",
+          "to": "VERNET-LES-BAINS - Av du Dr Jalibert"
+        }
+      ],
+      "station": "Prades - Molitg-les-Bains",
+      "road": {
+        "m": 11878,
+        "min": 21,
+        "bike": {
+          "m": 11780,
+          "up": 515,
+          "down": 30
+        },
+        "from": "Prades - Molitg-les-Bains"
+      }
+    },
+    "BK_STRUCTURE:13": {
+      "mode": "road",
+      "dep": {
+        "name": "La Fétiuère",
+        "ele": 1206,
+        "main": true,
+        "count": 1,
+        "source": "c2c"
+      },
+      "station": "Évian-les-Bains",
+      "road": {
+        "m": 18480,
+        "min": 35,
+        "bike": {
+          "m": 13657,
+          "up": 883,
+          "down": 76
+        },
+        "from": "Évian-les-Bains"
+      }
+    },
+    "BK_STRUCTURE:139": {
+      "dep": {
+        "name": "Barèges (chez Louisette)",
+        "ele": 1500,
+        "topos": 3,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "BARÈGES - Place de la mairie",
+      "walk": {
+        "m": 2397,
+        "up": 306,
+        "down": 27
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "968",
+          "kind": "car",
+          "to": "LUZ-SAINT-SAUVEUR - Place 8 Mai 1945"
+        },
+        {
+          "line": "Luz Saint Sauveur Bareges",
+          "kind": "car",
+          "to": "BARÈGES - Place de la mairie"
+        }
+      ],
+      "station": "Lourdes",
+      "road": {
+        "m": 42616,
+        "min": 57,
+        "bike": {
+          "m": 41710,
+          "up": 1310,
+          "down": 224
+        },
+        "from": "Lourdes"
+      }
+    },
+    "BK_STRUCTURE:15": {
+      "dep": {
+        "name": "Essert-Romand",
+        "ele": 1000,
+        "main": true,
+        "count": 1,
+        "source": "c2c"
+      },
+      "stop": "Chef-lieu",
+      "walk": {
+        "m": 729,
+        "up": 58,
+        "down": 4
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "Y92",
+          "kind": "car",
+          "to": "Gare Routière"
+        },
+        {
+          "line": "Navette - Balad'Aulps Bus",
+          "kind": "car",
+          "to": "Chef-lieu"
+        }
+      ],
+      "station": "Cluses",
+      "road": {
+        "m": 30498,
+        "min": 48,
+        "bike": {
+          "m": 25276,
+          "up": 864,
+          "down": 359
+        },
+        "from": "Cluses"
+      }
+    },
+    "BK_STRUCTURE:17": {
+      "mode": "road",
+      "dep": {
+        "name": "Aviernoz",
+        "ele": 1040,
+        "topos": 1,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "station": "Groisy - Thorens - La Caille",
+      "road": {
+        "m": 13885,
+        "min": 19,
+        "bike": {
+          "m": 11751,
+          "up": 520,
+          "down": 148
+        },
+        "from": "Groisy - Thorens - La Caille"
+      }
+    },
+    "BK_STRUCTURE:18": {
+      "mode": "road",
+      "dep": {
+        "name": "Le Reposoir",
+        "ele": 1040,
+        "topos": 1,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "station": "Magland",
+      "road": {
+        "m": 19547,
+        "min": 37,
+        "bike": {
+          "m": 19538,
+          "up": 580,
+          "down": 52
+        },
+        "from": "Magland"
+      }
+    },
+    "BK_STRUCTURE:2": {
+      "dep": {
+        "name": "Le Gaschney",
+        "ele": 1011,
+        "topos": 2,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "METZERAL - Steinabruck",
+      "walk": {
+        "m": 4961,
+        "up": 522,
+        "down": 20
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "812",
+          "kind": "car",
+          "to": "METZERAL - Steinabruck"
+        }
+      ],
+      "station": "Muhlbach-sur-Munster Mairie",
+      "road": {
+        "m": 7839,
+        "min": 10,
+        "bike": {
+          "m": 5853,
+          "up": 527,
+          "down": 0
+        },
+        "from": "Muhlbach-sur-Munster Mairie"
+      }
+    },
+    "BK_STRUCTURE:22": {
+      "dep": {
+        "name": "Le Tour",
+        "ele": 1453,
+        "topos": 9,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "Le Tour",
+      "walk": {
+        "m": 39,
+        "up": 4,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "02",
+          "kind": "navette",
+          "to": "Le Tour"
+        }
+      ],
+      "station": "Montroc le Planet"
+    },
+    "BK_STRUCTURE:26": {
+      "dep": {
+        "name": "Chamonix-Mont-Blanc",
+        "ele": 1030,
+        "main": true,
+        "count": 1,
+        "source": "c2c"
+      },
+      "stop": "Chamonix-Mont-Blanc",
+      "walk": {
+        "m": 23,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "train",
+      "station": "Chamonix-Mont-Blanc",
+      "legs": []
+    },
+    "BK_STRUCTURE:28": {
+      "dep": {
+        "name": "Chamonix (Tunnel du Mont-Blanc)",
+        "ele": 1230,
+        "topos": 1,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "Centre Technique",
+      "walk": {
+        "m": 2153,
+        "up": 186,
+        "down": 15
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "02",
+          "kind": "navette",
+          "to": "Centre Technique"
+        }
+      ],
+      "station": "Les Pélerins",
+      "road": {
+        "m": 4814,
+        "min": 7,
+        "bike": {
+          "m": 4197,
+          "up": 276,
+          "down": 24
+        },
+        "from": "Les Pélerins"
+      }
+    },
+    "BK_STRUCTURE:34": {
+      "dep": {
+        "name": "Les Contamines (Cugnon)",
+        "ele": 1200,
+        "topos": 11,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "stop": "Le Barattet",
+      "walk": {
+        "m": 382,
+        "up": 29,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "Y84",
+          "kind": "car",
+          "to": "Le Barattet"
+        }
+      ],
+      "station": "Saint-Gervais-les-Bains-Le Fayet",
+      "road": {
+        "m": 15018,
+        "min": 36,
+        "bike": {
+          "m": 14222,
+          "up": 650,
+          "down": 41
+        },
+        "from": "Saint-Gervais-les-Bains-Le Fayet"
+      }
+    },
+    "BK_STRUCTURE:36": {
+      "mode": "road",
+      "dep": {
+        "name": "Cormet de Roselend (Plan de la Laie)",
+        "ele": 1820,
+        "topos": 4,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "station": "Bourg-Saint-Maurice",
+      "road": {
+        "m": 22314,
+        "min": 23,
+        "bike": {
+          "m": 22314,
+          "up": 1156,
+          "down": 151
+        },
+        "from": "Bourg-Saint-Maurice"
+      }
+    },
+    "BK_STRUCTURE:37": {
+      "mode": "road",
+      "dep": {
+        "name": "Les Pars (foyer ski de fond)",
+        "ele": 1410,
+        "topos": 3,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "station": "Aime - La Plagne",
+      "road": {
+        "m": 9642,
+        "min": 21,
+        "bike": {
+          "m": 9321,
+          "up": 749,
+          "down": 4
+        },
+        "from": "Aime - La Plagne"
+      }
+    },
+    "BK_STRUCTURE:38": {
+      "mode": "road",
+      "dep": {
+        "name": "Les Arcs",
+        "ele": 2120,
+        "main": true,
+        "count": 3,
+        "source": "c2c"
+      },
+      "station": "Bourg-Saint-Maurice",
+      "road": {
+        "m": 24875,
+        "min": 31,
+        "bike": {
+          "m": 22477,
+          "up": 1354,
+          "down": 36
+        },
+        "from": "Bourg-Saint-Maurice"
+      }
+    },
+    "BK_STRUCTURE:40": {
+      "dep": {
+        "name": "Champagny-le-Haut",
+        "ele": 1475,
+        "topos": 2,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "Office du Tourisme",
+      "walk": {
+        "m": 4365,
+        "up": 282,
+        "down": 36
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S66",
+          "kind": "car",
+          "to": "Office du Tourisme"
+        }
+      ],
+      "station": "Moûtiers-Salins-Brides-les-B.",
+      "road": {
+        "m": 23150,
+        "min": 37,
+        "bike": {
+          "m": 22287,
+          "up": 1122,
+          "down": 132
+        },
+        "from": "Moûtiers-Salins-Brides-les-B."
+      }
+    },
+    "BK_STRUCTURE:44": {
+      "dep": {
+        "name": "Pralognan - Village",
+        "ele": 1410,
+        "main": false,
+        "count": 2,
+        "source": "c2c"
+      },
+      "stop": "Bouquetin",
+      "walk": {
+        "m": 208,
+        "up": 0,
+        "down": 5
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S66",
+          "kind": "car",
+          "to": "Bouquetin"
+        }
+      ],
+      "station": "Moûtiers-Salins-Brides-les-B.",
+      "road": {
+        "m": 26993,
+        "min": 42,
+        "bike": {
+          "m": 26372,
+          "up": 1080,
+          "down": 153
+        },
+        "from": "Moûtiers-Salins-Brides-les-B."
+      }
+    },
+    "BK_STRUCTURE:45": {
+      "dep": {
+        "name": "Pralognan la Vanoise (Les Fontanettes)",
+        "ele": 1644,
+        "topos": 12,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "stop": "La Grande Cordée",
+      "walk": {
+        "m": 1354,
+        "up": 228,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S66",
+          "kind": "car",
+          "to": "La Grande Cordée"
+        }
+      ],
+      "station": "Moûtiers-Salins-Brides-les-B.",
+      "road": {
+        "m": 29382,
+        "min": 46,
+        "bike": {
+          "m": 28384,
+          "up": 1334,
+          "down": 169
+        },
+        "from": "Moûtiers-Salins-Brides-les-B."
+      }
+    },
+    "BK_STRUCTURE:46": {
+      "dep": {
+        "name": "Bonneval sur Arc - Village",
+        "ele": 1810,
+        "main": true,
+        "count": 2,
+        "source": "c2c"
+      },
+      "stop": "Patinoire",
+      "walk": {
+        "m": 111,
+        "up": 4,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S53",
+          "kind": "car",
+          "to": "Patinoire"
+        }
+      ],
+      "station": "Modane",
+      "road": {
+        "m": 45527,
+        "min": 60,
+        "bike": {
+          "m": 44212,
+          "up": 923,
+          "down": 170
+        },
+        "from": "Modane"
+      }
+    },
+    "BK_STRUCTURE:47": {
+      "dep": {
+        "name": "Bonneval sur Arc",
+        "ele": 1800,
+        "topos": 13,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "Patinoire",
+      "walk": {
+        "m": 94,
+        "up": 4,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S53",
+          "kind": "car",
+          "to": "Patinoire"
+        }
+      ],
+      "station": "Modane",
+      "road": {
+        "m": 45510,
+        "min": 59,
+        "bike": {
+          "m": 44195,
+          "up": 922,
+          "down": 170
+        },
+        "from": "Modane"
+      }
+    },
+    "BK_STRUCTURE:47ntr9jg1dif": {
+      "dep": {
+        "name": "Pelvoux",
+        "ele": 1250,
+        "main": true,
+        "count": 1,
+        "source": "c2c"
+      },
+      "stop": "École Saint-Antoine",
+      "walk": {
+        "m": 227,
+        "up": 6,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "542",
+          "kind": "car",
+          "to": "École Saint-Antoine"
+        }
+      ],
+      "station": "L'Argentière les Écrins",
+      "road": {
+        "m": 12907,
+        "min": 25,
+        "bike": {
+          "m": 12899,
+          "up": 313,
+          "down": 41
+        },
+        "from": "L'Argentière les Écrins"
+      }
+    },
+    "BK_STRUCTURE:48": {
+      "dep": {
+        "name": "Bonneval sur Arc",
+        "ele": 1800,
+        "topos": 9,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "stop": "Patinoire",
+      "walk": {
+        "m": 94,
+        "up": 4,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S53",
+          "kind": "car",
+          "to": "Patinoire"
+        }
+      ],
+      "station": "Modane",
+      "road": {
+        "m": 45510,
+        "min": 59,
+        "bike": {
+          "m": 44195,
+          "up": 922,
+          "down": 170
+        },
+        "from": "Modane"
+      }
+    },
+    "BK_STRUCTURE:4m2wkebwwg2f": {
+      "dep": {
+        "name": "Les Contamines Montjoie",
+        "ele": 1160,
+        "main": true,
+        "count": 1,
+        "source": "c2c"
+      },
+      "stop": "Chef-lieu",
+      "walk": {
+        "m": 13,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "Y84",
+          "kind": "car",
+          "to": "Chef-lieu"
+        }
+      ],
+      "station": "Saint-Gervais-les-Bains-Le Fayet",
+      "road": {
+        "m": 13685,
+        "min": 32,
+        "bike": {
+          "m": 12890,
+          "up": 618,
+          "down": 37
+        },
+        "from": "Saint-Gervais-les-Bains-Le Fayet"
+      }
+    },
+    "BK_STRUCTURE:5": {
+      "mode": "road",
+      "dep": {
+        "name": "Roche du Cerf",
+        "ele": 566,
+        "main": true,
+        "count": 1,
+        "source": "c2c"
+      },
+      "station": "Bas Évette",
+      "road": {
+        "m": 13551,
+        "min": 27,
+        "bike": {
+          "m": 13551,
+          "up": 173,
+          "down": 0
+        },
+        "from": "Bas Évette"
+      }
+    },
+    "BK_STRUCTURE:50": {
+      "dep": {
+        "name": "Pralognan la Vanoise (le Plan)",
+        "ele": 1410,
+        "topos": 2,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "Pont du Vah",
+      "walk": {
+        "m": 237,
+        "up": 7,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S66",
+          "kind": "car",
+          "to": "Pont du Vah"
+        }
+      ],
+      "station": "Moûtiers-Salins-Brides-les-B.",
+      "road": {
+        "m": 26705,
+        "min": 40,
+        "bike": {
+          "m": 26085,
+          "up": 1084,
+          "down": 150
+        },
+        "from": "Moûtiers-Salins-Brides-les-B."
+      }
+    },
+    "BK_STRUCTURE:51": {
+      "dep": {
+        "name": "Aussois",
+        "ele": 1530,
+        "topos": 2,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "Le Coin",
+      "walk": {
+        "m": 686,
+        "up": 38,
+        "down": 8
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S52",
+          "kind": "car",
+          "to": "Le Coin"
+        }
+      ],
+      "station": "Modane",
+      "road": {
+        "m": 9594,
+        "min": 17,
+        "bike": {
+          "m": 9594,
+          "up": 490,
+          "down": 7
+        },
+        "from": "Modane"
+      }
+    },
+    "BK_STRUCTURE:52": {
+      "dep": {
+        "name": "Aussois",
+        "ele": 1530,
+        "topos": 7,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "stop": "Le Coin",
+      "walk": {
+        "m": 686,
+        "up": 38,
+        "down": 8
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S52",
+          "kind": "car",
+          "to": "Le Coin"
+        }
+      ],
+      "station": "Modane",
+      "road": {
+        "m": 9594,
+        "min": 17,
+        "bike": {
+          "m": 9594,
+          "up": 490,
+          "down": 7
+        },
+        "from": "Modane"
+      }
+    },
+    "BK_STRUCTURE:53": {
+      "dep": {
+        "name": "Bessans (La Bessanaise)",
+        "ele": 1737,
+        "topos": 15,
+        "main": true,
+        "count": 3,
+        "source": "skitour"
+      },
+      "stop": "La Bessannaise",
+      "walk": {
+        "m": 32,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S53",
+          "kind": "car",
+          "to": "La Bessannaise"
+        }
+      ],
+      "station": "Modane",
+      "road": {
+        "m": 39201,
+        "min": 53,
+        "bike": {
+          "m": 37886,
+          "up": 844,
+          "down": 164
+        },
+        "from": "Modane"
+      }
+    },
+    "BK_STRUCTURE:54": {
+      "mode": "road",
+      "dep": {
+        "name": "Refuge du Suffet (Vallon d'Ambin)",
+        "ele": 1690,
+        "topos": 5,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "station": "Modane",
+      "road": {
+        "m": 19665,
+        "min": 31,
+        "bike": {
+          "m": 19665,
+          "up": 724,
+          "down": 90
+        },
+        "from": "Modane"
+      }
+    },
+    "BK_STRUCTURE:56": {
+      "mode": "road",
+      "dep": {
+        "name": "Freydières",
+        "ele": 1130,
+        "topos": 19,
+        "main": true,
+        "count": 4,
+        "source": "skitour"
+      },
+      "station": "Lancey",
+      "road": {
+        "m": 16683,
+        "min": 25,
+        "bike": {
+          "m": 13609,
+          "up": 963,
+          "down": 56
+        },
+        "from": "Lancey"
+      }
+    },
+    "BK_STRUCTURE:57": {
+      "dep": {
+        "name": "Saint Sorlin d'Arves",
+        "ele": 1648,
+        "topos": 2,
+        "main": false,
+        "count": 3,
+        "source": "skitour"
+      },
+      "stop": "L'Oree des pistes",
+      "walk": {
+        "m": 115,
+        "up": 10,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S32",
+          "kind": "car",
+          "to": "L'Oree des pistes"
+        }
+      ],
+      "station": "Saint-Jean-de-Maurienne Arvan",
+      "road": {
+        "m": 24578,
+        "min": 36,
+        "bike": {
+          "m": 23821,
+          "up": 1241,
+          "down": 127
+        },
+        "from": "Saint-Jean-de-Maurienne Arvan"
+      }
+    },
+    "BK_STRUCTURE:58": {
+      "dep": {
+        "name": "Bonnenuit",
+        "ele": 1670,
+        "topos": 14,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "stop": "Les Verneys",
+      "walk": {
+        "m": 2893,
+        "up": 120,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S40",
+          "kind": "car",
+          "to": "Les Verneys"
+        }
+      ],
+      "station": "Saint-Michel - Valloire",
+      "road": {
+        "m": 23156,
+        "min": 34,
+        "bike": {
+          "m": 23023,
+          "up": 1136,
+          "down": 165
+        },
+        "from": "Saint-Michel - Valloire"
+      }
+    },
+    "BK_STRUCTURE:59": {
+      "dep": {
+        "name": "Névache",
+        "ele": 1600,
+        "topos": 3,
+        "main": true,
+        "count": 5,
+        "source": "skitour"
+      },
+      "stop": "Nevache - Ville Haute - OT",
+      "walk": {
+        "m": 11,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "7",
+          "kind": "car",
+          "to": "Nevache - Ville Haute - OT"
+        }
+      ],
+      "station": "Briançon",
+      "road": {
+        "m": 21927,
+        "min": 37,
+        "bike": {
+          "m": 21079,
+          "up": 430,
+          "down": 38
+        },
+        "from": "Briançon"
+      }
+    },
+    "BK_STRUCTURE:5a1mymmzijik": {
+      "dep": {
+        "name": "Aussois - Village",
+        "ele": 1530,
+        "main": true,
+        "count": 1,
+        "source": "c2c"
+      },
+      "stop": "Office de Tourisme",
+      "walk": {
+        "m": 158,
+        "up": 10,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S53",
+          "kind": "car",
+          "to": "Office de Tourisme"
+        }
+      ],
+      "station": "Modane",
+      "road": {
+        "m": 9567,
+        "min": 17,
+        "bike": {
+          "m": 9567,
+          "up": 490,
+          "down": 7
+        },
+        "from": "Modane"
+      }
+    },
+    "BK_STRUCTURE:5a1ngkc39duv": {
+      "dep": {
+        "name": "Aussois - Village",
+        "ele": 1530,
+        "main": false,
+        "count": 2,
+        "source": "c2c"
+      },
+      "stop": "Office de Tourisme",
+      "walk": {
+        "m": 158,
+        "up": 10,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S53",
+          "kind": "car",
+          "to": "Office de Tourisme"
+        }
+      ],
+      "station": "Modane",
+      "road": {
+        "m": 9567,
+        "min": 17,
+        "bike": {
+          "m": 9567,
+          "up": 490,
+          "down": 7
+        },
+        "from": "Modane"
+      }
+    },
+    "BK_STRUCTURE:5a1njyztnljl": {
+      "dep": {
+        "name": "Pralognan la Vanoise (le Plan)",
+        "ele": 1410,
+        "topos": 1,
+        "main": true,
+        "count": 3,
+        "source": "skitour"
+      },
+      "stop": "Pont du Vah",
+      "walk": {
+        "m": 237,
+        "up": 7,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S66",
+          "kind": "car",
+          "to": "Pont du Vah"
+        }
+      ],
+      "station": "Moûtiers-Salins-Brides-les-B.",
+      "road": {
+        "m": 26705,
+        "min": 40,
+        "bike": {
+          "m": 26085,
+          "up": 1084,
+          "down": 150
+        },
+        "from": "Moûtiers-Salins-Brides-les-B."
+      }
+    },
+    "BK_STRUCTURE:5a1novae31ez": {
+      "dep": {
+        "name": "Pralognan la Vanoise (le Plan)",
+        "ele": 1410,
+        "topos": 1,
+        "main": false,
+        "count": 2,
+        "source": "skitour"
+      },
+      "stop": "Pont du Vah",
+      "walk": {
+        "m": 237,
+        "up": 7,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S66",
+          "kind": "car",
+          "to": "Pont du Vah"
+        }
+      ],
+      "station": "Moûtiers-Salins-Brides-les-B.",
+      "road": {
+        "m": 26705,
+        "min": 40,
+        "bike": {
+          "m": 26085,
+          "up": 1084,
+          "down": 150
+        },
+        "from": "Moûtiers-Salins-Brides-les-B."
+      }
+    },
+    "BK_STRUCTURE:5a1nrby5i831": {
+      "dep": {
+        "name": "Le Bourget",
+        "ele": 1209,
+        "topos": 6,
+        "main": true,
+        "count": 3,
+        "source": "skitour"
+      },
+      "stop": "LE BOURGET Mairie",
+      "walk": {
+        "m": 389,
+        "up": 54,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S51",
+          "kind": "car",
+          "to": "LE BOURGET Mairie"
+        }
+      ],
+      "station": "Modane",
+      "road": {
+        "m": 4119,
+        "min": 10,
+        "bike": {
+          "m": 4119,
+          "up": 157,
+          "down": 3
+        },
+        "from": "Modane"
+      }
+    },
+    "BK_STRUCTURE:5a1nww29smum": {
+      "dep": {
+        "name": "Méribel - Mottaret (Plan de Tueda)",
+        "ele": 1681,
+        "topos": 2,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "Mottaret le Chatelet",
+      "walk": {
+        "m": 245,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S64",
+          "kind": "car",
+          "to": "MERIBEL Centre"
+        },
+        {
+          "line": "D",
+          "kind": "navette",
+          "to": "Mottaret le Chatelet"
+        }
+      ],
+      "station": "Moûtiers-Salins-Brides-les-B.",
+      "road": {
+        "m": 22079,
+        "min": 37,
+        "bike": {
+          "m": 21164,
+          "up": 1215,
+          "down": 7
+        },
+        "from": "Moûtiers-Salins-Brides-les-B."
+      }
+    },
+    "BK_STRUCTURE:5h5skpilec4l": {
+      "dep": {
+        "name": "Termignon",
+        "ele": 1300,
+        "main": false,
+        "count": 2,
+        "source": "c2c"
+      },
+      "stop": "Termignon - Maison Vanoise",
+      "walk": {
+        "m": 40,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S53",
+          "kind": "car",
+          "to": "Termignon - Maison Vanoise"
+        }
+      ],
+      "station": "Modane",
+      "road": {
+        "m": 18857,
+        "min": 26,
+        "bike": {
+          "m": 18857,
+          "up": 304,
+          "down": 66
+        },
+        "from": "Modane"
+      }
+    },
+    "BK_STRUCTURE:60": {
+      "dep": {
+        "name": "Valfréjus",
+        "ele": 1600,
+        "topos": 6,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "stop": "Valfrejus",
+      "walk": {
+        "m": 618,
+        "up": 42,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S50",
+          "kind": "car",
+          "to": "Valfrejus"
+        }
+      ],
+      "station": "Modane",
+      "road": {
+        "m": 10725,
+        "min": 21,
+        "bike": {
+          "m": 9054,
+          "up": 549,
+          "down": 15
+        },
+        "from": "Modane"
+      }
+    },
+    "BK_STRUCTURE:61": {
+      "mode": "road",
+      "dep": {
+        "name": "les Baumes",
+        "ele": 1350,
+        "topos": 4,
+        "main": true,
+        "count": 4,
+        "source": "skitour"
+      },
+      "station": "Chorges",
+      "road": {
+        "m": 38759,
+        "min": 45,
+        "bike": {
+          "m": 35397,
+          "up": 1062,
+          "down": 566
+        },
+        "from": "Chorges"
+      }
+    },
+    "BK_STRUCTURE:68": {
+      "mode": "road",
+      "dep": {
+        "name": "Entre les Aygues",
+        "ele": 1625,
+        "topos": 6,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "station": "L'Argentière les Écrins",
+      "road": {
+        "m": 17686,
+        "min": 29,
+        "bike": {
+          "m": 17474,
+          "up": 669,
+          "down": 56
+        },
+        "from": "L'Argentière les Écrins"
+      }
+    },
+    "BK_STRUCTURE:72": {
+      "mode": "road",
+      "dep": {
+        "name": "Pré de Madame Carle",
+        "ele": 1874,
+        "topos": 4,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "station": "Briançon",
+      "road": {
+        "m": 33919,
+        "min": 54,
+        "bike": {
+          "m": 33128,
+          "up": 961,
+          "down": 292
+        },
+        "from": "Briançon"
+      }
+    },
+    "BK_STRUCTURE:74": {
+      "dep": {
+        "name": "Villar d'Arêne (Pont d'Arsine)",
+        "ele": 1667,
+        "topos": 22,
+        "main": true,
+        "count": 3,
+        "source": "skitour"
+      },
+      "stop": "Villar d'Arene - Arsine Domaine Nordique",
+      "walk": {
+        "m": 1380,
+        "up": 36,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "55",
+          "kind": "car",
+          "to": "Mairie"
+        },
+        {
+          "line": "N5",
+          "kind": "car",
+          "to": "Villar d'Arene - Arsine Domaine Nordique"
+        }
+      ],
+      "station": "Briançon",
+      "road": {
+        "m": 38922,
+        "min": 66,
+        "bike": {
+          "m": 38401,
+          "up": 911,
+          "down": 410
+        },
+        "from": "Briançon"
+      }
+    },
+    "BK_STRUCTURE:75": {
+      "dep": {
+        "name": "Villar d'Arêne (Pont d'Arsine)",
+        "ele": 1667,
+        "topos": 1,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "stop": "Villar d'Arene - Arsine Domaine Nordique",
+      "walk": {
+        "m": 1380,
+        "up": 36,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "55",
+          "kind": "car",
+          "to": "Mairie"
+        },
+        {
+          "line": "N5",
+          "kind": "car",
+          "to": "Villar d'Arene - Arsine Domaine Nordique"
+        }
+      ],
+      "station": "Briançon",
+      "road": {
+        "m": 38922,
+        "min": 66,
+        "bike": {
+          "m": 38401,
+          "up": 911,
+          "down": 410
+        },
+        "from": "Briançon"
+      }
+    },
+    "BK_STRUCTURE:78": {
+      "dep": {
+        "name": "Ailefroide",
+        "ele": 1522,
+        "topos": 7,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "stop": "Tunnel des Claux",
+      "walk": {
+        "m": 3720,
+        "up": 276,
+        "down": 19
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "542",
+          "kind": "car",
+          "to": "Tunnel des Claux"
+        }
+      ],
+      "station": "L'Argentière les Écrins",
+      "road": {
+        "m": 18605,
+        "min": 34,
+        "bike": {
+          "m": 18597,
+          "up": 591,
+          "down": 44
+        },
+        "from": "L'Argentière les Écrins"
+      }
+    },
+    "BK_STRUCTURE:79": {
+      "dep": {
+        "name": "Pelvoux (Saint Antoine)",
+        "ele": 1240,
+        "topos": 1,
+        "main": false,
+        "count": 3,
+        "source": "skitour"
+      },
+      "stop": "Station",
+      "walk": {
+        "m": 157,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "543",
+          "kind": "car",
+          "to": "Station"
+        }
+      ],
+      "station": "L'Argentière les Écrins",
+      "road": {
+        "m": 12877,
+        "min": 26,
+        "bike": {
+          "m": 12555,
+          "up": 305,
+          "down": 53
+        },
+        "from": "L'Argentière les Écrins"
+      }
+    },
+    "BK_STRUCTURE:80": {
+      "dep": {
+        "name": "Ailefroide",
+        "ele": 1522,
+        "topos": 1,
+        "main": false,
+        "count": 3,
+        "source": "skitour"
+      },
+      "stop": "Tunnel des Claux",
+      "walk": {
+        "m": 3720,
+        "up": 276,
+        "down": 19
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "542",
+          "kind": "car",
+          "to": "Tunnel des Claux"
+        }
+      ],
+      "station": "L'Argentière les Écrins",
+      "road": {
+        "m": 18605,
+        "min": 34,
+        "bike": {
+          "m": 18597,
+          "up": 591,
+          "down": 44
+        },
+        "from": "L'Argentière les Écrins"
+      }
+    },
+    "BK_STRUCTURE:82": {
+      "mode": "road",
+      "dep": {
+        "name": "Pré de Madame Carle",
+        "ele": 1874,
+        "topos": 4,
+        "main": true,
+        "count": 3,
+        "source": "skitour"
+      },
+      "station": "Briançon",
+      "road": {
+        "m": 33919,
+        "min": 54,
+        "bike": {
+          "m": 33128,
+          "up": 961,
+          "down": 292
+        },
+        "from": "Briançon"
+      }
+    },
+    "BK_STRUCTURE:85": {
+      "dep": {
+        "name": "Villar d'Arêne (village)",
+        "ele": 1630,
+        "topos": 3,
+        "main": false,
+        "count": 2,
+        "source": "skitour"
+      },
+      "stop": "Villar d'Arene - Bas du Village",
+      "walk": {
+        "m": 226,
+        "up": 14,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "55",
+          "kind": "car",
+          "to": "Mairie"
+        },
+        {
+          "line": "N5",
+          "kind": "car",
+          "to": "Villar d'Arene - Bas du Village"
+        }
+      ],
+      "station": "Briançon",
+      "road": {
+        "m": 35951,
+        "min": 58,
+        "bike": {
+          "m": 35431,
+          "up": 887,
+          "down": 445
+        },
+        "from": "Briançon"
+      }
+    },
+    "BK_STRUCTURE:88": {
+      "mode": "road",
+      "dep": {
+        "name": "les Mesches",
+        "ele": 1380,
+        "topos": 1,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "station": "Saint-Dalmas de Tende",
+      "road": {
+        "m": 8961,
+        "min": 9,
+        "bike": {
+          "m": 8961,
+          "up": 678,
+          "down": 0
+        },
+        "from": "Saint-Dalmas de Tende"
+      }
+    },
+    "BK_STRUCTURE:89": {
+      "dep": {
+        "name": "St-Dalmas-de-Tende",
+        "ele": 696,
+        "main": false,
+        "count": 3,
+        "source": "c2c"
+      },
+      "stop": "Saint-Dalmas de Tende",
+      "walk": {
+        "m": 1,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "train",
+      "station": "Saint-Dalmas de Tende",
+      "legs": []
+    },
+    "BK_STRUCTURE:93": {
+      "dep": {
+        "name": "Saint Étienne de Tinée",
+        "ele": 1147,
+        "main": true,
+        "count": 1,
+        "source": "c2c"
+      },
+      "stop": "Collège Jean Franco",
+      "walk": {
+        "m": 325,
+        "up": 7,
+        "down": 6
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "100% Neige Auron - Vauban",
+          "kind": "car",
+          "to": "Collège Jean Franco"
+        }
+      ],
+      "station": "Plan du Var - Gare"
+    },
+    "BK_STRUCTURE:94": {
+      "dep": {
+        "name": "St Dalmas le Selvage",
+        "ele": 1500,
+        "topos": 3,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "Saint-Dalmas Village",
+      "walk": {
+        "m": 72,
+        "up": 0,
+        "down": 8
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "91",
+          "kind": "car",
+          "to": "Saint-Etienne-de-Tinée"
+        },
+        {
+          "line": "C34",
+          "kind": "car",
+          "to": "Saint-Dalmas Village"
+        }
+      ],
+      "station": "Le Chaudan"
+    },
+    "BK_STRUCTURE:95": {
+      "dep": {
+        "name": "Pont de la Liberté (aussi appelé le Pont Haut)",
+        "ele": 1350,
+        "topos": 3,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "Saint-Dalmas Village",
+      "walk": {
+        "m": 2902,
+        "up": 0,
+        "down": 151
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "91",
+          "kind": "car",
+          "to": "Saint-Etienne-de-Tinée"
+        },
+        {
+          "line": "C34",
+          "kind": "car",
+          "to": "Saint-Dalmas Village"
+        }
+      ],
+      "station": "Le Chaudan"
+    },
+    "BK_STRUCTURE:96": {
+      "dep": {
+        "name": "l'Echalp",
+        "ele": 1701,
+        "topos": 4,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "L'Echalp",
+      "walk": {
+        "m": 135,
+        "up": 3,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "P5",
+          "kind": "train",
+          "to": "Château-Ville-Vieille Gare Routière"
+        },
+        {
+          "line": "Navette Haut-Guil",
+          "kind": "navette",
+          "to": "L'Echalp"
+        }
+      ],
+      "station": "Mont-Dauphin - Guillestre",
+      "stale": true,
+      "road": {
+        "m": 43047,
+        "min": 54,
+        "bike": {
+          "m": 42842,
+          "up": 1070,
+          "down": 258
+        },
+        "from": "Mont-Dauphin - Guillestre"
+      }
+    },
+    "BK_STRUCTURE:97": {
+      "mode": "road",
+      "dep": {
+        "name": "Pont Vouté",
+        "ele": 1660,
+        "topos": 1,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "station": "Mont-Dauphin - Guillestre",
+      "road": {
+        "m": 39363,
+        "min": 54,
+        "bike": {
+          "m": 38364,
+          "up": 1459,
+          "down": 683
+        },
+        "from": "Mont-Dauphin - Guillestre"
+      }
+    },
+    "BK_STRUCTURE:xxx5snuwv3sr": {
+      "dep": {
+        "name": "Pralognan la Vanoise (Les Fontanettes)",
+        "ele": 1644,
+        "topos": 12,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "stop": "La Grande Cordée",
+      "walk": {
+        "m": 1354,
+        "up": 228,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S66",
+          "kind": "car",
+          "to": "La Grande Cordée"
+        }
+      ],
+      "station": "Moûtiers-Salins-Brides-les-B.",
+      "road": {
+        "m": 29382,
+        "min": 46,
+        "bike": {
+          "m": 28384,
+          "up": 1334,
+          "down": 169
+        },
+        "from": "Moûtiers-Salins-Brides-les-B."
+      }
+    },
+    "BK_STRUCTURE:xxx5u84snc9p": {
+      "dep": {
+        "name": "Villar d'Arêne (village)",
+        "ele": 1630,
+        "topos": 3,
+        "main": false,
+        "count": 2,
+        "source": "skitour"
+      },
+      "stop": "Villar d'Arene - Bas du Village",
+      "walk": {
+        "m": 226,
+        "up": 14,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "55",
+          "kind": "car",
+          "to": "Mairie"
+        },
+        {
+          "line": "N5",
+          "kind": "car",
+          "to": "Villar d'Arene - Bas du Village"
+        }
+      ],
+      "station": "Briançon",
+      "road": {
+        "m": 35951,
+        "min": 58,
+        "bike": {
+          "m": 35431,
+          "up": 887,
+          "down": 445
+        },
+        "from": "Briançon"
+      }
+    },
+    "BK_STRUCTURE:xxx5u87ub79d": {
+      "dep": {
+        "name": "Le Tour",
+        "ele": 1453,
+        "topos": 9,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "Le Tour",
+      "walk": {
+        "m": 39,
+        "up": 4,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "02",
+          "kind": "navette",
+          "to": "Le Tour"
+        }
+      ],
+      "station": "Montroc le Planet"
+    },
+    "BK_STRUCTURE:xxx5u8838n0j": {
+      "dep": {
+        "name": "Argentière (Grands Montets)",
+        "ele": 3295,
+        "topos": 14,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "stop": "Argentière",
+      "walk": {
+        "m": 688,
+        "up": 7,
+        "down": 20
+      },
+      "mode": "train",
+      "station": "Argentière",
+      "legs": []
+    },
+    "BK_STRUCTURE:xxx5u8934wt7": {
+      "dep": {
+        "name": "Artigues (téléphérique EDF)",
+        "ele": 1410,
+        "topos": 6,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "Artigues - Artigues",
+      "walk": {
+        "m": 2579,
+        "up": 215,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "960",
+          "kind": "car",
+          "to": "BAGNÈRES-DE-BIGORRE - Ancienne Gare SNCF"
+        },
+        {
+          "line": "SKIBUS Bagnères-de-Bigorre <> La Mongie",
+          "kind": "navette",
+          "to": "Artigues - Artigues"
+        }
+      ],
+      "station": "Tarbes",
+      "road": {
+        "m": 43775,
+        "min": 77,
+        "bike": {
+          "m": 42688,
+          "up": 1117,
+          "down": 4
+        },
+        "from": "Tarbes"
+      }
+    },
+    "BK_STRUCTURE:xxx5u8jmexys": {
+      "dep": {
+        "name": "Chamonix-Mont-Blanc",
+        "ele": 1030,
+        "main": true,
+        "count": 1,
+        "source": "c2c"
+      },
+      "stop": "Chamonix-Mont-Blanc",
+      "walk": {
+        "m": 23,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "train",
+      "station": "Chamonix-Mont-Blanc",
+      "legs": []
+    },
+    "BK_STRUCTURE:xxx5u8koph3e": {
+      "dep": {
+        "name": "Pralognan - Village",
+        "ele": 1410,
+        "main": false,
+        "count": 2,
+        "source": "c2c"
+      },
+      "stop": "Bouquetin",
+      "walk": {
+        "m": 208,
+        "up": 0,
+        "down": 5
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S66",
+          "kind": "car",
+          "to": "Bouquetin"
+        }
+      ],
+      "station": "Moûtiers-Salins-Brides-les-B.",
+      "road": {
+        "m": 26993,
+        "min": 42,
+        "bike": {
+          "m": 26372,
+          "up": 1080,
+          "down": 153
+        },
+        "from": "Moûtiers-Salins-Brides-les-B."
+      }
+    },
+    "BK_STRUCTURE:xxx5u8kr9qqd": {
+      "dep": {
+        "name": "Chamonix (Tunnel du Mont-Blanc)",
+        "ele": 1230,
+        "topos": 1,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "Centre Technique",
+      "walk": {
+        "m": 2153,
+        "up": 186,
+        "down": 15
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "02",
+          "kind": "navette",
+          "to": "Centre Technique"
+        }
+      ],
+      "station": "Les Pélerins",
+      "road": {
+        "m": 4814,
+        "min": 7,
+        "bike": {
+          "m": 4197,
+          "up": 276,
+          "down": 24
+        },
+        "from": "Les Pélerins"
+      }
+    },
+    "BK_STRUCTURE:xxx5u8l09uta": {
+      "mode": "road",
+      "dep": {
+        "name": "Freydières",
+        "ele": 1130,
+        "topos": 19,
+        "main": true,
+        "count": 4,
+        "source": "skitour"
+      },
+      "station": "Lancey",
+      "road": {
+        "m": 16683,
+        "min": 25,
+        "bike": {
+          "m": 13609,
+          "up": 963,
+          "down": 56
+        },
+        "from": "Lancey"
+      }
+    },
+    "BK_STRUCTURE:xxx5u8l3ommd": {
+      "mode": "road",
+      "dep": {
+        "name": "Chamonix (Aiguille du Midi)",
+        "ele": 3842,
+        "topos": 3,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "station": "Les Moussoux",
+      "road": {
+        "m": 8301,
+        "min": 13,
+        "bike": {
+          "m": 7824,
+          "up": 2680,
+          "down": 17
+        },
+        "from": "Les Moussoux"
+      }
+    },
+    "BK_STRUCTURE:xxx5u8mon63z": {
+      "dep": {
+        "name": "Pralognan la Vanoise (le Plan)",
+        "ele": 1410,
+        "topos": 2,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "Pont du Vah",
+      "walk": {
+        "m": 237,
+        "up": 7,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S66",
+          "kind": "car",
+          "to": "Pont du Vah"
+        }
+      ],
+      "station": "Moûtiers-Salins-Brides-les-B.",
+      "road": {
+        "m": 26705,
+        "min": 40,
+        "bike": {
+          "m": 26085,
+          "up": 1084,
+          "down": 150
+        },
+        "from": "Moûtiers-Salins-Brides-les-B."
+      }
+    },
+    "BK_STRUCTURE:xxx5u8mtbofr": {
+      "mode": "road",
+      "dep": {
+        "name": "Cormet de Roselend (Plan de la Laie)",
+        "ele": 1820,
+        "topos": 4,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "station": "Bourg-Saint-Maurice",
+      "road": {
+        "m": 22314,
+        "min": 23,
+        "bike": {
+          "m": 22314,
+          "up": 1156,
+          "down": 151
+        },
+        "from": "Bourg-Saint-Maurice"
+      }
+    },
+    "BK_STRUCTURE:xxx5u8mueov1": {
+      "dep": {
+        "name": "Champagny-le-Haut",
+        "ele": 1475,
+        "topos": 2,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "Office du Tourisme",
+      "walk": {
+        "m": 4365,
+        "up": 282,
+        "down": 36
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S66",
+          "kind": "car",
+          "to": "Office du Tourisme"
+        }
+      ],
+      "station": "Moûtiers-Salins-Brides-les-B.",
+      "road": {
+        "m": 23150,
+        "min": 37,
+        "bike": {
+          "m": 22287,
+          "up": 1122,
+          "down": 132
+        },
+        "from": "Moûtiers-Salins-Brides-les-B."
+      }
+    },
+    "BK_STRUCTURE:xxx5u8nmpryk": {
+      "dep": {
+        "name": "Plaine Joux (Passy)",
+        "ele": 1360,
+        "main": true,
+        "count": 3,
+        "source": "c2c"
+      },
+      "stop": "Plaine Joux",
+      "walk": {
+        "m": 58,
+        "up": 3,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "Y85",
+          "kind": "car",
+          "to": "Plaine Joux"
+        }
+      ],
+      "station": "Chedde",
+      "road": {
+        "m": 10747,
+        "min": 21,
+        "bike": {
+          "m": 10321,
+          "up": 770,
+          "down": 14
+        },
+        "from": "Chedde"
+      }
+    },
+    "BK_STRUCTURE:xxx5u8nnte7d": {
+      "mode": "road",
+      "dep": {
+        "name": "Le Reposoir",
+        "ele": 1040,
+        "topos": 1,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "station": "Magland",
+      "road": {
+        "m": 19547,
+        "min": 37,
+        "bike": {
+          "m": 19538,
+          "up": 580,
+          "down": 52
+        },
+        "from": "Magland"
+      }
+    },
+    "BK_STRUCTURE:xxx5u8xp8y6e": {
+      "mode": "road",
+      "dep": {
+        "name": "Les Pars (foyer ski de fond)",
+        "ele": 1410,
+        "topos": 3,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "station": "Aime - La Plagne",
+      "road": {
+        "m": 9642,
+        "min": 21,
+        "bike": {
+          "m": 9321,
+          "up": 749,
+          "down": 4
+        },
+        "from": "Aime - La Plagne"
+      }
+    },
+    "BK_STRUCTURE:xxx5u8xqew2j": {
+      "dep": {
+        "name": "Villar d'Arêne (Pont d'Arsine)",
+        "ele": 1667,
+        "topos": 1,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "stop": "Villar d'Arene - Arsine Domaine Nordique",
+      "walk": {
+        "m": 1380,
+        "up": 36,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "55",
+          "kind": "car",
+          "to": "Mairie"
+        },
+        {
+          "line": "N5",
+          "kind": "car",
+          "to": "Villar d'Arene - Arsine Domaine Nordique"
+        }
+      ],
+      "station": "Briançon",
+      "road": {
+        "m": 38922,
+        "min": 66,
+        "bike": {
+          "m": 38401,
+          "up": 911,
+          "down": 410
+        },
+        "from": "Briançon"
+      }
+    },
+    "BK_STRUCTURE:xxx5u8xxgiou": {
+      "dep": {
+        "name": "St-Dalmas-de-Tende",
+        "ele": 696,
+        "main": false,
+        "count": 3,
+        "source": "c2c"
+      },
+      "stop": "Saint-Dalmas de Tende",
+      "walk": {
+        "m": 1,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "train",
+      "station": "Saint-Dalmas de Tende",
+      "legs": []
+    },
+    "BK_STRUCTURE:xxx5u8xycgku": {
+      "mode": "road",
+      "dep": {
+        "name": "Hospice de France",
+        "ele": 1385,
+        "topos": 1,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "station": "Bagnères-de-Luchon Lycée",
+      "road": {
+        "m": 11973,
+        "min": 17,
+        "bike": {
+          "m": 11973,
+          "up": 784,
+          "down": 32
+        },
+        "from": "Bagnères-de-Luchon Lycée"
+      }
+    },
+    "BK_STRUCTURE:xxx5ualjg1ab": {
+      "dep": {
+        "name": "Bonneval sur Arc",
+        "ele": 1800,
+        "topos": 9,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "stop": "Patinoire",
+      "walk": {
+        "m": 94,
+        "up": 4,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S53",
+          "kind": "car",
+          "to": "Patinoire"
+        }
+      ],
+      "station": "Modane",
+      "road": {
+        "m": 45510,
+        "min": 59,
+        "bike": {
+          "m": 44195,
+          "up": 922,
+          "down": 170
+        },
+        "from": "Modane"
+      }
+    },
+    "BK_STRUCTURE:xxx5wd7n2ct0": {
+      "dep": {
+        "name": "Les Houches - Gare SNCF",
+        "ele": 990,
+        "main": false,
+        "count": 3,
+        "source": "c2c"
+      },
+      "stop": "Les Houches",
+      "walk": {
+        "m": 110,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "train",
+      "station": "Les Houches",
+      "legs": []
+    },
+    "BK_STRUCTURE:xxx5wdwmtq8a": {
+      "dep": {
+        "name": "Les Houches (téléphérique de Bellevue)",
+        "ele": 1801,
+        "topos": 1,
+        "main": false,
+        "count": 3,
+        "source": "skitour"
+      },
+      "stop": "Les Houches - Bellevue",
+      "walk": {
+        "m": 19,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "N1",
+          "kind": "navette",
+          "to": "Les Houches - Bellevue"
+        }
+      ],
+      "station": "Les Houches"
+    },
+    "BK_STRUCTURE:xxx5ybjcpt6a": {
+      "dep": {
+        "name": "Barèges (parking Tournaboup)",
+        "ele": 1452,
+        "topos": 1,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "BARÈGES - Tournaboup",
+      "walk": {
+        "m": 46,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "968",
+          "kind": "car",
+          "to": "LUZ-SAINT-SAUVEUR - Place 8 Mai 1945"
+        },
+        {
+          "line": "Luz Saint Sauveur Bareges",
+          "kind": "car",
+          "to": "BARÈGES - Tournaboup"
+        }
+      ],
+      "station": "Lourdes",
+      "road": {
+        "m": 41146,
+        "min": 55,
+        "bike": {
+          "m": 40240,
+          "up": 1232,
+          "down": 194
+        },
+        "from": "Lourdes"
+      }
+    },
+    "BK_STRUCTURE:xxxl0tm6umg": {
+      "dep": {
+        "name": "Bessans (La Bessanaise)",
+        "ele": 1737,
+        "topos": 15,
+        "main": true,
+        "count": 3,
+        "source": "skitour"
+      },
+      "stop": "La Bessannaise",
+      "walk": {
+        "m": 32,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S53",
+          "kind": "car",
+          "to": "La Bessannaise"
+        }
+      ],
+      "station": "Modane",
+      "road": {
+        "m": 39201,
+        "min": 53,
+        "bike": {
+          "m": 37886,
+          "up": 844,
+          "down": 164
+        },
+        "from": "Modane"
+      }
+    },
+    "BK_STRUCTURE:xxxld3htkpn": {
+      "dep": {
+        "name": "Termignon",
+        "ele": 1300,
+        "main": true,
+        "count": 1,
+        "source": "c2c"
+      },
+      "stop": "Termignon - Maison Vanoise",
+      "walk": {
+        "m": 40,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S53",
+          "kind": "car",
+          "to": "Termignon - Maison Vanoise"
+        }
+      ],
+      "station": "Modane",
+      "road": {
+        "m": 18857,
+        "min": 26,
+        "bike": {
+          "m": 18857,
+          "up": 304,
+          "down": 66
+        },
+        "from": "Modane"
+      }
+    },
+    "BK_STRUCTURE:xxxualkeru9": {
+      "dep": {
+        "name": "Bonneval sur Arc",
+        "ele": 1800,
+        "topos": 13,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "Patinoire",
+      "walk": {
+        "m": 94,
+        "up": 4,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S53",
+          "kind": "car",
+          "to": "Patinoire"
+        }
+      ],
+      "station": "Modane",
+      "road": {
+        "m": 45510,
+        "min": 59,
+        "bike": {
+          "m": 44195,
+          "up": 922,
+          "down": 170
+        },
+        "from": "Modane"
+      }
+    },
+    "MANUAL-aiguebelle": {
+      "mode": "road",
+      "dep": {
+        "name": "Prabert",
+        "ele": 1220,
+        "topos": 20,
+        "main": true,
+        "count": 3,
+        "source": "skitour"
+      },
+      "station": "Brignoud",
+      "road": {
+        "m": 21767,
+        "min": 44,
+        "bike": {
+          "m": 19521,
+          "up": 1184,
+          "down": 189
+        },
+        "from": "Brignoud"
+      }
+    },
+    "MANUAL-nant-du-beurre": {
+      "mode": "road",
+      "dep": {
+        "name": "Grand Naves",
+        "ele": 1310,
+        "topos": 1,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "station": "Notre-Dame de Briançon",
+      "road": {
+        "m": 14227,
+        "min": 20,
+        "bike": {
+          "m": 14215,
+          "up": 909,
+          "down": 4
+        },
+        "from": "Notre-Dame de Briançon"
+      }
+    },
+    "OPRF-101222": {
+      "dep": {
+        "name": "Formiguères (Station de ski)",
+        "ele": 1760,
+        "topos": 8,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "FORMIGUÈRES - Place",
+      "walk": {
+        "m": 3144,
+        "up": 239,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "569",
+          "kind": "car",
+          "to": "FORMIGUÈRES - Place"
+        }
+      ],
+      "station": "Bena Fanes",
+      "road": {
+        "m": 43552,
+        "min": 57,
+        "bike": {
+          "m": 41084,
+          "up": 878,
+          "down": 360
+        },
+        "from": "Bena Fanes"
+      }
+    },
+    "OPRF-118005": {
+      "dep": {
+        "name": "Champagny-le-Haut",
+        "ele": 1475,
+        "topos": 9,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "stop": "Office du Tourisme",
+      "walk": {
+        "m": 4365,
+        "up": 282,
+        "down": 36
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S66",
+          "kind": "car",
+          "to": "Office du Tourisme"
+        }
+      ],
+      "station": "Moûtiers-Salins-Brides-les-B.",
+      "road": {
+        "m": 23150,
+        "min": 37,
+        "bike": {
+          "m": 22287,
+          "up": 1122,
+          "down": 132
+        },
+        "from": "Moûtiers-Salins-Brides-les-B."
+      }
+    },
+    "OPRF-127248": {
+      "dep": {
+        "name": "Le Chazelet",
+        "ele": 1804,
+        "topos": 2,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "La Grave la Meije - le Chazelet Arret Navette",
+      "walk": {
+        "m": 191,
+        "up": 5,
+        "down": 19
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "55",
+          "kind": "car",
+          "to": "Mairie"
+        },
+        {
+          "line": "N5",
+          "kind": "car",
+          "to": "La Grave la Meije - le Chazelet Arret Navette"
+        }
+      ],
+      "station": "Briançon",
+      "road": {
+        "m": 43759,
+        "min": 64,
+        "bike": {
+          "m": 42902,
+          "up": 1216,
+          "down": 633
+        },
+        "from": "Briançon"
+      }
+    },
+    "OPRF-128664": {
+      "dep": {
+        "name": "Les Allamands",
+        "ele": 1096,
+        "topos": 7,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "stop": "Samoens - les Fontaines",
+      "walk": {
+        "m": 3174,
+        "up": 383,
+        "down": 36
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "Y02",
+          "kind": "car",
+          "to": "Grand Massif Express"
+        },
+        {
+          "line": "L3TURQUOISE",
+          "kind": "navette",
+          "to": "Samoens - les Fontaines"
+        }
+      ],
+      "station": "Annemasse"
+    },
+    "OPRF-130670": {
+      "dep": {
+        "name": "station d'Ax 3 domaines",
+        "ele": 1380,
+        "topos": 1,
+        "main": false,
+        "count": 3,
+        "source": "skitour"
+      },
+      "stop": "AX-LES-THERMES - Résidence de tourisme",
+      "walk": {
+        "m": 4559,
+        "up": 644,
+        "down": 22
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "Navette Savign'Ax",
+          "kind": "car",
+          "to": "AX-LES-THERMES - Résidence de tourisme"
+        }
+      ],
+      "station": "Ax-les-Thermes",
+      "road": {
+        "m": 9382,
+        "min": 14,
+        "bike": {
+          "m": 9345,
+          "up": 727,
+          "down": 43
+        },
+        "from": "Ax-les-Thermes"
+      }
+    },
+    "OPRF-130844": {
+      "dep": {
+        "name": "Les Hières",
+        "ele": 1780,
+        "topos": 12,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "stop": "La Grave la Meije - les Hieres",
+      "walk": {
+        "m": 212,
+        "up": 7,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "55",
+          "kind": "car",
+          "to": "Mairie"
+        },
+        {
+          "line": "N5",
+          "kind": "car",
+          "to": "La Grave la Meije - les Hieres"
+        }
+      ],
+      "station": "Briançon",
+      "road": {
+        "m": 42309,
+        "min": 63,
+        "bike": {
+          "m": 41452,
+          "up": 1173,
+          "down": 587
+        },
+        "from": "Briançon"
+      }
+    },
+    "OPRF-135092": {
+      "dep": {
+        "name": "Chamonix-Mont-Blanc",
+        "ele": 1030,
+        "main": true,
+        "count": 1,
+        "source": "c2c"
+      },
+      "stop": "Chamonix-Mont-Blanc",
+      "walk": {
+        "m": 23,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "train",
+      "station": "Chamonix-Mont-Blanc",
+      "legs": []
+    },
+    "OPRF-135180": {
+      "dep": {
+        "name": "La Masure",
+        "ele": 1203,
+        "topos": 7,
+        "main": true,
+        "count": 3,
+        "source": "skitour"
+      },
+      "stop": "Chef Lieu",
+      "walk": {
+        "m": 1666,
+        "up": 199,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S82",
+          "kind": "car",
+          "to": "Chef Lieu"
+        }
+      ],
+      "station": "Bourg-Saint-Maurice",
+      "road": {
+        "m": 13989,
+        "min": 23,
+        "bike": {
+          "m": 13850,
+          "up": 508,
+          "down": 73
+        },
+        "from": "Bourg-Saint-Maurice"
+      }
+    },
+    "OPRF-38255": {
+      "dep": {
+        "name": "Arvieux",
+        "ele": 1540,
+        "topos": 2,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "La Ville",
+      "walk": {
+        "m": 130,
+        "up": 7,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "P5",
+          "kind": "train",
+          "to": "Château-Ville-Vieille Gare Routière"
+        },
+        {
+          "line": "574",
+          "kind": "car",
+          "to": "La Ville"
+        }
+      ],
+      "station": "Mont-Dauphin - Guillestre",
+      "road": {
+        "m": 24716,
+        "min": 31,
+        "bike": {
+          "m": 24627,
+          "up": 911,
+          "down": 243
+        },
+        "from": "Mont-Dauphin - Guillestre"
+      }
+    },
+    "OPRF-38259": {
+      "mode": "road",
+      "dep": {
+        "name": "Val d'Escreins",
+        "ele": 1781,
+        "main": true,
+        "count": 1,
+        "source": "c2c"
+      },
+      "station": "Mont-Dauphin - Guillestre",
+      "road": {
+        "m": 19087,
+        "min": 29,
+        "bike": {
+          "m": 18557,
+          "up": 923,
+          "down": 118
+        },
+        "from": "Mont-Dauphin - Guillestre"
+      }
+    },
+    "OPRF-38260": {
+      "dep": {
+        "name": "Saint Véran",
+        "ele": 2000,
+        "topos": 6,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "Saint-Véran Beauregard",
+      "walk": {
+        "m": 12,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "P5",
+          "kind": "train",
+          "to": "Saint-Véran Beauregard"
+        }
+      ],
+      "station": "Mont-Dauphin - Guillestre",
+      "road": {
+        "m": 35771,
+        "min": 44,
+        "bike": {
+          "m": 35565,
+          "up": 1324,
+          "down": 241
+        },
+        "from": "Mont-Dauphin - Guillestre"
+      }
+    },
+    "OPRF-38263": {
+      "mode": "road",
+      "dep": {
+        "name": "Les Fonts de Cervières",
+        "ele": 2045,
+        "topos": 4,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "station": "Briançon",
+      "road": {
+        "m": 21737,
+        "min": 35,
+        "bike": {
+          "m": 18979,
+          "up": 912,
+          "down": 70
+        },
+        "from": "Briançon"
+      }
+    },
+    "OPRF-38275": {
+      "dep": {
+        "name": "Pont de Lariane (Molines En Queyras, Fontgillarde)",
+        "ele": 2020,
+        "topos": 11,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "stop": "Fontgillarde",
+      "walk": {
+        "m": 1566,
+        "up": 40,
+        "down": 7
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "P5",
+          "kind": "train",
+          "to": "Molines-en-Queyras Station"
+        },
+        {
+          "line": "Navette Molines",
+          "kind": "navette",
+          "to": "Fontgillarde"
+        }
+      ],
+      "station": "Mont-Dauphin - Guillestre",
+      "stale": true,
+      "road": {
+        "m": 36833,
+        "min": 53,
+        "bike": {
+          "m": 36464,
+          "up": 1380,
+          "down": 245
+        },
+        "from": "Mont-Dauphin - Guillestre"
+      }
+    },
+    "OPRF-47925": {
+      "dep": {
+        "name": "La Grave",
+        "ele": 1450,
+        "topos": 1,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "La Grave la Meije - Telepherique",
+      "walk": {
+        "m": 241,
+        "up": 0,
+        "down": 19
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "55",
+          "kind": "car",
+          "to": "Mairie"
+        },
+        {
+          "line": "N5",
+          "kind": "car",
+          "to": "La Grave la Meije - Telepherique"
+        }
+      ],
+      "station": "Briançon",
+      "road": {
+        "m": 39908,
+        "min": 63,
+        "bike": {
+          "m": 39013,
+          "up": 874,
+          "down": 612
+        },
+        "from": "Briançon"
+      }
+    },
+    "OPRF-48837": {
+      "dep": {
+        "name": "Sixt - Fer à Cheval",
+        "ele": 760,
+        "main": false,
+        "count": 3,
+        "source": "c2c"
+      },
+      "stop": "Sixt Fer a Cheval - Maison de la Montagne",
+      "walk": {
+        "m": 13,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "Y02",
+          "kind": "car",
+          "to": "Grand Massif Express"
+        },
+        {
+          "line": "L8ROUGE",
+          "kind": "navette",
+          "to": "Sixt Fer a Cheval - Maison de la Montagne"
+        }
+      ],
+      "station": "Annemasse"
+    },
+    "OPRF-65730": {
+      "mode": "road",
+      "dep": {
+        "name": "Orlu - le Fanguil",
+        "ele": 1135,
+        "main": true,
+        "count": 1,
+        "source": "c2c"
+      },
+      "station": "Mérens-les-Vals",
+      "road": {
+        "m": 18125,
+        "min": 24,
+        "bike": {
+          "m": 18098,
+          "up": 430,
+          "down": 356
+        },
+        "from": "Mérens-les-Vals"
+      }
+    },
+    "OPRF-70785": {
+      "dep": {
+        "name": "Sixt - Fer à Cheval",
+        "ele": 760,
+        "main": false,
+        "count": 3,
+        "source": "c2c"
+      },
+      "stop": "Sixt Fer a Cheval - Maison de la Montagne",
+      "walk": {
+        "m": 13,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "Y02",
+          "kind": "car",
+          "to": "Grand Massif Express"
+        },
+        {
+          "line": "L8ROUGE",
+          "kind": "navette",
+          "to": "Sixt Fer a Cheval - Maison de la Montagne"
+        }
+      ],
+      "station": "Annemasse"
+    },
+    "OPRF-71503": {
+      "dep": {
+        "name": "Sixt - Fer à Cheval",
+        "ele": 760,
+        "main": false,
+        "count": 4,
+        "source": "c2c"
+      },
+      "stop": "Sixt Fer a Cheval - Maison de la Montagne",
+      "walk": {
+        "m": 13,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "Y02",
+          "kind": "car",
+          "to": "Grand Massif Express"
+        },
+        {
+          "line": "L8ROUGE",
+          "kind": "navette",
+          "to": "Sixt Fer a Cheval - Maison de la Montagne"
+        }
+      ],
+      "station": "Annemasse"
+    },
+    "OPRF-92948": {
+      "dep": {
+        "name": "Tignes Val Claret",
+        "ele": 2120,
+        "topos": 4,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "stop": "Val Claret - Ecrin des neiges",
+      "walk": {
+        "m": 38,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S82",
+          "kind": "car",
+          "to": "Val Claret - Ecrin des neiges"
+        }
+      ],
+      "station": "Bourg-Saint-Maurice",
+      "road": {
+        "m": 31076,
+        "min": 42,
+        "bike": {
+          "m": 31051,
+          "up": 1360,
+          "down": 70
+        },
+        "from": "Bourg-Saint-Maurice"
+      }
+    },
+    "OPRF-92949": {
+      "mode": "road",
+      "dep": {
+        "name": "Bellecombe (Parking)",
+        "ele": 2305,
+        "topos": 2,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "station": "Modane",
+      "road": {
+        "m": 31911,
+        "min": 41,
+        "bike": {
+          "m": 31891,
+          "up": 1324,
+          "down": 73
+        },
+        "from": "Modane"
+      }
+    },
+    "OPRF-92951": {
+      "dep": {
+        "name": "Val d'Isère (Le Châtelard)",
+        "ele": 1885,
+        "topos": 2,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "stop": "Châtelard n°6",
+      "walk": {
+        "m": 10,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "J",
+          "kind": "navette",
+          "to": "Châtelard n°6"
+        }
+      ],
+      "road": {
+        "m": 40430,
+        "min": 59,
+        "bike": {
+          "m": 39410,
+          "up": 1362,
+          "down": 223
+        },
+        "from": "Landry"
+      }
+    },
+    "OPRF-92996": {
+      "dep": {
+        "name": "Lanslevillard, Pré Clos",
+        "ele": 1690,
+        "topos": 5,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "Lanslevillard - Télécabine le Haut",
+      "walk": {
+        "m": 2090,
+        "up": 220,
+        "down": 7
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S53",
+          "kind": "car",
+          "to": "Lanslevillard - Télécabine le Haut"
+        }
+      ],
+      "station": "Modane",
+      "road": {
+        "m": 31743,
+        "min": 46,
+        "bike": {
+          "m": 30471,
+          "up": 735,
+          "down": 100
+        },
+        "from": "Modane"
+      }
+    },
+    "OPRF-93145": {
+      "mode": "road",
+      "dep": {
+        "name": "La Gurraz",
+        "ele": 1610,
+        "topos": 3,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "station": "Bourg-Saint-Maurice",
+      "road": {
+        "m": 18041,
+        "min": 25,
+        "bike": {
+          "m": 18015,
+          "up": 662,
+          "down": 58
+        },
+        "from": "Bourg-Saint-Maurice"
+      }
+    },
+    "OPRF-93146": {
+      "mode": "road",
+      "dep": {
+        "name": "La Gurraz",
+        "ele": 1610,
+        "topos": 1,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "station": "Bourg-Saint-Maurice",
+      "road": {
+        "m": 18041,
+        "min": 25,
+        "bike": {
+          "m": 18015,
+          "up": 662,
+          "down": 58
+        },
+        "from": "Bourg-Saint-Maurice"
+      }
+    },
+    "OPRF-93147": {
+      "dep": {
+        "name": "Val d'Isère (Le Châtelard)",
+        "ele": 1885,
+        "topos": 4,
+        "main": true,
+        "count": 2,
+        "source": "skitour"
+      },
+      "stop": "Châtelard n°6",
+      "walk": {
+        "m": 10,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "J",
+          "kind": "navette",
+          "to": "Châtelard n°6"
+        }
+      ],
+      "road": {
+        "m": 40430,
+        "min": 59,
+        "bike": {
+          "m": 39410,
+          "up": 1362,
+          "down": 223
+        },
+        "from": "Landry"
+      }
+    },
+    "OPRF-93148": {
+      "dep": {
+        "name": "Tignes",
+        "ele": 2105,
+        "main": true,
+        "count": 1,
+        "source": "c2c"
+      },
+      "stop": "Les Platières (11)",
+      "walk": {
+        "m": 305,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S82",
+          "kind": "car",
+          "to": "Le Lac"
+        },
+        {
+          "line": "2100",
+          "kind": "navette",
+          "to": "Les Platières (11)"
+        }
+      ],
+      "station": "Bourg-Saint-Maurice",
+      "road": {
+        "m": 31302,
+        "min": 43,
+        "bike": {
+          "m": 31276,
+          "up": 1360,
+          "down": 70
+        },
+        "from": "Bourg-Saint-Maurice"
+      }
+    },
+    "OPRF-93149": {
+      "mode": "road",
+      "dep": {
+        "name": "Porte de Rosuel",
+        "ele": 1550,
+        "main": true,
+        "count": 2,
+        "source": "c2c"
+      },
+      "station": "Landry",
+      "road": {
+        "m": 13070,
+        "min": 16,
+        "bike": {
+          "m": 12420,
+          "up": 807,
+          "down": 3
+        },
+        "from": "Landry"
+      }
+    },
+    "OPRF-93150": {
+      "dep": {
+        "name": "Champagny le Haut",
+        "ele": 1465,
+        "main": true,
+        "count": 1,
+        "source": "c2c"
+      },
+      "stop": "Office du Tourisme",
+      "walk": {
+        "m": 4376,
+        "up": 282,
+        "down": 36
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S66",
+          "kind": "car",
+          "to": "Office du Tourisme"
+        }
+      ],
+      "station": "Moûtiers-Salins-Brides-les-B.",
+      "road": {
+        "m": 23162,
+        "min": 37,
+        "bike": {
+          "m": 22298,
+          "up": 1122,
+          "down": 132
+        },
+        "from": "Moûtiers-Salins-Brides-les-B."
+      }
+    },
+    "OPRF-93151": {
+      "dep": {
+        "name": "Champagny-le-Haut",
+        "ele": 1475,
+        "topos": 5,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "Office du Tourisme",
+      "walk": {
+        "m": 4365,
+        "up": 282,
+        "down": 36
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S66",
+          "kind": "car",
+          "to": "Office du Tourisme"
+        }
+      ],
+      "station": "Moûtiers-Salins-Brides-les-B.",
+      "road": {
+        "m": 23150,
+        "min": 37,
+        "bike": {
+          "m": 22287,
+          "up": 1122,
+          "down": 132
+        },
+        "from": "Moûtiers-Salins-Brides-les-B."
+      }
+    },
+    "OPRF-93152": {
+      "dep": {
+        "name": "Val d'Isère (Le Fornet)",
+        "ele": 1930,
+        "topos": 4,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "Téléphérique du Fornet n°14",
+      "walk": {
+        "m": 21,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S82",
+          "kind": "car",
+          "to": "Gare Routière"
+        },
+        {
+          "line": "Train rouge",
+          "kind": "navette",
+          "to": "Téléphérique du Fornet n°14"
+        }
+      ],
+      "station": "Bourg-Saint-Maurice",
+      "road": {
+        "m": 34052,
+        "min": 46,
+        "bike": {
+          "m": 34027,
+          "up": 1324,
+          "down": 195
+        },
+        "from": "Bourg-Saint-Maurice"
+      }
+    },
+    "RP-chardonnet": {
+      "dep": {
+        "name": "Névache",
+        "ele": 1600,
+        "topos": 5,
+        "main": true,
+        "count": 3,
+        "source": "skitour"
+      },
+      "stop": "Nevache - Ville Haute - OT",
+      "walk": {
+        "m": 11,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "7",
+          "kind": "car",
+          "to": "Nevache - Ville Haute - OT"
+        }
+      ],
+      "station": "Briançon",
+      "road": {
+        "m": 21927,
+        "min": 37,
+        "bike": {
+          "m": 21079,
+          "up": 430,
+          "down": 38
+        },
+        "from": "Briançon"
+      }
+    },
+    "RP-galibier": {
+      "mode": "road",
+      "dep": {
+        "name": "Col du Galibier",
+        "ele": 2642,
+        "main": true,
+        "count": 1,
+        "source": "c2c"
+      },
+      "station": "Saint-Michel - Valloire",
+      "road": {
+        "m": 35437,
+        "min": 45,
+        "bike": {
+          "m": 35389,
+          "up": 2097,
+          "down": 164
+        },
+        "from": "Saint-Michel - Valloire"
+      }
+    },
+    "RP-laval": {
+      "dep": {
+        "name": "Névache",
+        "ele": 1600,
+        "topos": 1,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "Nevache - Ville Haute - OT",
+      "walk": {
+        "m": 11,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "7",
+          "kind": "car",
+          "to": "Nevache - Ville Haute - OT"
+        }
+      ],
+      "station": "Briançon",
+      "road": {
+        "m": 21927,
+        "min": 37,
+        "bike": {
+          "m": 21079,
+          "up": 430,
+          "down": 38
+        },
+        "from": "Briançon"
+      }
+    },
+    "RP-marches": {
+      "dep": {
+        "name": "Valmeinier",
+        "ele": 1800,
+        "main": false,
+        "count": 3,
+        "source": "c2c"
+      },
+      "stop": "Lumière des neiges",
+      "walk": {
+        "m": 391,
+        "up": 0,
+        "down": 28
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "S40",
+          "kind": "car",
+          "to": "Lumière des neiges"
+        }
+      ],
+      "station": "Saint-Michel - Valloire",
+      "road": {
+        "m": 16570,
+        "min": 22,
+        "bike": {
+          "m": 16564,
+          "up": 1107,
+          "down": 15
+        },
+        "from": "Saint-Michel - Valloire"
+      }
+    },
+    "RP-re-magi": {
+      "mode": "road",
+      "dep": {
+        "name": "Pian del Colle",
+        "ele": 1450,
+        "topos": 1,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "station": "Oulx Cesana Claviere Sestriere",
+      "road": {
+        "m": 33976,
+        "min": 41,
+        "bike": {
+          "m": 33392,
+          "up": 578,
+          "down": 857
+        },
+        "from": "Oulx Cesana Claviere Sestriere"
+      }
+    },
+    "RP-refuge-buffere": {
+      "dep": {
+        "name": "Névache",
+        "ele": 1600,
+        "topos": 8,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "stop": "Nevache - Ville Haute - OT",
+      "walk": {
+        "m": 11,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "7",
+          "kind": "car",
+          "to": "Nevache - Ville Haute - OT"
+        }
+      ],
+      "station": "Briançon",
+      "road": {
+        "m": 21927,
+        "min": 37,
+        "bike": {
+          "m": 21079,
+          "up": 430,
+          "down": 38
+        },
+        "from": "Briançon"
+      }
+    },
+    "RP-refuge-du-clot-des-vaches": {
+      "dep": {
+        "name": "Le Lauzet",
+        "ele": 1684,
+        "main": false,
+        "count": 2,
+        "source": "c2c"
+      },
+      "stop": "Le Lauzet (Direction Briançon)",
+      "walk": {
+        "m": 56,
+        "up": 0,
+        "down": 3
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "55",
+          "kind": "car",
+          "to": "Le Lauzet (Direction Briançon)"
+        }
+      ],
+      "station": "Briançon",
+      "road": {
+        "m": 21287,
+        "min": 44,
+        "bike": {
+          "m": 20767,
+          "up": 497,
+          "down": 20
+        },
+        "from": "Briançon"
+      }
+    },
+    "RP-ricou": {
+      "dep": {
+        "name": "Névache",
+        "ele": 1600,
+        "topos": 2,
+        "main": true,
+        "count": 4,
+        "source": "skitour"
+      },
+      "stop": "Nevache - Ville Haute - OT",
+      "walk": {
+        "m": 11,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "7",
+          "kind": "car",
+          "to": "Nevache - Ville Haute - OT"
+        }
+      ],
+      "station": "Briançon",
+      "road": {
+        "m": 21927,
+        "min": 37,
+        "bike": {
+          "m": 21079,
+          "up": 430,
+          "down": 38
+        },
+        "from": "Briançon"
+      }
+    },
+    "RP-rifugio-guido-rey": {
+      "dep": {
+        "name": "Château Beaulard",
+        "ele": 1380,
+        "main": true,
+        "count": 1,
+        "source": "c2c"
+      },
+      "stop": "Oulx Cesana Claviere Sestriere",
+      "walk": {
+        "m": 0,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "train",
+      "station": "Oulx Cesana Claviere Sestriere",
+      "legs": []
+    },
+    "RP-terzo-alpini": {
+      "mode": "road",
+      "dep": {
+        "name": "Pian del Colle",
+        "ele": 1450,
+        "topos": 1,
+        "main": true,
+        "count": 1,
+        "source": "skitour"
+      },
+      "station": "Oulx Cesana Claviere Sestriere",
+      "road": {
+        "m": 33976,
+        "min": 41,
+        "bike": {
+          "m": 33392,
+          "up": 578,
+          "down": 857
+        },
+        "from": "Oulx Cesana Claviere Sestriere"
+      }
+    },
+    "WPBS-coire": {
+      "dep": {
+        "name": "Granier (parking du téléski)",
+        "ele": 1390,
+        "topos": 5,
+        "main": true,
+        "count": 3,
+        "source": "skitour"
+      },
+      "stop": "Aime - La Plagne",
+      "walk": {
+        "m": 4706,
+        "up": 744,
+        "down": 0
+      },
+      "mode": "train",
+      "station": "Aime - La Plagne",
+      "legs": []
+    }
+  }
+}

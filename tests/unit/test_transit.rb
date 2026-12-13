@@ -1,0 +1,206 @@
+require_relative "test_helper"
+require File.join(LIB, "transit")
+
+# lib/transit.rb (« Y aller sans voiture »): GTFS reading, winter service, station connections, choice of departure.
+class TestTransit < Minitest::Test
+  WINTER = [Date.new(2026, 12, 15), Date.new(2027, 4, 15)].freeze
+
+  # A tiny network written as GTFS text files: a station (Saint-Jean), coach S32 from its gare routière to Saint-Sorlin,
+  # coach S82 from the station to Val d'Isère, the Train rouge shuttle from there to Le Fornet, and a summer-only line.
+  def gtfs(dir)
+    files = {
+      "calendar.txt" => <<~CSV,
+        service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date
+        WIN,1,1,1,1,1,1,1,20261201,20270420
+        SUM,1,1,1,1,1,1,1,20270701,20270831
+        GONE,0,0,0,0,0,1,0,20261201,20261231
+      CSV
+      "calendar_dates.txt" => <<~CSV,
+        service_id,date,exception_type
+        GONE,20261219,2
+        GONE,20261226,2
+      CSV
+      "routes.txt" => <<~CSV,
+        route_id,route_short_name,route_long_name,route_type
+        TER,,Chambéry - Modane,2
+        S32,S32,"SAINT JEAN DE MAURIENNE Gare routiere - SAINT SORLIN, L'Oree",3
+        S82,S82,BOURG SAINT MAURICE - VAL D'ISERE,3
+        RT,RT,Direction Le Fornet : Train rouge,3
+        T77,T77,BOURG D'OISANS - LA BERARDE,3
+        SAT,SAT,Samedis de décembre,3
+      CSV
+      "trips.txt" => <<~CSV,
+        route_id,service_id,trip_id
+        TER,WIN,t1
+        S32,WIN,t2
+        S82,WIN,t3
+        RT,WIN,t4
+        T77,SUM,t5
+        SAT,GONE,t6
+      CSV
+      "stop_times.txt" => <<~CSV,
+        trip_id,arrival_time,departure_time,stop_id,stop_sequence
+        t1,08:00:00,08:00:00,STJ,1
+        t1,08:30:00,08:30:00,BSM,2
+        t2,09:00:00,09:00:00,GR,1
+        t2,10:00:00,10:00:00,ORE,2
+        t3,09:00:00,09:00:00,BSMGR,1
+        t3,10:00:00,10:00:00,VDI,2
+        t4,10:10:00,10:10:00,VDI2,1
+        t4,10:20:00,10:20:00,FOR,2
+        t5,09:00:00,09:00:00,BER,1
+        t6,09:00:00,09:00:00,SATS,1
+      CSV
+      "stops.txt" => <<~CSV,
+        stop_id,stop_name,stop_lat,stop_lon
+        STJ,Saint-Jean-de-Maurienne,45.2760,6.3460
+        BSM,Bourg-Saint-Maurice,45.6180,6.7700
+        GR,Gare routière,45.2768,6.3468
+        ORE,L'Orée des Pistes,45.2200,6.2300
+        BSMGR,Gare Routière,45.6185,6.7705
+        VDI,Val d'Isère Gare routière,45.4480,6.9800
+        VDI2,Gare routière – Funival,45.4481,6.9801
+        FOR,Téléphérique du Fornet,45.4250,7.0150
+        BER,La Bérarde,44.9340,6.2930
+        SATS,Arrêt du samedi,45.5000,6.5000
+      CSV
+    }
+    files.each { |name, body| File.write(File.join(dir, name), body) }
+    dir
+  end
+
+  def network(dir)
+    data = Transit.read_feed(gtfs(dir), feed: "f", from: WINTER[0], to: WINTER[1])
+    Transit::Network.new.add(data, kind: "car")
+  end
+
+  def test_winter_window
+    assert_equal [Date.new(2026, 12, 15), Date.new(2027, 4, 15)], Transit.winter_window(Date.new(2026, 12, 13))
+    assert_equal [Date.new(2027, 1, 4), Date.new(2027, 4, 15)], Transit.winter_window(Date.new(2027, 1, 4))
+    assert_equal [Date.new(2027, 12, 15), Date.new(2028, 4, 15)], Transit.winter_window(Date.new(2027, 8, 1))
+  end
+
+  def test_line_label
+    assert_equal "S32", Transit.line_label("S32", "SAINT JEAN - SAINT SORLIN")
+    assert_equal "55", Transit.line_label("55", "BRIANCON - GRENOBLE")
+    assert_equal "Train rouge", Transit.line_label("RT", "Direction Le Fornet : Train rouge")
+    assert_equal "Navette Bagnères / La Mongie", Transit.line_label("", "Navette Bagnères / La Mongie")
+    assert_equal "7", Transit.line_label("LIGNE 7", "LIGNE 7 BRIANCON <> NEVACHE")
+    assert_equal "Navette Arvieux", Transit.line_label("Arvieux", "Navette hivernale station")
+    assert_equal "Montgenèvre Front de Neige N1", Transit.line_label("MTG FRONT NEIGE N1", "MONTGENÈVRE FRONT DE NEIGE N1")
+  end
+
+  def test_tidy
+    assert_equal "Nevache - Ville Haute - OT", Transit.tidy("NEVACHE- VILLE HAUTE- OT")
+    assert_equal "Les Houches - Gare SNCF", Transit.tidy("LES HOUCHES - GARE SNCF")
+    assert_equal "L'Orée des Pistes", Transit.tidy("L'ORÉE DES PISTES")
+    assert_equal "Val d'Isère", Transit.tidy("Val d'Isère")
+  end
+
+  def test_active_services_and_winter_stops
+    Dir.mktmpdir do |dir|
+      gtfs(dir)
+      # GONE runs on the saturdays of December but its two days in the window are removed by calendar_dates
+      assert_equal Set["WIN"], Transit.active_services(dir, *WINTER)
+      data = Transit.read_feed(dir, feed: "f", from: WINTER[0], to: WINTER[1])
+      names = data["stops"].map { |s| s["name"] }
+      refute_includes names, "La Bérarde", "summer-only line"
+      refute_includes names, "Arrêt du samedi"
+      assert data["stops"].find { |s| s["name"] == "Saint-Jean-de-Maurienne" }["rail"]
+      refute data["stops"].find { |s| s["name"] == "L'Orée des Pistes" }["rail"]
+      assert_nil Transit.read_feed(dir, feed: "f", from: Date.new(2027, 5, 1), to: Date.new(2027, 6, 1)), "no service: nil"
+    end
+  end
+
+  def test_station_direct_and_with_a_change
+    Dir.mktmpdir do |dir|
+      net = network(dir)
+      ore = net.stops["f:ORE"]
+      station, lines = net.from_station(ore, [45.22, 6.23])
+      assert_equal "Saint-Jean-de-Maurienne", station["name"]
+      assert_equal ["f:S32"], lines
+      station, lines = net.from_station(net.stops["f:FOR"], [45.425, 7.015])
+      assert_equal "Bourg-Saint-Maurice", station["name"]
+      assert_equal ["f:S82", "f:RT"], lines, "S82 to Val d'Isère, then the Train rouge"
+    end
+  end
+
+  def test_gain_ignores_small_wiggles
+    assert_equal [100, 0], Transit.gain([1000, 1001, 1000, 1002, 1050, 1049, 1100])
+    assert_equal [20, 30], Transit.gain([1000, 1020, 990])
+  end
+
+  WALK = ->(a, b) { { "m" => (Transit.distance_m(a[0], a[1], b[0], b[1]) * 1.3).round, "up" => 10, "down" => 0 } }
+  ROAD = ->(_a, _b) { { "m" => 24_600, "min" => 36, "bike" => { "m" => 24_000, "up" => 1283, "down" => 171 } } }
+
+  def test_plan_coach_from_the_station
+    Dir.mktmpdir do |dir|
+      net = network(dir)
+      deps = [{ "name" => "Col de la Croix de Fer", "lat" => 45.20, "lon" => 6.20, "ele" => 2064, "topos" => 6 },
+              { "name" => "Saint-Sorlin-d'Arves", "lat" => 45.2205, "lon" => 6.2305, "ele" => 1648, "topos" => 2 },
+              { "name" => "Plan du Suet", "lat" => 45.19, "lon" => 6.25, "ele" => 1790, "topos" => 1 }]
+      p = Transit.plan(deps, net, walker: WALK, roader: ROAD)
+      assert_equal "bus", p["mode"]
+      assert_equal "Saint-Sorlin-d'Arves", p["dep"]["name"], "the departure next to the stop, though not the main one"
+      refute p["dep"]["main"]
+      assert_equal 3, p["dep"]["count"]
+      assert_equal "Saint-Jean-de-Maurienne", p["station"]
+      assert_equal [{ "line" => "S32", "kind" => "car", "to" => "L'Orée des Pistes" }], p["legs"]
+      assert_equal 24_600, p["road"]["m"]
+      assert_equal "Saint-Jean-de-Maurienne", p["road"]["from"]
+    end
+  end
+
+  def test_plan_two_legs_names_the_change
+    Dir.mktmpdir do |dir|
+      p = Transit.plan([{ "name" => "Le Fornet", "lat" => 45.4251, "lon" => 7.0151, "topos" => 4 }], network(dir), walker: WALK, roader: ROAD)
+      assert_equal [{ "line" => "S82", "kind" => "car", "to" => "Val d'Isère Gare routière" },
+                    { "line" => "Train rouge", "kind" => "car", "to" => "Téléphérique du Fornet" }], p["legs"]
+    end
+  end
+
+  def test_plan_without_coach_takes_the_road_from_the_station
+    Dir.mktmpdir do |dir|
+      p = Transit.plan([{ "name" => "Prabert", "lat" => 45.33, "lon" => 6.20, "topos" => 20 }], network(dir), walker: WALK, roader: ROAD)
+      assert_equal "road", p["mode"]
+      assert_equal "Prabert", p["dep"]["name"]
+      assert_equal "Saint-Jean-de-Maurienne", p["station"]
+      assert_equal 1283, p["road"]["bike"]["up"]
+      far = ->(_a, _b) { { "m" => 52_000, "min" => 60, "bike" => { "m" => 50_000, "up" => 900, "down" => 100 } } }
+      assert_nil Transit.plan([{ "name" => "Prabert", "lat" => 45.33, "lon" => 6.20, "topos" => 20 }], network(dir), walker: WALK, roader: far)
+    end
+  end
+
+  def test_plan_station_at_the_departure
+    Dir.mktmpdir do |dir|
+      p = Transit.plan([{ "name" => "Gare", "lat" => 45.2762, "lon" => 6.3462, "topos" => 1 }], network(dir), walker: WALK, roader: ROAD)
+      assert_equal "train", p["mode"]
+      assert_equal [], p["legs"]
+      assert_equal "Saint-Jean-de-Maurienne", p["station"]
+    end
+  end
+
+  def test_station_beats_a_coach_stop_just_in_front
+    Dir.mktmpdir do |dir|
+      p = Transit.plan([{ "name" => "Gare routière", "lat" => 45.2769, "lon" => 6.3469, "topos" => 1 }], network(dir), walker: WALK, roader: ROAD)
+      assert_equal "train", p["mode"], "the station is 110 m further than the coach stop: no « car » nor « sans attendre le car »"
+      assert_nil p["road"]
+    end
+  end
+
+  def test_plan_without_coach_near_a_station_walks
+    Dir.mktmpdir do |dir|
+      p = Transit.plan([{ "name" => "Près de la gare", "lat" => 45.2900, "lon" => 6.3460, "topos" => 3 }], network(dir), walker: WALK, roader: ROAD)
+      assert_equal "train", p["mode"], "1.5 km from the station, no coach: a walk, not « 1 km by road »"
+      assert_equal "Saint-Jean-de-Maurienne", p["station"]
+      assert_nil p["road"]
+    end
+  end
+
+  def test_minor_departures_are_not_chosen
+    deps = [{ "name" => "A", "topos" => 10 }, { "name" => "B", "topos" => 3 }, { "name" => "C", "topos" => 2 }]
+    assert_equal %w[A B], Transit.eligible(deps).map { |d| d["name"] }
+    c2c = [{ "name" => "X" }, { "name" => "Y" }]
+    assert_equal c2c, Transit.eligible(c2c), "Camptocamp access points have no count: all kept"
+  end
+end
