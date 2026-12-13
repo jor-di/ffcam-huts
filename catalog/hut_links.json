@@ -1881,6 +1881,19 @@
       "distance_m": 4
     }
   },
+  "OPRF-47925": {
+    "name": "Refuge Evariste Chancel",
+    "c2c": {
+      "url": "https://www.camptocamp.org/waypoints/186488",
+      "name": "Refuge Evariste Chancel",
+      "distance_m": 9
+    },
+    "skitour": {
+      "url": "https://skitour.fr/refuges/400",
+      "name": "Refuge Evariste Chancel",
+      "distance_m": 4
+    }
+  },
   "BK_STRUCTURE:69": {
     "name": "Refuge du Pigeonnier  (FFCAM)",
     "c2c": {

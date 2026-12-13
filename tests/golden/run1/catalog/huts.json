@@ -422,6 +422,27 @@
       "site": null
     },
     {
+      "id": "OPRF-47925",
+      "name": "Refuge Evariste Chancel",
+      "short_name": "Chancel",
+      "type": "refuge",
+      "lat": 45.02687,
+      "lon": 6.27117,
+      "ele": 2506,
+      "site": "https://www.refuge-chancel.com/tarifs-reservation",
+      "phone": "06 88 99 82 01",
+      "email": "refuge.chancel@gmail.com",
+      "note": "La Grave (Écrins), above the Meije glaciers lifts. Open System widget OPRF-47925 (HTML embedded in Wix) on the « Tarifs & Réservation » page; open in winter from mid-December to 1 May and in summer from mid-June to mid-September (hut site, December 2026). Position and altitude from refuges.info (point 1741).",
+      "opensystem": true,
+      "website": "https://www.refuge-chancel.com/",
+      "portal": "OPENSYSTEM",
+      "email_user": null,
+      "max_pax_per_booking": null,
+      "max_nights": null,
+      "booking_delay_days": null,
+      "product_categories": []
+    },
+    {
       "id": "RP-re-magi",
       "name": "Refuge I Re Magi",
       "short_name": "Re Magi",

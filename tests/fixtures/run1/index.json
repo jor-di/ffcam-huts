@@ -2752,6 +2752,14 @@
   "status": 200,
   "url": "https://www.refugedelacoire.fr/reservations-hiver/"
  },
+ "c5560b8056ae2a67c872c0ebcf07e7006a41d0e4": {
+  "body": null,
+  "file": "bodies/c5560b8056ae2a67c872c0ebcf07e7006a41d0e4.gz",
+  "final_url": "https://etape-rest.for-system.com/index.aspx/index.aspx?ref=json-planning-refuge&q=47925,2026-12-07",
+  "method": "GET",
+  "status": 200,
+  "url": "https://etape-rest.for-system.com/index.aspx/index.aspx?ref=json-planning-refuge&q=47925,2026-12-07"
+ },
  "c5c5b392c7b36662a006c7ef01b5bfa8948a89de": {
   "body": "action=availability&apporigin=FFCAM&structure=BK_STRUCTURE%3A111&productCategory=nomatter&pax=1&date=2026-11-22",
   "file": "bodies/c5c5b392c7b36662a006c7ef01b5bfa8948a89de.gz",
@@ -3544,6 +3552,14 @@
   "method": "GET",
   "status": 200,
   "url": "https://api.camptocamp.org/waypoints?bbox=740649.943205941,5655506.537190509,744999.943205941,5659856.537190509&wtyp=hut,gite,shelter&limit=50"
+ },
+ "ff3a71a50dbe6f2d5935facfc187d2d161811e83": {
+  "body": null,
+  "file": "bodies/ff3a71a50dbe6f2d5935facfc187d2d161811e83.gz",
+  "final_url": "https://api.camptocamp.org/waypoints?bbox=695928.4509808767,5623577.609345475,700278.4509808767,5627927.609345475&wtyp=hut,gite,shelter&limit=50",
+  "method": "GET",
+  "status": 200,
+  "url": "https://api.camptocamp.org/waypoints?bbox=695928.4509808767,5623577.609345475,700278.4509808767,5627927.609345475&wtyp=hut,gite,shelter&limit=50"
  },
  "ff43f8c3dfc079d15bda406ca7cdb670611cc6ab": {
   "body": null,

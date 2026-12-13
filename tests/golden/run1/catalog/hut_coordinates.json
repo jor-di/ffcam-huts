@@ -259,6 +259,16 @@
     "website": "https://www.refuges-vanoise.com/fiche-hebergement-entre-deux-eaux-tour-des-glaciers-de-la-vanoise-vanoise-60n5h5vonly9.html",
     "match": "name"
   },
+  "OPRF-47925": {
+    "name": "Refuge Evariste Chancel",
+    "lat": 45.02687,
+    "lon": 6.27117,
+    "ele": 2506,
+    "osm": null,
+    "osm_name": null,
+    "website": "https://www.refuge-chancel.com/tarifs-reservation",
+    "match": "manual"
+  },
   "RP-re-magi": {
     "name": "Refuge I Re Magi",
     "lat": 45.07072,

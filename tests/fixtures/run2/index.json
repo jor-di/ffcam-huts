@@ -1040,6 +1040,14 @@
   "status": 200,
   "url": "https://etape-rest.for-system.com/index.aspx/index.aspx?ref=json-planning-refuge&q=93146,2026-12-08"
  },
+ "c2515e56cce156f38f0193df29a67a740da2fc83": {
+  "body": null,
+  "file": "bodies/c2515e56cce156f38f0193df29a67a740da2fc83.gz",
+  "final_url": "https://etape-rest.for-system.com/index.aspx/index.aspx?ref=json-planning-refuge&q=47925,2026-12-08",
+  "method": "GET",
+  "status": 200,
+  "url": "https://etape-rest.for-system.com/index.aspx/index.aspx?ref=json-planning-refuge&q=47925,2026-12-08"
+ },
  "c32618b06982b28540760a417d91f2894bc6d51a": {
   "body": "action=availability&apporigin=FFCAM&structure=BK_STRUCTURE%3Axxx5u8mnoqrq&productCategory=nomatter&pax=1&date=2026-11-23",
   "file": "bodies/c32618b06982b28540760a417d91f2894bc6d51a.gz",

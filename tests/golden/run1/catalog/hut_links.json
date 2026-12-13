@@ -262,6 +262,19 @@
       "distance_m": 2
     }
   },
+  "OPRF-47925": {
+    "name": "Refuge Evariste Chancel",
+    "c2c": {
+      "url": "https://www.camptocamp.org/waypoints/186488",
+      "name": "Refuge Evariste Chancel",
+      "distance_m": 9
+    },
+    "skitour": {
+      "url": "https://skitour.fr/refuges/400",
+      "name": "Refuge Evariste Chancel",
+      "distance_m": 4
+    }
+  },
   "RP-re-magi": {
     "name": "Refuge I Re Magi",
     "c2c": {

@@ -25,6 +25,7 @@
   "OPRF-48837": "2026-11-23T09:00:00",
   "RP-refuge-buffere": "2026-11-23T09:00:00",
   "BK_STRUCTURE:5h5skpilec4l": "2026-11-23T09:00:00",
+  "OPRF-47925": "2026-11-23T09:00:00",
   "RP-re-magi": "2026-11-23T09:00:00",
   "RP-laval": "2026-11-23T09:00:00",
   "RP-ricou": "2026-11-23T09:00:00",
@@ -176,7 +177,7 @@
   "at": "2026-11-23T09:00:00",
   "seconds": 0.0,
   "trigger": "local",
-  "requests": 171,
+  "requests": 172,
   "sources": {
    "FFCAM": {
     "total": 115,
@@ -211,8 +212,8 @@
     "seconds": 0.0
    },
    "OPENSYSTEM": {
-    "total": 31,
-    "ok": 30,
+    "total": 32,
+    "ok": 31,
     "warn": 0,
     "err": 1,
     "skip": 0,
@@ -431,6 +432,13 @@
     "id": "BK_STRUCTURE:5h5skpilec4l",
     "state": "ok",
     "nights": 61,
+    "seconds": 0.0,
+    "msg": ""
+   },
+   {
+    "id": "OPRF-47925",
+    "state": "ok",
+    "nights": 30,
     "seconds": 0.0,
     "msg": ""
    },
@@ -1470,7 +1478,7 @@
    "at": "2026-11-23T09:00:00",
    "seconds": 0.0,
    "trigger": "local",
-   "requests": 171,
+   "requests": 172,
    "sources": {
     "FFCAM": {
      "total": 115,
@@ -1505,8 +1513,8 @@
      "seconds": 0.0
     },
     "OPENSYSTEM": {
-     "total": 31,
-     "ok": 30,
+     "total": 32,
+     "ok": 31,
      "warn": 0,
      "err": 1,
      "skip": 0,
@@ -1562,7 +1570,7 @@
    "at": "2026-11-22T18:00:00",
    "seconds": 0.0,
    "trigger": "local",
-   "requests": 171,
+   "requests": 172,
    "sources": {
     "FFCAM": {
      "total": 115,
@@ -1597,8 +1605,8 @@
      "seconds": 0.0
     },
     "OPENSYSTEM": {
-     "total": 31,
-     "ok": 31,
+     "total": 32,
+     "ok": 32,
      "warn": 0,
      "err": 0,
      "skip": 0,
