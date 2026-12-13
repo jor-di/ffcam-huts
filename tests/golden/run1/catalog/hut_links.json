@@ -181,6 +181,19 @@
       "distance_m": 3
     }
   },
+  "MANUAL-aiguebelle": {
+    "name": "Habert d'Aiguebelle",
+    "c2c": {
+      "url": "https://www.camptocamp.org/waypoints/103995",
+      "name": "Habert d'Aiguebelle",
+      "distance_m": 10
+    },
+    "skitour": {
+      "url": "https://skitour.fr/refuges/258",
+      "name": "Habert d'Aiguebelle",
+      "distance_m": 8
+    }
+  },
   "OPRF-38275": {
     "name": "Refuge Agnel",
     "c2c": {

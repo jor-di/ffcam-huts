@@ -1059,6 +1059,16 @@
     "website": "https://www.refugedelaselle.com/contact/",
     "match": "manual"
   },
+  "MANUAL-aiguebelle": {
+    "name": "Habert d'Aiguebelle",
+    "lat": 45.22364,
+    "lon": 6.02088,
+    "ele": 1740,
+    "osm": null,
+    "osm_name": null,
+    "website": "https://refugedaiguebelle.fr/#contact",
+    "match": "manual"
+  },
   "BK_STRUCTURE:5a1novae31ez": {
     "name": "Refuge de la Valette",
     "lat": 45.353362,

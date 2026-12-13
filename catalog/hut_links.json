@@ -1222,6 +1222,19 @@
       "distance_m": 4
     }
   },
+  "MANUAL-aiguebelle": {
+    "name": "Habert d'Aiguebelle",
+    "c2c": {
+      "url": "https://www.camptocamp.org/waypoints/103995",
+      "name": "Habert d'Aiguebelle",
+      "distance_m": 10
+    },
+    "skitour": {
+      "url": "https://skitour.fr/refuges/258",
+      "name": "Habert d'Aiguebelle",
+      "distance_m": 8
+    }
+  },
   "BK_STRUCTURE:5a1novae31ez": {
     "name": "Refuge de la Valette",
     "c2c": {

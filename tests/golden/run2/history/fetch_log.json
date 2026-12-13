@@ -243,11 +243,11 @@
     "seconds": 0.0
    },
    "MANUAL": {
-    "total": 1,
+    "total": 2,
     "ok": 0,
     "warn": 0,
     "err": 0,
-    "skip": 1,
+    "skip": 2,
     "seconds": 0.0
    }
   },
@@ -384,6 +384,13 @@
     "nights": 61,
     "seconds": 0.0,
     "msg": "Pas de calendrier d'ouverture publié sur la période (refuge fermé ?)"
+   },
+   {
+    "id": "MANUAL-aiguebelle",
+    "state": "skip",
+    "nights": null,
+    "seconds": 0.0,
+    "msg": "Non relevé : réservation hors ligne (téléphone, email, formulaire)"
    },
    {
     "id": "OPRF-38275",
@@ -1530,11 +1537,11 @@
      "seconds": 0.0
     },
     "MANUAL": {
-     "total": 1,
+     "total": 2,
      "ok": 0,
      "warn": 0,
      "err": 0,
-     "skip": 1,
+     "skip": 2,
      "seconds": 0.0
     }
    },
@@ -1622,11 +1629,11 @@
      "seconds": 0.0
     },
     "MANUAL": {
-     "total": 1,
+     "total": 2,
      "ok": 0,
      "warn": 0,
      "err": 0,
-     "skip": 1,
+     "skip": 2,
      "seconds": 0.0
     }
    },

@@ -287,6 +287,32 @@
       "site": null
     },
     {
+      "id": "MANUAL-aiguebelle",
+      "name": "Habert d'Aiguebelle",
+      "short_name": "Aiguebelle",
+      "type": "refuge",
+      "lat": 45.22364,
+      "lon": 6.02088,
+      "ele": 1740,
+      "site": "https://refugedaiguebelle.fr/#contact",
+      "phone": "09 88 19 02 03",
+      "email": "habertaiguebelle@gmail.com",
+      "note": "Belledonne (Laval, 38). Private, run by the LM7 association (also the 7 Laux hut). Booking by phone or mail only, confirmed by a 15 € deposit cheque per person (hut site, December 2026). Its site gives no dates: guarded 15 January to 15 October per refuges.info (point 5576), shown closed outside.",
+      "website": "https://refugedaiguebelle.fr/",
+      "guarded": [
+        [
+          "01-15",
+          "10-15"
+        ]
+      ],
+      "portal": "MANUAL",
+      "email_user": null,
+      "max_pax_per_booking": null,
+      "max_nights": null,
+      "booking_delay_days": null,
+      "product_categories": []
+    },
+    {
       "id": "OPRF-38275",
       "name": "Refuge Agnel",
       "short_name": "Agnel",

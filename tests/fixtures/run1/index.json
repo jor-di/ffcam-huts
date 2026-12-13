@@ -1351,6 +1351,14 @@
   "status": 200,
   "url": "https://etape-rest.for-system.com/index.aspx/index.aspx?ref=json-planning-refuge&q=73092,2026-12-07"
  },
+ "672e71d70964d1016f8f7583d68c99a87f5e0d20": {
+  "body": null,
+  "file": "bodies/672e71d70964d1016f8f7583d68c99a87f5e0d20.gz",
+  "final_url": "https://api.camptocamp.org/waypoints?bbox=668066.2956341066,5654623.00746436,672416.2956341066,5658973.00746436&wtyp=hut,gite,shelter&limit=50",
+  "method": "GET",
+  "status": 200,
+  "url": "https://api.camptocamp.org/waypoints?bbox=668066.2956341066,5654623.00746436,672416.2956341066,5658973.00746436&wtyp=hut,gite,shelter&limit=50"
+ },
  "67528a784c4618ebcb6e8423c169f62596ded2de": {
   "body": "action=availability&apporigin=FFCAM&structure=BK_STRUCTURE%3A126&productCategory=nomatter&pax=1&date=2026-11-22",
   "file": "bodies/67528a784c4618ebcb6e8423c169f62596ded2de.gz",
