@@ -285,6 +285,7 @@
   .tc-opt:disabled { cursor:default; }
   .tc-pane { margin-top:6px; padding:9px 10px; background:var(--paper); border:1px solid color-mix(in srgb, var(--bus) 25%, transparent); border-radius:8px; font-size:13px; }
   .tc-pane p { margin:0; }
+  .tc-pane .tc-alt { margin-top:6px; padding-top:6px; border-top:1px dashed var(--rule); color:var(--ink-2); }
   .tc-opt .t { display:flex; gap:4px; align-items:center; font:600 12px/1.2 var(--body); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .tc-opt .t svg { width:15px; height:15px; color:var(--bus); flex:none; }
   .tc-opt .v { font:700 14px/1.2 var(--body); color:var(--bus); }
@@ -763,7 +764,7 @@ function tcStrip(t) {
   const st = (icons, label) => `<span class="st" title="${label}">${icons}</span>`;
   const steps = [];
   if (t.station) steps.push(st(TC_ICON.train, 'train'));
-  if (t.mode === 'road') steps.push(st(TC_ICON.car + TC_ICON.bike, 'taxi, stop ou vélo'));
+  if (t.mode === 'road') steps.push(st(TC_ICON.car + TC_ICON.bike, 'stop, taxi ou vélo'));
   else {
     (t.legs || []).forEach(l => steps.push(st(TC_ICON.bus, l.kind === 'navette' ? 'navette' : 'car')));
   }
@@ -778,6 +779,13 @@ function tcProfile(p) {
   return `<svg class="tc-prof" viewBox="0 0 ${W} ${H}" role="img" aria-label="Profil : de ${tcNum(zs[0])} à ${tcNum(zs[zs.length - 1])} m, point haut ${tcNum(hi)} m">
 <polygon class="area" points="${x(0)},${H} ${pts} ${x(km)},${H}"/><polyline class="line" points="${pts}" vector-effect="non-scaling-stroke"/>
 <text x="0" y="${y(hi) + 4}">${tcNum(hi)}</text><text x="0" y="${y(lo)}">${tcNum(lo)}</text></svg>`;
+}
+// a taxi fare, one way by day (tarif C: the taxi drives back empty), as a range: pick-up 3 to 4.50 €, 2.30 to 2.60 €
+// a km (Savoie 2024: 2.30 €; national maximum 2026: 1.30 € a km at tarif A, so 2.60 € at C), rounded to 5 €
+function tcTaxi(m) {
+  const km = m / 1000, five = x => Math.round(x / 5) * 5;
+  const lo = five(3 + 2.3 * km), hi = Math.max(five(4.5 + 2.6 * km), lo + 5);
+  return `environ ${lo} à ${hi} € de jour (estimation).`;
 }
 const tcDur = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`;
 // the detail (variant A of the mockups): the station, three equal ways up from it, the departure, then the coach route
@@ -795,7 +803,7 @@ function tcDetail(h) {
   } else if (t.mode === 'road') ways.push([TC_ICON.bus, 'Car', '', 'aucune desserte', null]);
   if (t.mode !== 'train') {
     const r = t.road;
-    ways.push(r ? [TC_ICON.car, 'Taxi', `${r.min} min`, `ou stop · ${tcKm(r.m)}`, `<p>Taxi, ou stop, depuis la gare${r.from ? ` de ${esc(r.from)}` : ''} : ${tcKm(r.m)} par la route, ${r.min} min.</p>`] : [TC_ICON.car, 'Taxi', '', '–', null]);
+    ways.push(r ? [TC_ICON.car, 'Stop', `${r.min} min`, tcKm(r.m), `<p>En stop depuis la gare, par la route la plus rapide.</p><p class="tc-alt">Ou en taxi : ${tcTaxi(r.m)}</p>`] : [TC_ICON.car, 'Stop', '', '–', null]);
     ways.push(r ? [TC_ICON.bike, 'Vélo', `${tcNum(r.bike.up)} D+`, tcKm(r.bike.m), `<p>Par la route la plus courte depuis la gare${r.bike.down >= 50 ? `, avec ${tcNum(r.bike.down)} m de descente en chemin` : ''}. Profil en altitude :</p>${r.bike.profile && r.bike.profile.length > 1 ? tcProfile(r.bike.profile) : ''}`] : [TC_ICON.bike, 'Vélo', '', '–', null]);
   }
   const on = ways.findIndex(w => w[4]);
