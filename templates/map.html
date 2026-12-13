@@ -832,7 +832,7 @@ function tcDetail(h) {
   if (t.mode !== 'train') {
     const r = t.road;
     ways.push(r ? [TC_ICON.car, 'Stop', `${r.min} min`, '', `<p>Trajet de ${tcDur(r.min)}, ${tcKm(r.m)}.</p><p class="tc-alt">En taxi : ${tcTaxi(r.m)}</p>`] : [TC_ICON.car, 'Stop', '', '–', null]);
-    ways.push(r ? [TC_ICON.bike, 'Vélo', `${tcNum(r.bike.up)} D+`, '', `<p>${tcKm(r.bike.m)}${r.bike.down >= 50 ? `, ${tcNum(r.bike.down)} D-` : ''}.${tcSlopes(r.bike.profile)}</p>${r.bike.profile && r.bike.profile.length > 1 ? tcProfile(r.bike.profile) : ''}`] : [TC_ICON.bike, 'Vélo', '', '–', null]);
+    ways.push(r ? [TC_ICON.bike, 'Vélo', `${tcNum(r.bike.up)} D+`, '', `<p>${tcKm(r.bike.m)}, ${tcNum(r.bike.up)} D+${r.bike.down >= 50 ? `, ${tcNum(r.bike.down)} D-` : ''}.${tcSlopes(r.bike.profile)}</p>${r.bike.profile && r.bike.profile.length > 1 ? tcProfile(r.bike.profile) : ''}`] : [TC_ICON.bike, 'Vélo', '', '–', null]);
   }
   const on = ways.findIndex(w => w[4]);
   const tabs = ways.length ? `<div class="tc-then">puis jusqu'au départ :</div><div class="tc-opts" role="tablist">${ways.map((w, i) => `<button type="button" role="tab" class="tc-opt${w[4] ? '' : ' no'}" aria-selected="${i === on}"${w[4] ? '' : ' disabled'} onclick="tcTab(this, ${i})"><span class="t">${w[0]}${w[1]}</span>${w[2] ? `<span class="v">${w[2]}</span>` : ''}${w[3] ? `<span class="s">${w[3]}</span>` : ''}</button>`).join('')}</div>
@@ -850,7 +850,7 @@ function tcTab(btn, i) {
 function tcTile(h) {
   if (!h.transit) return '';
   return `<div class="tc" onkeydown="if (event.key === 'Escape' && this.classList.contains('open')) { event.stopPropagation(); tcToggle(this.querySelector('.tc-trip'), true); }">
-      <button type="button" class="tc-trip" aria-expanded="false" onclick="tcToggle(this)"><span class="tc-h">Y aller sans voiture</span>${tcStrip(h.transit)}<span class="tc-d">${TC_ICON.ski}<span>Départ <b>${esc(h.transit.dep.name)}</b>${h.transit.dep.ele ? ` · ${tcNum(h.transit.dep.ele)}\u00a0m` : ''}</span></span></button>
+      <button type="button" class="tc-trip" aria-expanded="false" onclick="tcToggle(this)"><span class="tc-h">Y aller sans voiture</span>${tcStrip(h.transit)}<span class="tc-d" title="Départ : ${esc(h.transit.dep.name)}${h.transit.dep.ele ? ` · ${tcNum(h.transit.dep.ele)}\u00a0m` : ''}">${TC_ICON.ski}<span>Départ <b>${esc(h.transit.dep.name)}</b>${h.transit.dep.ele ? ` · ${tcNum(h.transit.dep.ele)}\u00a0m` : ''}</span></span></button>
       <div class="tc-acc" inert><div class="tc-body">${tcDetail(h)}</div></div></div>`;
 }
 // unfold the detail in the room of the nights above the band and of the links below it (both fold by the same height:
