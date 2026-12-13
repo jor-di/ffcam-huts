@@ -182,8 +182,6 @@
   .cpin { position:absolute; left:0; top:0; width:10px; height:10px; transform:translate(-50%,-50%); border-radius:50%;
     background:var(--closed); border:1.5px solid var(--paper); box-shadow:0 1px 3px rgba(0,0,0,.3); }
   .cpin.active { transform:translate(-50%,-50%) scale(1.5); }
-  /* IGN serves the ski touring traces in red only: shift them to blue, as on the IGN site */
-  .ski-traces { filter:hue-rotate(205deg) saturate(1.6) brightness(.9); }
 
   /* ---------- popup: a larger ticket ---------- */
   .leaflet-popup-content-wrapper { border-radius:var(--radius); box-shadow:var(--shadow); background:var(--paper); color:var(--ink); padding:0; overflow:hidden; border:1px solid var(--rule); }
@@ -243,13 +241,34 @@
      Leaflet controls other than the 3D switch are hidden meanwhile */
   #map3d { position:absolute; inset:0; z-index:900; background:#e9ede4; }
   .is3d .leaflet-control:not(.ctl3d) { display:none; }
-  .ctl3d { display:flex; flex-direction:column; }
-  .ctl3d button { width:100%; height:34px; border:0; background:var(--paper); color:var(--ink); font:700 12px/1 var(--mono); cursor:pointer; }
-  .ctl3d button + button, .ctl3d select { border-top:1px solid var(--rule); }
-  .ctl3d button[aria-pressed=true] { background:var(--pine); color:#fff; }
-  .ctl3d button:disabled { cursor:wait; opacity:.6; }
-  .ctl3d select { display:none; width:118px; height:34px; padding:0 6px; border:0; border-top:1px solid var(--rule); background:var(--paper); color:var(--ink); font:600 11px/1 var(--mono); cursor:pointer; }
-  .is3d .ctl3d select { display:block; }
+  /* the map's toolbar (top right, 2D and 3D): zoom, compass (3D), 3D switch, base maps; frosted paper */
+  .mapbar { position:relative; }
+  .mapbar .tools, .mapbar .pop { background:color-mix(in srgb, var(--paper) 84%, transparent); -webkit-backdrop-filter:blur(10px) saturate(1.4); backdrop-filter:blur(10px) saturate(1.4);
+    border:1px solid rgba(36,73,58,.14); box-shadow:0 8px 24px rgba(20,30,25,.18), 0 1px 2px rgba(20,30,25,.12); color:var(--ink); }
+  .mapbar .tools { display:flex; flex-direction:column; border-radius:14px; overflow:hidden; }
+  .mapbar .tools button { width:44px; height:44px; display:grid; place-items:center; border:0; background:none; color:inherit; cursor:pointer; padding:0; }
+  .mapbar .tools button + button { border-top:1px solid rgba(36,73,58,.12); }
+  .mapbar .tools button:hover { background:rgba(36,73,58,.07); }
+  .mapbar .tools button[hidden] { display:none; }
+  .mapbar button:focus-visible { outline:2px solid var(--glow); outline-offset:-3px; }
+  .mapbar svg { width:20px; height:20px; display:block; }
+  .mapbar .d3 { font:700 12px/1 var(--mono); }
+  .mapbar .d3[aria-pressed=true] { background:var(--pine); color:#fff; }
+  .mapbar .d3[aria-pressed=true]:hover { background:var(--pine); }
+  .mapbar .d3:disabled { cursor:wait; opacity:.55; }
+  .mapbar .needle { transition:transform .2s; }
+  .mapbar .pop { position:absolute; right:calc(100% + 10px); top:0; min-width:210px; padding:6px; border-radius:14px;
+    opacity:0; visibility:hidden; transform:translateX(6px); transition:opacity .18s, transform .18s, visibility 0s .18s; }
+  .mapbar .pop.open { opacity:1; visibility:visible; transform:none; transition:opacity .18s, transform .18s; }
+  .mapbar .row { display:flex; align-items:center; gap:10px; width:100%; padding:6px; border:0; border-radius:9px; background:none; color:inherit;
+    font:500 13.5px/1.2 var(--body); text-align:left; cursor:pointer; }
+  .mapbar .row:hover { background:rgba(36,73,58,.07); }
+  .mapbar .row[aria-pressed=true], .mapbar .row[aria-checked=true] { background:rgba(36,73,58,.1); color:var(--pine); font-weight:700; }
+  .mapbar .row img { width:30px; height:30px; flex:none; border-radius:7px; object-fit:cover; background:var(--rule); box-shadow:inset 0 0 0 1px rgba(0,0,0,.12); }
+  .mapbar .row .chk { margin-left:auto; width:18px; height:18px; flex:none; border-radius:5px; border:1.5px solid #b9b2a3; display:grid; place-items:center; color:#fff; font-size:12px; }
+  .mapbar .row[aria-checked=true] .chk { background:var(--pine); border-color:var(--pine); }
+  .mapbar .sep { height:1px; margin:5px 4px; background:rgba(36,73,58,.12); }
+  @media (prefers-reduced-motion: reduce) { .mapbar .pop, .mapbar .needle { transition:none; } }
   .maplibregl-popup-content { border-radius:var(--radius); box-shadow:var(--shadow); background:var(--paper); color:var(--ink); padding:0; overflow:hidden; border:1px solid var(--rule); width:300px; font:inherit; }
   .maplibregl-popup-close-button { color:var(--ink-2); top:8px; right:8px; font-size:20px; }
   .maplibregl-popup-tip { border-top-color:var(--paper) !important; }
@@ -528,23 +547,21 @@ if (DATA.ignKey) layers['IGN SCAN 25'] = L.tileLayer(
   `https://data.geopf.fr/private/wmts?apikey=${encodeURIComponent(DATA.ignKey)}&SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.MAPS.SCAN25TOUR&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/jpeg&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}`,
   { minZoom:6, maxZoom:16, attribution:'&copy; <a href="https://www.ign.fr">IGN</a> SCAN 25' });
 const map = L.map('map', { layers:[layers['Topo clair (Esri)']], zoomControl:false, zoomSnap:0.25 });
-L.control.zoom({ position:'topright' }).addTo(map);
-// overlays (checkboxes in the layer menu), drawn on top of any base map
+// overlays (ticks in the base map list of the toolbar), drawn on top of any base map
 const overlays = {
   'Traces ski de rando (IGN)': L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=TRACES.RANDO.HIVERNALE&STYLE=normal&TILEMATRIXSET=PM_6_16&FORMAT=image/png&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
-    { minZoom:6, maxNativeZoom:16, maxZoom:20, opacity:0.9, className:'ski-traces', attribution:'Traces de randonnée hivernale &copy; IGN' }),
+    { minZoom:6, maxNativeZoom:16, maxZoom:20, opacity:0.9, attribution:'Traces de randonnée hivernale &copy; IGN' }),
 };
-L.control.layers(layers, overlays, { position:'topright' }).addTo(map);
 L.control.scale({ imperial:false, position:'bottomright' }).addTo(map);
 
 /* ---------- 3D view ----------
    « 3D » loads MapLibre GL (once) and lays a tilted map with the relief over the Leaflet one, same place, same pins
-   and cards; the base map is picked in the select under the button (IGN aerial photos at first). The Leaflet map
-   follows the 3D one underneath (the list counts the huts of its view), and takes over again on « 3D » off. */
-let base = 'Topo clair (Esri)';
-map.on('baselayerchange', e => { base = e.name; });
+   and cards, same base map (the default topo one becomes the IGN aerial photos). The Leaflet map follows the 3D one
+   underneath (the list counts the huts of its view), and takes over again on « 3D » off. The toolbar drives
+   whichever map is shown. */
+let base = 'Topo clair (Esri)', ski = false;
+const SKI = 'Traces ski de rando (IGN)';
 const MAPLIBRE = 'https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.1/';
-const BASES_3D = ['Photo aérienne IGN', 'Satellite (Esri)', 'Topo clair (Esri)', 'Plan IGN', 'Relief (OpenTopoMap)'];
 let map3d = null, markers3d = [], popup3d = null, loading3d = null;
 const load3d = () => loading3d ||= new Promise((ok, ko) => {
   const css = Object.assign(document.createElement('link'), { rel:'stylesheet', href:MAPLIBRE + 'maplibre-gl.min.css' });
@@ -553,7 +570,7 @@ const load3d = () => loading3d ||= new Promise((ok, ko) => {
 });
 // a Leaflet tile layer as a MapLibre raster source ({s} spread over its subdomains)
 function rasterSource(name) {
-  const l = layers[name], subs = l.options.subdomains || 'abc';
+  const l = layers[name] || overlays[name], subs = l.options.subdomains || 'abc';
   const tiles = l._url.includes('{s}') ? [...subs].map(d => l._url.replace('{s}', d)) : [l._url];
   return { type:'raster', tiles, tileSize:256, maxzoom:l.options.maxZoom || 19, attribution:l.getAttribution() };
 }
@@ -597,46 +614,98 @@ async function enter3d(btn) {
   btn.disabled = true;
   try { await load3d(); } catch { btn.disabled = false; alert('La vue 3D n\'a pas pu se charger.'); return; }
   btn.disabled = false;
-  const name = BASES_3D.includes(base) && base !== 'Topo clair (Esri)' ? base : 'Photo aérienne IGN';
-  sel.value = name;
+  if (base === 'Topo clair (Esri)') setBase('Photo aérienne IGN');
+  const name = base;
   const el = document.createElement('div'); el.id = 'map3d';
   map.getContainer().append(el);
   L.DomEvent.disableClickPropagation(el); L.DomEvent.disableScrollPropagation(el);
   const c = map.getCenter();
   map3d = new maplibregl.Map({ container:el, style:style3d(name), center:[c.lng, c.lat], zoom:map.getZoom() - 1,
     pitch:0, maxPitch:80, attributionControl:{ compact:true } });
-  map3d.addControl(new maplibregl.NavigationControl({ visualizePitch:true }), 'top-left');
+  map3d.on('rotate', () => { needle.style.transform = `rotate(${-map3d.getBearing()}deg)`; });
+  map3d.once('style.load', () => { if (ski) addSki3d(); });
   map3d.easeTo({ pitch:62, bearing:-15, zoom:Math.max(map3d.getZoom(), 9), duration:1500 }); // tilt in: the relief rises
   map3d.on('moveend', sync2d);
   draw3dMarkers();
   map.getContainer().classList.add('is3d');
+  northBtn.hidden = false;
   btn.setAttribute('aria-pressed', true); btn.title = 'Revenir à la carte à plat';
 }
 function exit3d(btn) {
   back2d(); popup3d?.remove(); map3d.remove(); map3d = null; markers3d = []; popup3d = null;
   document.getElementById('map3d')?.remove();
   map.getContainer().classList.remove('is3d');
+  northBtn.hidden = true;
   btn.setAttribute('aria-pressed', false); btn.title = 'Vue en relief (3D)';
 }
-const ctl3d = L.control({ position:'topright' });
-let sel;
-ctl3d.onAdd = () => {
-  const box = L.DomUtil.create('div', 'leaflet-bar leaflet-control ctl3d');
-  box.innerHTML = `<button type="button" aria-pressed="false" title="Vue en relief (3D)">3D</button>
-    <select aria-label="Fond de carte en 3D" title="Fond de carte">${BASES_3D.map(b => `<option value="${esc(b)}">${esc(b.replace(/ \(.*\)$/, '').replace('Photo aérienne IGN', 'Photo IGN'))}</option>`).join('')}</select>`;
-  L.DomEvent.disableClickPropagation(box);
-  const btn = box.querySelector('button'); sel = box.querySelector('select');
-  btn.onclick = () => (map3d ? exit3d(btn) : enter3d(btn));
-  sel.onchange = () => {
-    if (!map3d) return;
+// base map / overlay, on the Leaflet map and on the 3D one when shown
+function setBase(name) {
+  if (name === base) return;
+  map.removeLayer(layers[base]); map.addLayer(layers[name]); base = name;
+  if (map3d) {
     map3d.removeLayer('base'); map3d.removeSource('base');
-    map3d.addSource('base', rasterSource(sel.value)); map3d.addLayer({ id:'base', type:'raster', source:'base' });
-    map3d.setLayoutProperty('under', 'visibility', underVis(sel.value));
-  };
+    map3d.addSource('base', rasterSource(name)); map3d.addLayer({ id:'base', type:'raster', source:'base' }, map3d.getLayer('ski') ? 'ski' : undefined);
+    map3d.setLayoutProperty('under', 'visibility', underVis(name));
+  }
+  drawLayerList();
+}
+const addSki3d = () => { map3d.addSource('ski', { ...rasterSource(SKI), minzoom:6, maxzoom:16 }); map3d.addLayer({ id:'ski', type:'raster', source:'ski', paint:{ 'raster-opacity':.9 } }); };
+function setSki(on) {
+  ski = on;
+  map[on ? 'addLayer' : 'removeLayer'](overlays[SKI]);
+  if (map3d) { if (on) addSki3d(); else { map3d.removeLayer('ski'); map3d.removeSource('ski'); } }
+  drawLayerList();
+}
+// thumbnails: each layer's own tile over the Mont Blanc (zoom 10)
+const thumb = name => { const l = layers[name] || overlays[name]; return l._url.replace('{s}', (l.options.subdomains || 'abc')[0]).replace('{z}', 10).replace('{x}', 531).replace('{y}', 365); };
+const shortBase = name => name.replace(/ \(.*\)$/, '');
+const ICONS = {
+  in:'<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  out:'<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>',
+  north:'<svg viewBox="0 0 24 24" class="needle"><path d="M12 3 16 12h-8z" fill="#c8473d"/><path d="M12 21 8 12h8z" fill="#9aa29c"/></svg>',
+  layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>',
+};
+const has3d = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })(); // MapLibre needs WebGL
+let pop, layersBtn, northBtn, needle;
+function drawLayerList() {
+  if (!pop?.classList.contains('open')) return; // drawn when opened: the thumbnails load then
+  pop.innerHTML = Object.keys(layers).map(n => `<button type="button" class="row" data-base="${esc(n)}" aria-pressed="${n === base}"><img src="${esc(thumb(n))}" alt="" loading="lazy">${esc(shortBase(n))}</button>`).join('')
+    + `<div class="sep"></div><button type="button" class="row" data-ski role="menuitemcheckbox" aria-checked="${ski}"><img src="${esc(thumb(SKI))}" alt="" loading="lazy" style="background:#e8ece4">Traces ski de rando<span class="chk">${ski ? '✓' : ''}</span></button>`;
+}
+function toggleLayers(open = !pop.classList.contains('open')) {
+  pop.classList.toggle('open', open); layersBtn.setAttribute('aria-expanded', open);
+  drawLayerList();
+}
+const mapbar = L.control({ position:'topright' });
+mapbar.onAdd = () => {
+  const box = L.DomUtil.create('div', 'leaflet-control ctl3d mapbar');
+  box.innerHTML = `<div class="tools">
+      <button type="button" data-act="in" title="Zoomer" aria-label="Zoomer">${ICONS.in}</button>
+      <button type="button" data-act="out" title="Dézoomer" aria-label="Dézoomer">${ICONS.out}</button>
+      <button type="button" data-act="north" title="Remettre le nord en haut" aria-label="Remettre le nord en haut" hidden>${ICONS.north}</button>
+      ${has3d ? '<button type="button" data-act="3d" class="d3" aria-pressed="false" title="Vue en relief (3D)">3D</button>' : ''}
+      <button type="button" data-act="layers" title="Fonds de carte" aria-label="Fonds de carte" aria-expanded="false">${ICONS.layers}</button>
+    </div><div class="pop" role="menu" aria-label="Fonds de carte"></div>`;
+  L.DomEvent.disableClickPropagation(box); L.DomEvent.disableScrollPropagation(box);
+  pop = box.querySelector('.pop'); layersBtn = box.querySelector('[data-act=layers]');
+  northBtn = box.querySelector('[data-act=north]'); needle = northBtn.querySelector('svg');
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const act = b.dataset.act;
+    if (act === 'in') map3d ? map3d.zoomIn() : map.zoomIn();
+    else if (act === 'out') map3d ? map3d.zoomOut() : map.zoomOut();
+    else if (act === 'north') map3d?.easeTo({ bearing:0, duration:500 });
+    else if (act === '3d') map3d ? exit3d(b) : enter3d(b);
+    else if (act === 'layers') toggleLayers();
+    else if (b.dataset.base) setBase(b.dataset.base);
+    else if ('ski' in b.dataset) setSki(!ski);
+  });
   return box;
 };
-// WebGL needed (MapLibre): no 3D button without it
-if ((() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })()) ctl3d.addTo(map);
+mapbar.addTo(map);
+// the list folds on a click elsewhere or Escape
+document.addEventListener('pointerdown', e => { if (pop.classList.contains('open') && !e.target.closest('.mapbar')) toggleLayers(false); }, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && pop.classList.contains('open')) { toggleLayers(false); layersBtn.focus(); } });
 // initial view: French Alps, from the Hautes-Alpes (south) to Lake Geneva (north)
 const ALPS = L.latLngBounds([44.7, 5.7], [46.42, 7.1]);
 const isMobile = () => window.innerWidth <= 760;
