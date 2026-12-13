@@ -53,6 +53,7 @@ end
 # stop where the leg ends) and "ride_min" on the plan (the legs added, without the wait at a change). One more reading of
 # stop_times.txt per feed, for its lines on the map only. The legs' "ride" ([line, board, alight]) is dropped.
 def add_ride_times(plans, zips, from, to)
+  plans = plans.flat_map { |p| [p, *p["others"]] }
   legs = plans.flat_map { |p| p.fetch("legs", []) }.select { |l| l["ride"] }
   legs.group_by { |l| l["ride"][0].split(":", 2)[0] }.each do |key, ls|
     path, stale = zips[key]
@@ -114,7 +115,7 @@ def main
   ign = Transit::IgnCache.new(File.join(cache, "..", "ign.json"))
   done = 0
   plans = Couchette.pool_map(todo, 2) do |id|
-    plan = Transit.plan(departures[id]["departures"], net, walker: ign.walker, roader: ign.roader, namer: ign.namer)
+    plan = Transit.plan_all(departures[id]["departures"], net, walker: ign.walker, roader: ign.roader, namer: ign.namer)
     ign.save if ((done += 1) % 10).zero?
     [id, plan]
   rescue StandardError => e
@@ -125,7 +126,7 @@ def main
   add_ride_times(plans.map(&:last).compact, zips, from, to)
   huts = only ? previous.merge(plans.to_h) : plans.to_h
   huts.compact!
-  data = { "_comment" => "Made by bin/refresh-transit (lib/transit.rb): how to reach each hut's ski departure by train and coach this winter. mode bus: legs from the station to the stop, then walk to the departure; train: the station is at the departure; road: no coach, the road from the nearest station (taxi time, bike D+).",
+  data = { "_comment" => "Made by bin/refresh-transit (lib/transit.rb): how to reach each hut's ski departure by train and coach this winter. mode bus: legs from the station to the stop, then walk to the departure; train: the station is at the departure; road: no coach, the road from the nearest station (taxi time, bike D+). others: the other departures, each with its own way (or none).",
            "updated" => Couchette.local_today.to_s, "winter" => [from.to_s, to.to_s], "feeds" => used, "huts" => huts.sort.to_h }
   File.write(Transit::OUTPUT, Py.dumps(data, ensure_ascii: false, indent: 2) + "\n")
   modes = huts.values.group_by { |h| h["mode"] }.transform_values(&:size)

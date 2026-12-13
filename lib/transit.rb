@@ -483,6 +483,18 @@ module Transit
     { "mode" => "road", "dep" => dep_info(main, main, count), "station" => st["name"], "road" => r.merge("from" => st["name"]) }
   end
 
+  # #plan, with "others": the hut's other departures, each with its own way there (#plan as if it were the only
+  # departure: {"dep" => {name, ele}, mode, ...}), or only {"dep"} when none reaches it. Shown in the detail, where a
+  # click shows that departure's way instead.
+  def plan_all(departures, net, **ways)
+    out = plan(departures, net, **ways) or return nil
+    others = departures.reject { |d| d["name"] == out["dep"]["name"] }.uniq { |d| d["name"] }.map do |d|
+      q = plan([d], net, **ways) || {}
+      q.merge("dep" => { "name" => d["name"], "ele" => d["ele"] }.compact)
+    end
+    others.any? ? out.merge("others" => others) : out
+  end
+
   def dep_info(dep, main, count)
     { "name" => dep["name"], "ele" => dep["ele"], "topos" => dep["topos"], "main" => dep.equal?(main), "count" => count, "source" => dep["source"] }.compact
   end

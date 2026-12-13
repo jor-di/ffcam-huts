@@ -173,6 +173,22 @@ class TestTransit < Minitest::Test
     assert_equal [], Transit.profile([[6.0, 45.0, 500.0]])
   end
 
+  def test_plan_all_gives_each_other_departure_its_way
+    Dir.mktmpdir do |dir|
+      net = network(dir)
+      deps = [{ "name" => "L'Orée", "lat" => 45.2201, "lon" => 6.2301, "ele" => 1600, "topos" => 3 },
+              { "name" => "Le Fornet", "lat" => 45.4258, "lon" => 7.0158, "ele" => 1930, "topos" => 1 },
+              { "name" => "Nulle part", "lat" => 44.0, "lon" => 3.0, "topos" => 1 }]
+      p = Transit.plan_all(deps, net, walker: WALK, roader: ROAD)
+      assert_equal "L'Orée", p["dep"]["name"]
+      assert_equal ["Le Fornet", "Nulle part"], p["others"].map { |o| o["dep"]["name"] }
+      assert_equal({ "name" => "Le Fornet", "ele" => 1930 }, p["others"][0]["dep"])
+      assert_equal %w[S82 Train\ rouge], p["others"][0]["legs"].map { |l| l["line"] }
+      assert_equal({ "dep" => { "name" => "Nulle part" } }, p["others"][1], "no way to it: the name only")
+      assert_nil Transit.plan_all(deps.first(1), net, walker: WALK, roader: ROAD)["others"]
+    end
+  end
+
   def test_gain_ignores_small_wiggles
     assert_equal [100, 0], Transit.gain([1000, 1001, 1000, 1002, 1050, 1049, 1100])
     assert_equal [20, 30], Transit.gain([1000, 1020, 990])
