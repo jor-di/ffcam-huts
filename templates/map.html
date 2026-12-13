@@ -290,12 +290,13 @@
   @keyframes tc-in { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
   @media (prefers-reduced-motion:reduce) { .tc-above, .tc-below, .tc-acc, .tc-strip .go, .tc-opt { transition:none; } .tc-pane:not([hidden]) { animation:none; } }
   /* the detail: the station, three equal ways up, the departure */
-  .tc-station { display:flex; gap:8px; align-items:center; font-size:14.5px; line-height:1.25; }
+  .tc-station { display:flex; gap:8px; align-items:center; font-size:14.5px; line-height:1.25; background:var(--bus-soft); border-radius:8px; padding:8px 10px; }
+  .tc-then { margin:7px 0 0 2px; font:500 12.5px/1.2 var(--body); color:var(--ink-2); }
   .tc-station svg { width:18px; height:18px; color:var(--bus); flex:none; }
   .tc-station small { display:block; font:500 11.5px/1.2 var(--body); color:var(--ink-2); }
   .tc-station b { font-weight:700; }
   .tc-line { display:inline-block; background:var(--bus); color:#fff; font:700 11.5px/1.5 var(--body); padding:0 6px; border-radius:5px; white-space:nowrap; vertical-align:1px; }
-  .tc-opts { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:5px; margin-top:8px; }
+  .tc-opts { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:5px; margin-top:5px; }
   .tc-opt { transition:background-color .15s ease, border-color .15s ease, box-shadow .15s ease; background:var(--bus-soft); border:1px solid transparent; border-radius:8px; padding:7px; display:grid; gap:2px; align-content:start; text-align:left; font:inherit; color:inherit; cursor:pointer; }
   .tc-opt:hover { border-color:color-mix(in srgb, var(--bus) 35%, transparent); }
   .tc-opt[aria-selected="true"] { background:var(--paper); border-color:var(--bus); box-shadow:0 1px 3px rgba(0,0,0,.08); }
@@ -318,8 +319,6 @@
   .tc-prof .area { fill:var(--bus-soft); }
   .tc-prof .line { fill:none; stroke:var(--bus); stroke-width:1.5; stroke-linejoin:round; }
   .tc-prof text { font:500 10.5px var(--body); fill:var(--ink-2); }
-  .tc-src { margin:12px 0 0; font-size:12px; color:var(--ink-2); }
-  .tc-src a { color:var(--bus); }
   .tc-note { margin:10px 0 0; color:#8a5414; font-size:12.5px; }
 
   .leaflet-control-layers, .leaflet-bar { border:1px solid var(--rule) !important; border-radius:10px !important; box-shadow:var(--shadow) !important; overflow:hidden; }
@@ -836,11 +835,11 @@ function tcDetail(h) {
     ways.push(r ? [TC_ICON.bike, 'Vélo', `${tcNum(r.bike.up)} D+`, '', `<p>Par la route depuis la gare, ${tcKm(r.bike.m)}.${tcSlopes(r.bike.profile)}</p>${r.bike.profile && r.bike.profile.length > 1 ? tcProfile(r.bike.profile) : ''}`] : [TC_ICON.bike, 'Vélo', '', '–', null]);
   }
   const on = ways.findIndex(w => w[4]);
-  const tabs = ways.length ? `<div class="tc-opts" role="tablist">${ways.map((w, i) => `<button type="button" role="tab" class="tc-opt${w[4] ? '' : ' no'}" aria-selected="${i === on}"${w[4] ? '' : ' disabled'} onclick="tcTab(this, ${i})"><span class="t">${w[0]}${w[1]}</span>${w[2] ? `<span class="v">${w[2]}</span>` : ''}${w[3] ? `<span class="s">${w[3]}</span>` : ''}</button>`).join('')}</div>
+  const tabs = ways.length ? `<div class="tc-then">puis,</div><div class="tc-opts" role="tablist">${ways.map((w, i) => `<button type="button" role="tab" class="tc-opt${w[4] ? '' : ' no'}" aria-selected="${i === on}"${w[4] ? '' : ' disabled'} onclick="tcTab(this, ${i})"><span class="t">${w[0]}${w[1]}</span>${w[2] ? `<span class="v">${w[2]}</span>` : ''}${w[3] ? `<span class="s">${w[3]}</span>` : ''}</button>`).join('')}</div>
     ${ways.map((w, i) => w[4] ? `<div class="tc-pane" role="tabpanel" data-i="${i}"${i === on ? '' : ' hidden'}>${w[4]}</div>` : '').join('')}` : '';
   const depLine = `<div class="tc-dep">${TC_ICON.ski}<span>${t.mode === 'train' && t.walk.m >= 50 ? `À pied, ${tcWalk(t.walk)}, jusqu'au départ ` : 'Départ '}<b>${esc(dep.name)}</b>${dep.ele ? ` <span class="alt">· ${tcNum(dep.ele)} m</span>` : ''}</span></div>`;
   const note = t.mode === 'road' ? '' : t.stale ? '<p class="tc-note">Horaires de l\'hiver dernier : à confirmer auprès de l\'exploitant.</p>' : '';
-  return `${station}${tabs}${t.mode === 'train' && t.walk.m >= 50 ? depLine : ''}${note}<p class="tc-src">Sources : transport.data.gouv.fr, IGN</p>`;
+  return `${station}${tabs}${t.mode === 'train' && t.walk.m >= 50 ? depLine : ''}${note}`;
 }
 function tcTab(btn, i) {
   const box = btn.closest('.tc-body');
