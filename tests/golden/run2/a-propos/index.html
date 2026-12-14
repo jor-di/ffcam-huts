@@ -14,6 +14,7 @@
   :root {
     --ground:#fbf8f0; /* a lighter ground than the map: the paper of the sketch */ --paper:#fffdf7; --ink:#1f2a24; --ink-2:#66716b; --rule:#ddd8cc; --perf:#d3cbb8; --pine:#24493a;
     --ok:#2f8a57; --low:#d98a2b; --full:#c8473d; --req:#6b5ca5; --closed:#9aa29c;
+    --bus:#1d5fa8; --bus-soft:#e3edf8; /* « Y aller sans voiture », as on the map */
     --display:Fraunces, Georgia, serif; --body:Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     --mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     color-scheme:light;
@@ -43,6 +44,10 @@
   .card.tip { border-left:4px solid var(--pine); }
   .card.tip h2 { color:var(--pine); }
   .card.tip p:last-child { margin-bottom:0; }
+  .card.transit { border-left:4px solid var(--bus); }
+  .card.transit h2 { color:var(--bus); display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .card.transit p:last-child { margin-bottom:0; }
+  .beta { font:600 10.5px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--bus); background:var(--bus-soft); border-radius:999px; padding:4px 8px; }
   form.feedback { display:grid; gap:10px; margin-top:18px; padding-top:16px; border-top:1px solid #ece7dc; }
   form.feedback label { display:grid; gap:4px; font:600 13px/1.3 var(--body); }
   form.feedback label small { font-weight:400; color:var(--ink-2); }
@@ -171,6 +176,13 @@
     <p>Hors période de gardiennage, les refuges du CAF gardent une partie ouverte (refuge d’hiver, salle hors-sac), sans gardien ni repas. Pour certains, la FFCAM conseille de réserver et de payer sa nuitée en ligne : ce sont les refuges affichés « Non gardé » avec des places sur la carte.</p>
     <p>Mais la réservation reste seulement conseillée et <b>ne garantit pas un lit</b> : d’autres personnes peuvent arriver sans avoir réservé.</p>
     <p>Tout est expliqué dans le <a href="https://www.ffcam.fr/periode-hors-gardiennage.html" target="_blank" rel="noopener">mode d’emploi hors gardiennage de la FFCAM</a>.</p>
+  </section>
+
+  <section class="card transit">
+    <h2>Y aller sans voiture <span class="beta">Bêta</span></h2>
+    <p>Dans la fiche d’un refuge, le bandeau « Y aller sans voiture » propose une façon de rejoindre un départ de ski de rando : le train jusqu’à une gare, puis le car, le stop (ou le taxi) ou le vélo.</p>
+    <p>C’est une fonctionnalité <b>en test</b>. Les lignes de train, de car et de navette viennent des horaires publiés sur <a href="https://transport.data.gouv.fr/" target="_blank" rel="noopener">transport.data.gouv.fr</a> : elles ne sont <b>pas forcément exhaustives</b> (une navette de station ou une ligne locale peut manquer) et peuvent changer en cours de saison. Les durées de marche, de stop et le prix du taxi sont des estimations.</p>
+    <p><b>Vérifiez toujours horaires et jours de circulation auprès du transporteur</b> avant de partir. Une ligne manquante ou un trajet farfelu ? Dites-le-nous avec le formulaire plus bas.</p>
   </section>
 
   <section>

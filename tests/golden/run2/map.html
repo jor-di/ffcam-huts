@@ -523,7 +523,6 @@
           <button id="plus" aria-label="Plus de places">+</button>
         </div>
         <label class="switch" id="dimSwitch" hidden><input type="checkbox" id="dimFull" checked> Afficher les complets</label>
-        <label class="switch" id="tcSwitch" hidden title="Un car, une navette ou un train cet hiver à moins de 5 km à pied du départ (horaires transport.data.gouv.fr)"><input type="checkbox" id="tcOnly"> Départ accessible en transport en commun</label>
       </div>
       <div>
         <div class="label">Type</div>
@@ -646,7 +645,7 @@ const startMode = location.hash === '#avant-derniere' && WEEKENDS[1] ? 'penultim
 // altitude filter: the whole span of the huts' altitudes, in steps of 100 m
 const ELES = DATA.huts.map(h => h.ele).filter(Boolean);
 const ELE_MIN = Math.floor(Math.min(...ELES) / 100) * 100, ELE_MAX = Math.ceil(Math.max(...ELES) / 100) * 100;
-const state = { mode: startMode, night: defaultNightOf(weekendDates(startMode)), minFree: 1, dim: false, types: new Set(Object.keys(TYPE_CHIPS)), q: '', active: null, ele: [ELE_MIN, ELE_MAX], tc: false };
+const state = { mode: startMode, night: defaultNightOf(weekendDates(startMode)), minFree: 1, dim: false, types: new Set(Object.keys(TYPE_CHIPS)), q: '', active: null, ele: [ELE_MIN, ELE_MAX] };
 const eleActive = () => state.ele[0] > ELE_MIN || state.ele[1] < ELE_MAX;
 // a narrowed span hides the huts whose altitude is unknown (catalog/hut_coordinates.json without "ele")
 const eleOk = h => !eleActive() || (h.ele && h.ele >= state.ele[0] && h.ele <= state.ele[1]);
@@ -991,7 +990,6 @@ function toggleHist(row) {
 /* ---------- « Y aller sans voiture » (hut.transit, bin/refresh-transit, lib/transit.rb) ---------- */
 // mode bus: train to a station (when one is reachable), coach / shuttle legs, then a walk to the departure;
 // train: the station is at the departure; road: no coach, the road from the nearest station (taxi, hitchhiking, bike)
-const tcOk = h => h.transit && h.transit.mode !== 'road';
 const tcKm = m => m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1).replace('.', ',')} km`;
 const tcNum = v => String(v).replace(/\B(?=(\d{3})+$)/g, ' ');
 // walking time, as the hikers' rule (DIN 33466: the larger of the distance and climb times plus half the smaller) at a
@@ -1360,7 +1358,7 @@ function render() {
   const q = norm(state.q);
   const rows = DATA.huts
     .map(h => { const n = night(h, state.night), s = status(n); return { h, n, s, ds: shown(s, n) }; })
-    .filter(({ h, n }) => state.types.has(chipOf(h, n)) && eleOk(h) && (!state.tc || tcOk(h)) && (!q || norm(h.name).includes(q)));
+    .filter(({ h, n }) => state.types.has(chipOf(h, n)) && eleOk(h) && (!q || norm(h.name).includes(q)));
 
   state.rows = rows;
 
@@ -1491,8 +1489,6 @@ function eleUi() {
 });
 eleUi();
 document.getElementById('dimFull').onchange = e => { state.dim = !e.target.checked; render(); };
-document.getElementById('tcSwitch').hidden = !DATA.huts.some(tcOk);
-document.getElementById('tcOnly').onchange = e => { state.tc = e.target.checked; render(); };
 const searchEl = document.getElementById('search'), searchClear = document.getElementById('searchClear');
 const syncSearchClear = () => { searchClear.hidden = searchEl.value === ''; };
 searchEl.oninput = e => { state.q = e.target.value; syncSearchClear(); render(); };
@@ -1541,7 +1537,7 @@ document.getElementById('filtersToggle').onclick = () => {
   document.getElementById('filtersToggle').setAttribute('aria-expanded', open);
 };
 function updateFiltersLabel() {
-  const n = (state.minFree > 1) + (state.dim && !document.getElementById('dimSwitch').hidden) + (state.types.size < Object.keys(TYPE_CHIPS).length) + eleActive() + state.tc + (state.q.trim() !== '');
+  const n = (state.minFree > 1) + (state.dim && !document.getElementById('dimSwitch').hidden) + (state.types.size < Object.keys(TYPE_CHIPS).length) + eleActive() + (state.q.trim() !== '');
   document.getElementById('filtersLabel').textContent = n ? `Filtres · ${n} actif${n > 1 ? 's' : ''}` : 'Filtres';
   document.getElementById('filtersToggle').classList.toggle('active', n > 0);
 }
