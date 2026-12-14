@@ -332,7 +332,7 @@ Pour chaque refuge, comment rejoindre en hiver son départ de ski de rando en tr
 
 Pas de filtre « Départ accessible en transport en commun » pour l'instant : il a existé (garder les refuges dont un car, une navette ou un train passe cet hiver à moins de 5 km à pied d'un départ, hors mode `road`) et a été retiré à la mise en ligne, le temps que les données soient jugées assez sûres pour trier la carte (dernière version : commit `92104a9`).
 
-La page « À propos » présente la fonctionnalité dans un encart « Y aller sans voiture » marqué bêta : horaires de transport.data.gouv.fr, pas forcément exhaustifs.
+La page « À propos » présente la fonctionnalité dans un encart « Y aller sans voiture » : horaires de transport.data.gouv.fr, pas forcément exhaustifs.
 
 Formats affichés : `1,5 km, 240 D+` ; les milliers avec une espace insécable (`1 283 D+`) ; la marche sans D+ sous 20 m.
 
