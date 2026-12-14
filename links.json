@@ -1,11 +1,11 @@
 {
- "at": "2026-12-14T06:02:04",
- "checked": 344,
+ "at": "2026-12-14T19:20:21",
+ "checked": 347,
  "counts": {
-  "ok": 335,
+  "ok": 339,
   "info": 8,
   "warn": 0,
-  "err": 1
+  "err": 0
  },
  "problems": [
   {
@@ -49,14 +49,6 @@
    "msg": "traité le 02/12/2026 : refuge en travaux du 31/08/2026 à juin 2027, seul le refuge d'hiver reste ouvert : pas de widget de réservation (jusqu'au 30/06/2027)"
   },
   {
-   "id": "BK_STRUCTURE:5a1nrby5i831",
-   "name": "Refuge de l'Orgère",
-   "kind": "site",
-   "url": "https://refuge-orgere.vanoise.com",
-   "state": "err",
-   "msg": "URLError: <urlopen error [Errno -2] Name or service not known>"
-  },
-  {
    "id": "BK_STRUCTURE:76",
    "name": "Refuge de la Lavey",
    "kind": "booking",
@@ -79,6 +71,62 @@
    "url": "https://refugesclareethabor.com/refuges/refuge-du-chardonnet",
    "state": "info",
    "msg": "le site refuse les robots (HTTP Error 403), lien vérifié à la main le 01/12/2026 (exception jusqu'au 01/03/2027)"
+  }
+ ],
+ "seasons": [
+  {
+   "id": "MANUAL-selle",
+   "name": "Refuge de la Selle",
+   "state": "ok",
+   "checked": "2026-12-13",
+   "pages": [
+    {
+     "url": "https://www.refugedelaselle.com/",
+     "state": "ok",
+     "msg": ""
+    },
+    {
+     "url": "https://www.refugedelaselle.com/infos-pratiques/",
+     "state": "ok",
+     "msg": ""
+    }
+   ]
+  },
+  {
+   "id": "MANUAL-aiguebelle",
+   "name": "Habert d'Aiguebelle",
+   "state": "ok",
+   "checked": "2026-12-13",
+   "pages": [
+    {
+     "url": "https://www.refuges.info/api/point?id=5576&format=geojson&detail=complet",
+     "state": "ok",
+     "msg": ""
+    },
+    {
+     "url": "https://refugedaiguebelle.fr/",
+     "state": "ok",
+     "msg": ""
+    }
+   ]
+  },
+  {
+   "id": "OPRF-118005",
+   "name": "Refuge de la Glière",
+   "state": "ok",
+   "checked": "2026-12-13",
+   "pages": [
+    {
+     "url": "https://www.refugedelagliere.fr/",
+     "state": "ok",
+     "msg": ""
+    },
+    {
+     "url": "https://www.refugedelagliere.fr/reservations",
+     "state": "ok",
+     "msg": ""
+    }
+   ]
   }
  ]
 }
