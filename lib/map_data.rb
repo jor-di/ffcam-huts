@@ -123,10 +123,10 @@ module MapData
     minute = ->(s) { y, mo, d, h, mi, se = s.scan(/\d+/).map(&:to_i); Time.utc(y, mo, d, h, mi, se || 0).to_i / 60 }
     stop = minute.(fetched_at)
     start = stop - days * 24 * 60
-    from_month = Time.at(start * 60).utc.strftime("%Y-%m")
-    files = Dir[File.join(history_dir, "availability_*.csv")].select { |f| File.basename(f)[13, 7] >= from_month }.sort
     out = {}
-    files.each do |f|
+    # every file, not just from the window's month: a row is written only on a change, so the state at the window's
+    # start can sit in any earlier month (a night unchanged since November, seen from mid-December)
+    Dir[File.join(history_dir, "availability_*.csv")].sort.each do |f|
       Py.csv_dicts(File.read(f, encoding: "UTF-8")).each do |r|
         next unless keys.include?([r["hut_id"], r["date"]])
         m = minute.(r["fetched_at"])
