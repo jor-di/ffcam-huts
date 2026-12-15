@@ -1,11 +1,11 @@
 {
- "at": "2026-12-14T19:20:21",
+ "at": "2026-12-15T09:48:37",
  "checked": 347,
  "counts": {
-  "ok": 339,
+  "ok": 337,
   "info": 8,
   "warn": 0,
-  "err": 0
+  "err": 2
  },
  "problems": [
   {
@@ -71,6 +71,22 @@
    "url": "https://refugesclareethabor.com/refuges/refuge-du-chardonnet",
    "state": "info",
    "msg": "le site refuse les robots (HTTP Error 403), lien vérifié à la main le 01/12/2026 (exception jusqu'au 01/03/2027)"
+  },
+  {
+   "id": "OPRF-93148",
+   "name": "Refuge du Col du Palet",
+   "kind": "site",
+   "url": "https://refuge-coldupalet.vanoise.com/",
+   "state": "err",
+   "msg": "URLError: <urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+   "id": "OPRF-93148",
+   "name": "Refuge du Col du Palet",
+   "kind": "booking",
+   "url": "https://refuge-coldupalet.vanoise.com/",
+   "state": "err",
+   "msg": "URLError: <urlopen error [Errno -2] Name or service not known>"
   }
  ],
  "seasons": [
