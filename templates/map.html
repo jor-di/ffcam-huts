@@ -157,6 +157,9 @@
   ul.huts .bd b { font:600 17px/1 var(--mono); font-variant-numeric:tabular-nums; }
   ul.huts .bd small { font:400 10px/1.2 var(--mono); color:var(--ink-2); }
   ul.huts .bd .tag { font:700 9.5px/1.1 var(--mono); letter-spacing:.06em; text-transform:uppercase; }
+  ul.huts li.sub-head { display:block; cursor:default; background:none; border:0; box-shadow:none; padding:10px 0 0; }
+  ul.huts li.other { opacity:.6; }
+  ul.huts li.other:hover, ul.huts li.other.active { opacity:1; }
   ul.huts li.empty { display:block; cursor:default; text-align:center; color:var(--ink-2); padding:24px 16px; background:none; border-style:dashed; }
   .dot { width:8px; height:8px; border-radius:50%; display:inline-block; flex:none; }
   .bar { height:4px; border-radius:4px; background:var(--rule); overflow:hidden; }
@@ -176,6 +179,9 @@
   /* under the « N+ places » minimum (few): still there, but faded */
   .tpin.few { opacity:.5; }
   .tpin.few:hover, .tpin.few.active { opacity:1; }
+  /* during a name search, the huts that don't match: kept on the map, see-through (like a pin behind a mountain in 3D) */
+  .tpin.other, .cpin.other { opacity:.55; }
+  .tpin.other:hover, .tpin.other.active, .cpin.other.active { opacity:1; }
   .tpin.req span:first-child { color:#6b5ca5; }
   .tpin svg { display:block; width:12px; height:12px; }
   .note { margin:10px 0 0; padding:7px 10px; border-radius:6px; background:#fbf3e6; color:#8a5414; font-size:12px; line-height:1.4; }
@@ -608,10 +614,10 @@ function draw3dMarkers() {
   markers3d.forEach(m => m.remove()); markers3d = [];
   const order = { closed:0, full:1, request:2, low:3, ok:4 };
   const pin = r => r.h.portal === 'MANUAL' ? 'closed' : r.ds;
-  (state.visible || []).slice().sort((a, b) => order[pin(a)] - order[pin(b)]).forEach(r => {
+  (state.visible || []).slice().sort((a, b) => a.match - b.match || order[pin(a)] - order[pin(b)]).forEach(r => {
     const { h, n } = r, el = document.createElement('div');
     el.className = 'tpin-wrap'; el.style.width = el.style.height = '0'; el.title = shortName(h); el.dataset.id = h.id;
-    el.innerHTML = pinHtml(pin(r), n, r.few);
+    el.innerHTML = pinHtml(pin(r), n, r.few, !r.match);
     el.firstElementChild.classList.toggle('active', h.id === state.active);
     el.addEventListener('click', e => { e.stopPropagation(); open3dCard(h); });
     markers3d.push(new maplibregl.Marker({ element:el, anchor:'center' }).setLngLat([h.lon, h.lat]).addTo(map3d));
@@ -764,12 +770,12 @@ const markerLayer = L.layerGroup().addTo(map);
 
 // markers: a small ticket stub (free beds | status dot) pointing at the hut; closed huts are a grey dot.
 // The icon is a 0x0 box at the hut's position; the visible pin is positioned around it in CSS.
-function pinHtml(s, n, faded = false) {
-  if (s === 'closed') return '<div class="cpin"></div>';
+function pinHtml(s, n, faded = false, other = false) {
+  if (s === 'closed') return `<div class="cpin${other ? ' other' : ''}"></div>`;
   const label = s === 'request' ? REQUEST_GLYPH[n.booking] : s === 'full' ? 0 : n.free;
-  return `<div class="tpin${s === 'request' ? ' req' : ''}${faded ? ' few' : ''}"><span>${label}</span><span style="color:${COLORS[s]}">●</span></div>`;
+  return `<div class="tpin${s === 'request' ? ' req' : ''}${faded ? ' few' : ''}${other ? ' other' : ''}"><span>${label}</span><span style="color:${COLORS[s]}">●</span></div>`;
 }
-const icon = (h, s, n, faded = false) => L.divIcon({ className:'tpin-wrap', iconSize:[0, 0], html:pinHtml(s, n, faded) });
+const icon = (h, s, n, faded = false, other = false) => L.divIcon({ className:'tpin-wrap', iconSize:[0, 0], html:pinHtml(s, n, faded, other) });
 
 // free beds of night d over the last DATA.historyDays days: [[minute, beds]] (beds -1 = closed, null = unknown);
 // the winter room's own history when the card shows it
@@ -1060,17 +1066,20 @@ function render() {
   const q = norm(state.q);
   const rows = DATA.huts
     .map(h => { const n = night(h, state.night), s = status(n); return { h, n, s, ds: shown(s, n) }; })
-    .filter(({ h, n }) => state.types.has(chipOf(h, n)) && eleOk(h) && (!q || norm(h.name).includes(q)));
+    .filter(({ h, n }) => state.types.has(chipOf(h, n)) && eleOk(h));
+  // a name search keeps the other huts on the map, see-through, and lists them after the matches (« Autres refuges »)
+  rows.forEach(r => { r.match = !q || norm(r.h.name).includes(q); });
 
-  state.rows = rows;
+  state.rows = rows.filter(r => r.match);
 
 
   // every status is shown (full and closed huts too, and bookable huts under the minimum of free beds: see few).
   // A name search ignores the minimum (and, in the list, the map frame): typing a name finds that hut
   state.searching = q !== '';
   rows.forEach(r => {
-    r.few = !state.searching && few(r.s, r.n);
-    if (state.searching && !(state.dim && dimmable(r.s, r.n))) r.ds = r.s; // a searched hut under the minimum: drawn as it is
+    const found = state.searching && r.match;
+    r.few = !found && few(r.s, r.n);
+    if (found && !(state.dim && dimmable(r.s, r.n))) r.ds = r.s; // a searched hut under the minimum: drawn as it is
   });
   const visible = rows;
 
@@ -1084,7 +1093,7 @@ function render() {
   const pin = r => r.h.portal === 'MANUAL' ? 'closed' : r.ds;
   visible.sort((a, b) => order[pin(a)] - order[pin(b)]).forEach(r => {
     const { h, n, s } = r, ps = pin(r);
-    const m = L.marker([h.lat, h.lon], { icon: icon(h, ps, n, r.few), zIndexOffset: order[ps] * 1000, riseOnHover: true, alt: shortName(h) })
+    const m = L.marker([h.lat, h.lon], { icon: icon(h, ps, n, r.few, !r.match), zIndexOffset: order[ps] * 1000 - (r.match ? 0 : 10000), riseOnHover: true, alt: shortName(h) })
       .bindPopup(() => popup(h), { maxWidth: 320, minWidth: 300, autoPanPaddingTopLeft: [20, 20], autoPanPaddingBottomRight: [20, isMobile() ? 90 : 20] })
       .bindTooltip(`<b>${esc(shortName(h))}</b><br>${n?.unguarded ? 'Non gardé · ' : ''}${s === 'closed' ? (OPENING[n?.opening] || STATUS.closed) : s === 'request' ? `Sur demande · ${REQUEST[n.booking]}` : s === 'full' ? `Complet${n.capacity ? ` (${n.capacity} pl.)` : ''}` : `${n.free}${n.capacity != null ? ` / ${n.capacity}` : ''} places`}`,
         { direction: 'top', offset: [0, ps === 'closed' ? -6 : -30] })
@@ -1124,27 +1133,31 @@ function renderList() {
   // bookable huts first, then on request, full, closed; in each group the closest to Chambéry first (h.km, bin/build-site)
   const gOrder = { bookable:0, request:1, full:2, closed:3 };
   const rank = r => r.few && GROUP[r.ds] === 'bookable' ? 0.5 : gOrder[GROUP[r.ds]]; // under the minimum: after the bookable huts
-  const listed = state.visible.filter(r => state.searching || inView(r)).sort((a, b) => rank(a) - rank(b)
-    || a.h.km - b.h.km || a.h.name.localeCompare(b.h.name, 'fr'));
+  const byRank = (a, b) => rank(a) - rank(b) || a.h.km - b.h.km || a.h.name.localeCompare(b.h.name, 'fr');
+  const listed = state.rows.filter(r => state.searching || inView(r)).sort(byRank);
+  // during a search: the other huts in the map view, after the matches
+  const others = state.searching ? state.visible.filter(r => !r.match && inView(r)).sort(byRank) : [];
   document.getElementById('listTitle').textContent = state.searching ? 'Recherche' : 'Refuges';
-  const hidden = state.visible.length - listed.length;
+  const hidden = state.rows.length - listed.length;
   const list = document.getElementById('list');
-  list.innerHTML = listed.length ? listed.map(({ h, n, s, ds, few: under }) => {
+  const item = ({ h, n, s, ds, few: under, match }) => {
     const dim = ds !== s; // greyed full / waiting-list hut
     // free beds only: the capacity (« / 40 », « 40 pl. ») is on the hut's card, not in the list
     const stub = GROUP[s] === 'bookable' ? `<b style="color:${COLORS[dim || under ? 'closed' : s]}">${n.free}</b><small>place${n.free > 1 ? 's' : ''}</small>`
       : s === 'request' ? `<span class="tag" style="color:${COLORS[dim ? 'closed' : 'request']}">Sur demande</span><small>${REQUEST_SHORT[n.booking]}</small>`
       : s === 'full' ? `<span class="tag" style="color:${COLORS[dim ? 'closed' : 'full']}">Complet</span>`
       : `<span class="tag" style="color:${COLORS.closed}">${esc(OPENING[n?.opening] || 'Fermé')}</span>`;
-    return `<li data-id="${esc(h.id)}" title="${esc(h.name)}" tabindex="0">
+    return `<li data-id="${esc(h.id)}"${match ? '' : ' class="other"'} title="${esc(h.name)}" tabindex="0">
       <span class="ic" style="color:${COLORS[ds]}">${hutIcon(h, n)}</span>
       <div class="nm"><div class="name">${esc(shortName(h))}</div>
         <div class="sub">${esc(n?.unguarded ? 'non gardé' : (TYPES[h.type] || h.type).toLowerCase())}${h.ele ? ` · ${h.ele} m` : ''}</div></div>
       <div class="bd">${stub}</div>
     </li>`;
-  }).join('') : `<li class="empty">${hidden
+  };
+  list.innerHTML = (listed.length ? listed.map(item).join('') : `<li class="empty">${hidden
       ? `Aucun refuge dans cette zone de la carte.<br>Dézoome ou déplace la carte (${hidden} hors cadre).`
-      : 'Aucun refuge ne correspond à ces critères.'}</li>`;
+      : 'Aucun refuge ne correspond à ces critères.'}</li>`)
+    + (others.length ? `<li class="sub-head"><div class="label">Autres refuges</div></li>${others.map(item).join('')}` : '');
   list.insertAdjacentHTML('beforeend', `<li class="unzoom-row" id="unzoomRow"${zoomedIn() ? '' : ' hidden'}>
     <button class="unzoom-link" type="button" title="Revenir à la vue de départ (toutes les Alpes)">Dézoomer</button></li>`);
   list.querySelector('.unzoom-link').onclick = unzoom;
