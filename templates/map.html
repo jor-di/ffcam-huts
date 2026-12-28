@@ -898,17 +898,17 @@ function epoOff() {
   epoPaint(false); map.getContainer().classList.remove('epo', 'epo-one');
   epo.card.hidden = epo.bar.hidden = epo.back.hidden = true;
   mapbar.getContainer().querySelector('[data-act=epo]').setAttribute('aria-pressed', false);
-  state.active = null; draw3dMarkers(); highlight();
+  state.active = null; highlight();
 }
 const epoLeave = () => epo.was3d ? epoOff() : exit3d(mapbar.getContainer().querySelector('[data-act="3d"]'));
 function epoHut(h) {
   epoStop(); popup3d?.remove();
-  epo.hut = h; state.active = h.id; draw3dMarkers(); highlight();
+  epo.hut = h; state.active = h.id; highlight();
   epo.way = epoRoute(h) ? epoFirst(h) : null;
   epoDraw(); epoFit();
 }
 function epoAll() {
-  epoStop(); popup3d?.remove(); epo.hut = null; state.active = null; draw3dMarkers(); highlight(); epoDraw();
+  epoStop(); popup3d?.remove(); epo.hut = null; state.active = null; highlight(); epoDraw();
   map3d.easeTo({ zoom:Math.min(map3d.getZoom(), 9.5), pitch:58, bearing:-15, duration:epoMotion() ? 1200 : 0 });
 }
 // the hut's way in the free part of the screen (between the card and the profile), seen from the station: the way goes up
@@ -997,6 +997,7 @@ function epoStop() {
   cancelAnimationFrame(epo.run); epo.run = 0; epo.head = null; epoButton(false);
   epo.segs.forEach(s => delete s.to);
   epo.bar.querySelector('.epo-prof line')?.setAttribute('visibility', 'hidden');
+  if (map3d) draw3dMarkers(); // the other pins back
   if (map3d?.getSource('epo')) epoShow(epo.segs);
 }
 // the way drawn little by little, the camera behind the dot (still when the system asks for less motion)
@@ -1023,6 +1024,7 @@ function epoPlay() {
     else { epoStop(); if (epo.on && epo.hut) epoFit(); }
   };
   epo.run = requestAnimationFrame(step);
+  draw3dMarkers();
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && epo.hut && !pop.classList.contains('open') && !popup3d?.isOpen()) epoAll(); });
 
@@ -1066,22 +1068,56 @@ function style3d(name) {
     terrain: { source:'dem', exaggeration:1.25 },
     sky: { 'sky-color':'#b9d3e6', 'horizon-color':'#eef2ea', 'sky-horizon-blend':.6, 'horizon-fog-blend':.4, 'fog-color':'#eef2ea', 'fog-ground-blend':.3 } };
 }
+// Is each pin hidden behind the relief? MapLibre asks the graphics card for every pin ten times a second while the map
+// moves: with 150 pins, 10 frames a second. Asked here for PINS_PER_FRAME pins of the screen at a time, in turn, until
+// all are done after the last move. (_updateOpacity is internal to MapLibre, whose version is fixed: see MAPLIBRE.)
+const PINS_PER_FRAME = 4;
+let pinsLeft = 0, pinNext = 0, pinFrame = 0;
+function checkPins() {
+  pinsLeft = markers3d.length;
+  pinFrame ||= requestAnimationFrame(function step() {
+    pinFrame = 0;
+    if (!map3d) return;
+    const { clientWidth:w, clientHeight:h } = map3d.getContainer();
+    for (let n = 0; n < PINS_PER_FRAME && pinsLeft > 0; pinsLeft--) {
+      const m = markers3d[pinNext = (pinNext + 1) % markers3d.length], p = m?._pos;
+      if (!p || p.x < 0 || p.y < 0 || p.x > w || p.y > h) continue;
+      m.checkRelief(true); n++;
+    }
+    if (pinsLeft > 0) pinFrame = requestAnimationFrame(step);
+  });
+}
+// The ground altitude under a pin: MapLibre lists the elevation tiles in view again for each pin, only to know their
+// zoom. Listed once per move here (also internal to MapLibre, left as it is if the function is not there).
+function quickElevation(m) {
+  const t = m.terrain, slow = t?.getElevationForLngLat, zoomOf = t?.getElevationForLngLatZoom;
+  if (!slow || !zoomOf) return;
+  let zoom = null;
+  m.on('move', () => { zoom = null; }); m.on('idle', () => { zoom = null; });
+  t.getElevationForLngLat = function (at, transform) {
+    if (zoom === null) {
+      t.getElevationForLngLatZoom = (p, z) => { zoom = z; return zoomOf.call(t, p, z); };
+      try { return slow.call(t, at, transform); } finally { delete t.getElevationForLngLatZoom; }
+    }
+    return zoomOf.call(t, at, zoom);
+  };
+}
 function draw3dMarkers() {
   markers3d.forEach(m => m.remove()); markers3d = [];
   const order = { closed:0, full:1, request:2, low:3, ok:4 };
   const pin = r => r.h.portal === 'MANUAL' ? 'closed' : r.ds;
-  let rows = (state.visible || []).slice();
-  // one hut's way shown: only the pins around it. MapLibre checks each pin against the relief at every frame: with all
-  // of them, the camera following the way falls from 60 to 10 frames a second
-  if (epo.hut) { const at = [epo.hut.lon, epo.hut.lat], d = r => epoKm(at, [r.h.lon, r.h.lat]); rows = rows.sort((a, b) => d(a) - d(b)).slice(0, 12); }
-  rows.sort((a, b) => a.match - b.match || order[pin(a)] - order[pin(b)]).forEach(r => {
+  // « mode épopée » playing: only the pin of the hut it goes to, the others come back at the end (epoStop)
+  (state.visible || []).filter(r => !epo.run || r.h === epo.hut).sort((a, b) => a.match - b.match || order[pin(a)] - order[pin(b)]).forEach(r => {
     const { h, n } = r, el = document.createElement('div');
     el.className = 'tpin-wrap'; el.style.width = el.style.height = '0'; el.title = shortName(h); el.dataset.id = h.id;
     el.innerHTML = pinHtml(pin(r), n, r.few, !r.match);
     el.firstElementChild.classList.toggle('active', h.id === state.active);
     el.addEventListener('click', e => { e.stopPropagation(); open3dCard(h); });
-    markers3d.push(new maplibregl.Marker({ element:el, anchor:'center' }).setLngLat([h.lon, h.lat]).addTo(map3d));
+    const m = new maplibregl.Marker({ element:el, anchor:'center' }).setLngLat([h.lon, h.lat]);
+    m.checkRelief = m._updateOpacity; m._updateOpacity = () => {}; // see checkPins
+    markers3d.push(m.addTo(map3d));
   });
+  checkPins();
 }
 function open3dCard(h, card = false) {
   if (epo.on && !card) { epoHut(h); return; }
@@ -1108,10 +1144,12 @@ async function enter3d(btn) {
   map3d = new maplibregl.Map({ container:el, style:style3d(name), center:[c.lng, c.lat], zoom:map.getZoom() - 1,
     pitch:0, maxPitch:80, attributionControl:{ compact:true } });
   map3d.ready = new Promise(ok => map3d.once('style.load', ok));
+  map3d.once('style.load', e => quickElevation(e.target)); // before the pins listen to « move »
   map3d.on('rotate', () => { needle.style.transform = `rotate(${-map3d.getBearing()}deg)`; });
   map3d.once('style.load', () => Object.keys(OVL).forEach(k => OVL[k].on && addOverlay3d(k)));
   map3d.easeTo({ pitch:62, bearing:-15, zoom:Math.max(map3d.getZoom(), 9), duration:1500 }); // tilt in: the relief rises
   map3d.on('moveend', sync2d);
+  map3d.on('move', checkPins); map3d.on('idle', checkPins); // idle: the relief has finished loading
   draw3dMarkers();
   map.getContainer().classList.add('is3d');
   northBtn.hidden = false;

@@ -344,7 +344,8 @@ Un refuge choisi (carte ou liste) est montré seul, avec les pastilles de sa fic
 
 - **Données** : `bin/build-site` écrit `routes.js` à côté de la carte, chargé seulement à l'ouverture du mode. Ce fichier n'est **pas chiffré** (`bin/protect-site` ne traite que les pages HTML) : il contient des tracés de cars et de routes et les identifiants des refuges, aucune disponibilité. Sans `catalog/hut_routes.json`, le bouton n'apparaît pas.
 - **Dessin** (`epo…` dans `templates/map.html`) : les lignes au sol sont des calques MapLibre, posés sur le relief ; les arcs et le point mobile, un petit calque WebGL (`epoLayer`), parce que MapLibre ne sait pas tracer une ligne en l'air. Les altitudes du profil viennent des tuiles de relief, au zoom 11.
-- **Fluidité** : MapLibre vérifie à chaque image si le relief cache chaque pastille de refuge. Avec les 151, la caméra tombe à 10 images par seconde (mesuré le 28/12/2026 sur une puce Intel) ; un refuge isolé ne garde donc que les 12 plus proches.
+- **Fluidité** (toute la vue 3D) : avec les 151 pastilles, MapLibre tombait à 10 images par seconde. Deux de ses fonctions internes sont remplacées : « cette pastille est-elle cachée par le relief ? » n'est demandé que pour 4 pastilles par image, à tour de rôle (`checkPins`), et la liste des tuiles de relief n'est calculée qu'une fois par mouvement au lieu d'une fois par pastille (`quickElevation`). Mesuré le 28/12/2026 sur une puce Intel : 52 images par seconde en 3D, 36 avec tous les trajets, 60 en lecture. **À revérifier si la version de MapLibre change** (`MAPLIBRE`).
+- **Lecture** : seule la pastille du refuge visé reste ; les autres reviennent à la fin ou à l'arrêt.
 - Avec « réduire les animations », la caméra ne suit pas le trajet.
 
 ### La chaîne, de bout en bout
