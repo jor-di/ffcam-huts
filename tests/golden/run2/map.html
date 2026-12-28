@@ -476,13 +476,15 @@
   .epo-via { width:12px; height:12px; border-radius:50%; background:#fffdf7; border:3px solid #10231e; pointer-events:none; }
   .epo-via span { position:absolute; left:15px; top:50%; translate:0 -50%; width:max-content; max-width:190px; font:600 12px/1.2 var(--body); padding:4px 7px; border-radius:6px; background:rgba(16,35,30,.88); color:#fff; }
   .epo-via.w span { left:auto; right:15px; } .epo-via.s span { left:50%; top:15px; translate:-50% 0; } .epo-via.n span { left:50%; top:auto; bottom:15px; translate:-50% 0; } .epo-via.no span { visibility:hidden; }
-  /* a departure, when there are several: a dot where its arc starts and its name, written like the map's own */
+  .epo-via.dep { width:22px; height:22px; border:0; background:none; } .epo-via.dep svg { display:block; } /* the only departure: the climber's icon */
+  .epo-via.dep span { left:26px; } .epo-via.dep.w span { left:auto; right:26px; } .epo-via.dep.s span { left:50%; top:26px; } .epo-via.dep.n span { left:50%; top:auto; bottom:26px; }
+  /* a departure, when there are several: the climber's icon where its arc starts and its name, written like the map's own */
   .epo-at { width:0; height:0; }
-  .epo-dep { position:absolute; top:-16px; left:-13px; height:32px; display:flex; align-items:center; gap:5px; padding:0 8px; border:0; background:none; color:#d5e6e0; font:500 12px/1 var(--body); white-space:nowrap; cursor:pointer; text-shadow:0 0 2px #0b1f1b, 0 0 4px #0b1f1b, 0 1px 5px #0b1f1b; }
-  .epo-dep::before { content:""; flex:none; width:7px; height:7px; margin:1.5px; border-radius:50%; background:#d5e6e0; box-shadow:0 0 0 1.5px #0b1f1b; }
-  .epo-at.w .epo-dep { left:auto; right:-13px; flex-direction:row-reverse; }
+  .epo-dep { position:absolute; top:-16px; left:-19px; height:32px; display:flex; align-items:center; gap:5px; padding:0 8px; border:0; background:none; color:#d5e6e0; font:500 12px/1 var(--body); white-space:nowrap; cursor:pointer; text-shadow:0 0 2px #0b1f1b, 0 0 4px #0b1f1b, 0 1px 5px #0b1f1b; }
+  .epo-dep svg, .epo-via svg { flex:none; box-sizing:border-box; width:18px; height:18px; margin:2px; padding:2px; border-radius:50%; background:#d5e6e0; color:#12200a; box-shadow:0 0 0 1.5px #0b1f1b; }
+  .epo-at.w .epo-dep { left:auto; right:-19px; flex-direction:row-reverse; }
   .epo-dep:hover { color:#fff; text-decoration:underline; text-underline-offset:3px; }
-  .epo-dep[aria-pressed=true] { color:#63f0ff; font-weight:600; } .epo-dep[aria-pressed=true]::before { width:10px; height:10px; margin:0; background:#63f0ff; }
+  .epo-dep[aria-pressed=true] { color:#63f0ff; font-weight:600; } .epo-dep[aria-pressed=true] svg, .epo-via svg { width:22px; height:22px; margin:0; padding:3px; background:#63f0ff; }
   .epo-dep:focus-visible { outline:2px solid var(--glow); outline-offset:-3px; border-radius:6px; } .epo-dot-on .epo-dep[aria-pressed=false] { opacity:.45; }
   .epo-b:has(.epo-deps) { display:flex; flex-direction:column; gap:10px; } .epo-b:has(.epo-deps) .epo-steps { flex:1; height:auto; }
   /* the ticket's line of departures: slides sideways when too long, faded at the edges */
@@ -986,10 +988,10 @@ function epoPaint(on) {
   map3d.setSky(on ? { 'sky-color':'#0c1a17', 'horizon-color':'#1d3a34', 'fog-color':'#16302a', 'sky-horizon-blend':.6, 'horizon-fog-blend':.5, 'fog-ground-blend':.4 } : style3d(base).sky);
 }
 // what runs on each line, drawn on it: a chip in the line's colour (no legend). Skis where the arc takes off.
+const EPO_SKI = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(-2.4 -.7) scale(.96) rotate(-20 12 12)"><circle cx="14.8" cy="3.8" r="2.5" fill="currentColor" stroke="none"/><path stroke-width="2.7" d="M13 8.6L10.3 13.6L14 16.3L13.5 20M10.3 13.6L6.5 19.8"/><path stroke-width="2" d="M13 9l4.6 2.8M18.3 8.5v11.3M2.5 21.9h18.5"/></g></svg>`; // climbing
 const EPO_PIC = { rail:['train', EPO_RAIL], bus:['bus', EPO_COLOR.bus], road:['car', EPO_COLOR.road], bike:['bike', EPO_COLOR.bike], arc:['ski', EPO_COLOR.arc] };
 function epoPics() {
   const m = map3d;
-  const EPO_SKI = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(-2.4 -.7) scale(.96) rotate(-20 12 12)"><circle cx="14.8" cy="3.8" r="2.5" fill="currentColor" stroke="none"/><path stroke-width="2.7" d="M13 8.6L10.3 13.6L14 16.3L13.5 20M10.3 13.6L6.5 19.8"/><path stroke-width="2" d="M13 9l4.6 2.8M18.3 8.5v11.3M2.5 21.9h18.5"/></g></svg>`; // climbing
   for (const [kind, [icon, color]] of Object.entries(EPO_PIC)) {
     const id = `epo-pic-${kind}`; if (m.hasImage(id)) continue;
     const img = new Image(56, 56), svg = (icon === 'ski' ? EPO_SKI : TC_ICON[icon]).replace('<svg ', '<svg x="13" y="13" width="30" height="30" color="#12200a" ');
@@ -1146,7 +1148,7 @@ function epoDraw() {
   epoTowns(several ? deps.map(d => d.t.dep.name) : []);
   epo.vias = [];
   if (several) deps.forEach((d, k) => { const e = document.createElement('div'), b = document.createElement('button'); e.className = 'epo-at'; e.append(b);
-    b.type = 'button'; b.className = 'epo-dep'; b.textContent = d.t.dep.name; b.title = 'Partir de là'; b.setAttribute('aria-pressed', k === epo.k); b.onclick = ev => { ev.stopPropagation(); epoDep(k); };
+    b.type = 'button'; b.className = 'epo-dep'; b.innerHTML = `${EPO_SKI}<span>${esc(d.t.dep.name)}</span>`; b.title = 'Partir de là'; b.setAttribute('aria-pressed', k === epo.k); b.onclick = ev => { ev.stopPropagation(); epoDep(k); };
     epo.tags.push(new maplibregl.Marker({ element:e, opacityWhenCovered:'.6' }).setLngLat(d.r.dep).addTo(map3d)); });
   epoSides();
   if (!h || !epo.segs.length) return;
@@ -1154,8 +1156,8 @@ function epoDraw() {
     epo.tags.push(new maplibregl.Marker({ element:e, anchor, offset:[0, anchor === 'top' ? 8 : 0] }).setLngLat(p).addTo(map3d)); };
   const from = h.transit.station; if (from) tag(/^gare\b/i.test(from) ? from : `Gare ${/^[AEIOUÉÈ]/i.test(from) ? 'd’' : 'de '}${from}`, epo.segs[0].kind === 'arc' ? epoRoute(h).station || epoRoute(h).dep : epo.segs[0].pts[0]);
   epo.segs.filter(s => s.kind === 'bus').forEach(s => tag(s.label, s.pts[s.pts.length >> 1], 'bus', 'center'));
-  epo.vias = epo.segs.slice(0, -1).flatMap(s => { const name = epoEnd(h, s); if (!name || several && epoKm(s.pts[s.pts.length - 1], epoRoute(h).dep) < .3) return []; // the departure has its name (epo-dep)
-    const e = document.createElement('div'); e.className = 'epo-via no'; e.innerHTML = `<span>${esc(name)}</span>`;
+  epo.vias = epo.segs.slice(0, -1).flatMap(s => { const name = epoEnd(h, s); if (!name || several && epoKm(s.pts[s.pts.length - 1], epoRoute(h).dep) < .3) return []; // the departure has its icon and name (epo-dep)
+    const e = document.createElement('div'); const dep = s === epo.segs[epo.segs.length - 2]; e.className = `epo-via no${dep ? ' dep' : ''}`; e.innerHTML = `${dep ? EPO_SKI : ''}<span>${esc(name)}</span>`;
     epo.tags.push(new maplibregl.Marker({ element:e, opacityWhenCovered:'1' }).setLngLat(s.pts[s.pts.length - 1]).addTo(map3d)); return [e]; });
   epoProfile();
 }
@@ -1189,9 +1191,9 @@ function epoPlaces() {
   const taken = [...epo.tags.map(t => t.getElement()).filter(e => !e.classList.contains('epo-via')).map(e => e.classList.contains('epo-at') ? e.firstChild : e), ...epo.vias, pin, epo.card, epo.back, document.querySelector('.epo-one .leaflet-top.leaflet-right')].filter(Boolean).map(e => [e, box(e)]);
   for (const e of [...epo.vias].reverse()) { // the start of the climb first
     const free = ['', 'w', 's', 'n'].find(side => { e.classList.remove('w', 's', 'n', 'no'); if (side) e.classList.add(side);
-      const a = box(e.firstChild);
+      const a = box(e.lastChild);
       return a.left > area.left + 4 && a.right < area.right - 4 && a.top > area.top + 4 && !taken.some(([o, b]) => o !== e && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom); });
-    if (free == null) e.classList.add('no'); else taken.push([e.firstChild, box(e.firstChild)]);
+    if (free == null) e.classList.add('no'); else taken.push([e.lastChild, box(e.lastChild)]);
   }
 }
 function epoCard(h) {
