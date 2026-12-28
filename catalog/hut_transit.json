@@ -4851,213 +4851,57 @@
     },
     "BK_STRUCTURE:24": {
       "dep": {
-        "name": "Chamonix-Mont-Blanc",
-        "ele": 1030,
+        "name": "Chamonix (Montenvers)",
+        "ele": 1913,
+        "topos": 5,
         "main": true,
-        "count": 1,
-        "source": "c2c"
+        "count": 2,
+        "source": "skitour"
       },
-      "stop": "Chamonix-Mont-Blanc",
+      "stop": "Montenvers",
       "walk": {
-        "m": 23,
+        "m": 0,
         "up": 0,
         "down": 0
       },
-      "mode": "train",
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "Train du Montenvers",
+          "kind": "cog",
+          "min": 20,
+          "source": "https://www.montenverstrain.com/horaires-et-tarifs-du-train-du-montenvers-mer-de-glace/",
+          "to": "Montenvers"
+        }
+      ],
       "station": "Chamonix-Mont-Blanc",
-      "legs": [],
       "others": [
         {
-          "dep": {
-            "name": "Chamonix (Montenvers)",
-            "ele": 1913
-          }
-        },
-        {
-          "mode": "road",
           "dep": {
             "name": "Chamonix (Aiguille du Midi)",
             "ele": 3842
           },
-          "station": "Les Moussoux",
-          "road": {
-            "m": 8301,
-            "min": 13,
-            "bike": {
-              "m": 7824,
-              "up": 2680,
-              "down": 17,
-              "profile": [
-                [
-                  0.0,
-                  1026
-                ],
-                [
-                  0.2,
-                  1023
-                ],
-                [
-                  0.4,
-                  1036
-                ],
-                [
-                  0.6,
-                  1044
-                ],
-                [
-                  0.8,
-                  1047
-                ],
-                [
-                  1.0,
-                  1050
-                ],
-                [
-                  1.2,
-                  1063
-                ],
-                [
-                  1.4,
-                  1070
-                ],
-                [
-                  1.6,
-                  1076
-                ],
-                [
-                  1.7,
-                  1083
-                ],
-                [
-                  1.9,
-                  1110
-                ],
-                [
-                  2.1,
-                  1135
-                ],
-                [
-                  2.3,
-                  1144
-                ],
-                [
-                  2.5,
-                  1153
-                ],
-                [
-                  2.7,
-                  1170
-                ],
-                [
-                  2.9,
-                  1181
-                ],
-                [
-                  3.1,
-                  1184
-                ],
-                [
-                  3.3,
-                  1200
-                ],
-                [
-                  3.5,
-                  1211
-                ],
-                [
-                  3.7,
-                  1212
-                ],
-                [
-                  3.9,
-                  1233
-                ],
-                [
-                  4.1,
-                  1247
-                ],
-                [
-                  4.3,
-                  1258
-                ],
-                [
-                  4.5,
-                  1267
-                ],
-                [
-                  4.7,
-                  1328
-                ],
-                [
-                  4.8,
-                  1446
-                ],
-                [
-                  5.0,
-                  1565
-                ],
-                [
-                  5.2,
-                  1683
-                ],
-                [
-                  5.4,
-                  1801
-                ],
-                [
-                  5.6,
-                  1929
-                ],
-                [
-                  5.8,
-                  2057
-                ],
-                [
-                  6.0,
-                  2182
-                ],
-                [
-                  6.2,
-                  2307
-                ],
-                [
-                  6.4,
-                  2432
-                ],
-                [
-                  6.6,
-                  2560
-                ],
-                [
-                  6.8,
-                  2748
-                ],
-                [
-                  7.0,
-                  2937
-                ],
-                [
-                  7.2,
-                  3125
-                ],
-                [
-                  7.4,
-                  3313
-                ],
-                [
-                  7.6,
-                  3501
-                ],
-                [
-                  7.8,
-                  3689
-                ]
-              ]
-            },
-            "from": "Les Moussoux"
-          }
+          "stop": "Aiguille du Midi",
+          "walk": {
+            "m": 0,
+            "up": 0,
+            "down": 0
+          },
+          "mode": "bus",
+          "legs": [
+            {
+              "line": "Téléphérique",
+              "kind": "cable",
+              "min": 20,
+              "source": "https://aiguilledumidi.montblancnaturalresort.com/fr/horaires-tarifs",
+              "to": "Aiguille du Midi"
+            }
+          ],
+          "station": "Chamonix Aiguille du Midi",
+          "ride_min": 20
         }
-      ]
+      ],
+      "ride_min": 20
     },
     "BK_STRUCTURE:26": {
       "dep": {
@@ -23656,213 +23500,57 @@
     },
     "BK_STRUCTURE:xxx5u8jh7i7h": {
       "dep": {
-        "name": "Chamonix-Mont-Blanc",
-        "ele": 1030,
+        "name": "Chamonix (Montenvers)",
+        "ele": 1913,
+        "topos": 5,
         "main": true,
-        "count": 1,
-        "source": "c2c"
+        "count": 2,
+        "source": "skitour"
       },
-      "stop": "Chamonix-Mont-Blanc",
+      "stop": "Montenvers",
       "walk": {
-        "m": 23,
+        "m": 0,
         "up": 0,
         "down": 0
       },
-      "mode": "train",
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "Train du Montenvers",
+          "kind": "cog",
+          "min": 20,
+          "source": "https://www.montenverstrain.com/horaires-et-tarifs-du-train-du-montenvers-mer-de-glace/",
+          "to": "Montenvers"
+        }
+      ],
       "station": "Chamonix-Mont-Blanc",
-      "legs": [],
       "others": [
         {
-          "dep": {
-            "name": "Chamonix (Montenvers)",
-            "ele": 1913
-          }
-        },
-        {
-          "mode": "road",
           "dep": {
             "name": "Chamonix (Aiguille du Midi)",
             "ele": 3842
           },
-          "station": "Les Moussoux",
-          "road": {
-            "m": 8301,
-            "min": 13,
-            "bike": {
-              "m": 7824,
-              "up": 2680,
-              "down": 17,
-              "profile": [
-                [
-                  0.0,
-                  1026
-                ],
-                [
-                  0.2,
-                  1023
-                ],
-                [
-                  0.4,
-                  1036
-                ],
-                [
-                  0.6,
-                  1044
-                ],
-                [
-                  0.8,
-                  1047
-                ],
-                [
-                  1.0,
-                  1050
-                ],
-                [
-                  1.2,
-                  1063
-                ],
-                [
-                  1.4,
-                  1070
-                ],
-                [
-                  1.6,
-                  1076
-                ],
-                [
-                  1.7,
-                  1083
-                ],
-                [
-                  1.9,
-                  1110
-                ],
-                [
-                  2.1,
-                  1135
-                ],
-                [
-                  2.3,
-                  1144
-                ],
-                [
-                  2.5,
-                  1153
-                ],
-                [
-                  2.7,
-                  1170
-                ],
-                [
-                  2.9,
-                  1181
-                ],
-                [
-                  3.1,
-                  1184
-                ],
-                [
-                  3.3,
-                  1200
-                ],
-                [
-                  3.5,
-                  1211
-                ],
-                [
-                  3.7,
-                  1212
-                ],
-                [
-                  3.9,
-                  1233
-                ],
-                [
-                  4.1,
-                  1247
-                ],
-                [
-                  4.3,
-                  1258
-                ],
-                [
-                  4.5,
-                  1267
-                ],
-                [
-                  4.7,
-                  1328
-                ],
-                [
-                  4.8,
-                  1446
-                ],
-                [
-                  5.0,
-                  1565
-                ],
-                [
-                  5.2,
-                  1683
-                ],
-                [
-                  5.4,
-                  1801
-                ],
-                [
-                  5.6,
-                  1929
-                ],
-                [
-                  5.8,
-                  2057
-                ],
-                [
-                  6.0,
-                  2182
-                ],
-                [
-                  6.2,
-                  2307
-                ],
-                [
-                  6.4,
-                  2432
-                ],
-                [
-                  6.6,
-                  2560
-                ],
-                [
-                  6.8,
-                  2748
-                ],
-                [
-                  7.0,
-                  2937
-                ],
-                [
-                  7.2,
-                  3125
-                ],
-                [
-                  7.4,
-                  3313
-                ],
-                [
-                  7.6,
-                  3501
-                ],
-                [
-                  7.8,
-                  3689
-                ]
-              ]
-            },
-            "from": "Les Moussoux"
-          }
+          "stop": "Aiguille du Midi",
+          "walk": {
+            "m": 0,
+            "up": 0,
+            "down": 0
+          },
+          "mode": "bus",
+          "legs": [
+            {
+              "line": "Téléphérique",
+              "kind": "cable",
+              "min": 20,
+              "source": "https://aiguilledumidi.montblancnaturalresort.com/fr/horaires-tarifs",
+              "to": "Aiguille du Midi"
+            }
+          ],
+          "station": "Chamonix Aiguille du Midi",
+          "ride_min": 20
         }
-      ]
+      ],
+      "ride_min": 20
     },
     "BK_STRUCTURE:xxx5u8jmexys": {
       "dep": {
@@ -25246,7 +24934,6 @@
       ]
     },
     "BK_STRUCTURE:xxx5u8l3ommd": {
-      "mode": "road",
       "dep": {
         "name": "Chamonix (Aiguille du Midi)",
         "ele": 3842,
@@ -25255,191 +24942,50 @@
         "count": 2,
         "source": "skitour"
       },
-      "station": "Les Moussoux",
-      "road": {
-        "m": 8301,
-        "min": 13,
-        "bike": {
-          "m": 7824,
-          "up": 2680,
-          "down": 17,
-          "profile": [
-            [
-              0.0,
-              1026
-            ],
-            [
-              0.2,
-              1023
-            ],
-            [
-              0.4,
-              1036
-            ],
-            [
-              0.6,
-              1044
-            ],
-            [
-              0.8,
-              1047
-            ],
-            [
-              1.0,
-              1050
-            ],
-            [
-              1.2,
-              1063
-            ],
-            [
-              1.4,
-              1070
-            ],
-            [
-              1.6,
-              1076
-            ],
-            [
-              1.7,
-              1083
-            ],
-            [
-              1.9,
-              1110
-            ],
-            [
-              2.1,
-              1135
-            ],
-            [
-              2.3,
-              1144
-            ],
-            [
-              2.5,
-              1153
-            ],
-            [
-              2.7,
-              1170
-            ],
-            [
-              2.9,
-              1181
-            ],
-            [
-              3.1,
-              1184
-            ],
-            [
-              3.3,
-              1200
-            ],
-            [
-              3.5,
-              1211
-            ],
-            [
-              3.7,
-              1212
-            ],
-            [
-              3.9,
-              1233
-            ],
-            [
-              4.1,
-              1247
-            ],
-            [
-              4.3,
-              1258
-            ],
-            [
-              4.5,
-              1267
-            ],
-            [
-              4.7,
-              1328
-            ],
-            [
-              4.8,
-              1446
-            ],
-            [
-              5.0,
-              1565
-            ],
-            [
-              5.2,
-              1683
-            ],
-            [
-              5.4,
-              1801
-            ],
-            [
-              5.6,
-              1929
-            ],
-            [
-              5.8,
-              2057
-            ],
-            [
-              6.0,
-              2182
-            ],
-            [
-              6.2,
-              2307
-            ],
-            [
-              6.4,
-              2432
-            ],
-            [
-              6.6,
-              2560
-            ],
-            [
-              6.8,
-              2748
-            ],
-            [
-              7.0,
-              2937
-            ],
-            [
-              7.2,
-              3125
-            ],
-            [
-              7.4,
-              3313
-            ],
-            [
-              7.6,
-              3501
-            ],
-            [
-              7.8,
-              3689
-            ]
-          ]
-        },
-        "from": "Les Moussoux"
+      "stop": "Aiguille du Midi",
+      "walk": {
+        "m": 0,
+        "up": 0,
+        "down": 0
       },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "Téléphérique",
+          "kind": "cable",
+          "min": 20,
+          "source": "https://aiguilledumidi.montblancnaturalresort.com/fr/horaires-tarifs",
+          "to": "Aiguille du Midi"
+        }
+      ],
+      "station": "Chamonix Aiguille du Midi",
       "others": [
         {
           "dep": {
             "name": "Chamonix (Montenvers)",
             "ele": 1913
-          }
+          },
+          "stop": "Montenvers",
+          "walk": {
+            "m": 0,
+            "up": 0,
+            "down": 0
+          },
+          "mode": "bus",
+          "legs": [
+            {
+              "line": "Train du Montenvers",
+              "kind": "cog",
+              "min": 20,
+              "source": "https://www.montenverstrain.com/horaires-et-tarifs-du-train-du-montenvers-mer-de-glace/",
+              "to": "Montenvers"
+            }
+          ],
+          "station": "Chamonix-Mont-Blanc",
+          "ride_min": 20
         }
-      ]
+      ],
+      "ride_min": 20
     },
     "BK_STRUCTURE:xxx5u8mjvfvz": {
       "dep": {
@@ -28874,187 +28420,9 @@
       "legs": [],
       "others": [
         {
-          "mode": "road",
           "dep": {
             "name": "Le Nid d'Aigle - arrivée du TMB",
             "ele": 2372
-          },
-          "station": "Les Houches",
-          "road": {
-            "m": 9276,
-            "min": 41,
-            "bike": {
-              "m": 9276,
-              "up": 868,
-              "down": 47,
-              "profile": [
-                [
-                  0.0,
-                  979
-                ],
-                [
-                  0.2,
-                  973
-                ],
-                [
-                  0.4,
-                  968
-                ],
-                [
-                  0.7,
-                  957
-                ],
-                [
-                  0.9,
-                  968
-                ],
-                [
-                  1.1,
-                  985
-                ],
-                [
-                  1.3,
-                  998
-                ],
-                [
-                  1.5,
-                  1005
-                ],
-                [
-                  1.8,
-                  1010
-                ],
-                [
-                  2.0,
-                  1010
-                ],
-                [
-                  2.2,
-                  1018
-                ],
-                [
-                  2.4,
-                  1031
-                ],
-                [
-                  2.7,
-                  1060
-                ],
-                [
-                  2.9,
-                  1086
-                ],
-                [
-                  3.1,
-                  1103
-                ],
-                [
-                  3.3,
-                  1113
-                ],
-                [
-                  3.5,
-                  1136
-                ],
-                [
-                  3.8,
-                  1161
-                ],
-                [
-                  4.0,
-                  1180
-                ],
-                [
-                  4.2,
-                  1191
-                ],
-                [
-                  4.4,
-                  1214
-                ],
-                [
-                  4.6,
-                  1233
-                ],
-                [
-                  4.9,
-                  1277
-                ],
-                [
-                  5.1,
-                  1332
-                ],
-                [
-                  5.3,
-                  1362
-                ],
-                [
-                  5.5,
-                  1416
-                ],
-                [
-                  5.7,
-                  1477
-                ],
-                [
-                  6.0,
-                  1527
-                ],
-                [
-                  6.2,
-                  1572
-                ],
-                [
-                  6.4,
-                  1591
-                ],
-                [
-                  6.6,
-                  1617
-                ],
-                [
-                  6.9,
-                  1655
-                ],
-                [
-                  7.1,
-                  1665
-                ],
-                [
-                  7.3,
-                  1655
-                ],
-                [
-                  7.5,
-                  1690
-                ],
-                [
-                  7.7,
-                  1739
-                ],
-                [
-                  8.0,
-                  1764
-                ],
-                [
-                  8.2,
-                  1781
-                ],
-                [
-                  8.4,
-                  1771
-                ],
-                [
-                  8.6,
-                  1781
-                ],
-                [
-                  8.8,
-                  1801
-                ]
-              ]
-            },
-            "from": "Les Houches"
           }
         },
         {
@@ -29285,187 +28653,9 @@
       "station": "Les Houches",
       "others": [
         {
-          "mode": "road",
           "dep": {
             "name": "Nid-D'Aigle",
             "ele": 2370
-          },
-          "station": "Les Houches",
-          "road": {
-            "m": 9276,
-            "min": 41,
-            "bike": {
-              "m": 9276,
-              "up": 868,
-              "down": 47,
-              "profile": [
-                [
-                  0.0,
-                  979
-                ],
-                [
-                  0.2,
-                  973
-                ],
-                [
-                  0.4,
-                  968
-                ],
-                [
-                  0.7,
-                  957
-                ],
-                [
-                  0.9,
-                  968
-                ],
-                [
-                  1.1,
-                  985
-                ],
-                [
-                  1.3,
-                  998
-                ],
-                [
-                  1.5,
-                  1005
-                ],
-                [
-                  1.8,
-                  1010
-                ],
-                [
-                  2.0,
-                  1010
-                ],
-                [
-                  2.2,
-                  1018
-                ],
-                [
-                  2.4,
-                  1031
-                ],
-                [
-                  2.7,
-                  1060
-                ],
-                [
-                  2.9,
-                  1086
-                ],
-                [
-                  3.1,
-                  1103
-                ],
-                [
-                  3.3,
-                  1113
-                ],
-                [
-                  3.5,
-                  1136
-                ],
-                [
-                  3.8,
-                  1161
-                ],
-                [
-                  4.0,
-                  1180
-                ],
-                [
-                  4.2,
-                  1191
-                ],
-                [
-                  4.4,
-                  1214
-                ],
-                [
-                  4.6,
-                  1233
-                ],
-                [
-                  4.9,
-                  1277
-                ],
-                [
-                  5.1,
-                  1332
-                ],
-                [
-                  5.3,
-                  1362
-                ],
-                [
-                  5.5,
-                  1416
-                ],
-                [
-                  5.7,
-                  1477
-                ],
-                [
-                  6.0,
-                  1527
-                ],
-                [
-                  6.2,
-                  1572
-                ],
-                [
-                  6.4,
-                  1591
-                ],
-                [
-                  6.6,
-                  1617
-                ],
-                [
-                  6.9,
-                  1655
-                ],
-                [
-                  7.1,
-                  1665
-                ],
-                [
-                  7.3,
-                  1655
-                ],
-                [
-                  7.5,
-                  1690
-                ],
-                [
-                  7.7,
-                  1739
-                ],
-                [
-                  8.0,
-                  1764
-                ],
-                [
-                  8.2,
-                  1781
-                ],
-                [
-                  8.4,
-                  1771
-                ],
-                [
-                  8.6,
-                  1781
-                ],
-                [
-                  8.8,
-                  1801
-                ]
-              ]
-            },
-            "from": "Les Houches"
           }
         },
         {
@@ -33673,29 +32863,30 @@
     },
     "OPRF-135092": {
       "dep": {
-        "name": "Chamonix-Mont-Blanc",
-        "ele": 1030,
+        "name": "Chamonix (Montenvers)",
+        "ele": 1913,
         "main": true,
         "count": 1,
-        "source": "c2c"
+        "source": "skitour"
       },
-      "stop": "Chamonix-Mont-Blanc",
+      "stop": "Montenvers",
       "walk": {
-        "m": 23,
+        "m": 0,
         "up": 0,
         "down": 0
       },
-      "mode": "train",
-      "station": "Chamonix-Mont-Blanc",
-      "legs": [],
-      "others": [
+      "mode": "bus",
+      "legs": [
         {
-          "dep": {
-            "name": "Chamonix (Montenvers)",
-            "ele": 1913
-          }
+          "line": "Train du Montenvers",
+          "kind": "cog",
+          "min": 20,
+          "source": "https://www.montenverstrain.com/horaires-et-tarifs-du-train-du-montenvers-mer-de-glace/",
+          "to": "Montenvers"
         }
-      ]
+      ],
+      "station": "Chamonix-Mont-Blanc",
+      "ride_min": 20
     },
     "OPRF-135180": {
       "dep": {

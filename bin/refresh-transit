@@ -5,6 +5,7 @@
 #   1. The GTFS timetables of catalog/manual/transit_feeds.json, downloaded from transport.data.gouv.fr into
 #      cache/gtfs/ (a few hundred MB, kept for a day, ignored by git); the stops served this winter (run date or
 #      15/12 → 15/04) and their lines. A feed without this winter's dates is read on last winter's (« à confirmer »).
+#      Plus the lifts and rack railways of catalog/manual/transit_lines.json, written by hand.
 #   2. For each hut of catalog/hut_departures.json (bin/refresh-departures): the departure with the nearest served
 #      stop, the line from a station (direct or one change), the IGN walk from the stop (distance, D+); without a
 #      coach, the nearest station and the road (taxi time, bike D+). About 6 IGN requests per hut: 5 to 10 minutes.
@@ -76,6 +77,8 @@ def routes(plans, zips, net, ign, previous, departures = {})
   rides = plans.values.flat_map { |p| [p, *p["others"]] }.flat_map { |p| p.fetch("legs", []) }.filter_map { |l| l["ride"] }.uniq
   raw = ->(id) { id.split(":", 2)[1] }
   shapes = {}
+  by_hand, rides = rides.partition { |line, _, _| net.lines[line]["line"] } # catalog/manual/transit_lines.json
+  by_hand.each { |r| shapes[r] = Transit.encode_line(net.lines[r[0]]["line"]) }
   rides.group_by { |r| r[0].split(":", 2)[0] }.each do |key, rs|
     want = rs.to_h { |line, board, alight| [[raw[line], board.map(&raw), alight.map(&raw)], [line, board, alight]] }
     found = Transit.ride_shapes(zips[key][0], want.keys, at: ->(id) { Transit.pos(net.stops["#{key}:#{id}"]) })
@@ -175,6 +178,11 @@ def main
     zips[res["key"]] = [path, stale]
     used << { "slug" => res["slug"], "url" => res["url"], "title" => res["title"], "updated" => res["updated"], "stops" => data["stops"].size, "stale" => stale || nil }.compact
     warn "  #{res['title']}: #{data['stops'].size} stops served#{stale ? ' (last winter)' : ''}"
+  end
+
+  Transit.lines_by_hand(JSON.parse(File.read(Transit::LINES_FILE, encoding: "UTF-8"))["lines"], from).each do |data, kind, stale|
+    net.add(data, kind: kind, stale: stale)
+    warn "  #{data['lines'].values[0]['label']}: by hand#{", season over, to check in #{Transit::LINES_FILE}" if stale}"
   end
 
   previous = File.exist?(Transit::OUTPUT) ? JSON.parse(File.read(Transit::OUTPUT, encoding: "UTF-8")).fetch("huts", {}) : {}

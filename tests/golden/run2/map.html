@@ -833,7 +833,7 @@ const epoFirst = h => ({ bus:'car', train:'pied' })[h.transit.mode] || (epoRoute
 function epoSegs(h, way) {
   const r = epoRoute(h);
   if (!r) return [];
-  const segs = [], add = (kind, i, leg) => { const pts = epoLine(i); if (pts?.length > 1) segs.push({ kind, pts, label:leg?.line, min:leg?.min, to:leg?.to, id:i }); };
+  const segs = [], add = (kind, i, leg) => { const pts = epoLine(i); if (pts?.length > 1) segs.push({ kind, pts, label:leg?.line, veh:leg?.kind, min:leg?.min, to:leg?.to, id:i }); };
   if (way === 'car') (r.legs || []).forEach((i, k) => add('bus', i, h.transit.legs[k]));
   if (way === 'stop') add('road', r.road);
   if (way === 'velo') add('bike', r.bike);
@@ -1184,7 +1184,7 @@ function epoCard(h) {
     `<button type="button" data-dep="${k}" aria-pressed="${k === epo.k}"><b>${esc(d.t.dep.name)}</b>${d.t.dep.ele ? `<small>${tcNum(d.t.dep.ele)} m</small>` : ''}</button>`).join('')}</div>`;
   const total = t.ride_min ? t.ride_min + tcWalkMin(t.walk) : 0, legs = t.legs || [], r = t.road;
   const opts = !t.mode || t.mode === 'train' ? '' : `<div class="tc-opts">${[
-    ['car', TC_ICON.bus, legs.length && legs.every(l => l.kind === 'navette') ? 'Navette' : 'Car', legs.length ? (total ? tcDur(total) : 'oui') : 'aucun', legs.length, EPO_COLOR.bus],
+    ['car', ...tcVehShort(legs), legs.length ? (total ? tcDur(total) : 'oui') : 'aucun', legs.length, EPO_COLOR.bus],
     ['stop', TC_ICON.car, 'Stop', r ? tcDur(r.min) : '–', r, EPO_COLOR.road], ['velo', TC_ICON.bike, 'Vélo', r ? `${tcNum(r.bike.up)} D+` : '–', r, EPO_COLOR.bike]]
     .map(([k, icon, label, v, ok, c]) => `<button type="button" class="tc-opt${ok ? '' : ' no'}" data-way="${k}" style="--c:${c}" aria-pressed="${k === epo.way}"${ok ? '' : ' disabled'}><span class="t">${icon}${label}</span><span class="v">${v}</span></button>`).join('')}</div>`;
   const walk = t.walk && t.walk.m >= 50 ? `${tcWalk(t.walk)} à pied jusqu'au départ` : '', summer = epoRoute(h).walk != null ? '<em>Marche tracée sur les sentiers d\'été : à vérifier l\'hiver.</em>' : '';
@@ -1193,7 +1193,7 @@ function epoCard(h) {
     : epo.way === 'stop' ? `${tcKm(r.m)} de route. En taxi : ${tcTaxi(r.m)}` : epo.way === 'velo' ? `${tcKm(r.bike.m)}.${tcSlopes(r.bike.profile)}` : (walk || 'Le départ est à la gare.') + summer;
   // one step per part drawn, each with its piece of the profile (epoProfile)
   const rise = s => Math.round((s.zb - s.za) / 10) * 10;
-  const step = s => s.kind === 'bus' ? [TC_ICON.bus, /^[A-Z]{0,2}\d+$/.test(s.label) ? `Car ${s.label}` : s.label || 'Car', s.min ? tcDur(s.min) : '']
+  const step = s => s.kind === 'bus' ? [tcVeh([{ kind:s.veh }])[0], /^[A-Z]{0,2}\d+$/.test(s.label) ? `Car ${s.label}` : s.label || 'Car', s.min ? tcDur(s.min) : '']
     : s.kind === 'road' ? [TC_ICON.car, 'Stop', r ? tcDur(r.min) : ''] : s.kind === 'bike' ? [TC_ICON.bike, 'Vélo', r ? tcKm(r.bike.m) + (r.bike.profile?.length > 1 ? `<span class="epo-grade" aria-hidden="true">${EPO_GRADE.map(([, c]) => `<i style="background:${c}"></i>`).join('')}</span>0 à 12 %+` : '') : '']
     : s.kind === 'walk' ? [TC_ICON.walk, 'À pied', t.walk ? tcKm(t.walk.m) : ''] : [TC_ICON.ski, rise(s) > 0 ? 'Montée' : 'Refuge', rise(s) > 0 ? `+ ${tcNum(rise(s))} m` : 'arrivée'];
   const steps = epo.segs.map((s, k) => { const [icon, label, sub] = step(s), name = k < epo.segs.length - 1 ? epoEnd(h, s) : ''; return `<div class="epo-step ${s.kind}"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg>${name ? `<span class="epo-name" title="${esc(name)}">${esc(name)}</span>` : ''}<b>${icon}<span>${esc(label)}</span></b><small>${sub || '&nbsp;'}</small></div>`; }).join('');
@@ -1688,6 +1688,11 @@ const TC_ICON = { // the mockup's line icons
   car: `<svg viewBox="0 0 24 24" ${TC_SVG}><path d="M5 16V11l2-5h10l2 5v5M3 16h18v2H3zM5 11h14"/><circle cx="7.5" cy="18.5" r="1.3"/><circle cx="16.5" cy="18.5" r="1.3"/></svg>`,
   bike: `<svg viewBox="0 0 24 24" ${TC_SVG}><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5L9 9h6l3.5 7.5M9 9l3 7.5h-1M14 5h2l-1 4"/></svg>`,
 };
+TC_ICON.cable = `<svg viewBox="0 0 24 24" ${TC_SVG}><path d="M2.5 6.5l19-4M12 4.5V9"/><rect x="4.5" y="9" width="15" height="11.5" rx="2.5"/><path d="M4.5 15h15M12 9v6"/></svg>`;
+// what a way by public transport rides: [icon, name]; coaches unless every leg is of the same other kind
+const TC_VEH = { navette:[TC_ICON.bus, 'Navette'], cable:[TC_ICON.cable, 'Téléphérique'], cog:[TC_ICON.train, 'Train'] };
+const tcVeh = legs => (legs?.length && legs.every(l => l.kind === legs[0].kind) && TC_VEH[legs[0].kind]) || [TC_ICON.bus, 'Car'];
+const tcVehShort = legs => { const [icon, name] = tcVeh(legs); return [icon, name === 'Téléphérique' ? 'Téléph.' : name]; }; // in a third of the card
 // the list: a small coach after the altitude when train and coach (or the train alone) reach the departure; not when
 // only the road goes on from the station
 const tcMark = t => t && t.mode !== 'road' ? ` · <span class="tc-mark" title="Accessible en transports en commun" aria-label="accessible en transports en commun">${TC_ICON.bus}</span>` : '';
@@ -1697,7 +1702,7 @@ function tcStrip(t) {
   const steps = [];
   if (t.station) steps.push(st(TC_ICON.train, 'train'));
   if (t.mode === 'road') steps.push(st(TC_ICON.car + TC_ICON.bike, 'stop, taxi ou vélo'));
-  else (t.legs || []).forEach(l => steps.push(st(TC_ICON.bus, l.kind === 'navette' ? 'navette' : 'car')));
+  else (t.legs || []).forEach(l => steps.push(st(tcVeh([l])[0], tcVeh([l])[1].toLowerCase())));
   return `<span class="tc-strip" aria-hidden="true">${steps.join('<span class="arr">›</span>')}<span class="go">›</span></span>`;
 }
 // the bike's altitude profile: an area over distance, the lowest and highest altitudes marked on the left
@@ -1745,7 +1750,8 @@ function tcRide(t) {
   });
   if (t.walk && t.walk.m >= 50) rows.push(`<li class="walk">${TC_ICON.walk}à pied, ${tcWalk(t.walk)} · <span class="dur">${tcDur(tcWalkMin(t.walk))}</span></li>`);
   rows.push(`<li class="end">${TC_ICON.ski}<b>${esc(t.dep.name)}</b></li>`);
-  return `<ol class="tc-ride">${rows.join('')}</ol>${TC_SRC}`;
+  const own = legs.find(l => l.source)?.source; // a line written by hand (catalog/manual/transit_lines.json): its operator's page
+  return `<ol class="tc-ride">${rows.join('')}</ol>${own ? `<div class="tc-src">Horaires : <a href="${esc(own)}" target="_blank" rel="noopener">${esc(new URL(own).hostname.replace(/^www\./, ''))}</a></div>` : TC_SRC}`;
 }
 // the hut's departures, each with its way there: the one chosen by bin/refresh-transit first, then "others"
 const tcDeps = h => [h.transit, ...(h.transit.others || [])];
@@ -1753,8 +1759,8 @@ const tcDeps = h => [h.transit, ...(h.transit.others || [])];
 function tcOthers(h, k) {
   const all = tcDeps(h);
   if (all.length < 2) return '';
-  const ways = t => t.mode === 'bus' ? TC_ICON.bus : t.mode === 'road' ? TC_ICON.car + TC_ICON.bike : t.mode === 'train' ? TC_ICON.train : '';
-  const label = t => t.mode === 'bus' ? 'en car' : t.mode === 'road' ? 'en stop ou à vélo' : t.mode === 'train' ? 'en train' : '';
+  const ways = t => t.mode === 'bus' ? tcVeh(t.legs)[0] : t.mode === 'road' ? TC_ICON.car + TC_ICON.bike : t.mode === 'train' ? TC_ICON.train : '';
+  const label = t => t.mode === 'bus' ? `en ${tcVeh(t.legs)[1].toLowerCase()}` : t.mode === 'road' ? 'en stop ou à vélo' : t.mode === 'train' ? 'en train' : '';
   const items = all.map((t, i) => i === k ? '' : `<li>${t.mode
     ? `<button type="button" onclick="event.stopPropagation(); tcDep(this, ${i})" title="Voir le trajet jusqu'à ${esc(t.dep.name)}"><b>${esc(t.dep.name)}</b>${t.dep.ele ? `<span class="ele">${tcNum(t.dep.ele)}\u00a0m</span>` : ''}<span class="ways" aria-label="${label(t)}">${ways(t)}</span></button>`
     : `<span class="none"><b>${esc(t.dep.name)}</b>${t.dep.ele ? `<span class="ele">${tcNum(t.dep.ele)}\u00a0m</span>` : ''}<span class="ways">pas d'accès</span></span>`}</li>`).join('');
@@ -1788,7 +1794,7 @@ function tcDetail(h, k = 0) {
     const route = tcRide(t);
     // the coach ride and the walk to the departure (the wait at a change is not counted)
     const total = t.ride_min ? t.ride_min + tcWalkMin(t.walk) : 0;
-    ways.push([TC_ICON.bus, legs.every(l => l.kind === 'navette') ? 'Navette' : 'Car', total ? tcDur(total) : '', total ? '' : walk, route]);
+    ways.push([...tcVehShort(legs), total ? tcDur(total) : '', total ? '' : walk, route]);
   } else if (t.mode === 'road') ways.push([TC_ICON.bus, 'Car', '', 'aucune desserte', null]);
   if (t.mode !== 'train') {
     const r = t.road;

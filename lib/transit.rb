@@ -27,6 +27,11 @@ module Transit
   OUTPUT = File.join(Couchette::CATALOG_DIR, "hut_transit.json")
   ROUTES_FILE = File.join(Couchette::CATALOG_DIR, "hut_routes.json") # the ways drawn on the 3D map (« mode épopée »)
 
+  LINES_FILE = File.join(Couchette::CATALOG_DIR, "manual", "transit_lines.json") # lifts and rack railways without a GTFS
+
+  ROAD_STEEP = 0.4        # a kilometre of the way steeper than this is no road: the Mont-Blanc tunnel, under the Aiguille du Midi (real ones: 0.24 at most)
+  ROAD_BELOW_M = 400      # a road ending this far under the departure does not go there: the valley under the Montenvers, the Nid d'Aigle
+  BY_HAND_NEAR_M = 300    # a stop of LINES_FILE this close to a departure is the departure (no IGN walk: up there it knows no path)
   STOP_MAX_M = 5000       # a served stop further than this (straight line) from the departure is not looked at
   WALK_MAX_M = 5000       # IGN walk from the stop to the departure: beyond, the stop does not count
   STATION_NEAR_M = 600    # a coach stop this close to a station is « at the station » (gare routière next to the SNCF, Bourg-Saint-Maurice funicular)
@@ -323,6 +328,19 @@ module Transit
                                                                              "runs" => l["runs"].to_h { |ids, n| [ids.map { |s| "#{feed}:#{s}" }, n] } }] } }
   end
 
+  # The lines of LINES_FILE in the shape of #read_feed, one per line: [[data, kind, stale], ...]. stale: the season
+  # written there ended before `from`.
+  def lines_by_hand(lines, from)
+    lines.map do |l|
+      id = "manual:#{l['id']}"
+      ends = %w[from to].map { |k| l[k].merge("id" => "#{id}-#{k}", "rail" => false, "lines" => [id], "by_hand" => true) }
+      ids = ends.map { |s| s["id"] }
+      line = { "label" => l["label"], "rail" => false, "booking" => false, "ask" => [], "stops" => ids, "runs" => { ids => 1, ids.reverse => 1 },
+               "min" => l["min"], "line" => l["line"], "source" => l["source"] }
+      [{ "stops" => ends, "lines" => { id => line } }, l["kind"], Date.parse(l["season"][1]) < from]
+    end
+  end
+
   # ---------- the network: every served stop of every feed, with a grid to find what is near ----------
   class Network
     attr_reader :stops, :lines
@@ -602,10 +620,10 @@ module Transit
       next unless s
       rail = near.find { |_, x| x["rail"] } # a station next to the departure beats a shuttle stop in front of it
       d_, s = rail if rail && rail[0] <= d_ + STATION_EDGE_M
-      [d_, d, s]
+      [s["by_hand"] && d_ <= BY_HAND_NEAR_M ? 0 : d_, d, s]
     end.sort_by { |d_, d, _| [d_, -d["topos"].to_i] }
-    cands.each do |_, dep, stop|
-      w = walker.call([stop["lat"], stop["lon"]], [dep["lat"], dep["lon"]])
+    cands.each do |d_, dep, stop|
+      w = d_.zero? && stop["by_hand"] ? { "m" => 0, "up" => 0, "down" => 0 } : walker.call([stop["lat"], stop["lon"]], [dep["lat"], dep["lon"]])
       next if w["m"] > WALK_MAX_M
       # "at": the ends' [lat, lon], read by bin/refresh-transit for the lines to draw, then dropped
       out = { "dep" => dep_info(dep, main, count), "stop" => stop["name"], "walk" => w, "at" => { "stop" => pos(stop), "dep" => pos(dep) } }
@@ -617,7 +635,7 @@ module Transit
         line = lines&.last || stop["lines"].find { |l| !net.lines[l]["rail"] }
         legs = (lines || [line]).each_with_index.map do |l, i|
           info = net.lines[l]
-          leg = { "line" => info["label"], "kind" => net.kind(l), "booking" => info["booking"] || nil }.compact
+          leg = { "line" => info["label"], "kind" => net.kind(l), "booking" => info["booking"] || nil, "min" => info["min"], "source" => info["source"] }.compact
           leg["to"] = place[net.stops[boards[i][1]]] if boards
           # [line, board platforms, alight platforms]: read by bin/refresh-transit for the ride time, then dropped
           leg["ride"] = [l, net.platforms(l, boards[i][0]), net.platforms(l, boards[i][1])] if boards
@@ -632,7 +650,7 @@ module Transit
         st, r = by_road(station ? [station] : net.nearest_stations(dep["lat"], dep["lon"]), dep, roader)
         if st
           out["at"]["station"] = pos(st)
-          out["road"] = r.merge("from" => st["name"]) if r["m"].between?(ROAD_MIN_M, 60_000)
+          out["road"] = r.merge("from" => st["name"]) if r["m"].between?(ROAD_MIN_M, 60_000) && drivable?(r, dep)
         end
       end
       return out
@@ -644,8 +662,19 @@ module Transit
       return { "mode" => "train", "dep" => dep_info(main, main, count), "stop" => st["name"], "station" => st["name"], "walk" => w, "legs" => [], "at" => { "station" => pos(st), "stop" => pos(st), "dep" => pos(main) } } if w["m"] <= WALK_MAX_M
     end
     st, r = by_road(net.nearest_stations(main["lat"], main["lon"]), main, roader)
-    return nil unless r["m"].between?(ROAD_MIN_M, ROAD_MAX_M) # under: the road stops short of the departure (Montenvers, by rack railway)
+    return nil unless r["m"].between?(ROAD_MIN_M, ROAD_MAX_M) && drivable?(r, main) # under: the road stops short of the departure (Montenvers, by rack railway)
     { "mode" => "road", "dep" => dep_info(main, main, count), "station" => st["name"], "road" => r.merge("from" => st["name"]), "at" => { "station" => pos(st), "dep" => pos(main) } }
+  end
+
+  # The IGN takes the nearest road to a point whatever its height: false when the way climbs like a cable car,
+  # or stops far under the departure.
+  def drivable?(road, dep)
+    pts = road.dig("bike", "profile") || []
+    return false if pts.any? && dep["ele"] && dep["ele"] - pts.last[1] > ROAD_BELOW_M
+    pts.each_with_index.none? do |(km, z), i|
+      far, up = pts[i + 1..].find { |k, _| k >= km + 1 }
+      far && (up - z) / ((far - km) * 1000.0) > ROAD_STEEP
+    end
   end
 
   # [station, road] of the shortest road to the departure, nil without a station.

@@ -398,6 +398,40 @@ class TestTransit < Minitest::Test
     assert_equal [44.06, 44.185], asked # the far one is not measured
   end
 
+  def by_hand(last_day, from: Date.new(2026, 12, 15))
+    Transit.lines_by_hand([{ "id" => "midi", "label" => "Téléphérique", "kind" => "cable", "min" => 20, "season" => ["2026-12-19", last_day], "source" => "https://exemple.fr/",
+                             "from" => { "name" => "Bas", "lat" => 45.9181, "lon" => 6.8702 }, "to" => { "name" => "Aiguille du Midi", "lat" => 45.8794, "lon" => 6.8869 },
+                             "line" => [[6.8702, 45.9181], [6.8869, 45.8794]] }], from)
+  end
+
+  def midi(net, roader)
+    Transit.plan([{ "name" => "Aiguille du Midi", "lat" => 45.8791, "lon" => 6.887, "ele" => 3842, "topos" => 4 }], net, walker: ->(*) { { "m" => 9000, "up" => 2800, "down" => 0 } }, roader: roader)
+  end
+
+  TUNNEL = ->(_a, _b) { { "m" => 8301, "min" => 13, "bike" => { "m" => 7824, "up" => 2680, "down" => 17, "profile" => [[0.0, 1010], [5.0, 1270], [6.0, 2100], [7.8, 3689]] } } }
+
+  def chamonix
+    Transit::Network.new.add({ "stops" => [{ "id" => "t:CH", "name" => "Chamonix", "lat" => 45.9161, "lon" => 6.8697, "rail" => true, "lines" => [] }], "lines" => {} }, kind: "train")
+  end
+
+  def test_a_road_in_a_tunnel_under_the_departure_is_no_way_there
+    assert_nil midi(chamonix, TUNNEL)
+    assert Transit.drivable?(ROAD.call(nil, nil), { "ele" => 1500 })
+    steep = { "bike" => { "profile" => [[0.0, 1000], [1.0, 1240], [1.2, 1300]] } }
+    assert Transit.drivable?(steep, { "ele" => 1450 })
+    assert Transit.drivable?(steep, {})
+    refute Transit.drivable?(steep, { "ele" => 1913 }) # it stops in the valley
+  end
+
+  def test_a_line_written_by_hand_reaches_the_departure
+    net = chamonix
+    by_hand("2027-05-30").each { |data, kind, stale| net.add(data, kind: kind, stale: stale) }
+    p = midi(net, TUNNEL)
+    assert_equal ["bus", "Chamonix", 0, nil, nil], [p["mode"], p["station"], p["walk"]["m"], p["road"], p["stale"]]
+    assert_equal ["Téléphérique", "cable", 20, "Aiguille du Midi"], p["legs"][0].values_at("line", "kind", "min", "to")
+    assert by_hand("2026-05-30")[0][2], "last winter's season is to confirm"
+  end
+
   def test_skitour_parking_ids_reads_only_the_parking_line
     html = '<p><strong>Parking :</strong> <a href="/departs/676">Castérino</a> (1543 m)<br/>De Nice…</p>' \
            '<p><strong>Accès au refuge :</strong> <a href="/departs/12">autre</a></p>'

@@ -1,0 +1,53 @@
+{
+  "_comment": "Lifts and rack railways that no GTFS timetable gives, read by bin/refresh-transit with the timetables of transit_feeds.json: `from` (by a station) to `to` (a hut's departure). kind: cable (téléphérique) or cog (train à crémaillère); `min`: the ride; `season`: first and last day of the season, checked on the `source` page on the `checked` day. A season that ended before the coming winter is kept, shown « à confirmer », and bin/refresh-transit says so: look at the page, then update `season` and `checked`. `line`: its track, [lon, lat], from the IGN's BD TOPO (troncon_de_voie_ferree, transport_par_cable).",
+  "lines": [
+    {
+      "id": "montenvers",
+      "label": "Train du Montenvers",
+      "kind": "cog",
+      "min": 20,
+      "season": [
+        "2026-12-05",
+        "2027-05-17"
+      ],
+      "from": {
+        "name": "Gare du Montenvers (Chamonix)",
+        "lat": 45.92304,
+        "lon": 6.87621
+      },
+      "to": {
+        "name": "Montenvers",
+        "lat": 45.93226,
+        "lon": 6.9173
+      },
+      "source": "https://www.montenverstrain.com/horaires-et-tarifs-du-train-du-montenvers-mer-de-glace/",
+      "checked": "2026-12-28",
+      "note": "De 10 h à 16 h 30 jusqu'au 12 mars, dernière montée à 16 h ; 17 h ensuite.",
+      "line": [[6.87621, 45.92304], [6.87919, 45.92485], [6.88261, 45.92584], [6.88532, 45.92812], [6.88688, 45.92898], [6.88807, 45.92924], [6.88971, 45.93001], [6.89042, 45.92992], [6.89092, 45.92941], [6.89018, 45.92829], [6.88945, 45.92556], [6.89002, 45.92472], [6.89105, 45.92454], [6.89201, 45.92494], [6.89218, 45.92617], [6.89381, 45.92678], [6.89472, 45.92785], [6.89809, 45.92937], [6.89992, 45.92977], [6.90143, 45.9318], [6.90532, 45.93298], [6.9064, 45.93312], [6.90786, 45.93364], [6.90942, 45.93339], [6.91174, 45.93355], [6.91364, 45.93459], [6.91515, 45.93425], [6.9165, 45.93452], [6.91725, 45.93426], [6.91755, 45.93386], [6.9173, 45.93226]]
+    },
+    {
+      "id": "aiguille-du-midi",
+      "label": "Téléphérique",
+      "kind": "cable",
+      "min": 20,
+      "season": [
+        "2026-12-19",
+        "2027-05-30"
+      ],
+      "from": {
+        "name": "Téléphérique de l'Aiguille du Midi",
+        "lat": 45.91807,
+        "lon": 6.87019
+      },
+      "to": {
+        "name": "Aiguille du Midi",
+        "lat": 45.87936,
+        "lon": 6.8869
+      },
+      "source": "https://aiguilledumidi.montblancnaturalresort.com/fr/horaires-tarifs",
+      "checked": "2026-12-28",
+      "note": "De 8 h 10 à 16 h 30 en hiver ; ferme par grand vent.",
+      "line": [[6.87019, 45.91807], [6.88476, 45.9017], [6.8869, 45.87936]]
+    }
+  ]
+}
