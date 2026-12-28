@@ -10,6 +10,7 @@ users.txt
 data/
 site/
 /map.html
+/routes.js
 /releves/
 /a-propos/
 /availability_*.csv

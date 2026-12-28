@@ -25,6 +25,7 @@ module Transit
   FEEDS_FILE = File.join(Couchette::MANUAL_DIR, "transit_feeds.json")
   DEPARTURES_FILE = File.join(Couchette::CATALOG_DIR, "hut_departures.json")
   OUTPUT = File.join(Couchette::CATALOG_DIR, "hut_transit.json")
+  ROUTES_FILE = File.join(Couchette::CATALOG_DIR, "hut_routes.json") # the ways drawn on the 3D map (« mode épopée »)
 
   STOP_MAX_M = 5000       # a served stop further than this (straight line) from the departure is not looked at
   WALK_MAX_M = 5000       # IGN walk from the stop to the departure: beyond, the stop does not count
@@ -192,6 +193,84 @@ module Transit
       end.find(&:any?) || []
       [w, rides.empty? ? nil : rides[rides.size / 2].round]
     end
+  end
+
+  # The way followed on the ground by each wanted [route_id, board_stops, alight_stops] (as in #ride_minutes), from
+  # shapes.txt: {wanted => [[lon, lat], ...]}, without the lines whose feed draws no shape (Grésivaudan's N94). Among
+  # the line's trips passing both ends, one in the right direction and with the fewest stops in between; its shape is
+  # cut at the two stops. `at` gives a stop's [lat, lon] from its raw id.
+  def ride_shapes(source, wanted, at:)
+    routes = wanted.map(&:first).to_set
+    trips = {}
+    each_row(source, "trips.txt") { |r| trips[r["trip_id"]] = [r["route_id"], r["shape_id"], []] if routes.include?(r["route_id"]) && !r["shape_id"].to_s.empty? }
+    return {} if trips.empty?
+    each_row(source, "stop_times.txt") { |r| trips[r["trip_id"]]&.last&.push([r["stop_sequence"].to_i, r["stop_id"]]) }
+    runs = trips.values.map { |route, shape, order| [route, shape, order.sort.map(&:last)] }.uniq
+    picked = wanted.to_h do |w|
+      route, board, alight = w
+      best = runs.filter_map do |rt, shape, ids|
+        next unless rt == route
+        a, b = ids.index { |s| board.include?(s) }, ids.rindex { |s| alight.include?(s) }
+        [[a < b ? 0 : 1, (b - a).abs], shape] if a && b && a != b
+      end.min_by(&:first)
+      [w, best&.last]
+    end.compact
+    points = Hash.new { |h, k| h[k] = [] }
+    keep = picked.values.to_set
+    each_row(source, "shapes.txt") { |r| points[r["shape_id"]] << [r["shape_pt_sequence"].to_i, r["shape_pt_lon"].to_f, r["shape_pt_lat"].to_f] if keep.include?(r["shape_id"]) }
+    picked.filter_map do |w, shape|
+      line = points[shape].sort_by(&:first).map { |x| x.drop(1) }
+      next if line.size < 2
+      a, b = [w[1], w[2]].map { |ids| lat, lon = at.call(ids.first); line.each_index.min_by { |i| distance_m(lat, lon, line[i][1], line[i][0]) } }
+      next if a == b
+      [w, a < b ? line[a..b] : line[b..a].reverse]
+    end.to_h
+  end
+
+  # ---------- lines to draw ----------
+  SIMPLIFY_DEG = 0.00012 # about 13 m: hairpins stay, a coach line of 30 km fits in a few hundred points
+
+  # A [[lon, lat], ...] line without the points closer than `eps` degrees of latitude to it (Douglas-Peucker).
+  def simplify(line, eps = SIMPLIFY_DEG)
+    return line if line.size < 3
+    keep = [0, line.size - 1].to_set
+    todo = [[0, line.size - 1]]
+    k = Math.cos(line[0][1] * Math::PI / 180)
+    while (i, j = todo.pop)
+      ax, ay = line[i]
+      dx, dy = (line[j][0] - ax) * k, line[j][1] - ay
+      len = dx * dx + dy * dy
+      far, at = 0.0, nil
+      (i + 1...j).each do |m|
+        px, py = (line[m][0] - ax) * k, line[m][1] - ay
+        t = len.zero? ? 0 : ((px * dx + py * dy) / len).clamp(0, 1)
+        d = Math.hypot(px - t * dx, py - t * dy)
+        far, at = d, m if d > far
+      end
+      next unless far > eps
+      keep << at
+      todo << [i, at] << [at, j]
+    end
+    keep.sort.map { |i| line[i] }
+  end
+
+  # A line as text, 5 decimals (Google's « encoded polyline »): 5 times shorter than JSON numbers.
+  def encode_line(line)
+    prev = [0, 0]
+    line.flat_map do |lon, lat|
+      now = [(lat * 1e5).round, (lon * 1e5).round]
+      delta = now.zip(prev).map { |a, b| a - b }
+      prev = now
+      delta
+    end.map do |v|
+      v = v.negative? ? ~(v << 1) : v << 1
+      out = +""
+      while v >= 0x20
+        out << ((0x20 | (v & 0x1f)) + 63).chr
+        v >>= 5
+      end
+      out << (v + 63).chr
+    end.join
   end
 
   # The stops of a feed served in [from, to], with their lines: {"stops" => [{id, name, lat, lon, rail, lines}],
@@ -482,6 +561,10 @@ module Transit
 
     def walker = ->(a, b) { fetch("walk", a, b) { Transit.walk(a, b) } }
     def roader = ->(a, b) { fetch("road2", a, b) { Transit.road(a, b) } } # road2: with the bike profile
+    # an IGN route's line, encoded (Transit.encode_line): profile and optimization as in Transit.ign_route
+    def line(a, b, profile, optimization)
+      fetch("line #{profile} #{optimization}", a, b) { Transit.encode_line(Transit.simplify(Transit.ign_route(a, b, profile, optimization)["line"])) }
+    end
     def namer = ->(lat, lon) { fetch("commune", [lat, lon], [0, 0]) { Transit.commune(lat, lon) } }
 
     def save
@@ -509,9 +592,11 @@ module Transit
     cands.each do |_, dep, stop|
       w = walker.call([stop["lat"], stop["lon"]], [dep["lat"], dep["lon"]])
       next if w["m"] > WALK_MAX_M
-      out = { "dep" => dep_info(dep, main, count), "stop" => stop["name"], "walk" => w }
+      # "at": the ends' [lat, lon], read by bin/refresh-transit for the lines to draw, then dropped
+      out = { "dep" => dep_info(dep, main, count), "stop" => stop["name"], "walk" => w, "at" => { "stop" => pos(stop), "dep" => pos(dep) } }
       if stop["rail"]
         out.merge!("mode" => "train", "station" => stop["name"], "legs" => [])
+        out["at"]["station"] = pos(stop)
       else
         station, lines, boards = net.from_station(stop, [dep["lat"], dep["lon"]])
         line = lines&.last || stop["lines"].find { |l| !net.lines[l]["rail"] }
@@ -531,6 +616,7 @@ module Transit
         out["stale"] = true if (lines || [line]).any? { |l| net.stale?(l) }
         st = station || net.nearest_station(dep["lat"], dep["lon"])
         if st
+          out["at"]["station"] = pos(st)
           r = roader.call([st["lat"], st["lon"]], [dep["lat"], dep["lon"]])
           out["road"] = r.merge("from" => st["name"]) if r["m"].between?(ROAD_MIN_M, 60_000)
         end
@@ -541,12 +627,14 @@ module Transit
     st = net.nearest_station(main["lat"], main["lon"]) or return nil
     if distance_m(st["lat"], st["lon"], main["lat"], main["lon"]) < ROAD_MIN_M # the station is a walk away
       w = walker.call([st["lat"], st["lon"]], [main["lat"], main["lon"]])
-      return { "mode" => "train", "dep" => dep_info(main, main, count), "stop" => st["name"], "station" => st["name"], "walk" => w, "legs" => [] } if w["m"] <= WALK_MAX_M
+      return { "mode" => "train", "dep" => dep_info(main, main, count), "stop" => st["name"], "station" => st["name"], "walk" => w, "legs" => [], "at" => { "station" => pos(st), "stop" => pos(st), "dep" => pos(main) } } if w["m"] <= WALK_MAX_M
     end
     r = roader.call([st["lat"], st["lon"]], [main["lat"], main["lon"]])
     return nil unless r["m"].between?(ROAD_MIN_M, ROAD_MAX_M) # under: the road stops short of the departure (Montenvers, by rack railway)
-    { "mode" => "road", "dep" => dep_info(main, main, count), "station" => st["name"], "road" => r.merge("from" => st["name"]) }
+    { "mode" => "road", "dep" => dep_info(main, main, count), "station" => st["name"], "road" => r.merge("from" => st["name"]), "at" => { "station" => pos(st), "dep" => pos(main) } }
   end
+
+  def pos(place) = [place["lat"], place["lon"]]
 
   # #plan, with "others": the hut's other departures, each with its own way there (#plan as if it were the only
   # departure: {"dep" => {name, ele}, mode, ...}), or only {"dep"} when none reaches it. Shown in the detail, where a

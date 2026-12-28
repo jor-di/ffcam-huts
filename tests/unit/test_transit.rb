@@ -370,4 +370,36 @@ class TestTransit < Minitest::Test
       assert_equal %w[One Three], data["stops"].map { |s| s["name"] }.sort
     end
   end
+
+  # ---------- lines to draw ----------
+  def test_encode_line
+    # the example of Google's documentation
+    assert_equal "_p~iF~ps|U_ulLnnqC_mqNvxq`@", Transit.encode_line([[-120.2, 38.5], [-120.95, 40.7], [-126.453, 43.252]])
+  end
+
+  def test_simplify_keeps_corners_and_ends
+    line = [[6.0, 45.0], [6.01, 45.00001], [6.02, 45.0], [6.02, 45.01], [6.02, 45.02]]
+    assert_equal [[6.0, 45.0], [6.02, 45.0], [6.02, 45.02]], Transit.simplify(line)
+    loop_line = [[6.0, 45.0], [6.01, 45.01], [6.0, 45.0]] # back to where it starts
+    assert_equal loop_line, Transit.simplify(loop_line)
+  end
+
+  def shapes_feed(dir)
+    { "trips.txt" => "route_id,service_id,trip_id,shape_id\nL,W,long,s1\nL,W,back,s2\nN,W,none,\n",
+      "stop_times.txt" => "trip_id,stop_id,stop_sequence\nlong,A,1\nlong,B,2\nlong,C,3\nback,C,1\nback,B,2\nback,A,3\nnone,A,1\nnone,B,2\n",
+      "shapes.txt" => "shape_id,shape_pt_lat,shape_pt_lon,shape_pt_sequence\n" \
+                      "s1,45.0,6.03,4\ns1,45.0,6.00,1\ns1,45.0,6.01,2\ns1,45.0,6.02,3\ns2,45.1,6.03,1\ns2,45.1,6.00,2\n" }
+      .each { |name, text| File.write(File.join(dir, name), text) }
+  end
+
+  def test_ride_shapes_cut_at_the_stops_in_the_right_direction
+    at = { "A" => [45.0, 6.0], "B" => [45.0, 6.02], "C" => [45.0, 6.03] }
+    Dir.mktmpdir do |dir|
+      shapes_feed(dir)
+      there, without = ["L", ["A"], ["B"]], ["N", ["A"], ["B"]]
+      found = Transit.ride_shapes(dir, [there, without], at: at.method(:fetch))
+      assert_equal [[6.0, 45.0], [6.01, 45.0], [6.02, 45.0]], found[there]
+      refute found.key?(without)
+    end
+  end
 end
