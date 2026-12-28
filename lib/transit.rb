@@ -34,6 +34,8 @@ module Transit
   ROAD_MIN_M = 3000       # « sans attendre le car »: not worth showing for a station this close
   STATION_EDGE_M = 300    # a station at most this much further than the nearest stop is taken instead (train mode)
   MIN_TOPO_SHARE = 0.3    # a departure needs this share of the main departure's topos to be chosen
+  MIN_WEEKENDS = 0.5      # a coach line running on a smaller share of the winter's weekends, and on a smaller share
+  MIN_DAYS = 0.25         # of its days, is left out
   RAIL_TYPES = [2, 100, 101, 102, 103, 105, 106, 107, 108, 109, 116, 117].freeze # GTFS route_type of trains
 
   def distance_m(lat1, lon1, lat2, lon2)
@@ -96,7 +98,7 @@ module Transit
   # the map is for weekends, and a weekday-only line is a school bus (Altigo's S26 to the Briançon collège) or a commute.
   def active_services(source, from, to) = service_days(source, from, to).keys.to_set
 
-  # The same services with their number of days in [from, to]: {service_id => days}.
+  # The same services with their days in [from, to]: {service_id => Set of dates}.
   def service_days(source, from, to)
     days = Hash.new { |h, k| h[k] = Set.new }
     each_row(source, "calendar.txt") do |r|
@@ -109,8 +111,11 @@ module Transit
       next unless d.between?(from, to)
       r["exception_type"] == "1" ? days[r["service_id"]] << d : days[r["service_id"]].delete(d)
     end
-    days.select { |_, ds| ds.any? { |d| d.saturday? || d.sunday? } }.transform_values(&:size)
+    days.select { |_, ds| ds.any? { |d| d.saturday? || d.sunday? } }
   end
+
+  # The weekends among some days, each as its Saturday.
+  def weekends(days) = days.filter_map { |d| d.saturday? ? d : d.sunday? ? d - 1 : nil }.to_set
 
   SMALL_WORDS = %w[de du des la le les et en sur sous a à au aux].freeze
   ACRONYMS = %w[SNCF OT EDF TGV TER ZA ZI ZAC RN RD CD SMC PEM].freeze
@@ -202,7 +207,7 @@ module Transit
                                "rail" => RAIL_TYPES.include?(r["route_type"].to_i), "stops" => Set.new, "booking" => on_demand?(r), "ask" => Set.new }
     end
     trips = {}
-    each_row(source, "trips.txt") { |r| trips[r["trip_id"]] = [r["route_id"], services[r["service_id"]], []] if services.key?(r["service_id"]) && lines.key?(r["route_id"]) }
+    each_row(source, "trips.txt") { |r| trips[r["trip_id"]] = [r["route_id"], r["service_id"], []] if services.key?(r["service_id"]) && lines.key?(r["route_id"]) }
     each_row(source, "stop_times.txt") do |r|
       route, _, order = trips[r["trip_id"]]
       next unless route
@@ -211,8 +216,19 @@ module Transit
       lines[route]["ask"] << r["stop_id"] if r["drop_off_type"] == "2" # « phone the agency to arrange a drop off » there
     end
     lines.each_value { |l| l["runs"] = Hash.new(0) }
-    trips.each_value { |route, days, order| lines[route]["runs"][order.sort.map(&:last)] += days if order.any? }
+    trips.each_value { |route, sid, order| lines[route]["runs"][order.sort.map(&:last)] += services[sid].size if order.any? }
     lines.reject! { |_, l| l["stops"].empty? }
+    # A line of a few days (ZOU's 50, from Marseille airport: 7 weekends of 15, no weekday but Fridays) would promise a
+    # coach that is rarely there. A shuttle of the school holidays is kept: few weekends, but every day of several weeks
+    # (La Grave's N5). Counted up to the feed's last day: some feeds publish a few weeks ahead only.
+    all = services.values.reduce(Set.new, :|)
+    ran = Hash.new { |h, k| h[k] = Set.new }
+    trips.values.map { |route, sid, _| [route, sid] }.uniq.each { |route, sid| ran[route].merge(services[sid]) }
+    lines.each do |rid, l|
+      l["weekends"] = weekends(ran[rid]).size.to_f / weekends(all).size
+      l["days"] = ran[rid].size.to_f / all.size
+    end
+    lines.reject! { |_, l| !l["rail"] && l["weekends"] < MIN_WEEKENDS && l["days"] < MIN_DAYS }
     by_stop = Hash.new { |h, k| h[k] = [] }
     lines.each { |rid, l| l["stops"].each { |s| by_stop[s] << rid } }
     stops = []
@@ -222,7 +238,7 @@ module Transit
       stops << { "id" => "#{feed}:#{s['stop_id']}", "name" => tidy(s["stop_name"]), "lat" => s["stop_lat"].to_f, "lon" => s["stop_lon"].to_f,
                  "rail" => rids.any? { |rid| lines[rid]["rail"] }, "lines" => rids.map { |rid| "#{feed}:#{rid}" } }
     end
-    { "stops" => stops, "lines" => lines.to_h { |rid, l| ["#{feed}:#{rid}", { "label" => l["label"], "rail" => l["rail"], "booking" => l["booking"], "ask" => l["ask"].map { |s| "#{feed}:#{s}" }, "stops" => l["stops"].map { |s| "#{feed}:#{s}" },
+    { "stops" => stops, "lines" => lines.to_h { |rid, l| ["#{feed}:#{rid}", { "label" => l["label"], "rail" => l["rail"], "weekends" => l["weekends"], "days" => l["days"], "booking" => l["booking"], "ask" => l["ask"].map { |s| "#{feed}:#{s}" }, "stops" => l["stops"].map { |s| "#{feed}:#{s}" },
                                                                              "runs" => l["runs"].to_h { |ids, n| [ids.map { |s| "#{feed}:#{s}" }, n] } }] } }
   end
 

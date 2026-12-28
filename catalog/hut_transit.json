@@ -11,7 +11,7 @@
       "url": "https://www.data.gouv.fr/api/1/datasets/r/9ae758ec-cd7a-40cd-a890-bb3963224942",
       "title": "Réseau SNCF TGV, Intercités et TER",
       "updated": "2026-12-26",
-      "stops": 4164
+      "stops": 4148
     },
     {
       "slug": "trains-zou-en-provence-alpes-cote-dazur",
@@ -74,14 +74,14 @@
       "url": "https://www.data.gouv.fr/api/1/datasets/r/fff9c08f-6172-4c94-b46e-c0144ae0bd10",
       "title": "Réseau interurbain - Puy-de-Dôme (63)",
       "updated": "2026-11-26",
-      "stops": 441
+      "stops": 437
     },
     {
       "slug": "lignes-des-reseaux-transport-zou-provence-alpes-cote-d-azur-express-3-3",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/1164d75b-4a9f-4c5a-b765-31d861b34fda",
       "title": "Réseau interurbain Express ZOU !",
       "updated": "2026-12-27",
-      "stops": 741
+      "stops": 705
     },
     {
       "slug": "lignes-des-reseaux-transport-zou-provence-alpes-cote-d-azur-proximite-3-3",
@@ -95,7 +95,7 @@
       "url": "https://www.data.gouv.fr/api/1/datasets/r/f5678ab2-c863-4b48-ba1f-9021c7d97634",
       "title": "Réseau urbain Lignes d'Azur",
       "updated": "2026-12-26",
-      "stops": 2594
+      "stops": 2577
     },
     {
       "slug": "donnees-de-transport-en-commun-reseau-altigo-communaute-de-communes-du-brianconnais-format-gtfs",
@@ -109,7 +109,7 @@
       "url": "https://www.data.gouv.fr/api/1/datasets/r/d747fe79-2915-4cdd-8cc5-51a810baaca5",
       "title": "Réseau interurbain liO Occitanie",
       "updated": "2026-12-27",
-      "stops": 4620
+      "stops": 4612
     },
     {
       "slug": "arrets-horaires-et-parcours-theoriques-des-reseaux-naq-pat-nva-m-1",
@@ -123,7 +123,7 @@
       "url": "https://transport.data.gouv.fr/resources/83635/download",
       "title": "Réseau interurbain Fluo Grand-Est",
       "updated": "2026-12-24",
-      "stops": 3998
+      "stops": 3979
     },
     {
       "slug": "reseau-de-transport-interurbain-mobigo-en-bourgogne-franche-comte",
@@ -144,7 +144,7 @@
       "url": "https://www.data.gouv.fr/api/1/datasets/r/28d3c8bf-97f7-40ed-be9f-00e737f74757",
       "title": "Réseau interurbain Mobigo (Données au format GTFS des lignes régulières de la Région)",
       "updated": "2026-06-24",
-      "stops": 1478
+      "stops": 1463
     },
     {
       "slug": "reseau-de-transport-interurbain-mobigo-en-bourgogne-franche-comte",
@@ -158,7 +158,7 @@
       "url": "https://www.data.gouv.fr/api/1/datasets/r/4001fba7-6078-4345-8859-f424b787c3a7",
       "title": "Réseau interurbain Mobigo (Données du réseau Mobigo dans le Jura - 39)",
       "updated": "2026-09-30",
-      "stops": 160
+      "stops": 151
     },
     {
       "slug": "reseau-de-transport-interurbain-mobigo-en-bourgogne-franche-comte",
@@ -172,7 +172,7 @@
       "url": "https://www.data.gouv.fr/api/1/datasets/r/6f4787d8-30d8-4a75-845a-1e1dfb71c15a",
       "title": "Réseau interurbain Mobigo (Données du réseau Mobigo dans la Nièvre - 58)",
       "updated": "2026-12-16",
-      "stops": 217
+      "stops": 211
     },
     {
       "slug": "reseau-de-transport-interurbain-mobigo-en-bourgogne-franche-comte",
@@ -16711,190 +16711,190 @@
           "mode": "bus",
           "legs": [
             {
-              "line": "50",
+              "line": "55",
               "kind": "car",
               "to": "Le Monêtier-les-Bains, Serre Chevalier - l'Église",
-              "min": 50
+              "min": 40
             }
           ],
-          "station": "Mont-Dauphin - Guillestre",
+          "station": "Briançon",
           "road": {
-            "m": 46015,
-            "min": 76,
+            "m": 18164,
+            "min": 43,
             "bike": {
-              "m": 45742,
-              "up": 834,
-              "down": 206,
+              "m": 17644,
+              "up": 347,
+              "down": 35,
               "profile": [
                 [
                   0.0,
-                  888
+                  1203
                 ],
                 [
-                  1.1,
-                  903
-                ],
-                [
-                  2.2,
-                  921
-                ],
-                [
-                  3.4,
-                  903
-                ],
-                [
-                  4.5,
-                  908
-                ],
-                [
-                  5.6,
-                  920
-                ],
-                [
-                  6.7,
-                  922
-                ],
-                [
-                  7.9,
-                  928
-                ],
-                [
-                  9.0,
-                  943
-                ],
-                [
-                  10.1,
-                  947
-                ],
-                [
-                  11.2,
-                  952
-                ],
-                [
-                  12.3,
-                  961
-                ],
-                [
-                  13.5,
-                  988
-                ],
-                [
-                  14.6,
-                  1012
-                ],
-                [
-                  15.7,
-                  1096
-                ],
-                [
-                  16.8,
-                  1176
-                ],
-                [
-                  18.0,
+                  0.4,
                   1202
                 ],
                 [
-                  19.1,
-                  1224
+                  0.9,
+                  1212
                 ],
                 [
-                  20.2,
-                  1168
+                  1.3,
+                  1221
                 ],
                 [
-                  21.3,
-                  1150
+                  1.7,
+                  1244
                 ],
                 [
-                  22.4,
-                  1166
+                  2.2,
+                  1271
                 ],
                 [
-                  23.6,
-                  1165
+                  2.6,
+                  1294
                 ],
                 [
-                  24.7,
-                  1170
+                  3.0,
+                  1300
                 ],
                 [
-                  25.8,
-                  1176
+                  3.5,
+                  1306
                 ],
                 [
-                  26.9,
-                  1185
+                  3.9,
+                  1312
                 ],
                 [
-                  28.1,
-                  1200
+                  4.4,
+                  1330
                 ],
                 [
-                  29.2,
-                  1232
+                  4.8,
+                  1332
                 ],
                 [
-                  30.3,
-                  1296
+                  5.2,
+                  1335
                 ],
                 [
-                  31.4,
-                  1313
+                  5.7,
+                  1348
                 ],
                 [
-                  32.5,
-                  1334
-                ],
-                [
-                  33.7,
+                  6.1,
                   1354
                 ],
                 [
-                  34.8,
-                  1357
+                  6.5,
+                  1366
                 ],
                 [
-                  35.9,
+                  7.0,
+                  1360
+                ],
+                [
+                  7.4,
+                  1358
+                ],
+                [
+                  7.8,
+                  1370
+                ],
+                [
+                  8.3,
                   1375
                 ],
                 [
-                  37.0,
-                  1383
+                  8.7,
+                  1375
                 ],
                 [
-                  38.2,
-                  1395
+                  9.1,
+                  1380
                 ],
                 [
-                  39.3,
-                  1411
+                  9.6,
+                  1384
                 ],
                 [
-                  40.4,
-                  1435
+                  10.0,
+                  1391
                 ],
                 [
-                  41.5,
-                  1454
+                  10.5,
+                  1394
                 ],
                 [
-                  42.6,
-                  1495
+                  10.9,
+                  1400
                 ],
                 [
-                  43.8,
-                  1506
+                  11.3,
+                  1405
                 ],
                 [
-                  44.9,
+                  11.8,
+                  1412
+                ],
+                [
+                  12.2,
+                  1419
+                ],
+                [
+                  12.6,
+                  1429
+                ],
+                [
+                  13.1,
+                  1439
+                ],
+                [
+                  13.5,
+                  1445
+                ],
+                [
+                  13.9,
+                  1451
+                ],
+                [
+                  14.4,
+                  1462
+                ],
+                [
+                  14.8,
+                  1484
+                ],
+                [
+                  15.2,
+                  1497
+                ],
+                [
+                  15.7,
+                  1508
+                ],
+                [
+                  16.1,
+                  1494
+                ],
+                [
+                  16.5,
+                  1499
+                ],
+                [
+                  17.0,
+                  1503
+                ],
+                [
+                  17.4,
                   1516
                 ]
               ]
             },
-            "from": "Mont-Dauphin - Guillestre"
+            "from": "Briançon"
           },
-          "ride_min": 50
+          "ride_min": 40
         },
         {
           "dep": {
@@ -22038,230 +22038,6 @@
           }
         }
       ]
-    },
-    "BK_STRUCTURE:98": {
-      "dep": {
-        "name": "Saint-Paul-sur-Ubaye",
-        "ele": 1466,
-        "main": false,
-        "count": 2,
-        "source": "c2c"
-      },
-      "stop": "Village",
-      "walk": {
-        "m": 130,
-        "up": 10,
-        "down": 0
-      },
-      "mode": "bus",
-      "legs": [
-        {
-          "line": "50",
-          "kind": "car",
-          "to": "Saint-Paul-sur-Ubaye, Village",
-          "min": 260
-        }
-      ],
-      "station": "Aix-en-Provence TGV",
-      "others": [
-        {
-          "dep": {
-            "name": "Maljasset - Village",
-            "ele": 1910
-          }
-        },
-        {
-          "dep": {
-            "name": "Maljasset",
-            "ele": 1900
-          }
-        },
-        {
-          "mode": "road",
-          "dep": {
-            "name": "Pont Vouté",
-            "ele": 1660
-          },
-          "station": "Mont-Dauphin - Guillestre",
-          "road": {
-            "m": 39363,
-            "min": 54,
-            "bike": {
-              "m": 38364,
-              "up": 1459,
-              "down": 683,
-              "profile": [
-                [
-                  0.0,
-                  888
-                ],
-                [
-                  0.9,
-                  895
-                ],
-                [
-                  1.8,
-                  906
-                ],
-                [
-                  2.6,
-                  921
-                ],
-                [
-                  3.5,
-                  967
-                ],
-                [
-                  4.4,
-                  1001
-                ],
-                [
-                  5.3,
-                  1078
-                ],
-                [
-                  6.1,
-                  1180
-                ],
-                [
-                  7.0,
-                  1257
-                ],
-                [
-                  7.9,
-                  1367
-                ],
-                [
-                  8.8,
-                  1456
-                ],
-                [
-                  9.6,
-                  1531
-                ],
-                [
-                  10.5,
-                  1602
-                ],
-                [
-                  11.4,
-                  1634
-                ],
-                [
-                  12.3,
-                  1642
-                ],
-                [
-                  13.1,
-                  1633
-                ],
-                [
-                  14.0,
-                  1660
-                ],
-                [
-                  14.9,
-                  1676
-                ],
-                [
-                  15.8,
-                  1741
-                ],
-                [
-                  16.6,
-                  1812
-                ],
-                [
-                  17.5,
-                  1890
-                ],
-                [
-                  18.4,
-                  1946
-                ],
-                [
-                  19.3,
-                  1984
-                ],
-                [
-                  20.2,
-                  2034
-                ],
-                [
-                  21.0,
-                  2084
-                ],
-                [
-                  21.9,
-                  2069
-                ],
-                [
-                  22.8,
-                  1997
-                ],
-                [
-                  23.7,
-                  1915
-                ],
-                [
-                  24.5,
-                  1828
-                ],
-                [
-                  25.4,
-                  1739
-                ],
-                [
-                  26.3,
-                  1665
-                ],
-                [
-                  27.2,
-                  1629
-                ],
-                [
-                  28.0,
-                  1559
-                ],
-                [
-                  28.9,
-                  1459
-                ],
-                [
-                  29.8,
-                  1475
-                ],
-                [
-                  30.7,
-                  1500
-                ],
-                [
-                  31.5,
-                  1527
-                ],
-                [
-                  32.4,
-                  1603
-                ],
-                [
-                  33.3,
-                  1634
-                ],
-                [
-                  34.2,
-                  1653
-                ],
-                [
-                  35.1,
-                  1662
-                ]
-              ]
-            },
-            "from": "Mont-Dauphin - Guillestre"
-          }
-        }
-      ],
-      "ride_min": 260
     },
     "BK_STRUCTURE:xxx5snuwv3sr": {
       "dep": {
@@ -40458,190 +40234,190 @@
           "mode": "bus",
           "legs": [
             {
-              "line": "50",
+              "line": "55",
               "kind": "car",
               "to": "Le Monêtier-les-Bains, Serre Chevalier - l'Église",
-              "min": 50
+              "min": 40
             }
           ],
-          "station": "Mont-Dauphin - Guillestre",
+          "station": "Briançon",
           "road": {
-            "m": 43936,
-            "min": 74,
+            "m": 16086,
+            "min": 41,
             "bike": {
-              "m": 43643,
-              "up": 842,
-              "down": 193,
+              "m": 15544,
+              "up": 351,
+              "down": 19,
               "profile": [
                 [
                   0.0,
-                  888
+                  1203
                 ],
                 [
-                  1.1,
-                  900
+                  0.4,
+                  1202
                 ],
                 [
-                  2.1,
-                  919
+                  0.8,
+                  1207
                 ],
                 [
-                  3.2,
-                  904
+                  1.2,
+                  1217
                 ],
                 [
-                  4.3,
-                  910
+                  1.5,
+                  1232
                 ],
                 [
-                  5.4,
-                  922
+                  1.9,
+                  1255
                 ],
                 [
-                  6.4,
-                  921
+                  2.3,
+                  1276
                 ],
                 [
-                  7.5,
-                  926
+                  2.7,
+                  1295
                 ],
                 [
-                  8.6,
-                  946
+                  3.1,
+                  1300
                 ],
                 [
-                  9.6,
-                  940
+                  3.5,
+                  1303
                 ],
                 [
-                  10.7,
-                  948
+                  3.8,
+                  1315
                 ],
                 [
-                  11.8,
-                  957
+                  4.2,
+                  1316
                 ],
                 [
-                  12.8,
-                  969
-                ],
-                [
-                  13.9,
-                  975
-                ],
-                [
-                  15.0,
-                  1042
-                ],
-                [
-                  16.1,
-                  1124
-                ],
-                [
-                  17.1,
-                  1193
-                ],
-                [
-                  18.2,
-                  1205
-                ],
-                [
-                  19.3,
-                  1216
-                ],
-                [
-                  20.3,
-                  1159
-                ],
-                [
-                  21.4,
-                  1151
-                ],
-                [
-                  22.5,
-                  1164
-                ],
-                [
-                  23.6,
-                  1165
-                ],
-                [
-                  24.6,
-                  1172
-                ],
-                [
-                  25.7,
-                  1175
-                ],
-                [
-                  26.8,
-                  1185
-                ],
-                [
-                  27.8,
-                  1197
-                ],
-                [
-                  28.9,
-                  1223
-                ],
-                [
-                  30.0,
-                  1281
-                ],
-                [
-                  31.0,
-                  1306
-                ],
-                [
-                  32.1,
+                  4.6,
                   1333
                 ],
                 [
-                  33.2,
-                  1347
+                  5.0,
+                  1332
                 ],
                 [
-                  34.3,
-                  1365
+                  5.4,
+                  1338
                 ],
                 [
-                  35.3,
+                  5.8,
+                  1350
+                ],
+                [
+                  6.1,
+                  1354
+                ],
+                [
+                  6.5,
                   1366
                 ],
                 [
-                  36.4,
+                  6.9,
+                  1364
+                ],
+                [
+                  7.3,
+                  1356
+                ],
+                [
+                  7.7,
+                  1363
+                ],
+                [
+                  8.1,
+                  1373
+                ],
+                [
+                  8.4,
+                  1375
+                ],
+                [
+                  8.8,
                   1379
                 ],
                 [
-                  37.5,
-                  1390
+                  9.2,
+                  1380
                 ],
                 [
-                  38.5,
-                  1401
+                  9.6,
+                  1384
                 ],
                 [
-                  39.6,
-                  1419
+                  10.0,
+                  1391
                 ],
                 [
-                  40.7,
-                  1440
+                  10.4,
+                  1394
                 ],
                 [
-                  41.8,
-                  1454
+                  10.7,
+                  1397
                 ],
                 [
-                  42.8,
+                  11.1,
+                  1403
+                ],
+                [
+                  11.5,
+                  1408
+                ],
+                [
+                  11.9,
+                  1414
+                ],
+                [
+                  12.3,
+                  1420
+                ],
+                [
+                  12.7,
+                  1430
+                ],
+                [
+                  13.1,
+                  1436
+                ],
+                [
+                  13.4,
+                  1444
+                ],
+                [
+                  13.8,
+                  1448
+                ],
+                [
+                  14.2,
+                  1453
+                ],
+                [
+                  14.6,
+                  1478
+                ],
+                [
+                  15.0,
+                  1489
+                ],
+                [
+                  15.4,
                   1536
                 ]
               ]
             },
-            "from": "Mont-Dauphin - Guillestre"
+            "from": "Briançon"
           },
-          "ride_min": 50
+          "ride_min": 40
         },
         {
           "dep": {

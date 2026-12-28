@@ -354,4 +354,20 @@ class TestTransit < Minitest::Test
       assert_equal({ wanted => 20 }, Transit.ride_minutes(dir, [wanted], from: WINTER[0], to: WINTER[1]))
     end
   end
+
+  # Over the period the feed publishes (here January), a coach of a few days is left out; one of every weekend, or of
+  # every day of the holidays, is kept.
+  def test_a_line_of_a_few_days_is_left_out
+    Dir.mktmpdir do |dir|
+      { "calendar.txt" => "service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date\nALL,1,1,1,1,1,1,1,20270101,20270131\nSAT,0,0,0,0,0,1,0,20270101,20270131\nHOL,1,1,1,1,1,1,1,20270104,20270117\nFEW,0,0,0,0,0,1,1,20270108,20270110\n",
+        "routes.txt" => "route_id,route_short_name,route_long_name,route_type\nA,A,A,3\nB,50,Airport,3\nT,,Train,2\nW,W,W,3\nH,H,H,3\n",
+        "trips.txt" => "route_id,service_id,trip_id\nA,ALL,a\nB,FEW,b\nT,FEW,t\nW,SAT,w\nH,HOL,h\n",
+        "stop_times.txt" => "trip_id,arrival_time,departure_time,stop_id,stop_sequence\na,08:00:00,08:00:00,S1,1\nb,08:00:00,08:00:00,S2,1\nt,08:00:00,08:00:00,S3,1\nw,08:00:00,08:00:00,S1,1\nh,08:00:00,08:00:00,S1,1\n",
+        "stops.txt" => "stop_id,stop_name,stop_lat,stop_lon\nS1,One,45.1,6.1\nS2,Two,45.2,6.2\nS3,Three,45.3,6.3\n"
+      }.each { |name, body| File.write(File.join(dir, name), body) }
+      data = Transit.read_feed(dir, feed: "f", from: WINTER[0], to: WINTER[1])
+      assert_equal %w[f:A f:H f:T f:W], data["lines"].keys.sort, "trains are kept whatever their days"
+      assert_equal %w[One Three], data["stops"].map { |s| s["name"] }.sort
+    end
+  end
 end
