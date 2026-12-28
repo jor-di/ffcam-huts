@@ -94,7 +94,10 @@ module Transit
 
   # service_id of the feed running at least one Saturday or Sunday of [from, to] (calendar.txt and calendar_dates.txt):
   # the map is for weekends, and a weekday-only line is a school bus (Altigo's S26 to the Briançon collège) or a commute.
-  def active_services(source, from, to)
+  def active_services(source, from, to) = service_days(source, from, to).keys.to_set
+
+  # The same services with their number of days in [from, to]: {service_id => days}.
+  def service_days(source, from, to)
     days = Hash.new { |h, k| h[k] = Set.new }
     each_row(source, "calendar.txt") do |r|
       s, e = Date.strptime(r["start_date"], "%Y%m%d"), Date.strptime(r["end_date"], "%Y%m%d")
@@ -106,7 +109,7 @@ module Transit
       next unless d.between?(from, to)
       r["exception_type"] == "1" ? days[r["service_id"]] << d : days[r["service_id"]].delete(d)
     end
-    days.select { |_, ds| ds.any? { |d| d.saturday? || d.sunday? } }.keys.to_set
+    days.select { |_, ds| ds.any? { |d| d.saturday? || d.sunday? } }.transform_values(&:size)
   end
 
   SMALL_WORDS = %w[de du des la le les et en sur sous a à au aux].freeze
@@ -154,7 +157,7 @@ module Transit
 
   # Median ride time in minutes of each wanted [route_id, board_stops, alight_stops] (raw GTFS ids; a stop is often two
   # platforms, one per direction) on the trips running in [from, to]: {wanted => minutes or nil}. A trip counts when it
-  # passes one of the board stops, then one of the alight stops. A second reading of stop_times.txt, for the few lines
+  # passes one of the board stops, then one of the alight stops; without any, the trips the other way are read. A second reading of stop_times.txt, for the few lines
   # shown on the map.
   def ride_minutes(source, wanted, from:, to:)
     services = active_services(source, from, to)
@@ -171,36 +174,44 @@ module Transit
       seen[r["trip_id"]] << [r["stop_sequence"].to_i, r["stop_id"], h * 3600 + m * 60 + s]
     end
     wanted.to_h do |w|
-      route, board, alight = w
-      rides = seen.filter_map do |trip, at|
-        next unless trips[trip] == route
-        at = at.sort
-        a = at.find { |_, sid, _| board.include?(sid) } or next
-        b = at.reverse.find { |seq, sid, _| alight.include?(sid) && seq > a[0] } or next
-        (b[2] - a[2]) / 60.0
-      end.sort
+      route, *ends = w
+      # the way there, else the way back (a stop served in one direction only)
+      rides = [ends, ends.reverse].lazy.map do |board, alight|
+        seen.filter_map do |trip, at|
+          next unless trips[trip] == route
+          at = at.sort
+          a = at.find { |_, sid, _| board.include?(sid) } or next
+          b = at.reverse.find { |seq, sid, _| alight.include?(sid) && seq > a[0] } or next
+          (b[2] - a[2]) / 60.0
+        end.sort
+      end.find(&:any?) || []
       [w, rides.empty? ? nil : rides[rides.size / 2].round]
     end
   end
 
   # The stops of a feed served in [from, to], with their lines: {"stops" => [{id, name, lat, lon, rail, lines}],
   # "lines" => {route_id => {label, rail, stops}}}. Stops and lines get ids prefixed by `feed` (unique across feeds).
+  # A line's "runs" are its distinct trips: {[stop ids in order] => departures in [from, to]}.
   def read_feed(source, feed:, from:, to:)
-    services = active_services(source, from, to)
+    services = service_days(source, from, to)
     return nil if services.empty?
     lines = {}
     each_row(source, "routes.txt") do |r|
       next if school?(r)
-      lines[r["route_id"]] = { "label" => line_label(r["route_short_name"], r["route_long_name"]),
+      lines[r["route_id"]] = { "label" => r["route_type"] == "7" ? "Funiculaire" : line_label(r["route_short_name"], r["route_long_name"]),
                                "rail" => RAIL_TYPES.include?(r["route_type"].to_i), "stops" => Set.new, "booking" => on_demand?(r), "ask" => Set.new }
     end
     trips = {}
-    each_row(source, "trips.txt") { |r| trips[r["trip_id"]] = r["route_id"] if services.include?(r["service_id"]) && lines.key?(r["route_id"]) }
+    each_row(source, "trips.txt") { |r| trips[r["trip_id"]] = [r["route_id"], services[r["service_id"]], []] if services.key?(r["service_id"]) && lines.key?(r["route_id"]) }
     each_row(source, "stop_times.txt") do |r|
-      route = trips[r["trip_id"]] or next
+      route, _, order = trips[r["trip_id"]]
+      next unless route
+      order << [r["stop_sequence"].to_i, r["stop_id"]]
       lines[route]["stops"] << r["stop_id"]
       lines[route]["ask"] << r["stop_id"] if r["drop_off_type"] == "2" # « phone the agency to arrange a drop off » there
     end
+    lines.each_value { |l| l["runs"] = Hash.new(0) }
+    trips.each_value { |route, days, order| lines[route]["runs"][order.sort.map(&:last)] += days if order.any? }
     lines.reject! { |_, l| l["stops"].empty? }
     by_stop = Hash.new { |h, k| h[k] = [] }
     lines.each { |rid, l| l["stops"].each { |s| by_stop[s] << rid } }
@@ -211,7 +222,8 @@ module Transit
       stops << { "id" => "#{feed}:#{s['stop_id']}", "name" => tidy(s["stop_name"]), "lat" => s["stop_lat"].to_f, "lon" => s["stop_lon"].to_f,
                  "rail" => rids.any? { |rid| lines[rid]["rail"] }, "lines" => rids.map { |rid| "#{feed}:#{rid}" } }
     end
-    { "stops" => stops, "lines" => lines.to_h { |rid, l| ["#{feed}:#{rid}", { "label" => l["label"], "rail" => l["rail"], "booking" => l["booking"], "ask" => l["ask"].map { |s| "#{feed}:#{s}" }, "stops" => l["stops"].map { |s| "#{feed}:#{s}" } }] } }
+    { "stops" => stops, "lines" => lines.to_h { |rid, l| ["#{feed}:#{rid}", { "label" => l["label"], "rail" => l["rail"], "booking" => l["booking"], "ask" => l["ask"].map { |s| "#{feed}:#{s}" }, "stops" => l["stops"].map { |s| "#{feed}:#{s}" },
+                                                                             "runs" => l["runs"].to_h { |ids, n| [ids.map { |s| "#{feed}:#{s}" }, n] } }] } }
   end
 
   # ---------- the network: every served stop of every feed, with a grid to find what is near ----------
@@ -268,35 +280,57 @@ module Transit
 
     def station_near(lat, lon, radius = STATION_NEAR_M) = near(lat, lon, radius).find { |_, s| s["rail"] }&.last
 
-    # The station a coach line goes to (one of its stops within STATION_NEAR_M of a station): [station, that stop], nil
-    # if none. When it serves several, the one nearest to `toward` ([lat, lon]).
-    def station_of(line, toward)
+    # How many times this winter one trip of `line` links stops `a` and `b` (any platform of each), in its busier
+    # direction: a stop may be served one way only, its twin of the other side being further than CHANGE_M (Le Lauzet,
+    # Le Barattet). Serving both stops is not enough: Les Arcs' shuttle 2 climbs from the valley once a day and stops at
+    # Arc 1600, its other trips going on to Arc 2000.
+    def departures(line, a, b)
+      (@departures ||= {})[[line, a, b]] ||= begin
+        pa, pb = platforms(line, a).to_set, platforms(line, b).to_set
+        [[pa, pb], [pb, pa]].map do |from, to|
+          @lines[line]["runs"].sum { |ids, n| (i = ids.index { |s| from.include?(s) }) && ids.rindex { |s| to.include?(s) }.to_i > i ? n : 0 }
+        end.max
+      end
+    end
+
+    # The station from which `line` brings people to stop `to` (one of its stops within STATION_NEAR_M of a station):
+    # [station, that stop], nil if none. When there are several, the one nearest to `toward` ([lat, lon]), taken at the
+    # stop nearest to it.
+    def station_of(line, toward, to)
       @station_of ||= {}
       found = @station_of[line] ||= @lines[line]["stops"].filter_map do |sid|
         s = @stops[sid] or next
         (st = station_near(s["lat"], s["lon"])) && [st, s]
-      end.uniq { |st, _| st["name"] }
-      found.min_by { |st, _| Transit.distance_m(toward[0], toward[1], st["lat"], st["lon"]) }
+      end
+      found.select { |_, s| departures(line, s["id"], to).positive? }
+           .min_by { |st, s| [Transit.distance_m(toward[0], toward[1], st["lat"], st["lon"]), Transit.distance_m(s["lat"], s["lon"], st["lat"], st["lon"])] }
     end
 
     # How to come from a station to `stop`: [station, [line, ...], [[board, alight], ...]] with one line (direct) or
     # two (one change, the first line going to the station), and the stop ids where each is taken and left; nil if no
-    # station is reachable with at most one change.
+    # station is reachable with at most one change. With a change, the pair of lines running most often (the number of
+    # departures of the rarer one): the funicular to Arc 1600, not the 7:00 shuttle.
     def from_station(stop, toward)
       coach = stop["lines"].reject { |l| @lines[l]["rail"] }
-      coach.each { |l| (st, b = station_of(l, toward)) and return [st, [l], [[b["id"], stop["id"]]]] }
+      coach.each { |l| (st, b = station_of(l, toward, stop["id"])) and return [st, [l], [[b["id"], stop["id"]]]] }
+      best, most = nil, 0
       coach.each do |l|
         @lines[l]["stops"].each do |sid|
           s = @stops[sid] or next
+          n = departures(l, sid, stop["id"])
+          next unless n > most
           near(s["lat"], s["lon"], CHANGE_M).each do |_, t|
             (t["lines"] - coach).each do |l2|
-              next if @lines[l2]["rail"] || !@lines[l2]["stops"].include?(t["id"])
-              (st, b = station_of(l2, toward)) and return [st, [l2, l], [[b["id"], t["id"]], [s["id"], stop["id"]]]]
+              next if @lines[l2]["rail"]
+              st, b = station_of(l2, toward, t["id"])
+              next unless st
+              often = [n, departures(l2, b["id"], t["id"])].min
+              best, most = [st, [l2, l], [[b["id"], t["id"]], [sid, stop["id"]]]], often if often > most
             end
           end
         end
       end
-      nil
+      best
     end
 
     # The nearest station to a point within `radius` metres.

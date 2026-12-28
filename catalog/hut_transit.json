@@ -217,6 +217,13 @@
       "stops": 96
     },
     {
+      "slug": "funiculaire-des-arcs",
+      "url": "https://transport.data.gouv.fr/resources/83848/download",
+      "title": "Funiculaire des Arcs",
+      "updated": "2026-10-13",
+      "stops": 4
+    },
+    {
       "slug": "meribus-ete",
       "url": "https://transport.data.gouv.fr/resources/82682/download",
       "title": "Navette saisonnière Méribus",
@@ -1677,14 +1684,14 @@
         {
           "line": "960",
           "kind": "car",
-          "to": "Bagnères-de-Bigorre, La Mongie - Pic du Midi - Office du tourisme",
-          "min": 90
+          "to": "Bagnères-De-Bigorre - Église",
+          "min": 45
         },
         {
           "line": "Skibus Bagnères-de-Bigorre <> La Mongie",
           "kind": "navette",
           "to": "Campan, Artigues - Artigues",
-          "min": 10
+          "min": 33
         }
       ],
       "station": "Tarbes",
@@ -1864,7 +1871,7 @@
         },
         "from": "Tarbes"
       },
-      "ride_min": 100
+      "ride_min": 78
     },
     "BK_STRUCTURE:116": {
       "dep": {
@@ -4518,7 +4525,7 @@
           "line": "02",
           "kind": "navette",
           "to": "Chamonix-Mont-Blanc, Centre Technique",
-          "min": 7
+          "min": 5
         }
       ],
       "station": "Les Pélerins",
@@ -4698,7 +4705,7 @@
         },
         "from": "Les Pélerins"
       },
-      "ride_min": 7
+      "ride_min": 5
     },
     "BK_STRUCTURE:34": {
       "dep": {
@@ -4721,7 +4728,8 @@
           "line": "Y84",
           "kind": "car",
           "to": "Les Contamines-Montjoie, Le Barattet",
-          "booking": true
+          "booking": true,
+          "min": 36
         }
       ],
       "station": "Saint-Gervais-les-Bains-Le Fayet",
@@ -4919,7 +4927,8 @@
               "line": "Y84",
               "kind": "car",
               "to": "Les Contamines-Montjoie, Le Barattet",
-              "booking": true
+              "booking": true,
+              "min": 36
             }
           ],
           "station": "Saint-Gervais-les-Bains-Le Fayet",
@@ -5098,9 +5107,11 @@
               ]
             },
             "from": "Saint-Gervais-les-Bains-Le Fayet"
-          }
+          },
+          "ride_min": 36
         }
-      ]
+      ],
+      "ride_min": 36
     },
     "BK_STRUCTURE:36": {
       "mode": "road",
@@ -5681,9 +5692,16 @@
       "mode": "bus",
       "legs": [
         {
+          "line": "Funiculaire",
+          "kind": "navette",
+          "to": "Bourg-Saint-Maurice, Arc 1600",
+          "min": 7
+        },
+        {
           "line": "2",
           "kind": "navette",
-          "to": "Bourg-Saint-Maurice, Arc 2000"
+          "to": "Bourg-Saint-Maurice, Arc 2000",
+          "min": 30
         }
       ],
       "station": "Bourg-Saint-Maurice",
@@ -6062,10 +6080,10 @@
           "mode": "bus",
           "legs": [
             {
-              "line": "2",
+              "line": "Funiculaire",
               "kind": "navette",
-              "to": "Bourg-Saint-Maurice, Arc 1600 Funiculaire",
-              "min": 25
+              "to": "Bourg-Saint-Maurice, Arc 1600",
+              "min": 7
             },
             {
               "line": "1",
@@ -6251,9 +6269,10 @@
             },
             "from": "Bourg-Saint-Maurice"
           },
-          "ride_min": 43
+          "ride_min": 25
         }
-      ]
+      ],
+      "ride_min": 37
     },
     "BK_STRUCTURE:40": {
       "dep": {
@@ -15702,10 +15721,188 @@
             {
               "line": "P5",
               "kind": "train",
-              "to": "Orcières 1850 Gare Routière"
+              "to": "Orcières 1850 Gare Routière",
+              "min": 55
             }
           ],
-          "station": "Embrun"
+          "station": "Gap",
+          "road": {
+            "m": 37805,
+            "min": 52,
+            "bike": {
+              "m": 36327,
+              "up": 1495,
+              "down": 419,
+              "profile": [
+                [
+                  0.0,
+                  743
+                ],
+                [
+                  0.8,
+                  760
+                ],
+                [
+                  1.7,
+                  794
+                ],
+                [
+                  2.5,
+                  831
+                ],
+                [
+                  3.4,
+                  894
+                ],
+                [
+                  4.2,
+                  938
+                ],
+                [
+                  5.0,
+                  1018
+                ],
+                [
+                  5.9,
+                  1086
+                ],
+                [
+                  6.7,
+                  1160
+                ],
+                [
+                  7.6,
+                  1232
+                ],
+                [
+                  8.4,
+                  1308
+                ],
+                [
+                  9.2,
+                  1369
+                ],
+                [
+                  10.1,
+                  1425
+                ],
+                [
+                  10.9,
+                  1356
+                ],
+                [
+                  11.8,
+                  1299
+                ],
+                [
+                  12.6,
+                  1304
+                ],
+                [
+                  13.5,
+                  1341
+                ],
+                [
+                  14.3,
+                  1351
+                ],
+                [
+                  15.1,
+                  1296
+                ],
+                [
+                  16.0,
+                  1244
+                ],
+                [
+                  16.8,
+                  1204
+                ],
+                [
+                  17.7,
+                  1188
+                ],
+                [
+                  18.5,
+                  1130
+                ],
+                [
+                  19.3,
+                  1125
+                ],
+                [
+                  20.2,
+                  1133
+                ],
+                [
+                  21.0,
+                  1146
+                ],
+                [
+                  21.9,
+                  1161
+                ],
+                [
+                  22.7,
+                  1180
+                ],
+                [
+                  23.5,
+                  1184
+                ],
+                [
+                  24.4,
+                  1216
+                ],
+                [
+                  25.2,
+                  1264
+                ],
+                [
+                  26.1,
+                  1300
+                ],
+                [
+                  26.9,
+                  1336
+                ],
+                [
+                  27.7,
+                  1381
+                ],
+                [
+                  28.6,
+                  1430
+                ],
+                [
+                  29.4,
+                  1498
+                ],
+                [
+                  30.3,
+                  1586
+                ],
+                [
+                  31.1,
+                  1683
+                ],
+                [
+                  31.9,
+                  1713
+                ],
+                [
+                  32.8,
+                  1776
+                ],
+                [
+                  33.6,
+                  1820
+                ]
+              ]
+            },
+            "from": "Gap"
+          },
+          "ride_min": 55
         },
         {
           "dep": {
@@ -16516,186 +16713,188 @@
             {
               "line": "50",
               "kind": "car",
-              "to": "Le Monêtier-les-Bains, Serre Chevalier - l'Église"
+              "to": "Le Monêtier-les-Bains, Serre Chevalier - l'Église",
+              "min": 50
             }
           ],
-          "station": "L'Argentière les Écrins",
+          "station": "Mont-Dauphin - Guillestre",
           "road": {
-            "m": 32354,
-            "min": 63,
+            "m": 46015,
+            "min": 76,
             "bike": {
-              "m": 32081,
-              "up": 685,
-              "down": 147,
+              "m": 45742,
+              "up": 834,
+              "down": 206,
               "profile": [
                 [
                   0.0,
-                  977
+                  888
                 ],
                 [
-                  0.8,
-                  997
+                  1.1,
+                  903
                 ],
                 [
-                  1.6,
-                  1060
+                  2.2,
+                  921
                 ],
                 [
-                  2.4,
-                  1118
+                  3.4,
+                  903
                 ],
                 [
-                  3.1,
-                  1164
+                  4.5,
+                  908
                 ],
                 [
-                  3.9,
-                  1203
+                  5.6,
+                  920
                 ],
                 [
-                  4.7,
-                  1209
-                ],
-                [
-                  5.5,
-                  1225
-                ],
-                [
-                  6.3,
-                  1191
-                ],
-                [
-                  7.1,
-                  1147
+                  6.7,
+                  922
                 ],
                 [
                   7.9,
-                  1148
+                  928
                 ],
                 [
-                  8.7,
-                  1165
+                  9.0,
+                  943
                 ],
                 [
-                  9.4,
-                  1153
+                  10.1,
+                  947
                 ],
                 [
-                  10.2,
-                  1171
+                  11.2,
+                  952
                 ],
                 [
-                  11.0,
-                  1172
+                  12.3,
+                  961
                 ],
                 [
-                  11.8,
-                  1171
+                  13.5,
+                  988
                 ],
                 [
-                  12.6,
-                  1178
-                ],
-                [
-                  13.4,
-                  1185
-                ],
-                [
-                  14.2,
-                  1194
-                ],
-                [
-                  14.9,
-                  1203
+                  14.6,
+                  1012
                 ],
                 [
                   15.7,
-                  1237
+                  1096
                 ],
                 [
-                  16.5,
-                  1283
+                  16.8,
+                  1176
                 ],
                 [
-                  17.3,
-                  1304
+                  18.0,
+                  1202
                 ],
                 [
-                  18.1,
-                  1313
+                  19.1,
+                  1224
                 ],
                 [
-                  18.9,
-                  1333
+                  20.2,
+                  1168
                 ],
                 [
-                  19.7,
-                  1345
+                  21.3,
+                  1150
                 ],
                 [
-                  20.4,
-                  1363
-                ],
-                [
-                  21.2,
-                  1354
-                ],
-                [
-                  22.0,
-                  1372
-                ],
-                [
-                  22.8,
-                  1376
+                  22.4,
+                  1166
                 ],
                 [
                   23.6,
-                  1382
+                  1165
                 ],
                 [
-                  24.4,
-                  1394
+                  24.7,
+                  1170
                 ],
                 [
-                  25.2,
-                  1403
+                  25.8,
+                  1176
                 ],
                 [
-                  26.0,
-                  1414
+                  26.9,
+                  1185
                 ],
                 [
-                  26.7,
-                  1431
+                  28.1,
+                  1200
                 ],
                 [
-                  27.5,
-                  1444
+                  29.2,
+                  1232
                 ],
                 [
-                  28.3,
-                  1460
+                  30.3,
+                  1296
                 ],
                 [
-                  29.1,
-                  1491
+                  31.4,
+                  1313
                 ],
                 [
-                  29.9,
-                  1512
+                  32.5,
+                  1334
                 ],
                 [
-                  30.7,
-                  1502
+                  33.7,
+                  1354
                 ],
                 [
-                  31.5,
+                  34.8,
+                  1357
+                ],
+                [
+                  35.9,
+                  1375
+                ],
+                [
+                  37.0,
+                  1383
+                ],
+                [
+                  38.2,
+                  1395
+                ],
+                [
+                  39.3,
+                  1411
+                ],
+                [
+                  40.4,
+                  1435
+                ],
+                [
+                  41.5,
+                  1454
+                ],
+                [
+                  42.6,
+                  1495
+                ],
+                [
+                  43.8,
+                  1506
+                ],
+                [
+                  44.9,
                   1516
                 ]
               ]
             },
-            "from": "L'Argentière les Écrins"
-          }
+            "from": "Mont-Dauphin - Guillestre"
+          },
+          "ride_min": 50
         },
         {
           "dep": {
@@ -19318,13 +19517,14 @@
         {
           "line": "55",
           "kind": "car",
-          "to": "Villar-d'Arêne, Les Agneaux",
-          "min": 75
+          "to": "La Grave, Mairie",
+          "min": 85
         },
         {
           "line": "N5",
           "kind": "car",
-          "to": "Villar d'Arene - Bas du Village"
+          "to": "Villar d'Arene - Bas du Village",
+          "min": 15
         }
       ],
       "station": "Briançon",
@@ -19710,7 +19910,8 @@
           },
           "ride_min": 90
         }
-      ]
+      ],
+      "ride_min": 100
     },
     "BK_STRUCTURE:87": {
       "dep": {
@@ -21207,21 +21408,20 @@
       "mode": "bus",
       "legs": [
         {
-          "line": "91",
+          "line": "100% Neige Auron - Vauban",
           "kind": "car",
-          "to": "Saint-Etienne-de-Tinée",
-          "min": 73
+          "to": "Saint-Étienne-de-Tinée, Collège Jean Franco",
+          "min": 71
         },
         {
-          "line": "C34",
+          "line": "AUR3",
           "kind": "car",
-          "booking": true,
           "to": "Saint-Dalmas-le-Selvage, Saint-Dalmas Village",
-          "min": 30
+          "min": 15
         }
       ],
-      "station": "Le Chaudan",
-      "ride_min": 103
+      "station": "Plan du Var - Gare",
+      "ride_min": 86
     },
     "BK_STRUCTURE:95": {
       "dep": {
@@ -21241,21 +21441,20 @@
       "mode": "bus",
       "legs": [
         {
-          "line": "91",
+          "line": "100% Neige Auron - Vauban",
           "kind": "car",
-          "to": "Saint-Etienne-de-Tinée",
-          "min": 73
+          "to": "Saint-Étienne-de-Tinée, Collège Jean Franco",
+          "min": 71
         },
         {
-          "line": "C34",
+          "line": "AUR3",
           "kind": "car",
-          "booking": true,
           "to": "Saint-Dalmas-le-Selvage, Saint-Dalmas Village",
-          "min": 30
+          "min": 15
         }
       ],
-      "station": "Le Chaudan",
-      "ride_min": 103
+      "station": "Plan du Var - Gare",
+      "ride_min": 86
     },
     "BK_STRUCTURE:96": {
       "dep": {
@@ -21277,14 +21476,14 @@
         {
           "line": "P5",
           "kind": "train",
-          "to": "Château-Ville-Vieille Gare Routière",
-          "min": 48
+          "to": "Aiguilles l'Hôpital",
+          "min": 55
         },
         {
           "line": "Navette Haut-Guil",
           "kind": "navette",
           "to": "Abriès-Ristolas, L'Echalp",
-          "min": 30
+          "min": 23
         }
       ],
       "station": "Mont-Dauphin - Guillestre",
@@ -21859,186 +22058,11 @@
         {
           "line": "50",
           "kind": "car",
-          "to": "Saint-Paul-sur-Ubaye, Village"
+          "to": "Saint-Paul-sur-Ubaye, Village",
+          "min": 260
         }
       ],
-      "station": "Mont-Dauphin - Guillestre",
-      "road": {
-        "m": 32211,
-        "min": 44,
-        "bike": {
-          "m": 31576,
-          "up": 1273,
-          "down": 687,
-          "profile": [
-            [
-              0.0,
-              888
-            ],
-            [
-              0.7,
-              894
-            ],
-            [
-              1.5,
-              898
-            ],
-            [
-              2.2,
-              911
-            ],
-            [
-              3.0,
-              940
-            ],
-            [
-              3.7,
-              971
-            ],
-            [
-              4.4,
-              1004
-            ],
-            [
-              5.2,
-              1059
-            ],
-            [
-              5.9,
-              1142
-            ],
-            [
-              6.6,
-              1206
-            ],
-            [
-              7.4,
-              1275
-            ],
-            [
-              8.1,
-              1352
-            ],
-            [
-              8.9,
-              1425
-            ],
-            [
-              9.6,
-              1503
-            ],
-            [
-              10.3,
-              1554
-            ],
-            [
-              11.1,
-              1613
-            ],
-            [
-              11.8,
-              1631
-            ],
-            [
-              12.5,
-              1652
-            ],
-            [
-              13.3,
-              1634
-            ],
-            [
-              14.0,
-              1649
-            ],
-            [
-              14.8,
-              1658
-            ],
-            [
-              15.5,
-              1695
-            ],
-            [
-              16.2,
-              1740
-            ],
-            [
-              17.0,
-              1805
-            ],
-            [
-              17.7,
-              1861
-            ],
-            [
-              18.4,
-              1926
-            ],
-            [
-              19.2,
-              1956
-            ],
-            [
-              19.9,
-              1989
-            ],
-            [
-              20.7,
-              2028
-            ],
-            [
-              21.4,
-              2077
-            ],
-            [
-              22.1,
-              2103
-            ],
-            [
-              22.9,
-              2037
-            ],
-            [
-              23.6,
-              1977
-            ],
-            [
-              24.3,
-              1907
-            ],
-            [
-              25.1,
-              1832
-            ],
-            [
-              25.8,
-              1759
-            ],
-            [
-              26.6,
-              1675
-            ],
-            [
-              27.3,
-              1662
-            ],
-            [
-              28.0,
-              1615
-            ],
-            [
-              28.8,
-              1562
-            ],
-            [
-              29.5,
-              1474
-            ]
-          ]
-        },
-        "from": "Mont-Dauphin - Guillestre"
-      },
+      "station": "Aix-en-Provence TGV",
       "others": [
         {
           "dep": {
@@ -22236,7 +22260,8 @@
             "from": "Mont-Dauphin - Guillestre"
           }
         }
-      ]
+      ],
+      "ride_min": 260
     },
     "BK_STRUCTURE:xxx5snuwv3sr": {
       "dep": {
@@ -22662,13 +22687,14 @@
         {
           "line": "55",
           "kind": "car",
-          "to": "Villar-d'Arêne, Les Agneaux",
-          "min": 75
+          "to": "La Grave, Mairie",
+          "min": 85
         },
         {
           "line": "N5",
           "kind": "car",
-          "to": "Villar d'Arene - Bas du Village"
+          "to": "Villar d'Arene - Bas du Village",
+          "min": 15
         }
       ],
       "station": "Briançon",
@@ -23054,7 +23080,8 @@
           },
           "ride_min": 90
         }
-      ]
+      ],
+      "ride_min": 100
     },
     "BK_STRUCTURE:xxx5u87ub79d": {
       "dep": {
@@ -23139,14 +23166,14 @@
         {
           "line": "960",
           "kind": "car",
-          "to": "Bagnères-de-Bigorre, La Mongie - Pic du Midi - Office du tourisme",
-          "min": 90
+          "to": "Bagnères-De-Bigorre - Église",
+          "min": 45
         },
         {
           "line": "Skibus Bagnères-de-Bigorre <> La Mongie",
           "kind": "navette",
           "to": "Campan, Artigues - Artigues",
-          "min": 10
+          "min": 33
         }
       ],
       "station": "Tarbes",
@@ -23326,7 +23353,7 @@
         },
         "from": "Tarbes"
       },
-      "ride_min": 100
+      "ride_min": 78
     },
     "BK_STRUCTURE:xxx5u8jh7i7h": {
       "dep": {
@@ -23980,7 +24007,7 @@
           "line": "02",
           "kind": "navette",
           "to": "Chamonix-Mont-Blanc, Centre Technique",
-          "min": 7
+          "min": 5
         }
       ],
       "station": "Les Pélerins",
@@ -24160,7 +24187,7 @@
         },
         "from": "Les Pélerins"
       },
-      "ride_min": 7
+      "ride_min": 5
     },
     "BK_STRUCTURE:xxx5u8l09uta": {
       "mode": "road",
@@ -31999,10 +32026,10 @@
       "mode": "bus",
       "legs": [
         {
-          "line": "Y02",
+          "line": "Y94",
           "kind": "car",
           "to": "Samoëns, Grand Massif Express",
-          "min": 68
+          "min": 35
         },
         {
           "line": "L3TURQUOISE",
@@ -32011,7 +32038,183 @@
           "min": 24
         }
       ],
-      "station": "Annemasse",
+      "station": "Cluses",
+      "road": {
+        "m": 23421,
+        "min": 43,
+        "bike": {
+          "m": 23249,
+          "up": 761,
+          "down": 131,
+          "profile": [
+            [
+              0.0,
+              481
+            ],
+            [
+              0.6,
+              483
+            ],
+            [
+              1.1,
+              486
+            ],
+            [
+              1.7,
+              526
+            ],
+            [
+              2.2,
+              554
+            ],
+            [
+              2.8,
+              588
+            ],
+            [
+              3.4,
+              622
+            ],
+            [
+              3.9,
+              675
+            ],
+            [
+              4.5,
+              731
+            ],
+            [
+              5.0,
+              738
+            ],
+            [
+              5.6,
+              722
+            ],
+            [
+              6.2,
+              691
+            ],
+            [
+              6.7,
+              664
+            ],
+            [
+              7.3,
+              660
+            ],
+            [
+              7.8,
+              651
+            ],
+            [
+              8.4,
+              636
+            ],
+            [
+              9.0,
+              638
+            ],
+            [
+              9.5,
+              643
+            ],
+            [
+              10.1,
+              644
+            ],
+            [
+              10.7,
+              647
+            ],
+            [
+              11.2,
+              652
+            ],
+            [
+              11.8,
+              658
+            ],
+            [
+              12.3,
+              666
+            ],
+            [
+              12.9,
+              681
+            ],
+            [
+              13.5,
+              685
+            ],
+            [
+              14.0,
+              690
+            ],
+            [
+              14.6,
+              680
+            ],
+            [
+              15.1,
+              683
+            ],
+            [
+              15.7,
+              688
+            ],
+            [
+              16.3,
+              694
+            ],
+            [
+              16.8,
+              698
+            ],
+            [
+              17.4,
+              706
+            ],
+            [
+              17.9,
+              718
+            ],
+            [
+              18.5,
+              754
+            ],
+            [
+              19.1,
+              765
+            ],
+            [
+              19.6,
+              813
+            ],
+            [
+              20.2,
+              869
+            ],
+            [
+              20.7,
+              923
+            ],
+            [
+              21.3,
+              978
+            ],
+            [
+              21.9,
+              1031
+            ],
+            [
+              22.4,
+              1111
+            ]
+          ]
+        },
+        "from": "Cluses"
+      },
       "others": [
         {
           "mode": "road",
@@ -32198,7 +32401,7 @@
           }
         }
       ],
-      "ride_min": 92
+      "ride_min": 59
     },
     "OPRF-130844": {
       "dep": {
@@ -33227,14 +33430,14 @@
         {
           "line": "P5",
           "kind": "train",
-          "to": "Arvieux la Mueratière",
-          "min": 68
+          "to": "Château-Ville-Vieille Gare Routière",
+          "min": 48
         },
         {
           "line": "574",
           "kind": "car",
           "to": "Arvieux, La Ville",
-          "min": 6
+          "min": 14
         }
       ],
       "station": "Mont-Dauphin - Guillestre",
@@ -33414,7 +33617,7 @@
         },
         "from": "Mont-Dauphin - Guillestre"
       },
-      "ride_min": 74
+      "ride_min": 62
     },
     "OPRF-38259": {
       "mode": "road",
@@ -34623,10 +34826,10 @@
       "mode": "bus",
       "legs": [
         {
-          "line": "Y02",
+          "line": "Y94",
           "kind": "car",
           "to": "Samoëns, Grand Massif Express",
-          "min": 68
+          "min": 35
         },
         {
           "line": "L8ROUGE",
@@ -34635,7 +34838,183 @@
           "min": 23
         }
       ],
-      "station": "Annemasse",
+      "station": "Cluses",
+      "road": {
+        "m": 23425,
+        "min": 43,
+        "bike": {
+          "m": 23008,
+          "up": 434,
+          "down": 156,
+          "profile": [
+            [
+              0.0,
+              481
+            ],
+            [
+              0.6,
+              483
+            ],
+            [
+              1.1,
+              487
+            ],
+            [
+              1.7,
+              525
+            ],
+            [
+              2.2,
+              552
+            ],
+            [
+              2.8,
+              585
+            ],
+            [
+              3.4,
+              619
+            ],
+            [
+              3.9,
+              666
+            ],
+            [
+              4.5,
+              722
+            ],
+            [
+              5.1,
+              744
+            ],
+            [
+              5.6,
+              724
+            ],
+            [
+              6.2,
+              695
+            ],
+            [
+              6.7,
+              666
+            ],
+            [
+              7.3,
+              661
+            ],
+            [
+              7.9,
+              653
+            ],
+            [
+              8.4,
+              636
+            ],
+            [
+              9.0,
+              638
+            ],
+            [
+              9.6,
+              642
+            ],
+            [
+              10.1,
+              643
+            ],
+            [
+              10.7,
+              647
+            ],
+            [
+              11.2,
+              651
+            ],
+            [
+              11.8,
+              657
+            ],
+            [
+              12.4,
+              666
+            ],
+            [
+              12.9,
+              680
+            ],
+            [
+              13.5,
+              684
+            ],
+            [
+              14.1,
+              690
+            ],
+            [
+              14.6,
+              682
+            ],
+            [
+              15.2,
+              682
+            ],
+            [
+              15.7,
+              688
+            ],
+            [
+              16.3,
+              694
+            ],
+            [
+              16.9,
+              696
+            ],
+            [
+              17.4,
+              703
+            ],
+            [
+              18.0,
+              706
+            ],
+            [
+              18.6,
+              712
+            ],
+            [
+              19.1,
+              718
+            ],
+            [
+              19.7,
+              724
+            ],
+            [
+              20.2,
+              739
+            ],
+            [
+              20.8,
+              768
+            ],
+            [
+              21.4,
+              768
+            ],
+            [
+              21.9,
+              753
+            ],
+            [
+              22.5,
+              760
+            ]
+          ]
+        },
+        "from": "Cluses"
+      },
       "others": [
         {
           "dep": {
@@ -34651,10 +35030,10 @@
           "mode": "bus",
           "legs": [
             {
-              "line": "Y02",
+              "line": "Y94",
               "kind": "car",
               "to": "Samoëns, Grand Massif Express",
-              "min": 68
+              "min": 35
             },
             {
               "line": "L8ROUGE",
@@ -34663,8 +35042,184 @@
               "min": 19
             }
           ],
-          "station": "Annemasse",
-          "ride_min": 87
+          "station": "Cluses",
+          "road": {
+            "m": 30228,
+            "min": 54,
+            "bike": {
+              "m": 29785,
+              "up": 878,
+              "down": 182,
+              "profile": [
+                [
+                  0.0,
+                  481
+                ],
+                [
+                  0.7,
+                  483
+                ],
+                [
+                  1.4,
+                  501
+                ],
+                [
+                  2.1,
+                  549
+                ],
+                [
+                  2.8,
+                  586
+                ],
+                [
+                  3.5,
+                  634
+                ],
+                [
+                  4.2,
+                  707
+                ],
+                [
+                  4.9,
+                  746
+                ],
+                [
+                  5.6,
+                  719
+                ],
+                [
+                  6.3,
+                  681
+                ],
+                [
+                  7.0,
+                  661
+                ],
+                [
+                  7.7,
+                  653
+                ],
+                [
+                  8.4,
+                  636
+                ],
+                [
+                  9.1,
+                  639
+                ],
+                [
+                  9.8,
+                  643
+                ],
+                [
+                  10.5,
+                  647
+                ],
+                [
+                  11.2,
+                  652
+                ],
+                [
+                  11.9,
+                  660
+                ],
+                [
+                  12.6,
+                  669
+                ],
+                [
+                  13.3,
+                  683
+                ],
+                [
+                  14.0,
+                  690
+                ],
+                [
+                  14.7,
+                  679
+                ],
+                [
+                  15.4,
+                  686
+                ],
+                [
+                  16.1,
+                  694
+                ],
+                [
+                  16.8,
+                  697
+                ],
+                [
+                  17.5,
+                  704
+                ],
+                [
+                  18.2,
+                  710
+                ],
+                [
+                  18.9,
+                  718
+                ],
+                [
+                  19.6,
+                  726
+                ],
+                [
+                  20.3,
+                  755
+                ],
+                [
+                  21.0,
+                  771
+                ],
+                [
+                  21.7,
+                  753
+                ],
+                [
+                  22.4,
+                  770
+                ],
+                [
+                  23.0,
+                  825
+                ],
+                [
+                  23.7,
+                  858
+                ],
+                [
+                  24.4,
+                  842
+                ],
+                [
+                  25.1,
+                  898
+                ],
+                [
+                  25.8,
+                  972
+                ],
+                [
+                  26.5,
+                  1050
+                ],
+                [
+                  27.2,
+                  1115
+                ],
+                [
+                  27.9,
+                  1177
+                ]
+              ]
+            },
+            "from": "Cluses"
+          },
+          "ride_min": 54
         },
         {
           "dep": {
@@ -34680,10 +35235,10 @@
           "mode": "bus",
           "legs": [
             {
-              "line": "Y02",
+              "line": "Y94",
               "kind": "car",
               "to": "Samoëns, Grand Massif Express",
-              "min": 68
+              "min": 35
             },
             {
               "line": "L8ROUGE",
@@ -34692,11 +35247,187 @@
               "min": 19
             }
           ],
-          "station": "Annemasse",
-          "ride_min": 87
+          "station": "Cluses",
+          "road": {
+            "m": 25340,
+            "min": 49,
+            "bike": {
+              "m": 24897,
+              "up": 575,
+              "down": 163,
+              "profile": [
+                [
+                  0.0,
+                  481
+                ],
+                [
+                  0.6,
+                  483
+                ],
+                [
+                  1.2,
+                  488
+                ],
+                [
+                  1.8,
+                  540
+                ],
+                [
+                  2.4,
+                  564
+                ],
+                [
+                  3.0,
+                  598
+                ],
+                [
+                  3.6,
+                  643
+                ],
+                [
+                  4.2,
+                  700
+                ],
+                [
+                  4.8,
+                  753
+                ],
+                [
+                  5.4,
+                  731
+                ],
+                [
+                  6.0,
+                  700
+                ],
+                [
+                  6.6,
+                  671
+                ],
+                [
+                  7.2,
+                  660
+                ],
+                [
+                  7.9,
+                  652
+                ],
+                [
+                  8.5,
+                  636
+                ],
+                [
+                  9.1,
+                  638
+                ],
+                [
+                  9.7,
+                  643
+                ],
+                [
+                  10.3,
+                  644
+                ],
+                [
+                  10.9,
+                  648
+                ],
+                [
+                  11.5,
+                  653
+                ],
+                [
+                  12.1,
+                  664
+                ],
+                [
+                  12.7,
+                  668
+                ],
+                [
+                  13.3,
+                  681
+                ],
+                [
+                  13.9,
+                  690
+                ],
+                [
+                  14.5,
+                  684
+                ],
+                [
+                  15.1,
+                  682
+                ],
+                [
+                  15.7,
+                  689
+                ],
+                [
+                  16.3,
+                  696
+                ],
+                [
+                  16.9,
+                  697
+                ],
+                [
+                  17.5,
+                  703
+                ],
+                [
+                  18.1,
+                  708
+                ],
+                [
+                  18.7,
+                  714
+                ],
+                [
+                  19.3,
+                  721
+                ],
+                [
+                  19.9,
+                  731
+                ],
+                [
+                  20.5,
+                  757
+                ],
+                [
+                  21.1,
+                  780
+                ],
+                [
+                  21.7,
+                  755
+                ],
+                [
+                  22.4,
+                  761
+                ],
+                [
+                  23.0,
+                  802
+                ],
+                [
+                  23.6,
+                  842
+                ],
+                [
+                  24.2,
+                  893
+                ]
+              ]
+            },
+            "from": "Cluses"
+          },
+          "ride_min": 54
         }
       ],
-      "ride_min": 91
+      "ride_min": 58
     },
     "OPRF-65730": {
       "mode": "road",
@@ -34902,10 +35633,10 @@
       "mode": "bus",
       "legs": [
         {
-          "line": "Y02",
+          "line": "Y94",
           "kind": "car",
           "to": "Samoëns, Grand Massif Express",
-          "min": 68
+          "min": 35
         },
         {
           "line": "L8ROUGE",
@@ -34914,7 +35645,183 @@
           "min": 23
         }
       ],
-      "station": "Annemasse",
+      "station": "Cluses",
+      "road": {
+        "m": 23425,
+        "min": 43,
+        "bike": {
+          "m": 23008,
+          "up": 434,
+          "down": 156,
+          "profile": [
+            [
+              0.0,
+              481
+            ],
+            [
+              0.6,
+              483
+            ],
+            [
+              1.1,
+              487
+            ],
+            [
+              1.7,
+              525
+            ],
+            [
+              2.2,
+              552
+            ],
+            [
+              2.8,
+              585
+            ],
+            [
+              3.4,
+              619
+            ],
+            [
+              3.9,
+              666
+            ],
+            [
+              4.5,
+              722
+            ],
+            [
+              5.1,
+              744
+            ],
+            [
+              5.6,
+              724
+            ],
+            [
+              6.2,
+              695
+            ],
+            [
+              6.7,
+              666
+            ],
+            [
+              7.3,
+              661
+            ],
+            [
+              7.9,
+              653
+            ],
+            [
+              8.4,
+              636
+            ],
+            [
+              9.0,
+              638
+            ],
+            [
+              9.6,
+              642
+            ],
+            [
+              10.1,
+              643
+            ],
+            [
+              10.7,
+              647
+            ],
+            [
+              11.2,
+              651
+            ],
+            [
+              11.8,
+              657
+            ],
+            [
+              12.4,
+              666
+            ],
+            [
+              12.9,
+              680
+            ],
+            [
+              13.5,
+              684
+            ],
+            [
+              14.1,
+              690
+            ],
+            [
+              14.6,
+              682
+            ],
+            [
+              15.2,
+              682
+            ],
+            [
+              15.7,
+              688
+            ],
+            [
+              16.3,
+              694
+            ],
+            [
+              16.9,
+              696
+            ],
+            [
+              17.4,
+              703
+            ],
+            [
+              18.0,
+              706
+            ],
+            [
+              18.6,
+              712
+            ],
+            [
+              19.1,
+              718
+            ],
+            [
+              19.7,
+              724
+            ],
+            [
+              20.2,
+              739
+            ],
+            [
+              20.8,
+              768
+            ],
+            [
+              21.4,
+              768
+            ],
+            [
+              21.9,
+              753
+            ],
+            [
+              22.5,
+              760
+            ]
+          ]
+        },
+        "from": "Cluses"
+      },
       "others": [
         {
           "dep": {
@@ -34930,10 +35837,10 @@
           "mode": "bus",
           "legs": [
             {
-              "line": "Y02",
+              "line": "Y94",
               "kind": "car",
               "to": "Samoëns, Grand Massif Express",
-              "min": 68
+              "min": 35
             },
             {
               "line": "L8ROUGE",
@@ -34942,8 +35849,184 @@
               "min": 21
             }
           ],
-          "station": "Annemasse",
-          "ride_min": 89
+          "station": "Cluses",
+          "road": {
+            "m": 26133,
+            "min": 51,
+            "bike": {
+              "m": 25686,
+              "up": 717,
+              "down": 156,
+              "profile": [
+                [
+                  0.0,
+                  481
+                ],
+                [
+                  0.6,
+                  482
+                ],
+                [
+                  1.2,
+                  490
+                ],
+                [
+                  1.9,
+                  538
+                ],
+                [
+                  2.5,
+                  567
+                ],
+                [
+                  3.1,
+                  602
+                ],
+                [
+                  3.7,
+                  650
+                ],
+                [
+                  4.3,
+                  712
+                ],
+                [
+                  4.9,
+                  743
+                ],
+                [
+                  5.6,
+                  725
+                ],
+                [
+                  6.2,
+                  690
+                ],
+                [
+                  6.8,
+                  664
+                ],
+                [
+                  7.4,
+                  662
+                ],
+                [
+                  8.0,
+                  644
+                ],
+                [
+                  8.6,
+                  636
+                ],
+                [
+                  9.3,
+                  640
+                ],
+                [
+                  9.9,
+                  643
+                ],
+                [
+                  10.5,
+                  646
+                ],
+                [
+                  11.1,
+                  651
+                ],
+                [
+                  11.7,
+                  658
+                ],
+                [
+                  12.4,
+                  666
+                ],
+                [
+                  13.0,
+                  681
+                ],
+                [
+                  13.6,
+                  689
+                ],
+                [
+                  14.2,
+                  691
+                ],
+                [
+                  14.8,
+                  680
+                ],
+                [
+                  15.4,
+                  686
+                ],
+                [
+                  16.1,
+                  692
+                ],
+                [
+                  16.7,
+                  696
+                ],
+                [
+                  17.3,
+                  702
+                ],
+                [
+                  17.9,
+                  707
+                ],
+                [
+                  18.5,
+                  713
+                ],
+                [
+                  19.1,
+                  720
+                ],
+                [
+                  19.8,
+                  727
+                ],
+                [
+                  20.4,
+                  754
+                ],
+                [
+                  21.0,
+                  779
+                ],
+                [
+                  21.6,
+                  754
+                ],
+                [
+                  22.2,
+                  761
+                ],
+                [
+                  22.8,
+                  801
+                ],
+                [
+                  23.5,
+                  881
+                ],
+                [
+                  24.1,
+                  970
+                ],
+                [
+                  24.7,
+                  1040
+                ]
+              ]
+            },
+            "from": "Cluses"
+          },
+          "ride_min": 56
         },
         {
           "dep": {
@@ -34959,10 +36042,10 @@
           "mode": "bus",
           "legs": [
             {
-              "line": "Y02",
+              "line": "Y94",
               "kind": "car",
               "to": "Samoëns, Grand Massif Express",
-              "min": 68
+              "min": 35
             },
             {
               "line": "L8ROUGE",
@@ -34971,11 +36054,187 @@
               "min": 19
             }
           ],
-          "station": "Annemasse",
-          "ride_min": 87
+          "station": "Cluses",
+          "road": {
+            "m": 25340,
+            "min": 49,
+            "bike": {
+              "m": 24897,
+              "up": 575,
+              "down": 163,
+              "profile": [
+                [
+                  0.0,
+                  481
+                ],
+                [
+                  0.6,
+                  483
+                ],
+                [
+                  1.2,
+                  488
+                ],
+                [
+                  1.8,
+                  540
+                ],
+                [
+                  2.4,
+                  564
+                ],
+                [
+                  3.0,
+                  598
+                ],
+                [
+                  3.6,
+                  643
+                ],
+                [
+                  4.2,
+                  700
+                ],
+                [
+                  4.8,
+                  753
+                ],
+                [
+                  5.4,
+                  731
+                ],
+                [
+                  6.0,
+                  700
+                ],
+                [
+                  6.6,
+                  671
+                ],
+                [
+                  7.2,
+                  660
+                ],
+                [
+                  7.9,
+                  652
+                ],
+                [
+                  8.5,
+                  636
+                ],
+                [
+                  9.1,
+                  638
+                ],
+                [
+                  9.7,
+                  643
+                ],
+                [
+                  10.3,
+                  644
+                ],
+                [
+                  10.9,
+                  648
+                ],
+                [
+                  11.5,
+                  653
+                ],
+                [
+                  12.1,
+                  664
+                ],
+                [
+                  12.7,
+                  668
+                ],
+                [
+                  13.3,
+                  681
+                ],
+                [
+                  13.9,
+                  690
+                ],
+                [
+                  14.5,
+                  684
+                ],
+                [
+                  15.1,
+                  682
+                ],
+                [
+                  15.7,
+                  689
+                ],
+                [
+                  16.3,
+                  696
+                ],
+                [
+                  16.9,
+                  697
+                ],
+                [
+                  17.5,
+                  703
+                ],
+                [
+                  18.1,
+                  708
+                ],
+                [
+                  18.7,
+                  714
+                ],
+                [
+                  19.3,
+                  721
+                ],
+                [
+                  19.9,
+                  731
+                ],
+                [
+                  20.5,
+                  757
+                ],
+                [
+                  21.1,
+                  780
+                ],
+                [
+                  21.7,
+                  755
+                ],
+                [
+                  22.4,
+                  761
+                ],
+                [
+                  23.0,
+                  802
+                ],
+                [
+                  23.6,
+                  842
+                ],
+                [
+                  24.2,
+                  893
+                ]
+              ]
+            },
+            "from": "Cluses"
+          },
+          "ride_min": 54
         }
       ],
-      "ride_min": 91
+      "ride_min": 58
     },
     "OPRF-71503": {
       "dep": {
@@ -34994,10 +36253,10 @@
       "mode": "bus",
       "legs": [
         {
-          "line": "Y02",
+          "line": "Y94",
           "kind": "car",
           "to": "Samoëns, Grand Massif Express",
-          "min": 68
+          "min": 35
         },
         {
           "line": "L8ROUGE",
@@ -35006,7 +36265,183 @@
           "min": 23
         }
       ],
-      "station": "Annemasse",
+      "station": "Cluses",
+      "road": {
+        "m": 23425,
+        "min": 43,
+        "bike": {
+          "m": 23008,
+          "up": 434,
+          "down": 156,
+          "profile": [
+            [
+              0.0,
+              481
+            ],
+            [
+              0.6,
+              483
+            ],
+            [
+              1.1,
+              487
+            ],
+            [
+              1.7,
+              525
+            ],
+            [
+              2.2,
+              552
+            ],
+            [
+              2.8,
+              585
+            ],
+            [
+              3.4,
+              619
+            ],
+            [
+              3.9,
+              666
+            ],
+            [
+              4.5,
+              722
+            ],
+            [
+              5.1,
+              744
+            ],
+            [
+              5.6,
+              724
+            ],
+            [
+              6.2,
+              695
+            ],
+            [
+              6.7,
+              666
+            ],
+            [
+              7.3,
+              661
+            ],
+            [
+              7.9,
+              653
+            ],
+            [
+              8.4,
+              636
+            ],
+            [
+              9.0,
+              638
+            ],
+            [
+              9.6,
+              642
+            ],
+            [
+              10.1,
+              643
+            ],
+            [
+              10.7,
+              647
+            ],
+            [
+              11.2,
+              651
+            ],
+            [
+              11.8,
+              657
+            ],
+            [
+              12.4,
+              666
+            ],
+            [
+              12.9,
+              680
+            ],
+            [
+              13.5,
+              684
+            ],
+            [
+              14.1,
+              690
+            ],
+            [
+              14.6,
+              682
+            ],
+            [
+              15.2,
+              682
+            ],
+            [
+              15.7,
+              688
+            ],
+            [
+              16.3,
+              694
+            ],
+            [
+              16.9,
+              696
+            ],
+            [
+              17.4,
+              703
+            ],
+            [
+              18.0,
+              706
+            ],
+            [
+              18.6,
+              712
+            ],
+            [
+              19.1,
+              718
+            ],
+            [
+              19.7,
+              724
+            ],
+            [
+              20.2,
+              739
+            ],
+            [
+              20.8,
+              768
+            ],
+            [
+              21.4,
+              768
+            ],
+            [
+              21.9,
+              753
+            ],
+            [
+              22.5,
+              760
+            ]
+          ]
+        },
+        "from": "Cluses"
+      },
       "others": [
         {
           "dep": {
@@ -35022,10 +36457,10 @@
           "mode": "bus",
           "legs": [
             {
-              "line": "Y02",
+              "line": "Y94",
               "kind": "car",
               "to": "Samoëns, Grand Massif Express",
-              "min": 68
+              "min": 35
             },
             {
               "line": "L8ROUGE",
@@ -35034,8 +36469,184 @@
               "min": 19
             }
           ],
-          "station": "Annemasse",
-          "ride_min": 87
+          "station": "Cluses",
+          "road": {
+            "m": 25018,
+            "min": 48,
+            "bike": {
+              "m": 24575,
+              "up": 537,
+              "down": 163,
+              "profile": [
+                [
+                  0.0,
+                  481
+                ],
+                [
+                  0.6,
+                  483
+                ],
+                [
+                  1.2,
+                  487
+                ],
+                [
+                  1.8,
+                  540
+                ],
+                [
+                  2.4,
+                  562
+                ],
+                [
+                  3.0,
+                  591
+                ],
+                [
+                  3.6,
+                  639
+                ],
+                [
+                  4.2,
+                  693
+                ],
+                [
+                  4.8,
+                  753
+                ],
+                [
+                  5.4,
+                  733
+                ],
+                [
+                  6.0,
+                  704
+                ],
+                [
+                  6.6,
+                  675
+                ],
+                [
+                  7.2,
+                  661
+                ],
+                [
+                  7.8,
+                  655
+                ],
+                [
+                  8.4,
+                  638
+                ],
+                [
+                  9.0,
+                  637
+                ],
+                [
+                  9.5,
+                  642
+                ],
+                [
+                  10.1,
+                  644
+                ],
+                [
+                  10.7,
+                  648
+                ],
+                [
+                  11.3,
+                  652
+                ],
+                [
+                  11.9,
+                  658
+                ],
+                [
+                  12.5,
+                  665
+                ],
+                [
+                  13.1,
+                  681
+                ],
+                [
+                  13.7,
+                  690
+                ],
+                [
+                  14.3,
+                  689
+                ],
+                [
+                  14.9,
+                  680
+                ],
+                [
+                  15.5,
+                  686
+                ],
+                [
+                  16.1,
+                  693
+                ],
+                [
+                  16.7,
+                  696
+                ],
+                [
+                  17.3,
+                  703
+                ],
+                [
+                  17.9,
+                  706
+                ],
+                [
+                  18.5,
+                  712
+                ],
+                [
+                  19.1,
+                  718
+                ],
+                [
+                  19.7,
+                  725
+                ],
+                [
+                  20.3,
+                  745
+                ],
+                [
+                  20.9,
+                  773
+                ],
+                [
+                  21.5,
+                  763
+                ],
+                [
+                  22.1,
+                  755
+                ],
+                [
+                  22.7,
+                  779
+                ],
+                [
+                  23.3,
+                  823
+                ],
+                [
+                  23.9,
+                  856
+                ]
+              ]
+            },
+            "from": "Cluses"
+          },
+          "ride_min": 54
         },
         {
           "dep": {
@@ -35051,10 +36662,10 @@
           "mode": "bus",
           "legs": [
             {
-              "line": "Y02",
+              "line": "Y94",
               "kind": "car",
               "to": "Samoëns, Grand Massif Express",
-              "min": 68
+              "min": 35
             },
             {
               "line": "L8ROUGE",
@@ -35063,8 +36674,184 @@
               "min": 19
             }
           ],
-          "station": "Annemasse",
-          "ride_min": 87
+          "station": "Cluses",
+          "road": {
+            "m": 28352,
+            "min": 52,
+            "bike": {
+              "m": 27909,
+              "up": 732,
+              "down": 173,
+              "profile": [
+                [
+                  0.0,
+                  481
+                ],
+                [
+                  0.7,
+                  482
+                ],
+                [
+                  1.3,
+                  497
+                ],
+                [
+                  2.0,
+                  545
+                ],
+                [
+                  2.7,
+                  582
+                ],
+                [
+                  3.3,
+                  621
+                ],
+                [
+                  4.0,
+                  682
+                ],
+                [
+                  4.7,
+                  748
+                ],
+                [
+                  5.4,
+                  733
+                ],
+                [
+                  6.0,
+                  697
+                ],
+                [
+                  6.7,
+                  665
+                ],
+                [
+                  7.4,
+                  661
+                ],
+                [
+                  8.0,
+                  644
+                ],
+                [
+                  8.7,
+                  636
+                ],
+                [
+                  9.4,
+                  641
+                ],
+                [
+                  10.0,
+                  643
+                ],
+                [
+                  10.7,
+                  648
+                ],
+                [
+                  11.4,
+                  653
+                ],
+                [
+                  12.0,
+                  664
+                ],
+                [
+                  12.7,
+                  673
+                ],
+                [
+                  13.4,
+                  683
+                ],
+                [
+                  14.0,
+                  690
+                ],
+                [
+                  14.7,
+                  680
+                ],
+                [
+                  15.4,
+                  685
+                ],
+                [
+                  16.1,
+                  692
+                ],
+                [
+                  16.7,
+                  696
+                ],
+                [
+                  17.4,
+                  703
+                ],
+                [
+                  18.1,
+                  708
+                ],
+                [
+                  18.7,
+                  715
+                ],
+                [
+                  19.4,
+                  723
+                ],
+                [
+                  20.1,
+                  739
+                ],
+                [
+                  20.7,
+                  771
+                ],
+                [
+                  21.4,
+                  762
+                ],
+                [
+                  22.1,
+                  756
+                ],
+                [
+                  22.7,
+                  793
+                ],
+                [
+                  23.4,
+                  838
+                ],
+                [
+                  24.1,
+                  854
+                ],
+                [
+                  24.7,
+                  842
+                ],
+                [
+                  25.4,
+                  903
+                ],
+                [
+                  26.1,
+                  970
+                ],
+                [
+                  26.8,
+                  1040
+                ]
+              ]
+            },
+            "from": "Cluses"
+          },
+          "ride_min": 54
         },
         {
           "dep": {
@@ -35080,10 +36867,10 @@
           "mode": "bus",
           "legs": [
             {
-              "line": "Y02",
+              "line": "Y94",
               "kind": "car",
               "to": "Samoëns, Grand Massif Express",
-              "min": 68
+              "min": 35
             },
             {
               "line": "L8ROUGE",
@@ -35092,11 +36879,187 @@
               "min": 19
             }
           ],
-          "station": "Annemasse",
-          "ride_min": 87
+          "station": "Cluses",
+          "road": {
+            "m": 25340,
+            "min": 49,
+            "bike": {
+              "m": 24897,
+              "up": 575,
+              "down": 163,
+              "profile": [
+                [
+                  0.0,
+                  481
+                ],
+                [
+                  0.6,
+                  483
+                ],
+                [
+                  1.2,
+                  488
+                ],
+                [
+                  1.8,
+                  540
+                ],
+                [
+                  2.4,
+                  564
+                ],
+                [
+                  3.0,
+                  598
+                ],
+                [
+                  3.6,
+                  643
+                ],
+                [
+                  4.2,
+                  700
+                ],
+                [
+                  4.8,
+                  753
+                ],
+                [
+                  5.4,
+                  731
+                ],
+                [
+                  6.0,
+                  700
+                ],
+                [
+                  6.6,
+                  671
+                ],
+                [
+                  7.2,
+                  660
+                ],
+                [
+                  7.9,
+                  652
+                ],
+                [
+                  8.5,
+                  636
+                ],
+                [
+                  9.1,
+                  638
+                ],
+                [
+                  9.7,
+                  643
+                ],
+                [
+                  10.3,
+                  644
+                ],
+                [
+                  10.9,
+                  648
+                ],
+                [
+                  11.5,
+                  653
+                ],
+                [
+                  12.1,
+                  664
+                ],
+                [
+                  12.7,
+                  668
+                ],
+                [
+                  13.3,
+                  681
+                ],
+                [
+                  13.9,
+                  690
+                ],
+                [
+                  14.5,
+                  684
+                ],
+                [
+                  15.1,
+                  682
+                ],
+                [
+                  15.7,
+                  689
+                ],
+                [
+                  16.3,
+                  696
+                ],
+                [
+                  16.9,
+                  697
+                ],
+                [
+                  17.5,
+                  703
+                ],
+                [
+                  18.1,
+                  708
+                ],
+                [
+                  18.7,
+                  714
+                ],
+                [
+                  19.3,
+                  721
+                ],
+                [
+                  19.9,
+                  731
+                ],
+                [
+                  20.5,
+                  757
+                ],
+                [
+                  21.1,
+                  780
+                ],
+                [
+                  21.7,
+                  755
+                ],
+                [
+                  22.4,
+                  761
+                ],
+                [
+                  23.0,
+                  802
+                ],
+                [
+                  23.6,
+                  842
+                ],
+                [
+                  24.2,
+                  893
+                ]
+              ]
+            },
+            "from": "Cluses"
+          },
+          "ride_min": 54
         }
       ],
-      "ride_min": 91
+      "ride_min": 58
     },
     "OPRF-92948": {
       "dep": {
@@ -37082,10 +39045,10 @@
       "mode": "bus",
       "legs": [
         {
-          "line": "S82",
+          "line": "S83",
           "kind": "car",
           "to": "Tignes, Le Lac",
-          "min": 75
+          "min": 55
         },
         {
           "line": "2100",
@@ -37288,10 +39251,10 @@
       "mode": "bus",
       "legs": [
         {
-          "line": "2",
+          "line": "Funiculaire",
           "kind": "navette",
-          "to": "Bourg-Saint-Maurice, Arc 1600 Funiculaire",
-          "min": 25
+          "to": "Bourg-Saint-Maurice, Arc 1600",
+          "min": 7
         },
         {
           "line": "1",
@@ -37663,7 +39626,7 @@
           }
         }
       ],
-      "ride_min": 43
+      "ride_min": 25
     },
     "OPRF-93150": {
       "dep": {
@@ -38497,186 +40460,188 @@
             {
               "line": "50",
               "kind": "car",
-              "to": "Le Monêtier-les-Bains, Serre Chevalier - l'Église"
+              "to": "Le Monêtier-les-Bains, Serre Chevalier - l'Église",
+              "min": 50
             }
           ],
-          "station": "L'Argentière les Écrins",
+          "station": "Mont-Dauphin - Guillestre",
           "road": {
-            "m": 30275,
-            "min": 61,
+            "m": 43936,
+            "min": 74,
             "bike": {
-              "m": 29982,
-              "up": 698,
-              "down": 139,
+              "m": 43643,
+              "up": 842,
+              "down": 193,
               "profile": [
                 [
                   0.0,
-                  977
+                  888
                 ],
                 [
-                  0.7,
-                  990
+                  1.1,
+                  900
                 ],
                 [
-                  1.5,
-                  1054
+                  2.1,
+                  919
                 ],
                 [
-                  2.2,
-                  1106
+                  3.2,
+                  904
                 ],
                 [
-                  2.9,
-                  1151
+                  4.3,
+                  910
                 ],
                 [
-                  3.7,
-                  1197
+                  5.4,
+                  922
                 ],
                 [
-                  4.4,
-                  1203
+                  6.4,
+                  921
                 ],
                 [
-                  5.1,
-                  1219
+                  7.5,
+                  926
                 ],
                 [
-                  5.9,
-                  1213
+                  8.6,
+                  946
                 ],
                 [
-                  6.6,
-                  1172
+                  9.6,
+                  940
                 ],
                 [
-                  7.3,
-                  1147
+                  10.7,
+                  948
                 ],
                 [
-                  8.1,
-                  1151
+                  11.8,
+                  957
                 ],
                 [
-                  8.8,
-                  1168
-                ],
-                [
-                  9.5,
-                  1151
-                ],
-                [
-                  10.3,
-                  1173
-                ],
-                [
-                  11.0,
-                  1172
-                ],
-                [
-                  11.7,
-                  1171
-                ],
-                [
-                  12.5,
-                  1177
-                ],
-                [
-                  13.2,
-                  1185
+                  12.8,
+                  969
                 ],
                 [
                   13.9,
-                  1191
+                  975
                 ],
                 [
-                  14.7,
-                  1202
-                ],
-                [
-                  15.4,
-                  1223
+                  15.0,
+                  1042
                 ],
                 [
                   16.1,
-                  1264
+                  1124
                 ],
                 [
-                  16.9,
-                  1300
+                  17.1,
+                  1193
                 ],
                 [
-                  17.6,
-                  1307
+                  18.2,
+                  1205
                 ],
                 [
-                  18.4,
-                  1321
+                  19.3,
+                  1216
                 ],
                 [
-                  19.1,
-                  1333
+                  20.3,
+                  1159
                 ],
                 [
-                  19.8,
-                  1347
+                  21.4,
+                  1151
                 ],
                 [
-                  20.6,
-                  1365
+                  22.5,
+                  1164
                 ],
                 [
-                  21.3,
-                  1355
+                  23.6,
+                  1165
                 ],
                 [
-                  22.0,
-                  1372
-                ],
-                [
-                  22.8,
-                  1374
-                ],
-                [
-                  23.5,
-                  1380
-                ],
-                [
-                  24.2,
-                  1392
-                ],
-                [
-                  25.0,
-                  1400
+                  24.6,
+                  1172
                 ],
                 [
                   25.7,
-                  1410
+                  1175
                 ],
                 [
-                  26.4,
-                  1424
+                  26.8,
+                  1185
                 ],
                 [
-                  27.2,
-                  1439
+                  27.8,
+                  1197
                 ],
                 [
-                  27.9,
-                  1449
+                  28.9,
+                  1223
                 ],
                 [
-                  28.6,
-                  1479
+                  30.0,
+                  1281
                 ],
                 [
-                  29.4,
+                  31.0,
+                  1306
+                ],
+                [
+                  32.1,
+                  1333
+                ],
+                [
+                  33.2,
+                  1347
+                ],
+                [
+                  34.3,
+                  1365
+                ],
+                [
+                  35.3,
+                  1366
+                ],
+                [
+                  36.4,
+                  1379
+                ],
+                [
+                  37.5,
+                  1390
+                ],
+                [
+                  38.5,
+                  1401
+                ],
+                [
+                  39.6,
+                  1419
+                ],
+                [
+                  40.7,
+                  1440
+                ],
+                [
+                  41.8,
+                  1454
+                ],
+                [
+                  42.8,
                   1536
                 ]
               ]
             },
-            "from": "L'Argentière les Écrins"
-          }
+            "from": "Mont-Dauphin - Guillestre"
+          },
+          "ride_min": 50
         },
         {
           "dep": {
@@ -40308,7 +42273,8 @@
         {
           "line": "55",
           "kind": "car",
-          "to": "Le Monêtier-les-Bains, Le Lauzet (Direction Briançon)"
+          "to": "Le Monêtier-les-Bains, Le Lauzet (Direction Briançon)",
+          "min": 50
         }
       ],
       "station": "Briançon",
@@ -40688,7 +42654,8 @@
           },
           "ride_min": 50
         }
-      ]
+      ],
+      "ride_min": 50
     },
     "RP-ricou": {
       "dep": {

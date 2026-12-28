@@ -143,8 +143,10 @@ class TestTransit < Minitest::Test
     Dir.mktmpdir do |dir|
       gtfs(dir)
       want = [["S32", %w[GR GR2], ["ORE"]], ["S82", ["VDI"], ["BSMGR"]]]
-      assert_equal({ want[0] => 60, want[1] => nil }, Transit.ride_minutes(dir, want, from: WINTER[0], to: WINTER[1]),
-                   "S32: 09:00 → 10:00; S82 never runs from Val d'Isère to Bourg in this feed")
+      assert_equal({ want[0] => 60, want[1] => 60 }, Transit.ride_minutes(dir, want, from: WINTER[0], to: WINTER[1]),
+                   "S32: 09:00 → 10:00; S82 only runs from Bourg to Val d'Isère in this feed: the time of that way")
+      none = ["S82", ["ORE"], ["BSMGR"]]
+      assert_equal({ none => nil }, Transit.ride_minutes(dir, [none], from: WINTER[0], to: WINTER[1]), "no trip links them")
     end
   end
 
@@ -316,5 +318,40 @@ class TestTransit < Minitest::Test
     net.add({ "stops" => [{ "id" => "t:BSM", "name" => "Bourg-Saint-Maurice", "lat" => 45.6189, "lon" => 6.7709, "rail" => true, "lines" => [] }], "lines" => {} }, kind: "train")
     assert_equal "Bourg-Saint-Maurice", net.station_near(45.61436, 6.77377)&.fetch("name")
     assert_nil net.station_near(45.6120, 6.7647)
+  end
+
+  # Les Arcs: shuttle 2 serves the valley and Arc 2000, but no trip links them; the funicular, more frequent than the
+  # 7:00 shuttle, does with a change at Arc 1600. « Down » is only served on the way down.
+  def test_a_line_must_link_the_stops_in_one_trip
+    Dir.mktmpdir do |dir|
+      { "calendar.txt" => "service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date\nW,1,1,1,1,1,1,1,20261201,20270420\n",
+        "routes.txt" => "route_id,route_short_name,route_long_name,route_type\nT,,Train,2\n2,2,2 - ARC 2000,3\n4,4,4,3\nF,FUNICULAIRE,Bourg - Arc 1600,7\n",
+        "trips.txt" => "route_id,service_id,trip_id\nT,W,t\n2,W,early\n2,W,up\n4,W,down\nF,W,f1\nF,W,f2\n",
+        "stop_times.txt" => <<~CSV,
+          trip_id,arrival_time,departure_time,stop_id,stop_sequence
+          t,08:00:00,08:00:00,BSM,1
+          early,07:00:00,07:00:00,LOW,1
+          early,07:25:00,07:25:00,MID,2
+          up,09:00:00,09:00:00,MID,1
+          up,09:30:00,09:30:00,TOP,2
+          down,17:00:00,17:00:00,DOWN,1
+          down,17:20:00,17:20:00,LOW,2
+          f1,08:00:00,08:00:00,LOW,1
+          f1,08:07:00,08:07:00,MID,2
+          f2,10:00:00,10:00:00,LOW,1
+          f2,10:07:00,10:07:00,MID,2
+        CSV
+        "stops.txt" => "stop_id,stop_name,stop_lat,stop_lon\nBSM,Bourg-Saint-Maurice,45.6189,6.7709\nLOW,Funiculaire,45.6144,6.7738\nMID,Arc 1600,45.5985,6.7956\nTOP,Arc 2000,45.5717,6.8333\nDOWN,Down,45.5900,6.7000\n"
+      }.each { |name, body| File.write(File.join(dir, name), body) }
+      net = Transit::Network.new.add(Transit.read_feed(dir, feed: "f", from: WINTER[0], to: WINTER[1]), kind: "navette")
+      station, lines, boards = net.from_station(net.stops["f:TOP"], [45.57, 6.83])
+      assert_equal "Bourg-Saint-Maurice", station["name"]
+      assert_equal ["f:F", "f:2"], lines
+      assert_equal [["f:LOW", "f:MID"], ["f:MID", "f:TOP"]], boards
+      assert_equal "Funiculaire", net.lines["f:F"]["label"]
+      assert_equal ["f:4"], net.from_station(net.stops["f:DOWN"], [45.59, 6.7])[1]
+      wanted = ["4", ["LOW"], ["DOWN"]]
+      assert_equal({ wanted => 20 }, Transit.ride_minutes(dir, [wanted], from: WINTER[0], to: WINTER[1]))
+    end
   end
 end

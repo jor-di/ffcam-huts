@@ -24,6 +24,7 @@
     { "slug": "navettes-val-disere", "kind": "navette" },
     { "slug": "navettes-tignes", "kind": "navette" },
     { "slug": "navettes-bourg-saint-maurice", "kind": "navette" },
+    { "slug": "funiculaire-des-arcs", "kind": "navette", "note": "Bourg-Saint-Maurice - Arc 1600, été et hiver malgré le titre du fichier" },
     { "slug": "meribus-ete", "kind": "navette", "note": "Méribus, été et hiver malgré son nom" },
     { "slug": "skibus-courchevel-hiver", "kind": "navette" },
     { "slug": "skibus-vallee-des-belleville", "kind": "navette" },
