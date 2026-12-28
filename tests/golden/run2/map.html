@@ -952,7 +952,7 @@ function epoPaint(on) {
 const EPO_PIC = { rail:['train', EPO_RAIL], bus:['bus', EPO_COLOR.bus], road:['car', EPO_COLOR.road], arc:['ski', EPO_COLOR.arc] };
 function epoPics() {
   const m = map3d;
-  const EPO_SKI = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="14.2" cy="3" r="2.5" fill="currentColor" stroke="none"/><path stroke-width="2.8" d="M12 7.6L8.8 12.2L13.2 13L13 16.4M8.8 12.2L5.4 19"/><path stroke-width="2" d="M12.2 8l5.2 1.4M18.4 5.6l.4 7.4M1.8 22.6L20.6 14.2Q22.4 13.3 22.4 11.6"/></svg>`; // climbing
+  const EPO_SKI = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(-2.4 -.7) scale(.96) rotate(-20 12 12)"><circle cx="14.8" cy="3.8" r="2.5" fill="currentColor" stroke="none"/><path stroke-width="2.7" d="M13 8.6L10.3 13.6L14 16.3L13.5 20M10.3 13.6L6.5 19.8"/><path stroke-width="2" d="M13 9l4.6 2.8M18.3 8.5v11.3M2.5 21.9h18.5"/></g></svg>`; // climbing
   for (const [kind, [icon, color]] of Object.entries(EPO_PIC)) {
     const id = `epo-pic-${kind}`; if (m.hasImage(id)) continue;
     const img = new Image(56, 56), svg = (icon === 'ski' ? EPO_SKI : TC_ICON[icon]).replace('<svg ', '<svg x="13" y="13" width="30" height="30" color="#12200a" ');
