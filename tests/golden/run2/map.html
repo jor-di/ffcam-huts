@@ -735,6 +735,7 @@ L.control.scale({ imperial:false, position:'bottomright' }).addTo(map);
    card, its profile, and a play button that follows the way up. MapLibre drapes its lines on the ground, so the arcs
    (and the dot that moves) are a small WebGL layer of their own. */
 const epo = { on:false, vector:true, was3d:false, hut:null, way:null, segs:[], tags:[], run:0, done:null, arcs:[], head:null };
+const EPO_RAIL = '#c3a6ff';
 const EPO_COLOR = { bus:'#d6ff3d', road:'#ff5fae', bike:'#ffa63d', walk:'#63f0ff', arc:'#63f0ff' };
 const EPO_EXAG = 1.25; // the terrain's exaggeration (style3d)
 const epoMotion = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -746,17 +747,18 @@ const epoLoad = () => epoLoading ||= new Promise((ok, ko) => document.head.appen
 const epoLines = new Map();
 function epoLine(i) {
   if (i == null) return null;
-  if (!epoLines.has(i)) {
-    const s = window.DC_ROUTES.lines[i], out = [], at = [0, 0];
-    for (let k = 0, n = 0; k < s.length; n ^= 1) {
-      let v = 0, shift = 0, c;
-      do { c = s.charCodeAt(k++) - 63; v |= (c & 31) << shift; shift += 5; } while (c >= 32);
-      at[n] += v & 1 ? ~(v >> 1) : v >> 1;
-      if (n) out.push([at[1] / 1e5, at[0] / 1e5]);
-    }
-    epoLines.set(i, out);
-  }
+  if (!epoLines.has(i)) epoLines.set(i, epoDecode(window.DC_ROUTES.lines[i]));
   return epoLines.get(i);
+}
+function epoDecode(s) {
+  const out = [], at = [0, 0];
+  for (let k = 0, n = 0; k < s.length; n ^= 1) {
+    let v = 0, shift = 0, c;
+    do { c = s.charCodeAt(k++) - 63; v |= (c & 31) << shift; shift += 5; } while (c >= 32);
+    at[n] += v & 1 ? ~(v >> 1) : v >> 1;
+    if (n) out.push([at[1] / 1e5, at[0] / 1e5]);
+  }
+  return out;
 }
 const epoRoute = h => h.transit && (window.DC_ROUTES.huts[h.id] || window.DC_ROUTES.huts[h.winterId]);
 const epoKm = (a, b) => { const p = Math.PI / 180, x = (b[0] - a[0]) * Math.cos((a[1] + b[1]) / 2 * p); return 111.2 * Math.hypot(x, b[1] - a[1]); };
@@ -882,7 +884,7 @@ function epoVector(on) {
     map3d.addSource('epo-ign', { type:'vector', tiles:['https://data.geopf.fr/tms/1.0.0/PLAN.IGN/{z}/{x}/{y}.pbf'], maxzoom:16, attribution:'&copy; <a href="https://www.ign.fr">IGN</a> Plan IGN' });
     const under = [...Object.keys(OVL), 'epo-tint'].find(k => map3d.getLayer(k));
     epoGround.below.forEach(l => map3d.addLayer(l, under));
-    epoGround.lines.forEach(l => map3d.addLayer(l, 'epo-halo'));
+    epoGround.lines.forEach(l => map3d.addLayer(l, 'epo-rail-halo'));
     epoGround.names.forEach(l => map3d.addLayer(l, 'epo-arcs'));
   } else {
     epoGroundIds.forEach(id => map3d.removeLayer(id)); map3d.removeSource('epo-dem'); map3d.removeSource('epo-ign');
@@ -899,6 +901,11 @@ function epoPaint(on) {
 }
 function epoLayers() {
   map3d.addLayer({ id:'epo-tint', type:'background', paint:{ 'background-color':'#0f3a34', 'background-opacity':.36 } });
+  // the railway lines with trains this winter (lib/rail.rb), under the ways: the network they start from
+  map3d.addSource('epo-rail', { type:'geojson', attribution:'Voies ferrées : SNCF Réseau', data:{ type:'Feature', properties:{}, geometry:{ type:'MultiLineString', coordinates:(window.DC_ROUTES.rail || []).map(epoDecode) } } });
+  const rail = (id, paint) => map3d.addLayer({ id, type:'line', source:'epo-rail', layout:{ 'line-cap':'round', 'line-join':'round' }, paint:{ 'line-color':EPO_RAIL, ...paint } });
+  rail('epo-rail-halo', { 'line-width':['interpolate', ['linear'], ['zoom'], 7, 3, 11, 9, 14, 14], 'line-blur':['interpolate', ['linear'], ['zoom'], 7, 2, 14, 9], 'line-opacity':.3 });
+  rail('epo-rail', { 'line-width':['interpolate', ['linear'], ['zoom'], 7, 1.1, 11, 2.4, 14, 3.4] });
   map3d.addSource('epo', { type:'geojson', data:{ type:'FeatureCollection', features:[] } });
   const color = ['match', ['get', 'kind'], ...Object.entries(EPO_COLOR).filter(([k]) => k !== 'arc').flat(), '#fff'];
   const width = f => ['interpolate', ['linear'], ['zoom'], 7, 1.6 * f, 11, 3.6 * f, 14, 5 * f];
@@ -947,8 +954,8 @@ function epoOff() {
   epoStop(); epo.on = false; epo.hut = null; epo.arcs = []; epo.head = null;
   epo.tags.forEach(t => t.remove()); epo.tags = [];
   epoVector(false);
-  ['epo-arcs', 'epo-dot', 'epo-dash', 'epo-bus', 'epo-halo', 'epo-tint'].forEach(l => map3d.getLayer(l) && map3d.removeLayer(l));
-  if (map3d.getSource('epo')) map3d.removeSource('epo');
+  ['epo-arcs', 'epo-dot', 'epo-dash', 'epo-bus', 'epo-halo', 'epo-rail', 'epo-rail-halo', 'epo-tint'].forEach(l => map3d.getLayer(l) && map3d.removeLayer(l));
+  for (const s of ['epo', 'epo-rail']) if (map3d.getSource(s)) map3d.removeSource(s);
   map3d.off('dragstart', epoStop); map3d.off('wheel', epoStop);
   epoPaint(false); map.getContainer().classList.remove('epo', 'epo-one');
   epo.card.hidden = epo.bar.hidden = epo.back.hidden = true;
@@ -999,7 +1006,7 @@ function epoDraw() {
   else { const seen = new Set(); // a line shared by several huts once
     epo.segs = (state.visible || []).filter(r => r.match).flatMap(({ h }) => epoRoute(h) ? epoSegs(h, epoFirst(h)) : []).filter(s => { const k = s.id == null ? s : s.kind + s.id; return !seen.has(k) && seen.add(k); }); }
   epoShow(epo.segs);
-  epo.card.innerHTML = h ? epoCard(h) : `<h3>Mode épopée</h3><p>Accéder au refuge, sans voiture. Choisir un refuge pour voir son trajet.</p><ul>${[['', '#7d9e00', 'Car, navette ou funiculaire'],
+  epo.card.innerHTML = h ? epoCard(h) : `<h3>Mode épopée</h3><p>Accéder au refuge, sans voiture. Choisir un refuge pour voir son trajet.</p><ul>${[...(window.DC_ROUTES.rail?.length ? [['', '#8a63e8', 'Train']] : []), ['', '#7d9e00', 'Car, navette ou funiculaire'],
     ['l-dash', '#d42c80', 'Route, quand il n\'y a pas de car'], ['l-dot', '#0891a5', 'À pied, par les sentiers d\'été'], ['l-dot', '#0891a5', 'En arc : du départ au refuge, à vol d\'oiseau']]
     .map(([c, col, t]) => `<li class="${c}" style="--c:${col}"><i></i>${t}</li>`).join('')}</ul>`;
   epo.bar.hidden = !h || !epo.segs.length;

@@ -90,13 +90,14 @@ def main
   FileUtils.cp(File.join(Couchette::TEMPLATES_DIR, "og.png"), File.join(File.dirname(args[:output]), "og.png"))
 end
 
-# routes.js, next to the map: the ways to draw in « mode épopée » (catalog/hut_routes.json, bin/refresh-transit), loaded by
+# routes.js, next to the map: the ways to draw in « mode épopée » (catalog/hut_routes.json and rail_lines.json, bin/refresh-transit), loaded by
 # the page when that mode opens. A script rather than JSON, so that it also loads when the page is opened from a file.
 # Published as is (protect-site locks the HTML pages only): roads and coach lines, nothing about availability. Returns
 # its version (for the address), nil without the file.
 def write_routes(dir)
   return nil unless File.exist?(MapData::ROUTES_FILE)
   routes = JSON.parse(File.read(MapData::ROUTES_FILE, encoding: "UTF-8")).slice("lines", "huts")
+  routes["rail"] = File.exist?(MapData::RAIL_FILE) ? JSON.parse(File.read(MapData::RAIL_FILE, encoding: "UTF-8"))["lines"] : []
   js = "window.DC_ROUTES = #{JSON.generate(routes)};\n"
   FileUtils.mkdir_p(dir)
   File.write(File.join(dir, "routes.js"), js)

@@ -12,6 +12,7 @@ module MapData
   FREE_ACCESS_FILE = File.join(Couchette::MANUAL_DIR, "free_access_huts.json")
   TRANSIT_FILE = File.join(Couchette::CATALOG_DIR, "hut_transit.json")
   ROUTES_FILE = File.join(Couchette::CATALOG_DIR, "hut_routes.json")
+  RAIL_FILE = File.join(Couchette::CATALOG_DIR, "rail_lines.json")
 
   # The hut's FFCAM site; else its OSM website (only FFCAM ones for FFCAM huts: OSM may list other
   # sites). The `hut_url` column of the availability CSV.

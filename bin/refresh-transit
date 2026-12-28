@@ -12,6 +12,7 @@
 #      new ones. Delete the file to measure everything again.
 #   3. The lines to draw on the 3D map (« mode épopée »), in catalog/hut_routes.json: the coaches' from the
 #      timetables' shapes.txt (else the IGN road between the two stops), the walk and the roads from the IGN.
+#   4. The railway lines a passenger train runs on this winter near the huts, in catalog/rail_lines.json (lib/rail.rb).
 #
 # Run each winter, once the resorts have published their shuttles (mid-December), and again early January.
 #
@@ -22,6 +23,7 @@ require "fileutils"
 require "optparse"
 require_relative "../lib/couchette"
 require_relative "../lib/transit"
+require_relative "../lib/rail"
 
 DATASETS = "https://transport.data.gouv.fr/api/datasets"
 
@@ -102,6 +104,17 @@ def routes(plans, zips, net, ign, previous)
   { "lines" => lines, "huts" => huts.compact.sort.to_h }
 end
 
+# catalog/rail_lines.json; kept as it is when the SNCF does not answer.
+def refresh_rail(net, cache)
+  huts = JSON.parse(File.read(File.join(Couchette::CATALOG_DIR, "hut_coordinates.json"), encoding: "UTF-8")).values
+             .filter_map { |h| [h["lat"], h["lon"]] if h.is_a?(Hash) && h["lat"] }
+  lines = Rail.lines(net, huts, cache)
+  File.write(Rail::OUTPUT, JSON.generate({ "_comment" => "Made by bin/refresh-transit (lib/rail.rb): the railway lines with passenger trains this winter, near the huts (encoded polylines, 5 decimals), drawn by the map's « mode épopée ».", "updated" => Couchette.local_today.to_s, "lines" => lines }) + "\n")
+  warn "Wrote #{Rail::OUTPUT}: #{lines.size} stretches"
+rescue StandardError => e
+  warn "  railway lines: #{Couchette.error_text(e)}, #{Rail::OUTPUT} not changed"
+end
+
 def main
   cache = File.join(Couchette::ROOT, "cache", "gtfs")
   only = nil
@@ -160,6 +173,7 @@ def main
   ign.save
   plans.each { |_, p| [p, *p&.fetch("others", nil)].compact.each { |q| q.delete("at") } }
   File.write(Transit::ROUTES_FILE, JSON.generate({ "_comment" => "Made by bin/refresh-transit: the ways of hut_transit.json as lines (encoded polylines, 5 decimals), drawn by the map's « mode épopée ».", "updated" => Couchette.local_today.to_s }.merge(drawn)) + "\n")
+  refresh_rail(net, cache)
   add_ride_times(plans.map(&:last).compact, zips, from, to)
   huts = only ? previous.merge(plans.to_h) : plans.to_h
   huts.compact!
