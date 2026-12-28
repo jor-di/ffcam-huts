@@ -734,7 +734,7 @@ L.control.scale({ imperial:false, position:'bottomright' }).addTo(map);
    line on the ground would pass for one. A hut picked on the map or in the list is shown alone, with its ways as on its
    card, its profile, and a play button that follows the way up. MapLibre drapes its lines on the ground, so the arcs
    (and the dot that moves) are a small WebGL layer of their own. */
-const epo = { on:false, was3d:false, hut:null, way:null, segs:[], tags:[], run:0, done:null, arcs:[], head:null };
+const epo = { on:false, vector:true, was3d:false, hut:null, way:null, segs:[], tags:[], run:0, done:null, arcs:[], head:null };
 const EPO_COLOR = { bus:'#d6ff3d', road:'#ff5fae', bike:'#ffa63d', walk:'#63f0ff', arc:'#63f0ff' };
 const EPO_EXAG = 1.25; // the terrain's exaggeration (style3d)
 const epoMotion = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -837,6 +837,61 @@ const epoLayer = {
   },
 };
 
+// The mode's own ground, by default: the relief shaded in dark green, with the IGN's vector map (Plan IGN, no key) for the
+// contour lines, the water and the names. The base maps are pictures, their names lie flat on the slopes; these are
+// drawn by MapLibre, upright whatever the bearing, and make way for each other. txt_typo and symbo: the IGN's classes.
+const EPO_NAME = 'Relief et noms (IGN)';
+const EPO_THUMB = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"><path fill="#12302b" d="M0 0h30v30H0z"/><path fill="none" stroke="#7fb5a6" d="M-1 24q9-15 16-6t16-7M-1 18q9-15 16-6t16-7M-1 30q9-15 16-6t16-7"/></svg>');
+const IGN_GLYPHS = 'https://data.geopf.fr/annexes/ressources/vectorTiles/fonts/{fontstack}/{range}.pbf';
+const epoGround = (() => {
+  const is = (key, ...v) => ['in', ['get', key], ['literal', v]], t = (...v) => is('txt_typo', ...v), src = l => ({ source:'epo-ign', 'source-layer':l });
+  const line = (id, l, filter, paint, minzoom = 0) => ({ id, type:'line', ...src(l), filter, minzoom, paint });
+  const name = (id, l, filter, color, size, minzoom, font = 'Regular', more = {}) => ({ id, type:'symbol', ...src(l), filter, minzoom,
+    layout:{ 'text-field':['get', 'texte'], 'text-font':[`Source Sans Pro ${font}`], 'text-size':size, 'text-max-width':8, 'text-padding':6, ...more },
+    paint:{ 'text-color':color, 'text-halo-color':'#0b1f1b', 'text-halo-width':1.6 } });
+  const RELIEF1 = ['ORO_RELIEF_1', 'ORO_RELIEF_1_T', 'TYPO_G_1', 'TYPO_G_2', 'TYPO_G_3'];
+  const RELIEF2 = ['ORO_RELIEF_2', 'ORO_RELIEF_2_T', 'ORO_COL_1', 'ORO_SOMMET_1', 'TYPO_G_4', 'TYPO_G_5'];
+  const TOWN = ['TYPO_A_1', 'TYPO_A_2', 'TYPO_A_3', 'BAT_COMMUNE_1', 'BAT_COMMUNE_1_T', 'BAT_COMMUNE_2', 'BAT_COMMUNE-2', 'BAT_COMMUNE_2_T', 'BAT_COMMUNE_3', 'BAT_COMMUNE_3_T', 'commune 1', 'commune 2', 'commune 3'];
+  const VILLAGE = ['TYPO_A_4', 'TYPO_A_5', 'TYPO_A_6', 'BAT_COMMUNE_4', 'BAT_COMMUNE_4_T', 'BAT_COMMUNE_5', 'BAT_COMMUNE_5_T', 'BAT_CHEF_LIEU_COM', 'BAT_CHEF_LIEU_COM_T', 'BAT_CHEF_LIEU_COM-T'];
+  return {
+    below: [ // under the overlays (slopes, ski routes)
+      { id:'epo-ground', type:'background', paint:{ 'background-color':'#12302b' } },
+      { id:'epo-shade', type:'hillshade', source:'epo-dem', paint:{ 'hillshade-exaggeration':.7, 'hillshade-shadow-color':'#04110e', 'hillshade-highlight-color':'#8fc7b8', 'hillshade-accent-color':'#0a201b' } }],
+    lines: [ // under the ways
+      line('epo-c1', 'oro_courbe', is('symbo', 'CNV_MAITRESSE', 'CNV_ROCHER_MAITRESSE', 'CNV_GLACIER_MAITRESSE'), { 'line-color':'#a9d6c9', 'line-opacity':['interpolate', ['linear'], ['zoom'], 10, .12, 13, .4], 'line-width':1 }, 10),
+      line('epo-c2', 'oro_courbe', is('symbo', 'CNV_NORMALE', 'CNV_ROCHER_NORMALE', 'CNV_GLACIER_NORMALE'), { 'line-color':'#a9d6c9', 'line-opacity':.16, 'line-width':.7 }, 13),
+      { id:'epo-lake', type:'fill', ...src('hydro_surf'), filter:is('symbo', 'SURFACE_D_EAU', 'BASSIN'), paint:{ 'fill-color':'#2f7fa0', 'fill-opacity':.75 } },
+      line('epo-river', 'hydro_reseau', is('symbo', 'COURS_D_EAU_MOY', 'COURS_D_EAU_LAR'), { 'line-color':'#3f8bab', 'line-opacity':.8, 'line-width':['interpolate', ['linear'], ['zoom'], 8, .6, 13, 2] }, 8),
+      line('epo-stream', 'hydro_reseau', is('symbo', 'COURS_D_EAU'), { 'line-color':'#3f8bab', 'line-opacity':.5, 'line-width':.8 }, 11.5)],
+    names: [ // above the ways; the last ones are placed first
+      name('epo-n-alt', 'oro_courbe', ['all', ['!=', ['get', 'texte'], '0'], ['!=', ['get', 'texte'], '']], '#a9d6c9', 10, 13, 'Italic', { 'symbol-placement':'line' }),
+      name('epo-n-hamlet', 'toponyme_localite_ponc', t('BAT_HAMEAU', 'BAT_HAMEAU_T'), '#d9cba8', 11, 12.3),
+      name('epo-n-relief3', 'toponyme_oro_ponc', t('ORO_RELIEF_3', 'ORO_RELIEF_3_T', 'ORO_SOMMET_2', 'ORO_COL_2', 'TYPO_G_6', 'TYPO_G_7'), '#e6f1ed', 12, 11, 'Italic'),
+      name('epo-n-water', 'toponyme_hydro_ponc', t('ORO_GLACIER_2', 'HYD_SURF_1', 'HYD_SURF_2', 'HYD_SURF_3', 'HYD_SURF_4', 'HYD_SURF_4_T', 'grand', 'moyen', ...[1, 2, 3, 4, 5, 6, 7, 8].map(n => `TYPO_D_${n}`)), '#9fdcff', 12, 9, 'Italic'),
+      name('epo-n-village', 'toponyme_localite_ponc', t(...VILLAGE), '#ffe9c2', 12, 10),
+      name('epo-n-relief', 'toponyme_oro_ponc', t(...RELIEF1, ...RELIEF2), '#ffffff', ['case', t(...RELIEF1), 16, 13.5], 8.5, 'Regular', { 'symbol-sort-key':['case', t(...RELIEF1), 0, 1] }),
+      name('epo-n-town', 'toponyme_localite_ponc', t(...TOWN), '#ffe9c2', 14, 6, 'Bold')],
+  };
+})();
+const epoGroundIds = Object.values(epoGround).flat().map(l => l.id);
+// that ground, or the base map darkened (picked in the toolbar's list)
+function epoVector(on) {
+  if (on === !!map3d.getLayer('epo-ground')) return;
+  if (on) {
+    map3d.addSource('epo-dem', style3d(base).sources.dem);
+    map3d.addSource('epo-ign', { type:'vector', tiles:['https://data.geopf.fr/tms/1.0.0/PLAN.IGN/{z}/{x}/{y}.pbf'], maxzoom:16, attribution:'&copy; <a href="https://www.ign.fr">IGN</a> Plan IGN' });
+    const under = [...Object.keys(OVL), 'epo-tint'].find(k => map3d.getLayer(k));
+    epoGround.below.forEach(l => map3d.addLayer(l, under));
+    epoGround.lines.forEach(l => map3d.addLayer(l, 'epo-halo'));
+    epoGround.names.forEach(l => map3d.addLayer(l, 'epo-arcs'));
+  } else {
+    epoGroundIds.forEach(id => map3d.removeLayer(id)); map3d.removeSource('epo-dem'); map3d.removeSource('epo-ign');
+  }
+  map3d.setLayoutProperty('base', 'visibility', on ? 'none' : 'visible'); // not even loaded
+  map3d.setLayoutProperty('under', 'visibility', on ? 'none' : underVis(base));
+  map3d.setLayoutProperty('epo-tint', 'visibility', on ? 'none' : 'visible');
+  drawLayerList();
+}
 // the map's look: base map darkened under a green veil, night sky; and back
 function epoPaint(on) {
   for (const id of ['base', 'under']) for (const [k, v] of [['raster-saturation', -.75], ['raster-brightness-max', .8], ['raster-contrast', .15]]) map3d.setPaintProperty(id, k, on ? v : undefined);
@@ -871,7 +926,7 @@ async function epoEnter(btn) {
   } catch { alert('Le mode épopée n\'a pas pu se charger.'); return; } finally { btn.disabled = false; }
   epo.on = true; epo.hut = null; popup3d?.remove();
   btn.setAttribute('aria-pressed', true); map.getContainer().classList.add('epo');
-  epoPaint(true); epoLayers();
+  epoPaint(true); epoLayers(); epoVector(epo.vector);
   // phone: the credits folded behind their « i » (MapLibre opens them once the sources are loaded)
   if (isMobile()) { const m = map3d, fold = () => m.getContainer().querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'); fold(); m.once('idle', fold); }
   if (!epo.card) {
@@ -891,12 +946,14 @@ async function epoEnter(btn) {
 function epoOff() {
   epoStop(); epo.on = false; epo.hut = null; epo.arcs = []; epo.head = null;
   epo.tags.forEach(t => t.remove()); epo.tags = [];
+  epoVector(false);
   ['epo-arcs', 'epo-dot', 'epo-dash', 'epo-bus', 'epo-halo', 'epo-tint'].forEach(l => map3d.getLayer(l) && map3d.removeLayer(l));
   if (map3d.getSource('epo')) map3d.removeSource('epo');
   map3d.off('dragstart', epoStop); map3d.off('wheel', epoStop);
   epoPaint(false); map.getContainer().classList.remove('epo', 'epo-one');
   epo.card.hidden = epo.bar.hidden = epo.back.hidden = true;
   mapbar.getContainer().querySelector('[data-act=epo]').setAttribute('aria-pressed', false);
+  drawLayerList();
   state.active = null; highlight();
 }
 const epoLeave = () => epo.was3d ? epoOff() : exit3d(mapbar.getContainer().querySelector('[data-act="3d"]'));
@@ -1057,7 +1114,7 @@ function rasterSource(name) {
 }
 const underVis = name => (name === 'Photo aérienne IGN' ? 'visible' : 'none');
 function style3d(name) {
-  return { version:8,
+  return { version:8, glyphs:IGN_GLYPHS, // the names of « mode épopée »
     // under: Esri imagery, seen where the IGN photos stop (Switzerland, Italy)
     sources: { base:rasterSource(name), under:rasterSource('Satellite (Esri)'),
       // elevation: Terrain Tiles (Mapzen / AWS open data), about 30 m in the Alps, no key
@@ -1206,7 +1263,9 @@ const has3d = (() => { try { return !!document.createElement('canvas').getContex
 let pop, layersBtn, northBtn, needle;
 function drawLayerList() {
   if (!pop?.classList.contains('open')) return; // drawn when opened: the thumbnails load then
-  pop.innerHTML = Object.keys(layers).map(n => `<button type="button" class="row" data-base="${esc(n)}" aria-pressed="${n === base}"><img src="${esc(thumb(n))}" alt="" loading="lazy">${esc(shortBase(n))}</button>`).join('')
+  const own = epo.on && epo.vector;
+  pop.innerHTML = (epo.on ? `<button type="button" class="row" data-epo="1" aria-pressed="${own}"><img src="${EPO_THUMB}" alt="">${EPO_NAME}</button>` : '')
+    + Object.keys(layers).map(n => `<button type="button" class="row" data-base="${esc(n)}" aria-pressed="${n === base && !own}"><img src="${esc(thumb(n))}" alt="" loading="lazy">${esc(shortBase(n))}</button>`).join('')
     + '<div class="sep"></div>' + Object.entries(OVL).map(([k, o]) => `<button type="button" class="row" data-ovl="${k}" role="menuitemcheckbox" aria-checked="${o.on}"><img src="${esc(thumb(o.name))}" alt="" loading="lazy" style="background:#e8ece4">${o.label}<span class="chk">${o.on ? '✓' : ''}</span></button>`
       + (k === 'slope' && o.on ? `<div class="ovl-opt"><div class="legend">${SLOPE_LEGEND.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>
         <label>Opacité <input type="range" min="20" max="100" step="5" value="${Math.round(slopeOp * 100)}" aria-label="Opacité des pentes"><output>${Math.round(slopeOp * 100)} %</output></label></div>` : '')).join('');
@@ -1239,7 +1298,8 @@ mapbar.onAdd = () => {
     else if (act === '3d') map3d ? exit3d(b) : enter3d(b);
     else if (act === 'epo') epo.on ? epoLeave() : epoEnter(b);
     else if (act === 'layers') toggleLayers();
-    else if (b.dataset.base) setBase(b.dataset.base);
+    else if (b.dataset.epo) epoVector(epo.vector = true);
+    else if (b.dataset.base) { if (epo.on) epoVector(epo.vector = false); setBase(b.dataset.base); }
     else if (b.dataset.ovl) setOverlay(b.dataset.ovl, !OVL[b.dataset.ovl].on);
   });
   return box;
