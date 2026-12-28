@@ -927,6 +927,11 @@ const epoGround = (() => {
   const name = (id, l, filter, color, size, minzoom, font = 'Regular', more = {}) => ({ id, type:'symbol', ...src(l), filter, minzoom,
     layout:{ 'text-field':['get', 'texte'], 'text-font':[`Source Sans Pro ${font}`], 'text-size':size, 'text-max-width':8, 'text-padding':6, ...more },
     paint:{ 'text-color':color, 'text-halo-color':'#0b1f1b', 'text-halo-width':1.6 } });
+  // the roads, sand-coloured and quiet, bridges included: none on the whole view (they would double the railways), the main and
+  // regional ones around a hut, the local ones from close up. No streets nor tracks; a pass closed in winter looks open.
+  const ways = (...v) => is('symbo', ...v, ...v.map(x => `${x}_SUP`)), four = k => [1, 2, 3, 4].map(n => `${k}_${n}`);
+  const road = (id, filter, width, opacity) => ({ ...line(id, 'routier_route', filter, { 'line-color':'#d8ccaa', 'line-width':['interpolate', ['linear'], ['zoom'], ...width],
+    'line-opacity':['interpolate', ['linear'], ['zoom'], ...opacity] }, opacity[0]), layout:{ 'line-cap':'round', 'line-join':'round' } });
   const RELIEF1 = ['ORO_RELIEF_1', 'ORO_RELIEF_1_T', 'TYPO_G_1', 'TYPO_G_2', 'TYPO_G_3'];
   const RELIEF2 = ['ORO_RELIEF_2', 'ORO_RELIEF_2_T', 'ORO_COL_1', 'ORO_SOMMET_1', 'TYPO_G_4', 'TYPO_G_5'];
   const TOWN = ['TYPO_A_1', 'TYPO_A_2', 'TYPO_A_3', 'BAT_COMMUNE_1', 'BAT_COMMUNE_1_T', 'BAT_COMMUNE_2', 'BAT_COMMUNE-2', 'BAT_COMMUNE_2_T', 'BAT_COMMUNE_3', 'BAT_COMMUNE_3_T', 'commune 1', 'commune 2', 'commune 3'];
@@ -940,7 +945,10 @@ const epoGround = (() => {
       line('epo-c2', 'oro_courbe', is('symbo', 'CNV_NORMALE', 'CNV_ROCHER_NORMALE', 'CNV_GLACIER_NORMALE'), { 'line-color':'#a9d6c9', 'line-opacity':.16, 'line-width':.7 }, 13),
       { id:'epo-lake', type:'fill', ...src('hydro_surf'), filter:is('symbo', 'SURFACE_D_EAU', 'BASSIN'), paint:{ 'fill-color':'#2f7fa0', 'fill-opacity':.75 } },
       line('epo-river', 'hydro_reseau', is('symbo', 'COURS_D_EAU_MOY', 'COURS_D_EAU_LAR'), { 'line-color':'#3f8bab', 'line-opacity':.8, 'line-width':['interpolate', ['linear'], ['zoom'], 8, .6, 13, 2] }, 8),
-      line('epo-stream', 'hydro_reseau', is('symbo', 'COURS_D_EAU'), { 'line-color':'#3f8bab', 'line-opacity':.5, 'line-width':.8 }, 11.5)],
+      line('epo-stream', 'hydro_reseau', is('symbo', 'COURS_D_EAU'), { 'line-color':'#3f8bab', 'line-opacity':.5, 'line-width':.8 }, 11.5),
+      road('epo-road3', ways(...four('LOCALE')), [11.5, 1.4, 14, 3], [11.5, 0, 12.3, .8]),
+      road('epo-road2', ways(...four('REGIONALE')), [9, .8, 13, 2.2], [9.3, 0, 9.9, .6, 13, .7]),
+      road('epo-road1', ways('AUTOROU_PEAGE', 'AUTOROU_LIBRE', ...four('PRINCIPALE')), [7, .9, 10, 1.8, 13, 3], [9.1, 0, 9.6, .8])],
     names: [ // above the ways; the last ones are placed first
       name('epo-n-alt', 'oro_courbe', ['all', ['!=', ['get', 'texte'], '0'], ['!=', ['get', 'texte'], '']], '#a9d6c9', 10, 13, 'Italic', { 'symbol-placement':'line' }),
       name('epo-n-hamlet', 'toponyme_localite_ponc', t('BAT_HAMEAU', 'BAT_HAMEAU_T'), '#d9cba8', 11, 12.3),
