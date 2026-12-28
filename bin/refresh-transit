@@ -67,12 +67,13 @@ end
 
 WALK_DRAWN_M = 150 # a shorter walk from the stop to the departure is not drawn
 
-# The lines to draw for each hut's own way (not its "others"): {"lines" => [encoded line, ...], "huts" => {id =>
-# {"station", "dep" => [lon, lat], "legs" => [line or nil, ...], "walk", "road", "bike" => line}}}, a line being its
-# rank in "lines" (huts of a valley share their coach). `previous`: the lines kept for the huts not in `plans`, or
-# whose IGN route fails. To call before add_ride_times, which drops the legs' "ride".
-def routes(plans, zips, net, ign, previous)
-  rides = plans.values.flat_map { |p| p.fetch("legs", []) }.filter_map { |l| l["ride"] }.uniq
+# The lines to draw for each hut's ways: {"lines" => [encoded line, ...], "huts" => {id => {"station", "dep" => [lon, lat],
+# "legs" => [line or nil, ...], "walk", "road", "bike" => line, "others" => {departure's name => the same, for its own
+# way; only "dep" when none reaches it}}}}, a line being its rank in "lines" (huts of a valley share their coach).
+# `departures`: hut_departures.json's huts, for the place of the departures without a way. `previous`: the lines kept
+# for the huts not in `plans`, or whose IGN route fails. To call before add_ride_times, which drops the legs' "ride".
+def routes(plans, zips, net, ign, previous, departures = {})
+  rides = plans.values.flat_map { |p| [p, *p["others"]] }.flat_map { |p| p.fetch("legs", []) }.filter_map { |l| l["ride"] }.uniq
   raw = ->(id) { id.split(":", 2)[1] }
   shapes = {}
   rides.group_by { |r| r[0].split(":", 2)[0] }.each do |key, rs|
@@ -83,10 +84,18 @@ def routes(plans, zips, net, ign, previous)
   lines = []
   rank = {}
   add = ->(line) { line && (rank[line] ||= (lines << line).size - 1) }
-  old = ->(id) { previous.dig("huts", id)&.to_h { |k, v| [k, k == "legs" ? v.map { |i| add[i && previous["lines"][i]] } : v.is_a?(Integer) ? add[previous["lines"][v]] : v] } }
+  kept = lambda do |way|
+    way&.to_h do |k, v|
+      [k, case k
+          when "legs" then v.map { |i| add[i && previous["lines"][i]] }
+          when "others" then v.transform_values(&kept)
+          else v.is_a?(Integer) ? add[previous["lines"][v]] : v
+          end]
+    end
+  end
+  old = ->(id) { kept[previous.dig("huts", id)] }
   huts = (previous.fetch("huts", {}).keys - plans.keys).to_h { |id| [id, old[id]] }
-  Couchette.pool_map(plans.to_a, 2) do |id, p|
-    next [id, nil] unless p["at"] # a plan kept from the previous run
+  draw = lambda do |p|
     at = p["at"]
     drawn = { "legs" => p.fetch("legs", []).map { |l| l["ride"] && (shapes[l["ride"]] || ign.line(Transit.pos(net.stops[l["ride"][1][0]]), Transit.pos(net.stops[l["ride"][2][0]]), "car", "fastest")) } }
     drawn["walk"] = ign.line(at["stop"], at["dep"], "pedestrian", "shortest") if p["walk"] && p["walk"]["m"] >= WALK_DRAWN_M
@@ -94,12 +103,27 @@ def routes(plans, zips, net, ign, previous)
       drawn["road"] = ign.line(at["station"], at["dep"], "car", "fastest")
       drawn["bike"] = ign.line(at["station"], at["dep"], "car", "shortest")
     end
-    [id, drawn.merge("station" => at["station"], "dep" => at["dep"])]
+    drawn.merge("station" => at["station"], "dep" => at["dep"])
+  end
+  pack = ->(d) { d.to_h { |k, v| [k, k == "legs" ? v.map(&add) : %w[station dep].include?(k) ? v&.reverse&.map { |x| x.round(5) } : add[v]] }.compact }
+  Couchette.pool_map(plans.to_a, 2) do |id, p|
+    next [id, nil] unless p["at"] # a plan kept from the previous run
+    others = p.fetch("others", []).filter_map do |o|
+      name = o["dep"]["name"]
+      known = departures.fetch(id, {}).values_at("departures", "fallback").compact.flatten
+      place = o.dig("at", "dep") || known.find { |d| d["name"] == name }&.then { |d| Transit.pos(d) }
+      next if place.nil? || place == [0.0, 0.0] # Skitour has departures without a place, written 0, 0
+      [name, o["at"] ? draw[o] : { "dep" => place }]
+    rescue StandardError => e
+      warn "  #{id}, #{name}: line to draw: #{Couchette.error_text(e)}, its place only"
+      [name, { "dep" => place }]
+    end
+    [id, draw[p], others.to_h]
   rescue StandardError => e
     warn "  #{id}: line to draw: #{Couchette.error_text(e)}, kept from the previous run"
     [id, nil]
-  end.sort_by(&:first).each do |id, d|
-    huts[id] = d ? d.to_h { |k, v| [k, k == "legs" ? v.map(&add) : %w[station dep].include?(k) ? v&.reverse&.map { |x| x.round(5) } : add[v]] }.compact : old[id]
+  end.sort_by(&:first).each do |id, d, others|
+    huts[id] = d ? pack[d].merge(others.to_h.any? ? { "others" => others.transform_values(&pack) } : {}) : old[id]
   end
   { "lines" => lines, "huts" => huts.compact.sort.to_h }
 end
@@ -169,7 +193,7 @@ def main
   ign.save
   warn "Lines to draw: shapes of the timetables, IGN for the others..."
   before = File.exist?(Transit::ROUTES_FILE) ? JSON.parse(File.read(Transit::ROUTES_FILE, encoding: "UTF-8")) : {}
-  drawn = routes(plans.to_h.compact, zips, net, ign, only ? before : before.merge("huts" => before.fetch("huts", {}).slice(*departures.keys)))
+  drawn = routes(plans.to_h.compact, zips, net, ign, only ? before : before.merge("huts" => before.fetch("huts", {}).slice(*departures.keys)), departures)
   ign.save
   plans.each { |_, p| [p, *p&.fetch("others", nil)].compact.each { |q| q.delete("at") } }
   File.write(Transit::ROUTES_FILE, JSON.generate({ "_comment" => "Made by bin/refresh-transit: the ways of hut_transit.json as lines (encoded polylines, 5 decimals), drawn by the map's « mode épopée ».", "updated" => Couchette.local_today.to_s }.merge(drawn)) + "\n")
