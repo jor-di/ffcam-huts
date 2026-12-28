@@ -365,6 +365,7 @@
      Leaflet controls other than the 3D switch are hidden meanwhile */
   #map3d { position:absolute; inset:0; z-index:900; background:#e9ede4; }
   .is3d .leaflet-control:not(.ctl3d) { display:none; }
+  #map3d .maplibregl-ctrl-scale { margin:0 0 10px 12px; padding:0 5px 1px; border:2px solid #fff; border-top:0; background:rgba(16,35,30,.6); color:#fff; font:600 11px/1.3 var(--body); }
   /* the map's toolbar (top right, 2D and 3D): zoom, compass (3D), 3D switch, base maps; frosted paper */
   .mapbar { position:relative; }
   .mapbar .tools, .mapbar .pop { background:color-mix(in srgb, var(--paper) 84%, transparent); -webkit-backdrop-filter:blur(10px) saturate(1.4); backdrop-filter:blur(10px) saturate(1.4);
@@ -494,11 +495,12 @@
   .epo-deps button[aria-pressed=true] { color:var(--ink); border-color:#0891a5; } .epo-deps button[aria-pressed=true] b { font-weight:600; }
   .epo-tag.bus { background:#d6ff3d; color:#12200a; } .epo-dot-on .epo-tag.bus { visibility:hidden; } /* they would hide the dot; its step is lit in the ticket */
   .epo-one .tpin-wrap > :not(.active) { opacity:.45; }
-  .epo .maplibregl-ctrl-bottom-right { bottom:4px; } .epo-one .maplibregl-ctrl-bottom-right { bottom:calc(var(--bil, 160px) + 20px); }
+  .epo .maplibregl-ctrl-bottom-right { bottom:4px; } .epo-one :is(.maplibregl-ctrl-bottom-right, .maplibregl-ctrl-bottom-left) { bottom:calc(var(--bil, 160px) + 20px); }
   @media (max-width:760px) {
     .epo-card { left:8px; top:8px; max-width:calc(100% - 72px); padding:10px 12px; }
     .epo-one .epo-card { left:8px; right:8px; bottom:8px; max-width:none; } .epo-back { left:8px; top:8px; }
-    .epo .maplibregl-ctrl-bottom-right { bottom:80px; } .epo-one .maplibregl-ctrl-bottom-right { bottom:calc(var(--bil, 280px) + 10px); }
+    .leaflet-bottom .leaflet-control-scale { margin-bottom:68px; } /* above the board, folded */
+    .is3d :is(.maplibregl-ctrl-bottom-right, .maplibregl-ctrl-bottom-left) { bottom:80px; } .epo-one :is(.maplibregl-ctrl-bottom-right, .maplibregl-ctrl-bottom-left) { bottom:calc(var(--bil, 280px) + 10px); }
     /* the list makes room for the ticket, « Tous les trajets » brings it back */
     .app:has(.epo-one) aside { transform:translateY(100%); visibility:hidden; }
   }
@@ -1439,6 +1441,8 @@ async function enter3d(btn) {
   const c = map.getCenter();
   map3d = new maplibregl.Map({ container:el, style:style3d(name), center:[c.lng, c.lat], zoom:map.getZoom() - 1,
     pitch:0, maxPitch:80, attributionControl:{ compact:true } });
+  map3d.addControl(new maplibregl.ScaleControl({ maxWidth:100 }), 'bottom-left'); // tilted, a scale holds only at the middle of the map: that is where it measures
+  if (isMobile()) for (const e of ['style.load', 'idle']) map3d.once(e, ({ target }) => map3d === target && epoCredits(false)); // they would cover the scale
   map3d.ready = new Promise(ok => map3d.once('style.load', ok));
   map3d.once('style.load', e => quickElevation(e.target)); // before the pins listen to « move »
   map3d.on('rotate', () => { needle.style.transform = `rotate(${-map3d.getBearing()}deg)`; });
