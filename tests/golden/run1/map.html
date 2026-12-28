@@ -438,6 +438,9 @@
   .epo-step b { display:flex; gap:4px; align-items:center; margin-top:14px; } .epo-step b span, .epo-step small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .epo-step b svg { width:16px; height:16px; flex:none; color:var(--bus); }
   .epo-step small { font-size:13px; color:var(--ink-2); }
+  .epo-step { position:relative; }
+  .epo-name { display:none; position:absolute; font:600 12px/1.2 var(--body); text-align:right; overflow:hidden; pointer-events:none; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
+  .epo-grade { display:inline-flex; gap:1px; margin:0 5px 0 10px; } .epo-grade i { width:9px; height:9px; }
   .epo-step.on { background:linear-gradient(transparent 60%, #eef6cf); }
   .epo-knob { position:absolute; width:44px; height:44px; margin:-22px 0 0 -22px; padding:0; border:0; background:none; display:grid; place-items:center; touch-action:none; cursor:grab; }
   .epo-knob[hidden] { display:none; }
@@ -453,7 +456,7 @@
     .epo-bil > .epo-b { border-top:0; border-left:2px dashed var(--rule); border-radius:0 12px 12px 0; }
     .epo-bil:has(> div:nth-child(2):last-child) { grid-template:"a" "w" / 340px; }
     .epo-bil > div:only-child { border-radius:12px; padding-bottom:12px; } .epo-bil:has(> div:only-child) { grid-template:"a" / 340px; }
-    .epo-step > svg { height:84px; }
+    .epo-step > svg { height:84px; margin-top:26px; } .epo-name { display:-webkit-box; }
   }
   /* the altitude above the moving dot, placed by epoLayer */
   .epo-live { position:absolute; left:0; top:0; z-index:900; font:700 15px/1 var(--body); padding:6px 9px; border-radius:7px; background:#d6ff3d; color:#12200a; white-space:nowrap; pointer-events:none; font-variant-numeric:tabular-nums; }
@@ -767,6 +770,8 @@ const epo = { on:false, vector:true, was3d:false, hut:null, way:null, segs:[], t
 const EPO_RAIL = '#c3a6ff';
 const EPO_COLOR = { bus:'#d6ff3d', road:'#ff5fae', bike:'#ffa63d', walk:'#63f0ff', arc:'#63f0ff' };
 const EPO_INK = { bus:'#7d9e00', road:'#d42c80', bike:'#c56a00', walk:'#0891a5', arc:'#0891a5' }; // the same on paper
+// the slope of the road by bike, in shades: up to 3 %, 6 %, 9 %, 12 %, and over
+const EPO_GRADE = [[3, '#fbe0c0'], [6, '#f5bd7f'], [9, '#e88f3a'], [12, '#bf5a0c'], [Infinity, '#7d3203']];
 const EPO_EXAG = 1.25; // the terrain's exaggeration (style3d)
 const epoMotion = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
 let epoLoading = null;
@@ -797,7 +802,7 @@ const epoFirst = h => ({ bus:'car', train:'pied' })[h.transit.mode] || 'stop';
 function epoSegs(h, way) {
   const r = epoRoute(h);
   if (!r) return [];
-  const segs = [], add = (kind, i, leg) => { const pts = epoLine(i); if (pts?.length > 1) segs.push({ kind, pts, label:leg?.line, min:leg?.min, id:i }); };
+  const segs = [], add = (kind, i, leg) => { const pts = epoLine(i); if (pts?.length > 1) segs.push({ kind, pts, label:leg?.line, min:leg?.min, to:leg?.to, id:i }); };
   if (way === 'car') (r.legs || []).forEach((i, k) => add('bus', i, h.transit.legs[k]));
   if (way === 'stop') add('road', r.road);
   if (way === 'velo') add('bike', r.bike);
@@ -975,7 +980,7 @@ async function epoEnter(btn) {
     const el = (tag, cls) => { const e = L.DomUtil.create(tag, cls, map.getContainer()); L.DomEvent.disableClickPropagation(e); L.DomEvent.disableScrollPropagation(e); return e; };
     epo.card = el('div', 'epo-card'); epo.back = el('button', 'epo-back'); epo.live = el('div', 'epo-live'); epo.live.hidden = true;
     epo.back.type = 'button'; epo.back.textContent = '← Tous les trajets'; epo.back.onclick = epoAll;
-    new ResizeObserver(() => { map.getContainer().style.setProperty('--bil', `${epo.card.offsetHeight}px`); epoKnob(); }).observe(epo.card);
+    new ResizeObserver(() => { map.getContainer().style.setProperty('--bil', `${epo.card.offsetHeight}px`); epoKnob(); epoNames(); }).observe(epo.card);
     epo.card.onclick = e => { const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.way) { epo.way = b.dataset.way; epoDraw(); epoFit(); epo.card.querySelector(`[data-way=${epo.way}]`)?.focus({ preventScroll:true }); }
       else if (b.dataset.card) epoFiche();
@@ -1076,9 +1081,11 @@ function epoCard(h) {
   // one step per part drawn, each with its piece of the profile (epoProfile)
   const rise = s => Math.round((s.zb - s.za) / 10) * 10;
   const step = s => s.kind === 'bus' ? [TC_ICON.bus, /^[A-Z]{0,2}\d+$/.test(s.label) ? `Car ${s.label}` : s.label || 'Car', s.min ? tcDur(s.min) : '']
-    : s.kind === 'road' ? [TC_ICON.car, 'Stop', r ? tcDur(r.min) : ''] : s.kind === 'bike' ? [TC_ICON.bike, 'Vélo', r ? tcKm(r.bike.m) : '']
+    : s.kind === 'road' ? [TC_ICON.car, 'Stop', r ? tcDur(r.min) : ''] : s.kind === 'bike' ? [TC_ICON.bike, 'Vélo', r ? tcKm(r.bike.m) + (r.bike.profile?.length > 1 ? `<span class="epo-grade" aria-hidden="true">${EPO_GRADE.map(([, c]) => `<i style="background:${c}"></i>`).join('')}</span>0 à 12 %+` : '') : '']
     : s.kind === 'walk' ? [TC_ICON.walk, 'À pied', t.walk ? tcKm(t.walk.m) : ''] : [TC_ICON.ski, rise(s) > 0 ? 'Montée' : 'Refuge', rise(s) > 0 ? `+ ${tcNum(rise(s))} m` : 'arrivée'];
-  const steps = epo.segs.map(s => { const [icon, label, sub] = step(s); return `<div class="epo-step ${s.kind}"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg><b>${icon}<span>${esc(label)}</span></b><small>${sub || '&nbsp;'}</small></div>`; }).join('');
+  // where a step ends (« Bourg-Saint-Maurice, Arc 1600 » : the stop alone), written on the profile when there is room
+  const end = s => s.kind === 'bus' ? (s.to || '').replace(/^[^,]+, /, '') : t.dep?.name || '';
+  const steps = epo.segs.map((s, k) => { const [icon, label, sub] = step(s), name = k < epo.segs.length - 1 ? end(s) : ''; return `<div class="epo-step ${s.kind}"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg>${name ? `<span class="epo-name" title="${esc(name)}">${esc(name)}</span>` : ''}<b>${icon}<span>${esc(label)}</span></b><small>${sub || '&nbsp;'}</small></div>`; }).join('');
   return box(t.station ? `<div class="epo-from">${TC_ICON.train}${esc(t.station)}</div>` : '<p>Pas de gare proche : en car.</p>', (steps ? `<div class="epo-b"><div class="epo-steps${epo.segs.length > 3 ? ' many' : ''}">${steps}
     <button type="button" class="epo-knob" data-play="1" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="p" d="M7 4.2v15.6a1 1 0 0 0 1.5.9l12.6-7.8a1 1 0 0 0 0-1.8L8.5 3.3A1 1 0 0 0 7 4.2z"/><path class="s" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button></div></div>` : '')
     + `<div class="epo-w">${opts}<div class="epo-info">${info}</div></div>`);
@@ -1105,12 +1112,32 @@ async function epoProfile() {
   path.forEach((x, i) => { const s = segs[x.k]; // smoothed: a road in a gorge would jump
     if (s.kind === 'arc') { x.z = epoArcZ(s, x.f); x.g = s.za + (s.zb - s.za) * x.f; return; }
     const near = z.slice(Math.max(0, i - 2), i + 3).filter(v => v != null); x.z = x.g = near.length ? near.reduce((a, b) => a + b, 0) / near.length : 0; });
+  // by bike, the altitudes measured along the road (lib/transit.rb), finer than the relief's: the slopes come from them
+  const road = epo.way === 'velo' && epo.hut.transit.road?.bike?.profile, bike = segs.findIndex(s => s.kind === 'bike'), grade = road?.length > 1 && bike >= 0 ? road.map(([d, z]) => [parts[bike][0] + d / road[road.length - 1][0] * (parts[bike][1] - parts[bike][0]), z]) : null;
+  if (grade) path.forEach(x => { if (x.k !== bike) return; const j = Math.max(1, grade.findIndex(q => q[0] >= x.km)), [a, b] = [grade[j - 1], grade[j]]; x.g = a[1] + (b[1] - a[1]) * Math.min(1, Math.max(0, (x.km - a[0]) / (b[0] - a[0] || 1))); });
   const zs = path.map(x => x.g), lo = Math.min(...zs), span = Math.max(300, Math.max(...zs) - lo), Y = v => 96 - (v - lo) / span * 88;
   epo.path = Object.assign(path, { km, parts, Y });
   epo.card.querySelectorAll('.epo-step > svg').forEach((svg, k) => {
     const [a, b] = parts[k], on = path.filter(x => x.k === k), pts = on.map(x => `${((x.km - a) / (b - a || 1) * 1000).toFixed(1)},${Y(x.g).toFixed(1)}`).join(' '), kind = segs[k].kind, c = EPO_INK[kind];
-    svg.innerHTML = `<polygon points="0,100 ${pts} 1000,100" fill="${c}" opacity=".25"/><polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2.5" vector-effect="non-scaling-stroke"${kind === 'bus' ? '' : ` stroke-dasharray="${kind === 'walk' || kind === 'arc' ? '2.5 3' : '7 4'}"`}/>`; });
-  epoButton(false); epoKnob();
+    let fill = `<polygon points="0,100 ${pts} 1000,100" fill="${c}" opacity=".25"/>`;
+    if (grade && k === bike) { // neighbours of the same shade in one piece
+      const runs = []; for (let i = 1; i < road.length; i++) { const d = road[i][0] - road[i - 1][0], pc = d > 0 ? (road[i][1] - road[i - 1][1]) / d / 10 : 0, col = EPO_GRADE.find(([max]) => pc < max)[1];
+        const at = q => `${((q[0] - a) / (b - a || 1) * 1000).toFixed(1)},${Y(q[1]).toFixed(1)}`, last = runs[runs.length - 1];
+        if (last?.col === col) last.pts.push(at(grade[i])); else runs.push({ col, pts:[at(grade[i - 1]), at(grade[i])] }); }
+      fill = runs.map(({ col, pts }) => `<polygon points="${pts[0].split(',')[0]},100 ${pts.join(' ')} ${pts[pts.length - 1].split(',')[0]},100" fill="${col}"/>`).join(''); }
+    svg.innerHTML = `${fill}<polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2.5" vector-effect="non-scaling-stroke"${kind === 'bus' || grade && k === bike ? '' : ` stroke-dasharray="${kind === 'walk' || kind === 'arc' ? '2.5 3' : '7 4'}"`}/>`; });
+  epoButton(false); epoKnob(); epoNames();
+}
+// the name of a stop above the end of its step, clear of the curve under it
+function epoNames() {
+  if (!epo.path) return;
+  epo.card.querySelectorAll('.epo-step').forEach((cell, k) => {
+    const name = cell.querySelector('.epo-name'), svg = cell.firstElementChild; if (!name || !name.offsetParent) return;
+    const box = svg.getBoundingClientRect(), o = cell.getBoundingClientRect(), [a, b] = epo.path.parts[k];
+    name.style.maxWidth = `${box.width}px`; name.style.right = `${o.right - box.right}px`;
+    const left = 1 - (name.offsetWidth + 6) / box.width, top = Math.min(...epo.path.filter(x => x.k === k && (x.km - a) / (b - a || 1) >= left).map(x => epo.path.Y(x.g)));
+    name.style.top = `${box.top - o.top + top / 100 * box.height - name.offsetHeight - 5}px`;
+  });
 }
 const epoButton = on => { const b = epo.card?.querySelector('.epo-knob'); if (!b) return; b.classList.toggle('on', on); b.title = on ? 'Pause' : 'Lire le trajet, ou glisser pour le parcourir'; b.setAttribute('aria-label', b.title); };
 // the point at the share f of the way: place, altitude drawn (z) and written (g), rank a of the point before it
