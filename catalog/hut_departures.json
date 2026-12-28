@@ -1,10 +1,19 @@
 {
-  "_comment": "Made by bin/refresh-departures: ski departures of each hut, from Skitour (topos counted) or else Camptocamp (access points); fallback: Camptocamp's when Skitour has some, used only if none of Skitour's can be reached. Read by bin/refresh-transit.",
-  "updated": "2026-12-13",
+  "_comment": "Made by bin/refresh-departures: ski departures of each hut, from Skitour (topos counted, or the parking of the hut's page) or else Camptocamp (access points); fallback: Camptocamp's when Skitour has some, used only if none of Skitour's can be reached. Read by bin/refresh-transit.",
+  "updated": "2026-12-28",
   "huts": {
     "BK_STRUCTURE:47ntr9jg1dif": {
       "name": "Chalet alpin l'Eychauda  (FFCAM)",
       "departures": [
+        {
+          "name": "Pelvoux-le Sarret",
+          "lat": 44.8607,
+          "lon": 6.49232,
+          "ele": 1267,
+          "source": "skitour"
+        }
+      ],
+      "fallback": [
         {
           "name": "Pelvoux",
           "lat": 44.87,
@@ -302,6 +311,15 @@
     "BK_STRUCTURE:116": {
       "name": "Chalet la Grange de Holle  (FFCAM)",
       "departures": [
+        {
+          "name": "Gavarnie",
+          "lat": 42.7308,
+          "lon": -0.00886,
+          "ele": 1370,
+          "source": "skitour"
+        }
+      ],
+      "fallback": [
         {
           "name": "Col de Tentes",
           "lat": 42.713613,
@@ -881,6 +899,15 @@
     "OPRF-65730": {
       "name": "Refuge d'En Beys",
       "departures": [
+        {
+          "name": "Les Forges d'Orlu",
+          "lat": 42.6883,
+          "lon": 1.91523,
+          "ele": 914,
+          "source": "skitour"
+        }
+      ],
+      "fallback": [
         {
           "name": "Orlu - le Fanguil",
           "lat": 42.678926,
@@ -1724,6 +1751,15 @@
       "name": "Refuge de Rabuons  (FFCAM)",
       "departures": [
         {
+          "name": "Bagni di Vinadio",
+          "lat": 44.2897,
+          "lon": 7.07322,
+          "ele": 1410,
+          "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
           "name": "Saint Étienne de Tinée",
           "lat": 44.256721,
           "lon": 6.924921,
@@ -2135,6 +2171,15 @@
       "name": "Refuge de l'Arpont",
       "departures": [
         {
+          "name": "Termignon: Pont du Villard",
+          "lat": 45.2983,
+          "lon": 6.8163,
+          "ele": 1343,
+          "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
           "name": "Termignon",
           "lat": 45.276765,
           "lon": 6.817436,
@@ -2398,6 +2443,18 @@
           "lon": -0.008626,
           "ele": 1375,
           "source": "c2c"
+        }
+      ]
+    },
+    "OPRF-38256": {
+      "name": "Refuge de la Cime",
+      "departures": [
+        {
+          "name": "Ceillac (Pied du Mélèzet)",
+          "lat": 44.6505,
+          "lon": 6.79287,
+          "ele": 1690,
+          "source": "skitour"
         }
       ]
     },
@@ -2922,6 +2979,15 @@
       "departures": [
         {
           "name": "Castérino",
+          "lat": 44.0981,
+          "lon": 7.50576,
+          "ele": 1543,
+          "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
+          "name": "Castérino",
           "lat": 44.09646,
           "lon": 7.50813,
           "ele": 1550,
@@ -2946,6 +3012,15 @@
     "BK_STRUCTURE:xxx5u8xxgiou": {
       "name": "Refuge de la Valmasque Non Gardé (FFCAM)",
       "departures": [
+        {
+          "name": "Castérino",
+          "lat": 44.0981,
+          "lon": 7.50576,
+          "ele": 1543,
+          "source": "skitour"
+        }
+      ],
+      "fallback": [
         {
           "name": "Castérino",
           "lat": 44.09646,
@@ -3456,6 +3531,15 @@
       "name": "Refuge des Marches",
       "departures": [
         {
+          "name": "Valmeinier 1800",
+          "lat": 45.1617,
+          "lon": 6.49455,
+          "ele": 1747,
+          "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
           "name": "Valfréjus - village",
           "lat": 45.168958,
           "lon": 6.650217,
@@ -3835,6 +3919,15 @@
       "name": "Refuge du Col du Palet",
       "departures": [
         {
+          "name": "Champagny-le-Haut",
+          "lat": 45.459,
+          "lon": 6.7442,
+          "ele": 1475,
+          "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
           "name": "Tignes",
           "lat": 45.456779,
           "lon": 6.898229,
@@ -3965,6 +4058,15 @@
     "RP-galibier": {
       "name": "Refuge du Galibier",
       "departures": [
+        {
+          "name": "La Marionnaise (les Sestrières)",
+          "lat": 45.0423,
+          "lon": 6.4177,
+          "ele": 1980,
+          "source": "skitour"
+        }
+      ],
+      "fallback": [
         {
           "name": "Col du Galibier",
           "lat": 45.064179,
@@ -4109,6 +4211,15 @@
       "name": "Refuge du Grenairon",
       "departures": [
         {
+          "name": "Les Praz de Salvagny",
+          "lat": 46.0375,
+          "lon": 6.77496,
+          "ele": 930,
+          "source": "skitour"
+        }
+      ],
+      "fallback": [
+        {
           "name": "Passy (Sixt)",
           "lat": 46.048292,
           "lon": 6.779948,
@@ -4156,6 +4267,15 @@
     "BK_STRUCTURE:38": {
       "name": "Refuge du Mont Pourri  (FFCAM)",
       "departures": [
+        {
+          "name": "Les Arcs 2000",
+          "lat": 45.573,
+          "lon": 6.8336,
+          "ele": 2150,
+          "source": "skitour"
+        }
+      ],
+      "fallback": [
         {
           "name": "Les Arcs",
           "lat": 45.571493,
@@ -4689,6 +4809,15 @@
     "OPRF-135092": {
       "name": "Refuge du Requin",
       "departures": [
+        {
+          "name": "Chamonix (Montenvers)",
+          "lat": 45.9328,
+          "lon": 6.9176,
+          "ele": 1913,
+          "source": "skitour"
+        }
+      ],
+      "fallback": [
         {
           "name": "Chamonix-Mont-Blanc",
           "lat": 45.922875,

@@ -384,6 +384,27 @@ class TestTransit < Minitest::Test
     assert_equal loop_line, Transit.simplify(loop_line)
   end
 
+  def test_the_station_with_the_shortest_road_not_the_nearest_as_the_crow_flies
+    at = ->(id, lat) { { "id" => id, "name" => id, "lat" => lat, "lon" => 7.5, "rail" => true, "lines" => [] } }
+    net = Transit::Network.new # 6.7, 7.2 and 13 km away
+    net.add({ "stops" => [at["Tende", 44.06], at["Saint-Dalmas", 44.185], at["Loin", 44.003]], "lines" => {} }, kind: "rail", stale: false)
+    asked = []
+    roader = lambda do |a, _|
+      asked << a[0]
+      { "m" => a[0] == 44.185 ? 12_870 : 17_700, "min" => 12, "bike" => { "m" => 1, "up" => 1, "down" => 0 } }
+    end
+    p = Transit.plan([{ "name" => "Castérino", "lat" => 44.12, "lon" => 7.5 }], net, walker: WALK, roader: roader)
+    assert_equal ["road", "Saint-Dalmas", "Saint-Dalmas"], [p["mode"], p["station"], p["road"]["from"]]
+    assert_equal [44.06, 44.185], asked # the far one is not measured
+  end
+
+  def test_skitour_parking_ids_reads_only_the_parking_line
+    html = '<p><strong>Parking :</strong> <a href="/departs/676">Castérino</a> (1543 m)<br/>De Nice…</p>' \
+           '<p><strong>Accès au refuge :</strong> <a href="/departs/12">autre</a></p>'
+    assert_equal ["676"], Transit.skitour_parking_ids(html)
+    assert_empty Transit.skitour_parking_ids("<p><strong>Type :</strong> Refuge gardé</p>")
+  end
+
   def shapes_feed(dir)
     { "trips.txt" => "route_id,service_id,trip_id,shape_id\nL,W,long,s1\nL,W,back,s2\nN,W,none,\n",
       "stop_times.txt" => "trip_id,stop_id,stop_sequence\nlong,A,1\nlong,B,2\nlong,C,3\nback,C,1\nback,B,2\nback,A,3\nnone,A,1\nnone,B,2\n",

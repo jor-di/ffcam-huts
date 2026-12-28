@@ -3,6 +3,8 @@
 #
 #   - Skitour first: the hut's topos (/api/topos?r=<refuge id>) and their « départ », counted. Skitour's departures
 #     are chosen for skiing (a winter car park, a resort), and the count tells the main one.
+#   - No topo there: the « Parking » written on the hut's Skitour page (no count), its place from /api/departs
+#     (Valmasque: no topo linked, but Castérino on the page).
 #   - Else Camptocamp: the access points linked to the hut's page (no count). With Skitour departures, Camptocamp's are
 #     kept too, as "fallback": bin/refresh-transit takes them when no Skitour departure can be reached (Pavé: Skitour
 #     knows only La Bérarde, closed in winter; Camptocamp gives Villar-d'Arêne).
@@ -12,8 +14,9 @@
 # the Skitour departures of the previous run are kept. Skitour allows 60 requests a minute: about 3 minutes.
 #
 # Usage:
-#   bin/refresh-departures [--skitour-key KEY]
+#   bin/refresh-departures [--skitour-key KEY] [--only ID,...]
 
+require "cgi"
 require "optparse"
 require_relative "../lib/couchette"
 require_relative "../lib/transit"
@@ -21,6 +24,7 @@ require_relative "../lib/transit"
 LINKS = File.join(Couchette::CATALOG_DIR, "hut_links.json")
 SKITOUR_TOPOS = "https://skitour.fr/api/topos?r=%<id>s"
 C2C_WAYPOINT = "https://api.camptocamp.org/waypoints/%<id>s"
+SKITOUR_DEPARTS = "https://skitour.fr/api/departs"
 SKITOUR_GAP = 1.1 # seconds between two Skitour requests (60 a minute at most)
 
 def get_json(url, headers = {})
@@ -46,6 +50,17 @@ def skitour_departures(id, key)
   deps.values.sort_by { |d| -d["topos"] }
 end
 
+# The « Parking » of a refuge's page, in the shape of #skitour_departures without "topos". `departs`: /api/departs by id.
+def skitour_parking(url, departs)
+  html = Couchette.with_retries(3) { Couchette.polite(url) { Couchette.utf8(Couchette.fetch(url, nil, Couchette::HEADERS)[1]) } }
+  Transit.skitour_parking_ids(html).filter_map do |id|
+    d = departs[id]
+    next unless d && Array(d["latlon"]).size >= 2
+    { "name" => CGI.unescapeHTML(d["depart"].to_s).strip, "lat" => Float(d["latlon"][0]), "lon" => Float(d["latlon"][1]),
+      "ele" => Py.either(d["altitude"], nil)&.to_i, "source" => "skitour" }.compact
+  end
+end
+
 def from_mercator(x, y)
   [360 / Math::PI * Math.atan(Math.exp(y / 20_037_508.34 * Math::PI)) - 90, x / 20_037_508.34 * 180]
 end
@@ -63,9 +78,12 @@ end
 
 def main
   key = Couchette.secret("SKITOUR_API_KEY")
+  only = nil
+  departs = nil # /api/departs, asked once, for the first hut that needs it
   parser = OptionParser.new do |o|
-    o.banner = "Usage: bin/refresh-departures [--skitour-key KEY]"
+    o.banner = "Usage: bin/refresh-departures [--skitour-key KEY] [--only ID,...]"
     o.on("--skitour-key KEY", "Skitour API key (default: secrets.env or env SKITOUR_API_KEY)") { |v| key = v }
+    o.on("--only IDS", "only these huts (comma-separated ids), the others kept from the previous run") { |v| only = v.split(",") }
   end
   Couchette.parse_args(parser)
   abort("#{LINKS} not found: run bin/refresh-links first.") unless File.exist?(LINKS)
@@ -75,6 +93,10 @@ def main
 
   out = {}
   links.each do |hid, link|
+    if only && !only.include?(hid)
+      out[hid] = previous[hid] if previous[hid]
+      next
+    end
     sk = link.dig("skitour", "url").to_s[%r{/refuges/(\d+)}, 1]
     c2c = link.dig("c2c", "url").to_s[%r{/waypoints/(\d+)}, 1]
     deps = []
@@ -82,6 +104,11 @@ def main
       begin
         deps = skitour_departures(sk, key)
         Couchette.pause(SKITOUR_GAP)
+        if deps.empty?
+          departs ||= get_json(SKITOUR_DEPARTS, "cle" => key).to_h { |d| [d["id"].to_s, d] }
+          deps = skitour_parking(link["skitour"]["url"], departs)
+          Couchette.pause(SKITOUR_GAP)
+        end
       rescue StandardError => e
         warn "  Skitour error for #{link['name']}: #{e.message}"
         deps = previous.fetch(hid, {}).fetch("departures", []).select { |d| d["source"] == "skitour" }
@@ -109,7 +136,7 @@ def main
     out[hid] = { "name" => link["name"], "departures" => deps, "fallback" => (fallback unless fallback.empty?) }.compact unless deps.empty?
     warn "  no departure: #{link['name']}" if deps.empty?
   end
-  data = { "_comment" => "Made by bin/refresh-departures: ski departures of each hut, from Skitour (topos counted) or else Camptocamp (access points); fallback: Camptocamp's when Skitour has some, used only if none of Skitour's can be reached. Read by bin/refresh-transit.",
+  data = { "_comment" => "Made by bin/refresh-departures: ski departures of each hut, from Skitour (topos counted, or the parking of the hut's page) or else Camptocamp (access points); fallback: Camptocamp's when Skitour has some, used only if none of Skitour's can be reached. Read by bin/refresh-transit.",
            "updated" => Couchette.local_today.to_s, "huts" => out }
   File.write(Transit::DEPARTURES_FILE, Py.dumps(data, ensure_ascii: false, indent: 2) + "\n")
   by = out.values.group_by { |h| h["departures"].first["source"] }.transform_values(&:size)

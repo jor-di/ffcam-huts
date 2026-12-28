@@ -34,6 +34,8 @@ module Transit
   ROAD_MAX_M = 40_000     # without a coach, the road from the station is shown up to this distance
   ROAD_MIN_M = 3000       # « sans attendre le car »: not worth showing for a station this close
   STATION_EDGE_M = 300    # a station at most this much further than the nearest stop is taken instead (train mode)
+  STATIONS_COMPARED = 3   # stations whose road to the departure is measured, the shortest kept (Castérino: Saint-Dalmas, not Tende)
+  STATION_DETOUR = 1.5    # up to this many times the nearest one's distance as the crow flies
   MIN_TOPO_SHARE = 0.3    # a departure needs this share of the main departure's topos to be chosen
   MIN_WEEKENDS = 0.5      # a coach line running on a smaller share of the winter's weekends, and on a smaller share
   MIN_DAYS = 0.25         # of its days, is left out
@@ -429,8 +431,16 @@ module Transit
     end
 
     # The nearest station to a point within `radius` metres.
-    def nearest_station(lat, lon, radius = 60_000)
-      near(lat, lon, radius).find { |_, s| s["rail"] }&.last
+    def nearest_station(lat, lon) = nearest_stations(lat, lon).first
+
+    # The nearest station, and the next ones not much farther (at most STATIONS_COMPARED): as the crow flies, a pass may
+    # hide that the road goes by the second one.
+    def nearest_stations(lat, lon, radius = 60_000)
+      found = near(lat, lon, radius).select { |_, s| s["rail"] }
+      return [] if found.empty?
+      found.take_while { |d, _| d <= found[0][0] * STATION_DETOUR }.map(&:last).each_with_object([]) do |s, kept|
+        kept << s if kept.none? { |k| Transit.distance_m(k["lat"], k["lon"], s["lat"], s["lon"]) < 500 } # its platforms, or another feed's
+      end.first(STATIONS_COMPARED)
     end
   end
 
@@ -441,6 +451,11 @@ module Transit
     top = departures.map { |d| d["topos"].to_i }.max.to_i
     return departures if top.zero?
     departures.select { |d| d["topos"].to_i >= top * MIN_TOPO_SHARE }
+  end
+
+  # The departures (ids) of the « Parking : » line of a refuge's Skitour page.
+  def skitour_parking_ids(html)
+    html[%r{<strong>\s*Parking\s*:\s*</strong>(.*?)</p>}m, 1].to_s.scan(%r{href="/departs/(\d+)}).flatten.uniq
   end
 
   # ---------- IGN ----------
@@ -614,10 +629,9 @@ module Transit
         out.merge!("mode" => "bus", "legs" => legs)
         out["station"] = station["name"] if station
         out["stale"] = true if (lines || [line]).any? { |l| net.stale?(l) }
-        st = station || net.nearest_station(dep["lat"], dep["lon"])
+        st, r = by_road(station ? [station] : net.nearest_stations(dep["lat"], dep["lon"]), dep, roader)
         if st
           out["at"]["station"] = pos(st)
-          r = roader.call([st["lat"], st["lon"]], [dep["lat"], dep["lon"]])
           out["road"] = r.merge("from" => st["name"]) if r["m"].between?(ROAD_MIN_M, 60_000)
         end
       end
@@ -629,9 +643,14 @@ module Transit
       w = walker.call([st["lat"], st["lon"]], [main["lat"], main["lon"]])
       return { "mode" => "train", "dep" => dep_info(main, main, count), "stop" => st["name"], "station" => st["name"], "walk" => w, "legs" => [], "at" => { "station" => pos(st), "stop" => pos(st), "dep" => pos(main) } } if w["m"] <= WALK_MAX_M
     end
-    r = roader.call([st["lat"], st["lon"]], [main["lat"], main["lon"]])
+    st, r = by_road(net.nearest_stations(main["lat"], main["lon"]), main, roader)
     return nil unless r["m"].between?(ROAD_MIN_M, ROAD_MAX_M) # under: the road stops short of the departure (Montenvers, by rack railway)
     { "mode" => "road", "dep" => dep_info(main, main, count), "station" => st["name"], "road" => r.merge("from" => st["name"]), "at" => { "station" => pos(st), "dep" => pos(main) } }
+  end
+
+  # [station, road] of the shortest road to the departure, nil without a station.
+  def by_road(stations, dep, roader)
+    stations.map { |s| [s, roader.call([s["lat"], s["lon"]], [dep["lat"], dep["lon"]])] }.min_by { |_, r| r["m"] }
   end
 
   def pos(place) = [place["lat"], place["lon"]]
