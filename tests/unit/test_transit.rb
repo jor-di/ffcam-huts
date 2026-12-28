@@ -309,4 +309,12 @@ class TestTransit < Minitest::Test
       assert_equal "new", File.read(path)
     end
   end
+
+  # A stop a short walk from the station is linked to it (Bourg-Saint-Maurice: the funicular is 500 m away), not one further.
+  def test_station_near_a_stop_within_a_short_walk
+    net = Transit::Network.new
+    net.add({ "stops" => [{ "id" => "t:BSM", "name" => "Bourg-Saint-Maurice", "lat" => 45.6189, "lon" => 6.7709, "rail" => true, "lines" => [] }], "lines" => {} }, kind: "train")
+    assert_equal "Bourg-Saint-Maurice", net.station_near(45.61436, 6.77377)&.fetch("name")
+    assert_nil net.station_near(45.6120, 6.7647)
+  end
 end

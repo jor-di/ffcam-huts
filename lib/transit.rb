@@ -28,7 +28,7 @@ module Transit
 
   STOP_MAX_M = 5000       # a served stop further than this (straight line) from the departure is not looked at
   WALK_MAX_M = 5000       # IGN walk from the stop to the departure: beyond, the stop does not count
-  STATION_NEAR_M = 300    # a coach stop this close to a station is « at the station » (gare routière next to the SNCF)
+  STATION_NEAR_M = 600    # a coach stop this close to a station is « at the station » (gare routière next to the SNCF, Bourg-Saint-Maurice funicular)
   CHANGE_M = 250          # two stops this close make a change between two lines
   ROAD_MAX_M = 40_000     # without a coach, the road from the station is shown up to this distance
   ROAD_MIN_M = 3000       # « sans attendre le car »: not worth showing for a station this close
