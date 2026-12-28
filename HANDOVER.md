@@ -296,7 +296,7 @@ Une seule page HTML (`templates/map.html` + les données injectées par `bin/bui
 
 **Mode caché « Avant-dernière couchette »** : clic sur le logo (ou `#avant-derniere` dans l'URL) = week-end suivant, en-tête teinté crépuscule, étoile retournée. Pour le faire deviner : après 20 s sur la carte, une bulle « Psst… et le week-end d'après ? » sort du logo pendant 6 s (`showPsst`, sous le logo sur ordinateur, au-dessus sur téléphone ; un clic dessus bascule), au plus lors de 3 visites et plus jamais une fois le logo ou la bulle utilisés (clé `psst` du localStorage). Les données sont déjà dans la page (5 nuits par refuge le samedi).
 
-**Téléphone** : tout le panneau défile d'un bloc avec un bandeau collant (titre + billets compacts), filtres repliés derrière « Filtres · n actifs », panneau jusqu'à 90 % de l'écran. Testé en simulation seulement, pas au doigt.
+**Téléphone** : tout le panneau défile d'un bloc avec un bandeau collant (titre + billets compacts), filtres dépliés par défaut, repliables avec le bouton « Filtres · n actifs », panneau jusqu'à 90 % de l'écran. Testé en simulation seulement, pas au doigt.
 
 **Gardé / non gardé, une propriété de la nuit** : un seul marqueur par bâtiment (`templates/map.html`, `night()` ; données préparées par `lib/map_data.rb`). Pour chaque nuit :
 
