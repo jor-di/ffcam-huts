@@ -1,9 +1,9 @@
 {
- "at": "2026-12-21T06:01:55",
+ "at": "2026-12-28T06:01:40",
  "checked": 48,
  "counts": {
-  "ok": 44,
-  "warn": 4,
+  "ok": 47,
+  "warn": 1,
   "err": 0
  },
  "huts": [
@@ -26,8 +26,8 @@
    "reason": "chalet sans partie hors gardiennage sur son site",
    "beds": null,
    "season": "Hiver : de mi-décembre à début avril Été : de début juin au mi-septembre",
-   "state": "ok",
-   "msg": ""
+   "state": "warn",
+   "msg": "nouveau : « Période de gardiennage Hiver : de mi-décembre à début avril Été : de début juin au mi-septembre meteoblue.com CHALET DE MALJASSET (FFCAM) INFO Le Refuge de Maljasset est actuellement fermé et rouvrira ses portes le 18 dé » ; disparu : « Période de gardiennage Hiver : de mi-décembre à début avril Été : de début juin au mi-septembre meteoblue.com CHALET DE MALJASSET (FFCAM) INFO OUVERTURE HIVER : 18 DÉCEMBRE Le Refuge de Maljasset est actuellement fermé e »"
   },
   {
    "id": "BK_STRUCTURE:87",
@@ -37,8 +37,8 @@
    "reason": null,
    "beds": 22,
    "season": "Du 1er juin au 30 septembre. Réservation uniquement en ligne. Autres périodes : gardiennage les week-ends et vacances scolaires uniquement sur réservation par téléphone au 06 09 17 89 58 Langues étrangères parlées : anglais - italien",
-   "state": "warn",
-   "msg": "nouveau : « Autres périodes : gardiennage les week-ends et vacances scolaires uniquement sur réservation par téléphone au 06 09 17 89 58 Langues étrangères parlées : anglais - italien meteoblue.com CHALET DE LA MADONE DE FENESTRE (F » ; disparu : « Autres périodes : gardiennage les week-ends et vacances scolaires uniquement sur réservation par téléphone au 06 09 17 89 58 Langues étrangères parlées : anglais - italien Période hors gardiennage Payer sa nuitee a poste »"
+   "state": "ok",
+   "msg": ""
   },
   {
    "id": "BK_STRUCTURE:4m2wkebwwg2f",
@@ -180,8 +180,8 @@
    "reason": null,
    "beds": 12,
    "season": "Le refuge sera fermé pour travaux de fin-août 2026 à juin 2027",
-   "state": "warn",
-   "msg": "nouveau : « Période de gardiennage Le refuge sera fermé pour travaux de fin-août 2026 à juin 2027 meteoblue.com REFUGE DU FOURCAT (FFCAM) Information importante : Le refuge du Fourcat sera en travaux du 31 août 2026 à juin 2027. » ; disparu : « Période de gardiennage Le refuge sera fermé pour travaux de fin-août 2026 à juin 2027 Période hors gardiennage Payer sa nuitee a posteriori meteoblue.com REFUGE DU FOURCAT (FFCAM) Information importante : Le refuge du Fo »"
+   "state": "ok",
+   "msg": ""
   },
   {
    "id": "BK_STRUCTURE:127",
@@ -245,9 +245,9 @@
    "status": "free",
    "reason": null,
    "beds": 24,
-   "season": null,
-   "state": "warn",
-   "msg": "période de gardiennage : «  » (avant : « Hiver : du 29 décembre 2026 au 9 février 2027 Printemps : du 19 février au 18 avril 2027 Été : de début juin à mi-septembre Gardé à la demande le reste de l'année consulter IMPERATIVEMENT le calendrier des disponibilités. »)"
+   "season": "Hiver : du 29 décembre 2026 au 9 février 2027 Printemps : du 19 février au 18 avril 2027 Été : de début juin à mi-septembre Gardé à la demande le reste de l'année consulter IMPERATIVEMENT le calendrier des disponibilités.",
+   "state": "ok",
+   "msg": ""
   },
   {
    "id": "BK_STRUCTURE:13",
@@ -378,8 +378,8 @@
    "reason": null,
    "beds": 19,
    "season": "De mi-juin à fin octobre : réservation en ligne uniquement. Autres périodes : gardiennage sur réservation préalable par courriel à refugedesmerveilles.hiver@gmail.com Langues étrangères parlées : anglais, italien",
-   "state": "warn",
-   "msg": "nouveau : « Autres périodes : gardiennage sur réservation préalable par courriel à refugedesmerveilles.hiver@gmail.com Langues étrangères parlées : anglais, italien meteoblue.com REFUGE DES MERVEILLES (FFCAM) HIVER 2026/2027 Le refu » ; disparu : « Autres périodes : gardiennage sur réservation préalable par courriel à refugedesmerveilles.hiver@gmail.com Langues étrangères parlées : anglais, italien Période hors gardiennage Payer sa nuitee a posteriori meteoblue.com »"
+   "state": "ok",
+   "msg": ""
   },
   {
    "id": "BK_STRUCTURE:65",
