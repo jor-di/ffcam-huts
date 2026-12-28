@@ -1,8 +1,8 @@
 {
   "_comment": "Made by bin/refresh-transit (lib/transit.rb): how to reach each hut's ski departure by train and coach this winter. mode bus: legs from the station to the stop, then walk to the departure; train: the station is at the departure; road: no coach, the road from the nearest station (taxi time, bike D+). others: the other departures, each with its own way (or none).",
-  "updated": "2026-12-13",
+  "updated": "2026-12-28",
   "winter": [
-    "2026-12-15",
+    "2026-12-28",
     "2027-04-15"
   ],
   "feeds": [
@@ -10,43 +10,43 @@
       "slug": "horaires-sncf",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/9ae758ec-cd7a-40cd-a890-bb3963224942",
       "title": "Réseau SNCF TGV, Intercités et TER",
-      "updated": "2026-12-12",
-      "stops": 4059
+      "updated": "2026-12-26",
+      "stops": 4164
     },
     {
       "slug": "trains-zou-en-provence-alpes-cote-dazur",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/0a554ecc-a9b7-490c-a4ad-bbd8a0dc0ded",
       "title": "Trains régionaux ZOU ! (Trains ZOU ( Format GTFS))",
       "updated": "2026-04-17",
-      "stops": 265
+      "stops": 269
     },
     {
       "slug": "trains-zou-en-provence-alpes-cote-dazur",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/305e9881-044a-4bfd-92c0-3ad18225e193",
       "title": "Trains régionaux ZOU ! (Trains ZOU ( Format GTFS))",
       "updated": "2026-12-02",
-      "stops": 239
+      "stops": 269
     },
     {
       "slug": "reseau-interurbain-cars-region-savoie-73",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/3f74ea07-5385-467c-be4c-74bca2404333",
       "title": "Réseau interurbain - Savoie (73) (GTFS - Cars Région Savoie lignes touristiques (73))",
-      "updated": "2026-12-04",
+      "updated": "2026-12-22",
       "stops": 415
     },
     {
       "slug": "reseau-interurbain-cars-region-savoie-73",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/4b74f1b9-fcc0-4e59-bf48-7ed4102e5222",
       "title": "Réseau interurbain - Savoie (73) (GTFS - Car Région Savoie lignes régulières (73))",
-      "updated": "2026-12-12",
+      "updated": "2026-12-27",
       "stops": 130
     },
     {
       "slug": "reseau-interurbain-cars-region-haute-savoie-74",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/71926816-92f8-4620-8b8f-e1804f645e26",
       "title": "Réseau interurbain - Haute-Savoie (74)",
-      "updated": "2026-12-12",
-      "stops": 736
+      "updated": "2026-12-26",
+      "stops": 726
     },
     {
       "slug": "reseau-interurbain-cars-region-isere-38-1",
@@ -60,14 +60,14 @@
       "url": "https://www.data.gouv.fr/api/1/datasets/r/c1067233-c35e-4c53-93b3-050f707bf6a2",
       "title": "Réseau urbain Tougo",
       "updated": "2026-11-24",
-      "stops": 102
+      "stops": 173
     },
     {
       "slug": "reseau-interurbain-cars-region-ain-01",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/723f0cc2-476a-464c-a40e-bf8686f7bd8d",
       "title": "Réseau interurbain - Ain (01)",
-      "updated": "2026-12-12",
-      "stops": 635
+      "updated": "2026-12-28",
+      "stops": 633
     },
     {
       "slug": "reseau-interurbain-cars-region-puy-de-dome-63",
@@ -80,22 +80,22 @@
       "slug": "lignes-des-reseaux-transport-zou-provence-alpes-cote-d-azur-express-3-3",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/1164d75b-4a9f-4c5a-b765-31d861b34fda",
       "title": "Réseau interurbain Express ZOU !",
-      "updated": "2026-12-12",
-      "stops": 711
+      "updated": "2026-12-27",
+      "stops": 741
     },
     {
       "slug": "lignes-des-reseaux-transport-zou-provence-alpes-cote-d-azur-proximite-3-3",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/9c8116cb-2f1a-4045-b149-c5bf6cae6bef",
       "title": "Réseau interurbain bus Proximité ZOU !",
-      "updated": "2026-12-12",
-      "stops": 3431
+      "updated": "2026-12-27",
+      "stops": 3450
     },
     {
       "slug": "donnees-statiques-et-dynamiques-du-reseau-de-transport-lignes-dazur",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/f5678ab2-c863-4b48-ba1f-9021c7d97634",
       "title": "Réseau urbain Lignes d'Azur",
-      "updated": "2026-12-11",
-      "stops": 2587
+      "updated": "2026-12-26",
+      "stops": 2594
     },
     {
       "slug": "donnees-de-transport-en-commun-reseau-altigo-communaute-de-communes-du-brianconnais-format-gtfs",
@@ -108,22 +108,22 @@
       "slug": "reseau-lio-occitanie",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/d747fe79-2915-4cdd-8cc5-51a810baaca5",
       "title": "Réseau interurbain liO Occitanie",
-      "updated": "2026-12-12",
-      "stops": 5381
+      "updated": "2026-12-27",
+      "stops": 4620
     },
     {
       "slug": "arrets-horaires-et-parcours-theoriques-des-reseaux-naq-pat-nva-m-1",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/44806d1e-0798-40e6-8e7e-21d0ddfe81d2",
       "title": "Réseau interurbain - Pyrénées-Atlantiques (64)",
-      "updated": "2026-12-11",
+      "updated": "2026-12-23",
       "stops": 437
     },
     {
       "slug": "offre-du-reseau-de-transport-interurbain-fluo-grand-est",
       "url": "https://transport.data.gouv.fr/resources/83635/download",
       "title": "Réseau interurbain Fluo Grand-Est",
-      "updated": "2026-12-12",
-      "stops": 4000
+      "updated": "2026-12-24",
+      "stops": 3998
     },
     {
       "slug": "reseau-de-transport-interurbain-mobigo-en-bourgogne-franche-comte",
@@ -144,13 +144,13 @@
       "url": "https://www.data.gouv.fr/api/1/datasets/r/28d3c8bf-97f7-40ed-be9f-00e737f74757",
       "title": "Réseau interurbain Mobigo (Données au format GTFS des lignes régulières de la Région)",
       "updated": "2026-06-24",
-      "stops": 169
+      "stops": 1478
     },
     {
       "slug": "reseau-de-transport-interurbain-mobigo-en-bourgogne-franche-comte",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/2ccfe3e5-8e1d-47a6-9d68-a2e3d16f63b1",
       "title": "Réseau interurbain Mobigo (Données du réseau Mobigo en Saône et Loire - 71)",
-      "updated": "2026-11-09",
+      "updated": "2026-12-07",
       "stops": 197
     },
     {
@@ -158,27 +158,27 @@
       "url": "https://www.data.gouv.fr/api/1/datasets/r/4001fba7-6078-4345-8859-f424b787c3a7",
       "title": "Réseau interurbain Mobigo (Données du réseau Mobigo dans le Jura - 39)",
       "updated": "2026-09-30",
-      "stops": 164
+      "stops": 160
     },
     {
       "slug": "reseau-de-transport-interurbain-mobigo-en-bourgogne-franche-comte",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/5c995d2c-8e79-4e40-b4a6-c0583c647201",
       "title": "Réseau interurbain Mobigo (Données du Réseau Mobigo dans l'Yonne - 89)",
-      "updated": "2026-10-21",
-      "stops": 132
+      "updated": "2026-12-16",
+      "stops": 123
     },
     {
       "slug": "reseau-de-transport-interurbain-mobigo-en-bourgogne-franche-comte",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/6f4787d8-30d8-4a75-845a-1e1dfb71c15a",
       "title": "Réseau interurbain Mobigo (Données du réseau Mobigo dans la Nièvre - 58)",
-      "updated": "2026-11-05",
-      "stops": 216
+      "updated": "2026-12-16",
+      "stops": 217
     },
     {
       "slug": "reseau-de-transport-interurbain-mobigo-en-bourgogne-franche-comte",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/a5f952a8-e0d1-439d-9881-b98fb6c202bb",
       "title": "Réseau interurbain Mobigo (Données du Réseau Mobigo dans le Doubs - 25)",
-      "updated": "2026-09-02",
+      "updated": "2026-12-14",
       "stops": 78
     },
     {
@@ -199,15 +199,22 @@
       "slug": "navettes-val-disere",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/d6c3eae8-fab6-4ff2-adc2-32bb2d213dd7",
       "title": "Navettes saisonnières Val d'Isère",
-      "updated": "2026-10-20",
+      "updated": "2026-12-15",
       "stops": 44
     },
     {
       "slug": "navettes-tignes",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/9f5669e6-202f-4166-99e4-0e15586e1473",
       "title": "Navettes saisonnières Tignes",
-      "updated": "2026-12-05",
+      "updated": "2026-12-15",
       "stops": 29
+    },
+    {
+      "slug": "navettes-bourg-saint-maurice",
+      "url": "https://transport.data.gouv.fr/resources/83626/download",
+      "title": "Navettes saisonnières Bourg-Saint-Maurice",
+      "updated": "2026-12-15",
+      "stops": 96
     },
     {
       "slug": "meribus-ete",
@@ -217,6 +224,13 @@
       "stops": 63
     },
     {
+      "slug": "skibus-courchevel-hiver",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/cefefa57-65ca-4f9e-94be-c1fd3dc5551a",
+      "title": "Navettes hivernales Skibus Courchevel",
+      "updated": "2026-12-26",
+      "stops": 85
+    },
+    {
       "slug": "skibus-vallee-des-belleville",
       "url": "https://transport.data.gouv.fr/resources/83787/download",
       "title": "Navettes Skibus Vallée des Belleville",
@@ -224,19 +238,25 @@
       "stops": 118
     },
     {
+      "slug": "horaires-theoriques-et-temps-reel-de-la-station-de-ski-valmorel-gtfs-gtfs-rt",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/300108a3-f8c1-4bc8-873e-f1243d49716b",
+      "title": "Navettes saisonnières Valmobus",
+      "updated": "2026-12-19",
+      "stops": 66
+    },
+    {
       "slug": "horaires-theoriques-et-temps-reel-des-navettes-hivernales-de-lalpe-dhuez-gtfs-gtfs-rt",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/c3fa69f0-f8b1-4324-be67-be72baf80ceb",
       "title": "Navettes hivernales de l'Alpe d'Huez",
-      "updated": "2026-12-05",
+      "updated": "2026-12-19",
       "stops": 26
     },
     {
       "slug": "reseau-de-transports-collectifs-de-la-ccgq",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/bf92984d-4441-4cad-9879-b7209acba875",
       "title": "Navettes saisonnières de la CC du Guillestrois et du Queyras",
-      "updated": "2026-08-17",
-      "stops": 72,
-      "stale": true
+      "updated": "2026-12-15",
+      "stops": 77
     },
     {
       "slug": "horaires-theoriques-et-temps-reel-des-navettes-de-la-ligne-bagneres-la-mongie-gtfs-gtfs-rt",
@@ -246,12 +266,18 @@
       "stops": 20
     },
     {
-      "slug": "navettes-stations-hiver-2025-2026-reseau-vai",
-      "url": "https://www.data.gouv.fr/api/1/datasets/r/f8a8d797-035b-4adf-a447-a8624639232e",
+      "slug": "gtfs-les-2alpes-saison-hiver-2026-2027",
+      "url": "https://transport.data.gouv.fr/resources/83989/download",
+      "title": "Navettes hivernales des 2 Alpes",
+      "updated": "2026-12-23",
+      "stops": 45
+    },
+    {
+      "slug": "navettes-stations-hiver-reseau-vai",
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/1a2f2d8d-23c5-4158-a927-adac9e8c576e",
       "title": "Navettes hivernales réseau Vaï",
-      "updated": "2025-12-30",
-      "stops": 64,
-      "stale": true
+      "updated": "2026-12-22",
+      "stops": 60
     },
     {
       "slug": "les-navettes-du-giffre-horaires-hiver-2023-2024",
@@ -488,196 +514,187 @@
       "mode": "bus",
       "legs": [
         {
-          "line": "663",
-          "kind": "car",
-          "to": "Gignac - PEM",
-          "min": 80
-        },
-        {
           "line": "668",
           "kind": "car",
-          "to": "Saint-Guilhem-Le-Desert - Centre",
-          "min": 15
+          "to": "Saint-Guilhem-Le-Desert - Centre"
         }
       ],
-      "station": "Bédarieux",
       "road": {
-        "m": 59125,
-        "min": 65,
+        "m": 47025,
+        "min": 55,
         "bike": {
-          "m": 48141,
-          "up": 458,
-          "down": 551,
+          "m": 44030,
+          "up": 502,
+          "down": 685,
           "profile": [
             [
               0.0,
-              196
+              287
             ],
             [
-              1.2,
-              197
+              1.1,
+              318
             ],
             [
-              2.3,
+              2.1,
+              371
+            ],
+            [
+              3.2,
+              431
+            ],
+            [
+              4.2,
+              493
+            ],
+            [
+              5.3,
+              572
+            ],
+            [
+              6.4,
+              564
+            ],
+            [
+              7.4,
+              482
+            ],
+            [
+              8.5,
+              403
+            ],
+            [
+              9.6,
+              321
+            ],
+            [
+              10.6,
               230
             ],
             [
-              3.5,
-              254
+              11.7,
+              193
             ],
             [
-              4.6,
-              283
+              12.7,
+              174
             ],
             [
-              5.8,
-              302
+              13.8,
+              160
             ],
             [
-              7.0,
-              331
-            ],
-            [
-              8.1,
-              395
-            ],
-            [
-              9.3,
-              408
-            ],
-            [
-              10.5,
-              420
-            ],
-            [
-              11.6,
-              402
-            ],
-            [
-              12.8,
-              381
-            ],
-            [
-              13.9,
-              378
-            ],
-            [
-              15.1,
-              385
-            ],
-            [
-              16.3,
-              338
-            ],
-            [
-              17.4,
-              279
-            ],
-            [
-              18.6,
-              279
-            ],
-            [
-              19.7,
-              274
-            ],
-            [
-              20.9,
-              236
-            ],
-            [
-              22.1,
-              198
-            ],
-            [
-              23.2,
-              157
-            ],
-            [
-              24.4,
-              131
-            ],
-            [
-              25.6,
+              14.9,
               156
             ],
             [
-              26.7,
-              132
+              15.9,
+              144
             ],
             [
-              27.9,
-              101
+              17.0,
+              136
             ],
             [
-              29.0,
-              86
+              18.0,
+              129
             ],
             [
-              30.2,
-              49
-            ],
-            [
-              31.4,
-              75
-            ],
-            [
-              32.5,
-              84
-            ],
-            [
-              33.7,
-              93
-            ],
-            [
-              34.8,
-              112
-            ],
-            [
-              36.0,
-              122
-            ],
-            [
-              37.2,
-              126
-            ],
-            [
-              38.3,
-              142
-            ],
-            [
-              39.5,
-              109
-            ],
-            [
-              40.7,
+              19.1,
               121
             ],
             [
-              41.8,
+              20.2,
+              115
+            ],
+            [
+              21.2,
+              109
+            ],
+            [
+              22.3,
+              99
+            ],
+            [
+              23.4,
+              94
+            ],
+            [
+              24.4,
+              93
+            ],
+            [
+              25.5,
+              82
+            ],
+            [
+              26.5,
+              75
+            ],
+            [
+              27.6,
+              90
+            ],
+            [
+              28.7,
+              114
+            ],
+            [
+              29.7,
               107
             ],
             [
-              43.0,
-              67
+              30.8,
+              113
             ],
             [
-              44.1,
+              31.8,
+              121
+            ],
+            [
+              32.9,
+              113
+            ],
+            [
+              34.0,
+              144
+            ],
+            [
+              35.0,
+              125
+            ],
+            [
+              36.1,
+              117
+            ],
+            [
+              37.1,
+              118
+            ],
+            [
+              38.2,
+              96
+            ],
+            [
+              39.3,
+              65
+            ],
+            [
+              40.3,
               70
             ],
             [
-              45.3,
-              72
+              41.4,
+              73
             ],
             [
-              46.5,
+              42.5,
               103
             ]
           ]
         },
-        "from": "Bédarieux"
-      },
-      "ride_min": 95
+        "from": "Lunas"
+      }
     },
     "BK_STRUCTURE:108": {
       "mode": "road",
@@ -689,182 +706,182 @@
         "count": 1,
         "source": "skitour"
       },
-      "station": "Bagnères-de-Luchon Lycée",
+      "station": "Luchon",
       "road": {
-        "m": 11973,
-        "min": 17,
+        "m": 12686,
+        "min": 19,
         "bike": {
-          "m": 11973,
-          "up": 784,
+          "m": 12686,
+          "up": 789,
           "down": 32,
           "profile": [
             [
               0.0,
-              624
+              619
             ],
             [
               0.3,
-              626
+              624
             ],
             [
               0.6,
-              629
+              624
             ],
             [
               0.9,
-              631
+              625
             ],
             [
               1.2,
+              629
+            ],
+            [
+              1.6,
+              631
+            ],
+            [
+              1.9,
               635
             ],
             [
-              1.5,
-              642
+              2.2,
+              643
             ],
             [
-              1.8,
-              647
+              2.5,
+              648
             ],
             [
-              2.1,
-              653
+              2.8,
+              655
             ],
             [
-              2.4,
-              672
+              3.1,
+              679
             ],
             [
-              2.7,
-              697
+              3.4,
+              703
             ],
             [
-              2.9,
-              720
-            ],
-            [
-              3.2,
-              752
-            ],
-            [
-              3.5,
-              781
-            ],
-            [
-              3.8,
-              784
+              3.7,
+              732
             ],
             [
               4.1,
-              794
+              766
             ],
             [
               4.4,
-              808
+              783
             ],
             [
               4.7,
-              823
+              788
             ],
             [
               5.0,
-              828
+              803
             ],
             [
               5.3,
-              836
+              818
             ],
             [
               5.6,
-              860
+              826
             ],
             [
               5.9,
-              893
+              834
             ],
             [
               6.2,
-              904
+              858
             ],
             [
               6.5,
+              891
+            ],
+            [
+              6.9,
+              904
+            ],
+            [
+              7.2,
               905
             ],
             [
-              6.8,
-              916
+              7.5,
+              915
             ],
             [
-              7.1,
-              930
+              7.8,
+              932
             ],
             [
-              7.4,
-              949
+              8.1,
+              952
             ],
             [
-              7.7,
-              975
+              8.4,
+              982
             ],
             [
-              8.0,
-              1006
+              8.7,
+              1019
             ],
             [
-              8.2,
+              9.0,
               1020
             ],
             [
-              8.5,
-              1021
-            ],
-            [
-              8.8,
-              1048
-            ],
-            [
-              9.1,
-              1083
-            ],
-            [
-              9.4,
-              1113
+              9.3,
+              1036
             ],
             [
               9.7,
-              1154
+              1067
             ],
             [
               10.0,
-              1188
+              1109
             ],
             [
               10.3,
-              1223
+              1145
             ],
             [
               10.6,
-              1246
+              1176
             ],
             [
               10.9,
-              1281
+              1216
             ],
             [
               11.2,
-              1311
+              1251
             ],
             [
               11.5,
-              1355
+              1274
             ],
             [
               11.8,
+              1307
+            ],
+            [
+              12.2,
+              1353
+            ],
+            [
+              12.5,
               1375
             ]
           ]
         },
-        "from": "Bagnères-de-Luchon Lycée"
+        "from": "Luchon"
       }
     },
     "BK_STRUCTURE:109": {
@@ -877,22 +894,22 @@
         "count": 1,
         "source": "skitour"
       },
-      "station": "Bagnères-de-Luchon Lycée",
+      "station": "Luchon",
       "road": {
-        "m": 13356,
-        "min": 22,
+        "m": 13181,
+        "min": 20,
         "bike": {
-          "m": 13345,
-          "up": 604,
-          "down": 90,
+          "m": 13181,
+          "up": 606,
+          "down": 88,
           "profile": [
             [
               0.0,
-              624
+              619
             ],
             [
               0.3,
-              626
+              624
             ],
             [
               0.7,
@@ -900,102 +917,102 @@
             ],
             [
               1.0,
-              634
+              635
             ],
             [
               1.3,
-              645
+              651
             ],
             [
               1.6,
-              671
+              678
             ],
             [
               2.0,
-              699
+              705
             ],
             [
               2.3,
-              726
+              732
             ],
             [
               2.6,
-              747
+              748
             ],
             [
-              3.0,
+              2.9,
               755
             ],
             [
               3.3,
-              750
+              752
             ],
             [
               3.6,
-              765
+              770
             ],
             [
-              4.0,
-              796
+              3.9,
+              802
             ],
             [
               4.3,
-              808
+              816
             ],
             [
               4.6,
-              838
+              840
             ],
             [
               4.9,
-              868
+              870
             ],
             [
-              5.3,
-              894
+              5.2,
+              899
             ],
             [
               5.6,
-              922
+              924
             ],
             [
               5.9,
-              936
+              939
             ],
             [
-              6.3,
-              956
+              6.2,
+              958
             ],
             [
-              6.6,
+              6.5,
               968
             ],
             [
               6.9,
-              985
+              988
             ],
             [
-              7.3,
-              1016
+              7.2,
+              1018
             ],
             [
-              7.6,
-              1028
+              7.5,
+              1026
             ],
             [
               7.9,
-              1007
+              1004
             ],
             [
               8.2,
-              977
+              974
             ],
             [
-              8.6,
+              8.5,
               959
             ],
             [
-              8.9,
+              8.8,
               959
             ],
             [
@@ -1003,56 +1020,56 @@
               960
             ],
             [
-              9.6,
-              965
+              9.5,
+              964
             ],
             [
-              9.9,
-              976
+              9.8,
+              977
             ],
             [
-              10.2,
+              10.1,
               983
             ],
             [
               10.5,
-              996
+              997
             ],
             [
-              10.9,
-              1011
+              10.8,
+              1013
             ],
             [
-              11.2,
-              1032
+              11.1,
+              1033
             ],
             [
               11.5,
               1056
             ],
             [
-              11.9,
-              1078
+              11.8,
+              1077
             ],
             [
-              12.2,
-              1096
+              12.1,
+              1097
             ],
             [
-              12.5,
-              1107
+              12.4,
+              1108
             ],
             [
-              12.9,
+              12.8,
               1121
             ],
             [
-              13.2,
+              13.1,
               1138
             ]
           ]
         },
-        "from": "Bagnères-de-Luchon Lycée"
+        "from": "Luchon"
       }
     },
     "BK_STRUCTURE:110": {
@@ -1065,182 +1082,182 @@
         "count": 1,
         "source": "skitour"
       },
-      "station": "Bagnères-de-Luchon Lycée",
+      "station": "Luchon",
       "road": {
-        "m": 11221,
-        "min": 16,
+        "m": 11934,
+        "min": 19,
         "bike": {
-          "m": 11221,
-          "up": 509,
+          "m": 11934,
+          "up": 514,
           "down": 5,
           "profile": [
             [
               0.0,
-              624
+              619
             ],
             [
               0.3,
-              625
+              624
             ],
             [
               0.6,
+              624
+            ],
+            [
+              0.9,
+              625
+            ],
+            [
+              1.2,
               628
             ],
             [
-              0.8,
+              1.5,
               630
             ],
             [
-              1.1,
-              634
+              1.8,
+              633
             ],
             [
-              1.4,
-              640
+              2.1,
+              639
             ],
             [
-              1.7,
+              2.4,
               646
             ],
             [
-              1.9,
+              2.7,
               651
             ],
             [
-              2.2,
-              659
-            ],
-            [
-              2.5,
-              684
-            ],
-            [
-              2.8,
-              705
-            ],
-            [
-              3.1,
-              731
+              3.0,
+              661
             ],
             [
               3.3,
-              761
+              686
             ],
             [
               3.6,
-              782
+              709
             ],
             [
-              3.9,
-              785
+              3.8,
+              740
             ],
             [
-              4.2,
-              795
+              4.1,
+              771
             ],
             [
-              4.5,
-              808
+              4.4,
+              783
             ],
             [
               4.7,
-              823
+              789
             ],
             [
               5.0,
-              828
+              803
             ],
             [
               5.3,
-              835
+              817
             ],
             [
               5.6,
-              842
+              826
             ],
             [
-              5.8,
-              865
+              5.9,
+              833
             ],
             [
-              6.1,
-              887
+              6.2,
+              841
             ],
             [
-              6.4,
-              911
+              6.5,
+              861
             ],
             [
-              6.7,
-              932
+              6.8,
+              886
             ],
             [
-              7.0,
-              953
+              7.1,
+              906
             ],
             [
-              7.2,
-              964
+              7.4,
+              933
             ],
             [
-              7.5,
-              995
+              7.7,
+              955
             ],
             [
-              7.8,
-              1010
+              8.0,
+              967
             ],
             [
-              8.1,
-              1036
-            ],
-            [
-              8.4,
-              1060
+              8.3,
+              998
             ],
             [
               8.6,
-              1067
+              1016
             ],
             [
               8.9,
-              1076
+              1042
             ],
             [
               9.2,
-              1089
+              1065
             ],
             [
               9.5,
-              1094
+              1067
             ],
             [
-              9.7,
-              1095
+              9.8,
+              1083
             ],
             [
-              10.0,
-              1100
+              10.1,
+              1093
             ],
             [
-              10.3,
-              1106
+              10.4,
+              1099
             ],
             [
-              10.6,
-              1116
+              10.7,
+              1097
             ],
             [
-              10.9,
-              1122
+              11.0,
+              1105
             ],
             [
-              11.1,
+              11.2,
+              1114
+            ],
+            [
+              11.5,
+              1121
+            ],
+            [
+              11.8,
               1131
             ]
           ]
         },
-        "from": "Bagnères-de-Luchon Lycée"
+        "from": "Luchon"
       }
     },
     "BK_STRUCTURE:111": {
@@ -1253,22 +1270,22 @@
         "count": 1,
         "source": "skitour"
       },
-      "station": "Bagnères-de-Luchon Lycée",
+      "station": "Luchon",
       "road": {
-        "m": 13356,
-        "min": 22,
+        "m": 13181,
+        "min": 20,
         "bike": {
-          "m": 13345,
-          "up": 604,
-          "down": 90,
+          "m": 13181,
+          "up": 606,
+          "down": 88,
           "profile": [
             [
               0.0,
-              624
+              619
             ],
             [
               0.3,
-              626
+              624
             ],
             [
               0.7,
@@ -1276,102 +1293,102 @@
             ],
             [
               1.0,
-              634
+              635
             ],
             [
               1.3,
-              645
+              651
             ],
             [
               1.6,
-              671
+              678
             ],
             [
               2.0,
-              699
+              705
             ],
             [
               2.3,
-              726
+              732
             ],
             [
               2.6,
-              747
+              748
             ],
             [
-              3.0,
+              2.9,
               755
             ],
             [
               3.3,
-              750
+              752
             ],
             [
               3.6,
-              765
+              770
             ],
             [
-              4.0,
-              796
+              3.9,
+              802
             ],
             [
               4.3,
-              808
+              816
             ],
             [
               4.6,
-              838
+              840
             ],
             [
               4.9,
-              868
+              870
             ],
             [
-              5.3,
-              894
+              5.2,
+              899
             ],
             [
               5.6,
-              922
+              924
             ],
             [
               5.9,
-              936
+              939
             ],
             [
-              6.3,
-              956
+              6.2,
+              958
             ],
             [
-              6.6,
+              6.5,
               968
             ],
             [
               6.9,
-              985
+              988
             ],
             [
-              7.3,
-              1016
+              7.2,
+              1018
             ],
             [
-              7.6,
-              1028
+              7.5,
+              1026
             ],
             [
               7.9,
-              1007
+              1004
             ],
             [
               8.2,
-              977
+              974
             ],
             [
-              8.6,
+              8.5,
               959
             ],
             [
-              8.9,
+              8.8,
               959
             ],
             [
@@ -1379,56 +1396,56 @@
               960
             ],
             [
-              9.6,
-              965
+              9.5,
+              964
             ],
             [
-              9.9,
-              976
+              9.8,
+              977
             ],
             [
-              10.2,
+              10.1,
               983
             ],
             [
               10.5,
-              996
+              997
             ],
             [
-              10.9,
-              1011
+              10.8,
+              1013
             ],
             [
-              11.2,
-              1032
+              11.1,
+              1033
             ],
             [
               11.5,
               1056
             ],
             [
-              11.9,
-              1078
+              11.8,
+              1077
             ],
             [
-              12.2,
-              1096
+              12.1,
+              1097
             ],
             [
-              12.5,
-              1107
+              12.4,
+              1108
             ],
             [
-              12.9,
+              12.8,
               1121
             ],
             [
-              13.2,
+              13.1,
               1138
             ]
           ]
         },
-        "from": "Bagnères-de-Luchon Lycée"
+        "from": "Luchon"
       }
     },
     "BK_STRUCTURE:112": {
@@ -5648,7 +5665,6 @@
       }
     },
     "BK_STRUCTURE:38": {
-      "mode": "road",
       "dep": {
         "name": "Les Arcs",
         "ele": 2120,
@@ -5656,182 +5672,202 @@
         "count": 3,
         "source": "c2c"
       },
-      "station": "Bourg-Saint-Maurice",
+      "stop": "Arc 2000",
+      "walk": {
+        "m": 20,
+        "up": 0,
+        "down": 0
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "4",
+          "kind": "navette",
+          "to": "Bourg-Saint-Maurice, Funiculaire",
+          "min": 20
+        },
+        {
+          "line": "2",
+          "kind": "navette",
+          "to": "Bourg-Saint-Maurice, Arc 2000"
+        }
+      ],
+      "station": "Landry",
       "road": {
-        "m": 24875,
-        "min": 31,
+        "m": 28497,
+        "min": 36,
         "bike": {
-          "m": 22477,
-          "up": 1354,
-          "down": 36,
+          "m": 23207,
+          "up": 1644,
+          "down": 257,
           "profile": [
             [
               0.0,
-              812
+              742
             ],
             [
               0.5,
-              819
+              746
             ],
             [
-              1.0,
-              813
+              1.1,
+              782
             ],
             [
               1.6,
-              863
+              831
             ],
             [
               2.1,
-              910
+              884
             ],
             [
-              2.6,
-              952
+              2.7,
+              937
             ],
             [
-              3.1,
-              1003
+              3.2,
+              987
             ],
             [
               3.7,
-              1049
+              1031
             ],
             [
               4.2,
-              1093
+              1074
             ],
             [
-              4.7,
-              1137
+              4.8,
+              1115
             ],
             [
-              5.2,
-              1172
+              5.3,
+              1151
             ],
             [
-              5.7,
-              1208
+              5.8,
+              1165
             ],
             [
-              6.3,
-              1230
+              6.4,
+              1205
             ],
             [
-              6.8,
-              1229
+              6.9,
+              1275
             ],
             [
-              7.3,
-              1250
+              7.4,
+              1355
             ],
             [
-              7.8,
-              1284
+              8.0,
+              1400
             ],
             [
-              8.3,
-              1336
+              8.5,
+              1443
             ],
             [
-              8.9,
-              1381
+              9.0,
+              1489
             ],
             [
-              9.4,
-              1431
+              9.6,
+              1531
             ],
             [
-              9.9,
-              1479
+              10.1,
+              1571
             ],
             [
-              10.4,
-              1521
+              10.6,
+              1614
             ],
             [
-              11.0,
-              1554
+              11.1,
+              1660
             ],
             [
-              11.5,
-              1596
+              11.7,
+              1696
             ],
             [
-              12.0,
-              1631
+              12.2,
+              1729
             ],
             [
-              12.5,
-              1711
+              12.7,
+              1761
             ],
             [
-              13.0,
-              1744
+              13.3,
+              1794
             ],
             [
-              13.6,
-              1784
+              13.8,
+              1851
             ],
             [
-              14.1,
-              1817
+              14.3,
+              1928
             ],
             [
-              14.6,
-              1812
+              14.9,
+              2005
             ],
             [
-              15.1,
-              1819
+              15.4,
+              2050
             ],
             [
-              15.6,
-              1820
+              15.9,
+              2146
             ],
             [
-              16.2,
-              1815
+              16.4,
+              2214
             ],
             [
-              16.7,
-              1831
+              17.0,
+              2260
             ],
             [
-              17.2,
-              1873
+              17.5,
+              2331
             ],
             [
-              17.7,
-              1909
+              18.0,
+              2368
             ],
             [
-              18.3,
-              1946
+              18.6,
+              2309
             ],
             [
-              18.8,
-              1982
+              19.1,
+              2264
             ],
             [
-              19.3,
-              2022
+              19.6,
+              2225
             ],
             [
-              19.8,
-              2059
+              20.2,
+              2183
             ],
             [
-              20.3,
-              2100
+              20.7,
+              2157
             ],
             [
-              20.9,
+              21.2,
               2132
             ]
           ]
         },
-        "from": "Bourg-Saint-Maurice"
+        "from": "Landry"
       },
       "others": [
         {
@@ -6019,12 +6055,24 @@
           }
         },
         {
-          "mode": "road",
           "dep": {
             "name": "Peisey-Nancroix",
             "ele": 1650
           },
-          "station": "Landry",
+          "stop": "Chante-Mouche",
+          "walk": {
+            "m": 3137,
+            "up": 108,
+            "down": 127
+          },
+          "mode": "bus",
+          "legs": [
+            {
+              "line": "1",
+              "kind": "navette",
+              "to": "Bourg-Saint-Maurice, Chante-Mouche"
+            }
+          ],
           "road": {
             "m": 12635,
             "min": 19,
@@ -10611,188 +10659,203 @@
           }
         },
         {
-          "mode": "road",
           "dep": {
             "name": "Chamrousse (Roche Béranger)",
             "ele": 1750
           },
-          "station": "Jarrie - Vizille",
+          "stop": "Chamrousse, 1750 - Roche Beranger",
+          "walk": {
+            "m": 270,
+            "up": 0,
+            "down": 4
+          },
+          "mode": "bus",
+          "legs": [
+            {
+              "line": "N93",
+              "kind": "car",
+              "to": "Chamrousse, 1750 - Roche Beranger",
+              "min": 80
+            }
+          ],
+          "station": "Grenoble",
           "road": {
-            "m": 27454,
-            "min": 36,
+            "m": 39537,
+            "min": 56,
             "bike": {
-              "m": 26822,
-              "up": 1501,
-              "down": 31,
+              "m": 31789,
+              "up": 1532,
+              "down": 3,
               "profile": [
                 [
                   0.0,
-                  270
+                  210
                 ],
                 [
-                  0.6,
-                  271
+                  0.7,
+                  214
                 ],
                 [
-                  1.2,
-                  274
+                  1.5,
+                  214
                 ],
                 [
-                  1.9,
-                  277
+                  2.2,
+                  213
                 ],
                 [
-                  2.5,
-                  277
-                ],
-                [
-                  3.1,
-                  307
+                  3.0,
+                  214
                 ],
                 [
                   3.7,
-                  285
+                  214
                 ],
                 [
-                  4.4,
-                  286
+                  4.5,
+                  214
                 ],
                 [
-                  5.0,
-                  292
+                  5.2,
+                  214
                 ],
                 [
-                  5.6,
-                  299
+                  6.0,
+                  220
                 ],
                 [
-                  6.2,
-                  307
-                ],
-                [
-                  6.9,
-                  328
+                  6.7,
+                  235
                 ],
                 [
                   7.5,
-                  333
+                  254
                 ],
                 [
-                  8.1,
-                  364
+                  8.2,
+                  279
                 ],
                 [
-                  8.7,
-                  425
+                  9.0,
+                  308
                 ],
                 [
-                  9.4,
-                  482
+                  9.7,
+                  339
                 ],
                 [
-                  10.0,
-                  548
-                ],
-                [
-                  10.6,
-                  628
+                  10.5,
+                  366
                 ],
                 [
                   11.2,
-                  673
+                  382
                 ],
                 [
-                  11.9,
-                  731
+                  12.0,
+                  407
                 ],
                 [
-                  12.5,
-                  782
+                  12.7,
+                  410
                 ],
                 [
-                  13.1,
-                  838
+                  13.5,
+                  421
                 ],
                 [
-                  13.7,
-                  886
-                ],
-                [
-                  14.4,
-                  936
+                  14.2,
+                  469
                 ],
                 [
                   15.0,
-                  992
+                  532
                 ],
                 [
-                  15.6,
-                  1056
+                  15.7,
+                  636
                 ],
                 [
-                  16.2,
-                  1099
+                  16.5,
+                  700
                 ],
                 [
-                  16.9,
-                  1137
+                  17.2,
+                  769
                 ],
                 [
-                  17.5,
-                  1191
-                ],
-                [
-                  18.1,
-                  1239
+                  18.0,
+                  827
                 ],
                 [
                   18.7,
-                  1289
+                  896
                 ],
                 [
-                  19.4,
-                  1330
+                  19.5,
+                  949
                 ],
                 [
-                  20.0,
-                  1380
+                  20.2,
+                  1029
                 ],
                 [
-                  20.6,
-                  1423
+                  21.0,
+                  1089
                 ],
                 [
-                  21.2,
-                  1458
-                ],
-                [
-                  21.8,
-                  1507
+                  21.7,
+                  1132
                 ],
                 [
                   22.5,
-                  1559
+                  1190
                 ],
                 [
-                  23.1,
-                  1612
+                  23.2,
+                  1247
                 ],
                 [
-                  23.7,
-                  1658
+                  24.0,
+                  1307
                 ],
                 [
-                  24.3,
-                  1709
+                  24.7,
+                  1361
                 ],
                 [
-                  25.0,
+                  25.5,
+                  1411
+                ],
+                [
+                  26.2,
+                  1456
+                ],
+                [
+                  27.0,
+                  1515
+                ],
+                [
+                  27.7,
+                  1578
+                ],
+                [
+                  28.5,
+                  1638
+                ],
+                [
+                  29.2,
+                  1695
+                ],
+                [
+                  30.0,
                   1739
                 ]
               ]
             },
-            "from": "Jarrie - Vizille"
-          }
+            "from": "Grenoble"
+          },
+          "ride_min": 80
         },
         {
           "mode": "road",
@@ -21398,7 +21461,6 @@
         }
       ],
       "station": "Mont-Dauphin - Guillestre",
-      "stale": true,
       "road": {
         "m": 43047,
         "min": 54,
@@ -24646,188 +24708,203 @@
           }
         },
         {
-          "mode": "road",
           "dep": {
             "name": "Chamrousse (Roche Béranger)",
             "ele": 1750
           },
-          "station": "Jarrie - Vizille",
+          "stop": "Chamrousse, 1750 - Roche Beranger",
+          "walk": {
+            "m": 270,
+            "up": 0,
+            "down": 4
+          },
+          "mode": "bus",
+          "legs": [
+            {
+              "line": "N93",
+              "kind": "car",
+              "to": "Chamrousse, 1750 - Roche Beranger",
+              "min": 80
+            }
+          ],
+          "station": "Grenoble",
           "road": {
-            "m": 27454,
-            "min": 36,
+            "m": 39537,
+            "min": 56,
             "bike": {
-              "m": 26822,
-              "up": 1501,
-              "down": 31,
+              "m": 31789,
+              "up": 1532,
+              "down": 3,
               "profile": [
                 [
                   0.0,
-                  270
+                  210
                 ],
                 [
-                  0.6,
-                  271
+                  0.7,
+                  214
                 ],
                 [
-                  1.2,
-                  274
+                  1.5,
+                  214
                 ],
                 [
-                  1.9,
-                  277
+                  2.2,
+                  213
                 ],
                 [
-                  2.5,
-                  277
-                ],
-                [
-                  3.1,
-                  307
+                  3.0,
+                  214
                 ],
                 [
                   3.7,
-                  285
+                  214
                 ],
                 [
-                  4.4,
-                  286
+                  4.5,
+                  214
                 ],
                 [
-                  5.0,
-                  292
+                  5.2,
+                  214
                 ],
                 [
-                  5.6,
-                  299
+                  6.0,
+                  220
                 ],
                 [
-                  6.2,
-                  307
-                ],
-                [
-                  6.9,
-                  328
+                  6.7,
+                  235
                 ],
                 [
                   7.5,
-                  333
+                  254
                 ],
                 [
-                  8.1,
-                  364
+                  8.2,
+                  279
                 ],
                 [
-                  8.7,
-                  425
+                  9.0,
+                  308
                 ],
                 [
-                  9.4,
-                  482
+                  9.7,
+                  339
                 ],
                 [
-                  10.0,
-                  548
-                ],
-                [
-                  10.6,
-                  628
+                  10.5,
+                  366
                 ],
                 [
                   11.2,
-                  673
+                  382
                 ],
                 [
-                  11.9,
-                  731
+                  12.0,
+                  407
                 ],
                 [
-                  12.5,
-                  782
+                  12.7,
+                  410
                 ],
                 [
-                  13.1,
-                  838
+                  13.5,
+                  421
                 ],
                 [
-                  13.7,
-                  886
-                ],
-                [
-                  14.4,
-                  936
+                  14.2,
+                  469
                 ],
                 [
                   15.0,
-                  992
+                  532
                 ],
                 [
-                  15.6,
-                  1056
+                  15.7,
+                  636
                 ],
                 [
-                  16.2,
-                  1099
+                  16.5,
+                  700
                 ],
                 [
-                  16.9,
-                  1137
+                  17.2,
+                  769
                 ],
                 [
-                  17.5,
-                  1191
-                ],
-                [
-                  18.1,
-                  1239
+                  18.0,
+                  827
                 ],
                 [
                   18.7,
-                  1289
+                  896
                 ],
                 [
-                  19.4,
-                  1330
+                  19.5,
+                  949
                 ],
                 [
-                  20.0,
-                  1380
+                  20.2,
+                  1029
                 ],
                 [
-                  20.6,
-                  1423
+                  21.0,
+                  1089
                 ],
                 [
-                  21.2,
-                  1458
-                ],
-                [
-                  21.8,
-                  1507
+                  21.7,
+                  1132
                 ],
                 [
                   22.5,
-                  1559
+                  1190
                 ],
                 [
-                  23.1,
-                  1612
+                  23.2,
+                  1247
                 ],
                 [
-                  23.7,
-                  1658
+                  24.0,
+                  1307
                 ],
                 [
-                  24.3,
-                  1709
+                  24.7,
+                  1361
                 ],
                 [
-                  25.0,
+                  25.5,
+                  1411
+                ],
+                [
+                  26.2,
+                  1456
+                ],
+                [
+                  27.0,
+                  1515
+                ],
+                [
+                  27.7,
+                  1578
+                ],
+                [
+                  28.5,
+                  1638
+                ],
+                [
+                  29.2,
+                  1695
+                ],
+                [
+                  30.0,
                   1739
                 ]
               ]
             },
-            "from": "Jarrie - Vizille"
-          }
+            "from": "Grenoble"
+          },
+          "ride_min": 80
         },
         {
           "mode": "road",
@@ -28042,182 +28119,182 @@
         "count": 1,
         "source": "skitour"
       },
-      "station": "Bagnères-de-Luchon Lycée",
+      "station": "Luchon",
       "road": {
-        "m": 11973,
-        "min": 17,
+        "m": 12686,
+        "min": 19,
         "bike": {
-          "m": 11973,
-          "up": 784,
+          "m": 12686,
+          "up": 789,
           "down": 32,
           "profile": [
             [
               0.0,
-              624
+              619
             ],
             [
               0.3,
-              626
+              624
             ],
             [
               0.6,
-              629
+              624
             ],
             [
               0.9,
-              631
+              625
             ],
             [
               1.2,
+              629
+            ],
+            [
+              1.6,
+              631
+            ],
+            [
+              1.9,
               635
             ],
             [
-              1.5,
-              642
+              2.2,
+              643
             ],
             [
-              1.8,
-              647
+              2.5,
+              648
             ],
             [
-              2.1,
-              653
+              2.8,
+              655
             ],
             [
-              2.4,
-              672
+              3.1,
+              679
             ],
             [
-              2.7,
-              697
+              3.4,
+              703
             ],
             [
-              2.9,
-              720
-            ],
-            [
-              3.2,
-              752
-            ],
-            [
-              3.5,
-              781
-            ],
-            [
-              3.8,
-              784
+              3.7,
+              732
             ],
             [
               4.1,
-              794
+              766
             ],
             [
               4.4,
-              808
+              783
             ],
             [
               4.7,
-              823
+              788
             ],
             [
               5.0,
-              828
+              803
             ],
             [
               5.3,
-              836
+              818
             ],
             [
               5.6,
-              860
+              826
             ],
             [
               5.9,
-              893
+              834
             ],
             [
               6.2,
-              904
+              858
             ],
             [
               6.5,
+              891
+            ],
+            [
+              6.9,
+              904
+            ],
+            [
+              7.2,
               905
             ],
             [
-              6.8,
-              916
+              7.5,
+              915
             ],
             [
-              7.1,
-              930
+              7.8,
+              932
             ],
             [
-              7.4,
-              949
+              8.1,
+              952
             ],
             [
-              7.7,
-              975
+              8.4,
+              982
             ],
             [
-              8.0,
-              1006
+              8.7,
+              1019
             ],
             [
-              8.2,
+              9.0,
               1020
             ],
             [
-              8.5,
-              1021
-            ],
-            [
-              8.8,
-              1048
-            ],
-            [
-              9.1,
-              1083
-            ],
-            [
-              9.4,
-              1113
+              9.3,
+              1036
             ],
             [
               9.7,
-              1154
+              1067
             ],
             [
               10.0,
-              1188
+              1109
             ],
             [
               10.3,
-              1223
+              1145
             ],
             [
               10.6,
-              1246
+              1176
             ],
             [
               10.9,
-              1281
+              1216
             ],
             [
               11.2,
-              1311
+              1251
             ],
             [
               11.5,
-              1355
+              1274
             ],
             [
               11.8,
+              1307
+            ],
+            [
+              12.2,
+              1353
+            ],
+            [
+              12.5,
               1375
             ]
           ]
         },
-        "from": "Bagnères-de-Luchon Lycée"
+        "from": "Luchon"
       }
     },
     "BK_STRUCTURE:xxx5ualjg1ab": {
@@ -30471,7 +30548,6 @@
       "ride_min": 80
     },
     "MANUAL-aiguebelle": {
-      "mode": "road",
       "dep": {
         "name": "Prabert",
         "ele": 1220,
@@ -30480,6 +30556,21 @@
         "count": 3,
         "source": "skitour"
       },
+      "stop": "Les Adrets, Prapoutel Patte d'Oie",
+      "walk": {
+        "m": 3169,
+        "up": 82,
+        "down": 198
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "N94",
+          "kind": "car",
+          "to": "Les Adrets, Prapoutel Patte d'Oie",
+          "min": 45
+        }
+      ],
       "station": "Brignoud",
       "road": {
         "m": 21767,
@@ -30659,374 +30750,405 @@
       },
       "others": [
         {
-          "mode": "road",
           "dep": {
             "name": "Le Pleynet",
             "ele": 1430
           },
-          "station": "Goncelin",
+          "stop": "Le Haut-Bréda, Le Pleynet",
+          "walk": {
+            "m": 442,
+            "up": 5,
+            "down": 5
+          },
+          "mode": "bus",
+          "legs": [
+            {
+              "line": "N98",
+              "kind": "car",
+              "to": "Le Haut-Bréda, Le Pleynet",
+              "min": 75
+            }
+          ],
+          "station": "Pontcharra sur Bréda",
           "road": {
-            "m": 33628,
-            "min": 44,
+            "m": 36846,
+            "min": 48,
             "bike": {
-              "m": 29905,
-              "up": 1731,
-              "down": 526,
+              "m": 35775,
+              "up": 1340,
+              "down": 150,
               "profile": [
                 [
                   0.0,
-                  242
+                  255
                 ],
                 [
-                  0.7,
-                  240
+                  0.8,
+                  264
                 ],
                 [
-                  1.4,
+                  1.7,
                   274
                 ],
                 [
-                  2.1,
-                  326
+                  2.5,
+                  340
                 ],
                 [
-                  2.8,
-                  378
-                ],
-                [
-                  3.5,
-                  430
+                  3.4,
+                  393
                 ],
                 [
                   4.2,
-                  480
+                  442
                 ],
                 [
-                  4.9,
-                  528
+                  5.1,
+                  445
                 ],
                 [
-                  5.6,
-                  578
+                  5.9,
+                  459
                 ],
                 [
-                  6.2,
-                  595
-                ],
-                [
-                  6.9,
-                  659
+                  6.8,
+                  501
                 ],
                 [
                   7.6,
-                  722
+                  544
                 ],
                 [
-                  8.3,
-                  783
+                  8.5,
+                  560
                 ],
                 [
-                  9.0,
-                  848
+                  9.3,
+                  557
                 ],
                 [
-                  9.7,
-                  909
+                  10.2,
+                  537
                 ],
                 [
-                  10.4,
-                  957
+                  11.0,
+                  507
                 ],
                 [
-                  11.1,
-                  1009
+                  11.9,
+                  487
                 ],
                 [
-                  11.8,
-                  1072
+                  12.7,
+                  472
                 ],
                 [
-                  12.5,
-                  1130
+                  13.6,
+                  499
                 ],
                 [
-                  13.2,
-                  1159
-                ],
-                [
-                  13.9,
-                  1214
-                ],
-                [
-                  14.6,
-                  1258
+                  14.4,
+                  551
                 ],
                 [
                   15.3,
-                  1306
+                  599
                 ],
                 [
-                  16.0,
-                  1364
+                  16.1,
+                  617
                 ],
                 [
-                  16.7,
-                  1430
+                  17.0,
+                  671
                 ],
                 [
-                  17.3,
-                  1485
-                ],
-                [
-                  18.0,
-                  1537
+                  17.8,
+                  724
                 ],
                 [
                   18.7,
-                  1521
+                  717
                 ],
                 [
-                  19.4,
-                  1550
+                  19.5,
+                  729
                 ],
                 [
-                  20.1,
-                  1611
+                  20.4,
+                  761
                 ],
                 [
-                  20.8,
-                  1660
+                  21.2,
+                  819
                 ],
                 [
-                  21.5,
-                  1726
-                ],
-                [
-                  22.2,
-                  1793
+                  22.1,
+                  868
                 ],
                 [
                   22.9,
-                  1884
+                  899
                 ],
                 [
-                  23.6,
-                  1898
+                  23.8,
+                  928
                 ],
                 [
-                  24.3,
-                  1822
+                  24.6,
+                  950
                 ],
                 [
-                  25.0,
-                  1775
+                  25.5,
+                  991
                 ],
                 [
-                  25.7,
-                  1695
+                  26.3,
+                  986
                 ],
                 [
-                  26.4,
-                  1615
+                  27.2,
+                  1023
                 ],
                 [
-                  27.1,
-                  1538
+                  28.0,
+                  1050
                 ],
                 [
-                  27.8,
+                  28.9,
+                  1111
+                ],
+                [
+                  29.7,
+                  1169
+                ],
+                [
+                  30.6,
+                  1232
+                ],
+                [
+                  31.4,
+                  1300
+                ],
+                [
+                  32.3,
+                  1354
+                ],
+                [
+                  33.1,
+                  1423
+                ],
+                [
+                  34.0,
                   1448
                 ]
               ]
             },
-            "from": "Goncelin"
-          }
+            "from": "Pontcharra sur Bréda"
+          },
+          "ride_min": 75
         },
         {
-          "mode": "road",
           "dep": {
             "name": "Chamrousse (Roche Béranger)",
             "ele": 1750
           },
-          "station": "Jarrie - Vizille",
+          "stop": "Chamrousse, 1750 - Roche Beranger",
+          "walk": {
+            "m": 270,
+            "up": 0,
+            "down": 4
+          },
+          "mode": "bus",
+          "legs": [
+            {
+              "line": "N93",
+              "kind": "car",
+              "to": "Chamrousse, 1750 - Roche Beranger",
+              "min": 80
+            }
+          ],
+          "station": "Grenoble",
           "road": {
-            "m": 27454,
-            "min": 36,
+            "m": 39537,
+            "min": 56,
             "bike": {
-              "m": 26822,
-              "up": 1501,
-              "down": 31,
+              "m": 31789,
+              "up": 1532,
+              "down": 3,
               "profile": [
                 [
                   0.0,
-                  270
+                  210
                 ],
                 [
-                  0.6,
-                  271
+                  0.7,
+                  214
                 ],
                 [
-                  1.2,
-                  274
+                  1.5,
+                  214
                 ],
                 [
-                  1.9,
-                  277
+                  2.2,
+                  213
                 ],
                 [
-                  2.5,
-                  277
-                ],
-                [
-                  3.1,
-                  307
+                  3.0,
+                  214
                 ],
                 [
                   3.7,
-                  285
+                  214
                 ],
                 [
-                  4.4,
-                  286
+                  4.5,
+                  214
                 ],
                 [
-                  5.0,
-                  292
+                  5.2,
+                  214
                 ],
                 [
-                  5.6,
-                  299
+                  6.0,
+                  220
                 ],
                 [
-                  6.2,
-                  307
-                ],
-                [
-                  6.9,
-                  328
+                  6.7,
+                  235
                 ],
                 [
                   7.5,
-                  333
+                  254
                 ],
                 [
-                  8.1,
-                  364
+                  8.2,
+                  279
                 ],
                 [
-                  8.7,
-                  425
+                  9.0,
+                  308
                 ],
                 [
-                  9.4,
-                  482
+                  9.7,
+                  339
                 ],
                 [
-                  10.0,
-                  548
-                ],
-                [
-                  10.6,
-                  628
+                  10.5,
+                  366
                 ],
                 [
                   11.2,
-                  673
+                  382
                 ],
                 [
-                  11.9,
-                  731
+                  12.0,
+                  407
                 ],
                 [
-                  12.5,
-                  782
+                  12.7,
+                  410
                 ],
                 [
-                  13.1,
-                  838
+                  13.5,
+                  421
                 ],
                 [
-                  13.7,
-                  886
-                ],
-                [
-                  14.4,
-                  936
+                  14.2,
+                  469
                 ],
                 [
                   15.0,
-                  992
+                  532
                 ],
                 [
-                  15.6,
-                  1056
+                  15.7,
+                  636
                 ],
                 [
-                  16.2,
-                  1099
+                  16.5,
+                  700
                 ],
                 [
-                  16.9,
-                  1137
+                  17.2,
+                  769
                 ],
                 [
-                  17.5,
-                  1191
-                ],
-                [
-                  18.1,
-                  1239
+                  18.0,
+                  827
                 ],
                 [
                   18.7,
-                  1289
+                  896
                 ],
                 [
-                  19.4,
-                  1330
+                  19.5,
+                  949
                 ],
                 [
-                  20.0,
-                  1380
+                  20.2,
+                  1029
                 ],
                 [
-                  20.6,
-                  1423
+                  21.0,
+                  1089
                 ],
                 [
-                  21.2,
-                  1458
-                ],
-                [
-                  21.8,
-                  1507
+                  21.7,
+                  1132
                 ],
                 [
                   22.5,
-                  1559
+                  1190
                 ],
                 [
-                  23.1,
-                  1612
+                  23.2,
+                  1247
                 ],
                 [
-                  23.7,
-                  1658
+                  24.0,
+                  1307
                 ],
                 [
-                  24.3,
-                  1709
+                  24.7,
+                  1361
                 ],
                 [
-                  25.0,
+                  25.5,
+                  1411
+                ],
+                [
+                  26.2,
+                  1456
+                ],
+                [
+                  27.0,
+                  1515
+                ],
+                [
+                  27.7,
+                  1578
+                ],
+                [
+                  28.5,
+                  1638
+                ],
+                [
+                  29.2,
+                  1695
+                ],
+                [
+                  30.0,
                   1739
                 ]
               ]
             },
-            "from": "Jarrie - Vizille"
-          }
+            "from": "Grenoble"
+          },
+          "ride_min": 80
         }
-      ]
+      ],
+      "ride_min": 45
     },
     "MANUAL-nant-du-beurre": {
       "mode": "road",
@@ -34260,7 +34382,6 @@
         }
       ],
       "station": "Mont-Dauphin - Guillestre",
-      "stale": true,
       "road": {
         "m": 36833,
         "min": 53,
@@ -37322,21 +37443,33 @@
       }
     },
     "OPRF-93149": {
-      "mode": "road",
       "dep": {
-        "name": "Porte de Rosuel",
-        "ele": 1550,
-        "main": true,
+        "name": "Peisey-Nancroix",
+        "ele": 1650,
+        "main": false,
         "count": 2,
         "source": "c2c"
       },
-      "station": "Landry",
+      "stop": "Chante-Mouche",
+      "walk": {
+        "m": 3137,
+        "up": 108,
+        "down": 127
+      },
+      "mode": "bus",
+      "legs": [
+        {
+          "line": "1",
+          "kind": "navette",
+          "to": "Bourg-Saint-Maurice, Chante-Mouche"
+        }
+      ],
       "road": {
-        "m": 13070,
-        "min": 16,
+        "m": 12635,
+        "min": 19,
         "bike": {
-          "m": 12420,
-          "up": 807,
+          "m": 11988,
+          "up": 914,
           "down": 3,
           "profile": [
             [
@@ -37349,87 +37482,91 @@
             ],
             [
               0.6,
-              749
+              748
             ],
             [
               0.9,
-              770
+              767
             ],
             [
               1.2,
-              791
+              787
             ],
             [
               1.5,
-              817
+              811
             ],
             [
-              1.8,
-              849
+              1.7,
+              841
             ],
             [
-              2.1,
-              877
+              2.0,
+              869
             ],
             [
-              2.4,
-              904
+              2.3,
+              894
             ],
             [
-              2.7,
-              929
+              2.6,
+              920
             ],
             [
-              3.0,
-              955
+              2.9,
+              944
             ],
             [
-              3.3,
-              983
+              3.2,
+              970
             ],
             [
-              3.6,
-              1008
+              3.5,
+              996
             ],
             [
-              3.9,
-              1033
+              3.8,
+              1020
             ],
             [
-              4.2,
-              1056
+              4.1,
+              1043
             ],
             [
-              4.5,
-              1080
+              4.4,
+              1065
+            ],
+            [
+              4.6,
+              1088
             ],
             [
               4.9,
-              1104
+              1109
             ],
             [
               5.2,
-              1121
+              1126
             ],
             [
               5.5,
-              1142
+              1147
             ],
             [
               5.8,
-              1157
+              1158
             ],
             [
               6.1,
-              1164
+              1165
             ],
             [
               6.4,
-              1171
+              1172
             ],
             [
               6.7,
-              1204
+              1206
             ],
             [
               7.0,
@@ -37437,71 +37574,67 @@
             ],
             [
               7.3,
-              1284
+              1282
             ],
             [
               7.6,
-              1315
+              1312
             ],
             [
-              7.9,
-              1353
+              7.8,
+              1355
             ],
             [
-              8.2,
-              1379
+              8.1,
+              1378
             ],
             [
-              8.5,
+              8.4,
               1401
             ],
             [
-              8.8,
-              1429
+              8.7,
+              1424
             ],
             [
-              9.1,
-              1452
+              9.0,
+              1447
             ],
             [
-              9.4,
-              1464
+              9.3,
+              1469
             ],
             [
-              9.7,
-              1463
+              9.6,
+              1492
             ],
             [
-              10.0,
-              1467
+              9.9,
+              1515
             ],
             [
-              10.3,
-              1486
+              10.2,
+              1539
             ],
             [
-              10.6,
-              1510
+              10.5,
+              1562
             ],
             [
-              10.9,
-              1531
+              10.8,
+              1578
             ],
             [
-              11.2,
-              1534
+              11.0,
+              1609
             ],
             [
-              11.5,
-              1538
+              11.3,
+              1633
             ],
             [
-              11.8,
-              1541
-            ],
-            [
-              12.1,
-              1548
+              11.6,
+              1653
             ]
           ]
         },
@@ -37511,16 +37644,16 @@
         {
           "mode": "road",
           "dep": {
-            "name": "Peisey-Nancroix",
-            "ele": 1650
+            "name": "Porte de Rosuel",
+            "ele": 1550
           },
           "station": "Landry",
           "road": {
-            "m": 12635,
-            "min": 19,
+            "m": 13070,
+            "min": 16,
             "bike": {
-              "m": 11988,
-              "up": 914,
+              "m": 12420,
+              "up": 807,
               "down": 3,
               "profile": [
                 [
@@ -37533,91 +37666,87 @@
                 ],
                 [
                   0.6,
-                  748
+                  749
                 ],
                 [
                   0.9,
-                  767
+                  770
                 ],
                 [
                   1.2,
-                  787
+                  791
                 ],
                 [
                   1.5,
-                  811
+                  817
                 ],
                 [
-                  1.7,
-                  841
+                  1.8,
+                  849
                 ],
                 [
-                  2.0,
-                  869
+                  2.1,
+                  877
                 ],
                 [
-                  2.3,
-                  894
+                  2.4,
+                  904
                 ],
                 [
-                  2.6,
-                  920
+                  2.7,
+                  929
                 ],
                 [
-                  2.9,
-                  944
+                  3.0,
+                  955
                 ],
                 [
-                  3.2,
-                  970
+                  3.3,
+                  983
                 ],
                 [
-                  3.5,
-                  996
+                  3.6,
+                  1008
                 ],
                 [
-                  3.8,
-                  1020
+                  3.9,
+                  1033
                 ],
                 [
-                  4.1,
-                  1043
+                  4.2,
+                  1056
                 ],
                 [
-                  4.4,
-                  1065
-                ],
-                [
-                  4.6,
-                  1088
+                  4.5,
+                  1080
                 ],
                 [
                   4.9,
-                  1109
+                  1104
                 ],
                 [
                   5.2,
-                  1126
+                  1121
                 ],
                 [
                   5.5,
-                  1147
+                  1142
                 ],
                 [
                   5.8,
-                  1158
+                  1157
                 ],
                 [
                   6.1,
-                  1165
+                  1164
                 ],
                 [
                   6.4,
-                  1172
+                  1171
                 ],
                 [
                   6.7,
-                  1206
+                  1204
                 ],
                 [
                   7.0,
@@ -37625,67 +37754,71 @@
                 ],
                 [
                   7.3,
-                  1282
+                  1284
                 ],
                 [
                   7.6,
-                  1312
+                  1315
                 ],
                 [
-                  7.8,
-                  1355
+                  7.9,
+                  1353
                 ],
                 [
-                  8.1,
-                  1378
+                  8.2,
+                  1379
                 ],
                 [
-                  8.4,
+                  8.5,
                   1401
                 ],
                 [
-                  8.7,
-                  1424
+                  8.8,
+                  1429
                 ],
                 [
-                  9.0,
-                  1447
+                  9.1,
+                  1452
                 ],
                 [
-                  9.3,
-                  1469
+                  9.4,
+                  1464
                 ],
                 [
-                  9.6,
-                  1492
+                  9.7,
+                  1463
                 ],
                 [
-                  9.9,
-                  1515
+                  10.0,
+                  1467
                 ],
                 [
-                  10.2,
-                  1539
+                  10.3,
+                  1486
                 ],
                 [
-                  10.5,
-                  1562
+                  10.6,
+                  1510
                 ],
                 [
-                  10.8,
-                  1578
+                  10.9,
+                  1531
                 ],
                 [
-                  11.0,
-                  1609
+                  11.2,
+                  1534
                 ],
                 [
-                  11.3,
-                  1633
+                  11.5,
+                  1538
                 ],
                 [
-                  11.6,
-                  1653
+                  11.8,
+                  1541
+                ],
+                [
+                  12.1,
+                  1548
                 ]
               ]
             },
