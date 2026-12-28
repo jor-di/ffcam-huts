@@ -340,7 +340,11 @@ Formats affichés : `1,5 km, 240 D+` ; les milliers avec une espace insécable (
 
 Le bouton « Épopée » de la barre d'outils passe la carte en 3D, l'assombrit et trace en couleurs fluo le chemin de la gare à chaque refuge affiché : car en jaune, route en rose quand il n'y a pas de car, marche en pointillé bleu. Du départ au refuge, c'est un **arc dans les airs**, exprès : nous n'avons aucun itinéraire à ski, et une ligne au sol passerait pour une trace à suivre. La marche de l'arrêt au départ suit les sentiers d'été, avec un avertissement.
 
-À l'entrée, une **affiche** (`.epo-aff`) : « Mode épopée » en grand, un sous-titre et « Partir au hasard », qui ouvre un refuge des filtres ayant de la place ce soir-là. Elle s'efface dès qu'on touche la carte et ne revient qu'à la prochaine entrée dans le mode. Pas de légende : des **pictos** posés sur les lignes (`epoPics` : train, car, voiture, skis au départ de l'arc), placés par MapLibre, qui évite les chevauchements.
+À l'entrée, une **affiche** (`.epo-aff`) : « Mode épopée » en grand, un sous-titre et « Partir au hasard », qui ouvre un refuge des filtres ayant de la place ce soir-là. Elle s'efface dès qu'on touche la carte et ne revient qu'à la prochaine entrée dans le mode. Pas de légende : des **pictos** posés sur les lignes (`epoPics` : train, car, vélo, voiture, skis au départ de l'arc), placés par MapLibre, qui évite les chevauchements.
+
+Sans car, un refuge s'ouvre sur le vélo (`epoFirst`). Sur ordinateur, les sources de la carte sont ouvertes à l'entrée et se replient dès qu'un refuge est choisi.
+
+Les **lieux intermédiaires** d'un refuge choisi (arrêts, départ de la montée) sont écrits sur la carte (`epoPlaces`) : chaque nom prend le premier côté libre, et seul le rond reste s'il n'y en a aucun.
 
 Un refuge choisi (carte ou liste) est montré seul, avec un **billet** en bas de la carte : le nom, les pastilles de sa fiche (car, stop, vélo) qui changent le tracé, et une case par étape avec son morceau de profil. Un petit curseur sur le profil lance la lecture ou la met en pause ; glissé (ou avec les flèches du clavier), il parcourt le trajet et l'altitude s'affiche au-dessus du point. Sur téléphone, la liste des refuges se retire tant que le billet est ouvert. « ← Tous les trajets » ou Échap revient à l'ensemble. Quitter le mode rend la carte comme elle était (à plat, ou en 3D si elle l'était déjà).
 
