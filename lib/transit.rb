@@ -51,6 +51,20 @@ module Transit
   end
 
   # ---------- GTFS ----------
+  ZIP_MAX_AGE = 24 * 3600 # seconds a downloaded GTFS file is reused
+
+  # Download a GTFS file into the cache (named after its dataset, rank and update date). It is reused for a day only: the
+  # update date cannot be trusted alone, a producer may replace the file while it stays the same (Grésivaudan, whose
+  # ski lines N93 to N98 came in mid-December 2026 under a date of 24/11). The old file goes once the new one is there.
+  def download(res, cache, fetch: Couchette.method(:fetch))
+    path = File.join(cache, "#{res['key']}--#{res['updated']}.zip")
+    return path if File.exist?(path) && File.size(path).positive? && Time.now - File.mtime(path) < ZIP_MAX_AGE
+    body = Couchette.with_retries(3) { Couchette.polite(res["url"]) { fetch.call(res["url"], nil, Couchette::HEADERS, 300)[1] } }
+    Dir[File.join(cache, "#{res['key']}--*.zip")].each { |old| File.delete(old) }
+    File.binwrite(path, body)
+    path
+  end
+
   # Each row of a GTFS file as a Hash. `source`: a .zip, or a folder (tests). A missing file yields nothing.
   def each_row(source, name)
     return enum_for(:each_row, source, name) unless block_given?

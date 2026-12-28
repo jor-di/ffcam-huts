@@ -3,7 +3,7 @@
 # catalog/hut_transit.json (shown by bin/build-site in the list and the hut's card). See lib/transit.rb.
 #
 #   1. The GTFS timetables of catalog/manual/transit_feeds.json, downloaded from transport.data.gouv.fr into
-#      cache/gtfs/ (a few hundred MB, kept between runs, ignored by git); the stops served this winter (run date or
+#      cache/gtfs/ (a few hundred MB, kept for a day, ignored by git); the stops served this winter (run date or
 #      15/12 → 15/04) and their lines. A feed without this winter's dates is read on last winter's (« à confirmer »).
 #   2. For each hut of catalog/hut_departures.json (bin/refresh-departures): the departure with the nearest served
 #      stop, the line from a station (direct or one change), the IGN walk from the stop (distance, D+); without a
@@ -37,16 +37,6 @@ def resolve(feeds, datasets)
         "url" => r["url"], "updated" => r["updated"].to_s[0, 10] }
     end
   end
-end
-
-# Download a GTFS file into the cache (named after its dataset, rank and update date: kept while it does not change).
-def download(res, cache)
-  path = File.join(cache, "#{res['key']}--#{res['updated']}.zip")
-  return path if File.exist?(path) && File.size(path).positive?
-  Dir[File.join(cache, "#{res['key']}--*.zip")].each { |old| File.delete(old) }
-  body = Couchette.with_retries(3) { Couchette.polite(res["url"]) { Couchette.fetch(res["url"], nil, Couchette::HEADERS, 300)[1] } }
-  File.binwrite(path, body)
-  path
 end
 
 # The coach ride of each plan, from the timetables: "min" on each leg (median time from the stop by the station to the
@@ -92,7 +82,7 @@ def main
   used = []
   zips = {} # feed key -> [zip, stale]
   resolve(feeds, datasets).each do |res|
-    path = download(res, cache)
+    path = Transit.download(res, cache)
     data = Transit.read_feed(path, feed: res["key"], from: from, to: to)
     stale = false
     if data.nil? # not yet published for this winter: last winter's timetable

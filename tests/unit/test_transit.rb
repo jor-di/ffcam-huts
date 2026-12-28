@@ -295,4 +295,18 @@ class TestTransit < Minitest::Test
     c2c = [{ "name" => "X" }, { "name" => "Y" }]
     assert_equal c2c, Transit.eligible(c2c), "Camptocamp access points have no count: all kept"
   end
+
+  # A file replaced under the same update date must be seen: a zip is reused for a day, then downloaded again.
+  def test_download_reuses_a_zip_for_a_day_only
+    Dir.mktmpdir do |dir|
+      res = { "key" => "tougo--r0", "updated" => "2026-11-24", "url" => "https://example.test/gtfs" }
+      path = File.join(dir, "tougo--r0--2026-11-24.zip")
+      File.write(path, "old")
+      assert_equal path, Transit.download(res, dir, fetch: ->(*) { flunk "downloaded again" })
+      two_days_ago = Time.now - 2 * 86_400
+      File.utime(two_days_ago, two_days_ago, path)
+      Transit.download(res, dir, fetch: ->(*) { [200, "new"] })
+      assert_equal "new", File.read(path)
+    end
+  end
 end
