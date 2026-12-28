@@ -421,8 +421,7 @@
   .epo-info { margin-top:8px; font-size:13px; line-height:1.45; }
   .epo-info em { display:block; font-style:normal; color:#8a5414; }
   .epo-dep { display:flex; gap:8px; align-items:center; margin-top:8px; padding-top:8px; border-top:1px dashed var(--rule); font-size:13px; }
-  .epo-dep svg { flex:none; width:17px; height:17px; color:#0891a5; }
-  .epo-dep button { margin-left:auto; flex:none; min-height:32px; border:0; background:none; padding:0 0 0 8px; font:600 13px var(--body); color:var(--bus); cursor:pointer; }
+  .epo-dep button { min-height:32px; border:0; background:none; padding:0; font:600 13px var(--body); color:var(--bus); cursor:pointer; }
   .epo-back { left:12px; bottom:120px; min-height:40px; padding:0 14px; border:1px solid rgba(255,255,255,.35); border-radius:999px; background:rgba(16,35,30,.88); color:#fff; font-weight:600; font-size:13px; cursor:pointer; }
   .epo-bar { left:12px; right:12px; bottom:12px; display:grid; grid-template-columns:auto minmax(0,1fr); gap:14px; align-items:center; padding:10px 14px; border-radius:var(--radius); background:rgba(16,35,30,.9); color:#fff; }
   .epo-play { width:56px; height:56px; border:0; border-radius:50%; background:#d6ff3d; color:#12200a; display:grid; place-items:center; padding:0; cursor:pointer; }
@@ -967,7 +966,7 @@ function epoCard(h) {
       + (t.stale ? '<em>Horaires de l\'hiver dernier : à confirmer auprès de l\'exploitant.</em>' : '') + ((epoRoute(h).legs || []).some(i => i != null) ? '' : '<em>Trajet du car non dessiné : aucune gare proche.</em>')
     : epo.way === 'stop' ? `${tcKm(r.m)} de route. En taxi : ${tcTaxi(r.m)}` : epo.way === 'velo' ? `${tcKm(r.bike.m)}.${tcSlopes(r.bike.profile)}` : (walk || 'Le départ est à la gare.') + summer;
   return `${name}${t.station ? `<div class="epo-from"><span>${TC_ICON.train}</span>${esc(t.station)}</div>` : '<p style="margin-bottom:8px">Pas de gare proche : en car.</p>'}${opts}<div class="epo-info">${info}</div>
-    <div class="epo-dep">${TC_ICON.ski}<span>Départ : <b>${esc(t.dep.name)}</b></span>${sheet}</div>`;
+    <div class="epo-dep">${sheet}</div>`;
 }
 // the way as points with their distance (km) and altitude, and its profile
 async function epoProfile() {
