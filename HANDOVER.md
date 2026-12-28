@@ -336,6 +336,17 @@ La page « À propos » présente la fonctionnalité dans un encart « Y aller s
 
 Formats affichés : `1,5 km, 240 D+` ; les milliers avec une espace insécable (`1 283 D+`) ; la marche sans D+ sous 20 m.
 
+### Mode épopée
+
+Le bouton « Épopée » de la barre d'outils passe la carte en 3D, l'assombrit et trace en couleurs fluo le chemin de la gare à chaque refuge affiché : car en jaune, route en rose quand il n'y a pas de car, marche en pointillé bleu. Du départ au refuge, c'est un **arc dans les airs**, exprès : nous n'avons aucun itinéraire à ski, et une ligne au sol passerait pour une trace à suivre. La marche de l'arrêt au départ suit les sentiers d'été, avec un avertissement.
+
+Un refuge choisi (carte ou liste) est montré seul, avec les pastilles de sa fiche (car, stop, vélo) qui changent le tracé, son profil et un bouton lecture qui suit le trajet. « ← Tous les trajets » ou Échap revient à l'ensemble. Quitter le mode rend la carte comme elle était (à plat, ou en 3D si elle l'était déjà).
+
+- **Données** : `bin/build-site` écrit `routes.js` à côté de la carte, chargé seulement à l'ouverture du mode. Ce fichier n'est **pas chiffré** (`bin/protect-site` ne traite que les pages HTML) : il contient des tracés de cars et de routes et les identifiants des refuges, aucune disponibilité. Sans `catalog/hut_routes.json`, le bouton n'apparaît pas.
+- **Dessin** (`epo…` dans `templates/map.html`) : les lignes au sol sont des calques MapLibre, posés sur le relief ; les arcs et le point mobile, un petit calque WebGL (`epoLayer`), parce que MapLibre ne sait pas tracer une ligne en l'air. Les altitudes du profil viennent des tuiles de relief, au zoom 11.
+- **Fluidité** : MapLibre vérifie à chaque image si le relief cache chaque pastille de refuge. Avec les 151, la caméra tombe à 10 images par seconde (mesuré le 28/12/2026 sur une puce Intel) ; un refuge isolé ne garde donc que les 12 plus proches.
+- Avec « réduire les animations », la caméra ne suit pas le trajet.
+
 ### La chaîne, de bout en bout
 
 | Étape | Script | Source | Écrit |
@@ -350,6 +361,7 @@ Formats affichés : `1,5 km, 240 D+` ; les milliers avec une espace insécable (
 | 5. Marche de l'arrêt au départ | idem | IGN Géoplateforme, itinéraire piéton `bdtopo-osrm` (`shortest`), puis altitudes RGE ALTI le long du tracé (D+ / D− avec 3 m d'hystérésis) ; au-delà de 5 km, l'arrêt ne compte pas | `walk` |
 | 6. Sans car : la route depuis la gare | idem | gare la plus proche du départ principal. À moins de 3 km à vol d'oiseau, c'est la marche (mode `train`). Sinon, IGN voiture `fastest` (taxi ou stop : km, minutes) et `shortest` (vélo : km, D+ ; l'IGN n'a pas de profil vélo). La route compte entre 3 et 40 km, sinon rien : sous 3 km, elle s'arrête avant le départ (le Montenvers, par le train à crémaillère) | `mode: road`, `road` |
 | 7. « Sans attendre le car » | idem | la même route, depuis la gare d'où part le car (de 3 à 60 km) | `road` d'un `mode: bus` |
+| 7 bis. Tracés du mode épopée | idem | pour le trajet principal de chaque refuge (pas les « Autres départs ») : les cars d'après `shapes.txt` (`Transit.ride_shapes`, coupé aux deux arrêts ; à défaut, comme pour la N94, la route IGN entre les arrêts), la marche de l'arrêt au départ à partir de 150 m, la route la plus rapide (stop) et la plus courte (vélo). Lignes simplifiées à 13 m, encodées (« encoded polyline ») et partagées entre refuges. Clés de cache `line …` | `catalog/hut_routes.json` |
 | 8. La carte | `bin/build-site` | `MapData.attach_transit` met `transit` sur chaque refuge, celui du refuge gardé ou sinon celui de sa partie non gardée (`winterId`) | `DATA.huts[].transit` |
 
 Le code se trouve dans `lib/transit.rb` : lecture des GTFS, réseau, choix du départ, appels IGN. Les tests sont dans `tests/unit/test_transit.rb`, sur un petit réseau GTFS écrit dans le test. Tout ce qui touche au réseau est hors de tests/check.sh.
@@ -367,7 +379,7 @@ Le code se trouve dans `lib/transit.rb` : lecture des GTFS, réseau, choix du d�
 | Départs | une fois, puis quand des refuges entrent au catalogue ou que leurs liens Skitour / Camptocamp changent. Environ 3 min : 1,1 s entre deux appels Skitour (limite de 60 par minute, et de 1 000 par 24 h) | `bin/refresh-departures` (clé `SKITOUR_API_KEY` dans `secrets.env` ; sans clé, il garde les départs Skitour du dernier relevé) |
 | Horaires d'hiver | **mi-décembre**, quand les stations ont publié leurs navettes, puis **début janvier** pour celles qui publient tard. Au premier lancement : environ 12 min, et 180 Mo de GTFS. Ensuite, quelques minutes : les zips de `cache/gtfs/` ne resservent que 24 h (un flux peut changer sans que sa date affichée bouge), et les marches et routes IGN restent dans `cache/ign.json`. Supprimer ce fichier pour tout remesurer | `bin/refresh-transit` (`--only id1,id2` pour quelques refuges) |
 
-Ensuite on relit le diff de `catalog/hut_transit.json`, puis commit et push. Le site se reconstruit à chaque relevé et reprend le fichier tel quel. Aucun workflow GitHub ne lance ces deux scripts. Les automatiser serait possible, avec la clé Skitour en secret et le cache GTFS en `actions/cache`, mais l'IGN et Skitour ont des limites : le calcul reste à la main.
+Ensuite on relit le diff de `catalog/hut_transit.json`, puis commit et push, avec `catalog/hut_routes.json`. Le site se reconstruit à chaque relevé et reprend le fichier tel quel. Aucun workflow GitHub ne lance ces deux scripts. Les automatiser serait possible, avec la clé Skitour en secret et le cache GTFS en `actions/cache`, mais l'IGN et Skitour ont des limites : le calcul reste à la main.
 
 **Premier relevé (13/12/2026, avec le flux Grésivaudan).** 168 refuges ont un départ, 128 via Skitour et 40 via Camptocamp. 138 ont un accès :
 
@@ -488,6 +500,7 @@ Au quotidien, rien à faire : tout tourne seul et les problèmes arrivent par ma
 | `catalog/hut_links.json` | liens Camptocamp et Skitour | `bin/refresh-links` | `bin/check-links` |
 | `catalog/hut_departures.json` | départs de ski de chaque refuge (Skitour, comptés ; sinon Camptocamp) | `bin/refresh-departures` | aucun |
 | `catalog/hut_transit.json` | accès sans voiture : gare, lignes, marche, route | `bin/refresh-transit` | aucun |
+| `catalog/hut_routes.json` | tracés de ces trajets, pour le mode épopée | `bin/refresh-transit` | aucun |
 
 **Tenus à la main** (`catalog/manual/`, branche `main`) : lus par les scripts ou la carte ; chaque fichier porte un `_comment` qui dit son rôle.
 
