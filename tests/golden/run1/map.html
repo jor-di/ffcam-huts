@@ -937,7 +937,7 @@ function epoDraw() {
   else { const seen = new Set(); // a line shared by several huts once
     epo.segs = (state.visible || []).flatMap(({ h }) => epoRoute(h) ? epoSegs(h, epoFirst(h)) : []).filter(s => { const k = s.id == null ? s : s.kind + s.id; return !seen.has(k) && seen.add(k); }); }
   epoShow(epo.segs);
-  epo.card.innerHTML = h ? epoCard(h) : `<h3>Mode épopée</h3><p>De la gare au refuge, sans voiture. Choisir un refuge pour voir son trajet.</p><ul>${[['', '#7d9e00', 'Car, navette ou funiculaire'],
+  epo.card.innerHTML = h ? epoCard(h) : `<h3>Mode épopée</h3><p>Accéder au refuge, sans voiture. Choisir un refuge pour voir son trajet.</p><ul>${[['', '#7d9e00', 'Car, navette ou funiculaire'],
     ['l-dash', '#d42c80', 'Route, quand il n\'y a pas de car'], ['l-dot', '#0891a5', 'À pied, par les sentiers d\'été'], ['l-dot', '#0891a5', 'En arc : du départ au refuge, à vol d\'oiseau']]
     .map(([c, col, t]) => `<li class="${c}" style="--c:${col}"><i></i>${t}</li>`).join('')}</ul>`;
   epo.bar.hidden = !h || !epo.segs.length;
