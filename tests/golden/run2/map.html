@@ -202,6 +202,15 @@
   @media (max-width:760px) { .leaflet-popup-content { max-height:calc(100dvh - 130px); } }
   .leaflet-container a.leaflet-popup-close-button { color:var(--ink-2); top:8px; right:8px; font-size:20px; }
   .card-head { padding:14px 16px 12px; border-bottom:2px dashed var(--perf); display:grid; grid-template-columns:auto 1fr; gap:10px; align-items:start; }
+  /* a phone: a touch on the top of the ticket folds it to its name (epoFold) */
+  .fold { display:none; }
+  @media (max-width:760px) {
+    .epo-a { position:relative; cursor:pointer; touch-action:none; -webkit-tap-highlight-color:transparent; }
+    .fold { display:block; position:absolute; left:50%; top:0; width:72px; height:20px; margin-left:-36px; padding:0; border:0; background:none; cursor:pointer; }
+    .fold::before { content:""; position:absolute; left:16px; top:6px; width:40px; height:4px; border-radius:4px; background:rgba(36,73,58,.35); }
+    .fold:focus-visible { outline:2px solid var(--glow); outline-offset:-2px; border-radius:6px; }
+    #map3d .maplibregl-popup-content { max-height:calc(100dvh - 150px); overflow-y:auto; overscroll-behavior:contain; } .epo-fiche .epo-back { display:none; } /* the card needs the room */
+  }
   .card-head .ic svg { width:30px; height:30px; }
   .card-head h3 { margin:0; font:700 17px/1.2 var(--display); padding-right:18px; }
   .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:7px; }
@@ -244,18 +253,19 @@
   .actions a.primary { flex:2; background:var(--pine); color:#fff !important; }
   .actions a.resa { background:var(--paper); color:var(--pine) !important; border:1.5px solid var(--pine); flex:0 0 auto; padding:8px 12px; }
   .actions a.resa .ico { width:16px; height:16px; vertical-align:-3px; }
+  .actions .tc-btn { flex:0 0 auto; display:grid; place-items:center; padding:6px 12px; border-radius:8px; border:1.5px solid var(--bus); background:var(--paper); color:var(--bus); font:600 13px/1.2 var(--body); cursor:pointer; }
+  .actions .tc-btn svg { width:17px; height:17px; } .actions .tc-btn:focus-visible { outline:2px solid var(--glow); outline-offset:2px; }
   .actions .break { flex-basis:100%; height:0; }
   .actions a.ghost { background:var(--ground); color:var(--ink) !important; border:1px solid var(--rule); }
   /* « Y aller sans voiture » (hut.transit, bin/refresh-transit). In the list: a small coach after the altitude when
      trains and coaches reach the departure */
   .tc-mark { display:inline-flex; color:var(--bus); opacity:.8; vertical-align:-2px; }
   .tc-mark svg { width:13px; height:13px; }
-  /* in the card: a band (the ways there as icons); a click unfolds the detail under it, a second click or Escape folds
-     it. Inter: Leaflet sets Helvetica on its popups */
+  /* in the card: a train among the links opens the detail under a band (the ways there as icons); a click on the
+     band or Escape closes it. Inter: Leaflet sets Helvetica on its popups */
   .tc { font-family:var(--body); }
-  /* the band: one more line of the « ticket », between two dotted rules */
-  .tc { margin-top:12px; border-top:1px dashed var(--rule); border-bottom:1px dashed var(--rule); transition:margin-top .34s cubic-bezier(.3,.7,.2,1), border-color .25s ease; }
-  .tc.open { margin-top:0; border-top-color:transparent; }
+  .tc.open { border-top:1px solid transparent; border-bottom:1px dashed var(--rule); }
+  .tc:not(.open) .tc-trip { display:none; }
   .tc-trip { display:grid; grid-template-columns:1fr auto; width:calc(100% + 16px); margin:3px -8px; align-items:center; gap:4px 8px; text-align:left; border:0; background:transparent; color:inherit; font:inherit; padding:8px 10px; border-radius:8px; cursor:pointer; min-height:44px; transition:background-color .18s ease; }
   /* hover: a soft tint under the band and the chevron nudged towards where it leads */
   @media (hover:hover) { /* not on touch screens, where :hover sticks after a tap */
@@ -270,8 +280,8 @@
   .tc-d b { font-weight:600; color:var(--ink); }
   .tc-d svg { width:14px; height:14px; color:var(--bus); flex:none; }
   .tc-strip { flex:none; }
-  /* only in « mode épopée »; folded, the band says no more than how one gets there */
-  :root:not(.epo-on) :is(.tc, .tc-in-list), .tc:not(.open) .tc-d { display:none; }
+  /* only in « mode épopée » */
+  :root:not(.epo-on) :is(.tc, .tc-btn, .tc-in-list) { display:none; }
   .tc-h { font:700 12px/1.2 var(--body); color:var(--bus); text-transform:uppercase; letter-spacing:.04em; white-space:nowrap; }
   .tc-strip { display:flex; align-items:center; gap:6px; color:var(--bus); }
   .tc-strip .st { display:inline-flex; align-items:center; }
@@ -279,8 +289,8 @@
   .tc-strip svg + svg { margin-left:2px; }
   .tc-strip .arr { color:var(--ink-2); font-weight:700; }
   .tc-strip .go { font-weight:700; margin-left:4px; }
-  /* the detail unfolds under the band while what is above it (the nights) folds by the same height: the band rises to
-     the top of the card's body and the card keeps its size. Heights are set by tcToggle; the detail scrolls if longer */
+  /* the detail and its band unfold while what is above (the nights) and below (the links) folds by the same height: the
+     card keeps its size. Heights are set by tcToggle; the detail scrolls if longer */
   .tc-above, .tc-below, .tc-acc { overflow:hidden; transition:height .34s cubic-bezier(.3,.7,.2,1), opacity .25s ease; }
   .tc-acc { height:0; opacity:0; }
   .tc.open .tc-acc { opacity:1; }
@@ -370,6 +380,7 @@
      Leaflet controls other than the 3D switch are hidden meanwhile */
   #map3d { position:absolute; inset:0; z-index:900; background:#e9ede4; }
   .is3d .leaflet-control:not(.ctl3d) { display:none; }
+  #map3d .maplibregl-popup-content { padding:0; } /* MapLibre's own sheet comes after this one */
   #map3d .maplibregl-ctrl-scale { margin:0 0 10px 12px; padding:0 5px 1px; border:2px solid #fff; border-top:0; background:rgba(16,35,30,.6); color:#fff; font:600 11px/1.3 var(--body); }
   #map3d .maplibregl-ctrl-attrib-button { top:auto; bottom:0; } /* the credits unfold upwards: their « i » stays under the pointer */
   /* the map's toolbar (top right, 2D and 3D): zoom, compass (3D), 3D switch, base maps; frosted paper */
@@ -382,7 +393,8 @@
   .mapbar .tools button:hover { background:rgba(36,73,58,.07); }
   .mapbar .tools button[hidden] { display:none; }
   .mapbar [data-act=home]:disabled { cursor:default; background:none; } .mapbar [data-act=home]:disabled svg { opacity:.3; }
-  @media (max-width:760px) { .mapbar .tools [data-act=home] { display:none; } } /* .unzoom, near the thumb */
+  /* a phone: in 3D or in « mode épopée », the other of the two switches makes room */
+  @media (max-width:760px) { .is3d:not(.epo) .mapbar [data-act=epo], .epo .mapbar [data-act="3d"] { display:none; } }
   .mapbar button:focus-visible { outline:2px solid var(--glow); outline-offset:-3px; }
   .mapbar svg { width:20px; height:20px; display:block; }
   .mapbar .d3 { font:700 12px/1 var(--mono); }
@@ -448,7 +460,8 @@
   .epo-bil > div + div { border-top:2px dashed var(--rule); }
   .epo-a { grid-area:a; } .epo-b { grid-area:b; } .epo-w { grid-area:w; }
   .epo-a > div { display:flex; justify-content:space-between; align-items:center; gap:10px; }
-  .epo-a button { min-height:32px; margin:-4px 0; border:0; background:none; padding:0; font:600 13px var(--body); color:var(--pine); text-decoration:underline; text-underline-offset:3px; white-space:nowrap; cursor:pointer; }
+  .epo-a button:not(.fold) { flex:none; width:36px; height:36px; margin:-6px -4px -6px 0; display:grid; place-items:center; padding:0; border:1.5px solid var(--rule); border-radius:9px; background:none; color:var(--pine); cursor:pointer; }
+  .epo-a button svg { width:21px; height:21px; } @media (hover:hover) { .epo-a button:not(.fold):hover { border-color:var(--pine); } }
   /* one column per step: how one travels above the curve, the place it starts from under it; the departure on the right */
   .epo-steps { position:relative; display:grid; grid-template-rows:auto 46px auto; row-gap:9px; align-content:center; height:100%; touch-action:pan-y; cursor:pointer; user-select:none; -webkit-user-select:none; }
   .epo-step { position:relative; min-width:0; grid-row:1 / -1; display:grid; grid-template-rows:subgrid; grid-template-columns:minmax(auto,1fr); font-size:13px; line-height:1.25; }
@@ -478,7 +491,8 @@
   .epo-knob svg { grid-area:1/1; width:12px; height:12px; color:#fff; z-index:1; }
   .epo-knob .s, .epo-knob.on .p { display:none; } .epo-knob.on .s { display:inline; }
   .epo-card button:focus-visible, .epo-back:focus-visible { outline:2px solid var(--glow); outline-offset:2px; } .epo-card .epo-knob:focus-visible { outline-offset:-6px; border-radius:50%; }
-  .epo-card[hidden], .epo-back[hidden], .epo-fiche .epo-card { display:none; }
+  .epo-card[hidden], .epo-back[hidden] { display:none; }
+  .epo-a button[data-trip], .epo-fiche .epo-a button[data-card] { display:none; } .epo-fiche .epo-a button[data-trip] { display:grid; } .epo-fiche .epo-a { cursor:pointer; }
   @container (max-width:639.9px) { .epo-steps.many .epo-mode b span, .epo-far { display:none; } .epo-name, .epo-end, .epo-name small, .epo-end small { font-size:12px; } .epo-name { padding-right:5px; } .epo-end { padding-left:12px; } .epo-warn { max-width:150px; } } /* no room (the distance is under the ways too) */
   @container (min-width:640px) {
     .epo-bil { grid-template:"a b" auto "w b" 1fr / 300px minmax(0,1fr); }
@@ -488,6 +502,9 @@
     .epo-bil > div:only-child { border-radius:12px; padding-bottom:12px; } .epo-bil:has(> div:only-child) { grid-template:"a" / 340px; }
     .epo-steps { grid-template-rows:auto 84px auto; }
   }
+  /* folded: its head alone */
+  .epo-card.folded .epo-bil { display:block; max-width:380px; margin:0 auto; } .epo-card.folded .epo-bil > :not(.epo-a) { display:none; }
+  .epo-card.folded .epo-bil > .epo-a { border-radius:12px; padding-bottom:12px; }
   /* the altitude above the moving dot, placed by epoLayer */
   .epo-live { position:absolute; left:0; top:0; z-index:900; font:700 15px/1 var(--body); padding:6px 9px; border-radius:7px; background:#d6ff3d; color:#12200a; white-space:nowrap; pointer-events:none; font-variant-numeric:tabular-nums; }
   .epo-live[hidden] { display:none; }
@@ -525,6 +542,7 @@
   }
   @media (max-width:760px) {
     .epo-card { left:8px; top:8px; max-width:calc(100% - 72px); padding:10px 12px; }
+    .epo-bil > .epo-a { padding-top:18px; } .epo-card.folded .epo-bil { max-width:none; }
     .epo-one .epo-card { left:8px; right:8px; bottom:8px; max-width:none; } .epo-back { left:8px; top:8px; }
     .leaflet-bottom .leaflet-control-scale { margin-bottom:68px; } /* above the board, folded */
     .is3d :is(.maplibregl-ctrl-bottom-right, .maplibregl-ctrl-bottom-left) { bottom:80px; } .epo-one :is(.maplibregl-ctrl-bottom-right, .maplibregl-ctrl-bottom-left) { bottom:calc(var(--bil, 280px) + 10px); }
@@ -535,17 +553,6 @@
   .maplibregl-popup-close-button { color:var(--ink-2); top:8px; right:8px; font-size:20px; }
   .maplibregl-popup-tip { border-top-color:var(--paper) !important; }
   .leaflet-tooltip { font:12px/1.35 var(--body); border-radius:6px; }
-  /* « Dézoomer » (a ridge inside framing corners: back to the whole range): once the map is zoomed in, back to the starting
-     view; bottom right of the map, above the scale (on a phone, just above the folded sheet; the open sheet covers it) */
-  .unzoom { position:absolute; z-index:800; right:10px; bottom:48px; display:grid; place-items:center; width:34px; height:34px; padding:0;
-    border:1px solid var(--rule); background:var(--paper); color:var(--pine); border-radius:10px; box-shadow:var(--shadow); cursor:pointer; }
-  .unzoom:hover { border-color:var(--pine); }
-  .unzoom:focus-visible { outline:2px solid var(--glow); outline-offset:2px; }
-  .unzoom svg { width:18px; height:18px; }
-  .unzoom[hidden] { display:none; }
-  .is3d .unzoom { z-index:940; } /* over the 3D map */
-  @media (min-width:761px) { .unzoom { display:none; } } /* a computer has it in the toolbar */
-  @media (max-width:760px) { .is3d .unzoom { bottom:124px; } .is3d.epo-one .unzoom { bottom:calc(var(--bil, 280px) + 54px); } }
   /* "Psst…" bubble from the logo (showPsst): fixed on the page so that the sheet's overflow doesn't clip it; under the
      logo on a computer, above it on a phone (the folded sheet leaves no room below) */
   .psst { position:fixed; z-index:2000; display:flex; align-items:center; background:var(--pine); color:#fff; border-radius:10px; box-shadow:var(--shadow);
@@ -617,7 +624,6 @@
     .filterbox { display:none; padding:2px 0 4px; }
     .filterbox.open { display:grid; }
     ul.huts { overflow:visible; padding-bottom:max(16px, env(safe-area-inset-bottom, 0px)); }
-    .unzoom { bottom:90px; }
   }
   @media (prefers-reduced-motion: reduce) { .track, .track button, aside { transition:none; } }
 </style>
@@ -683,8 +689,7 @@
     <div class="list-head"><div class="label" id="listTitle">Refuges</div></div>
     <ul class="huts" id="list"></ul>
   </aside>
-  <div id="map"><button class="unzoom" id="unzoom" type="button" hidden title="Dézoomer : revenir à la vue de départ (toutes les Alpes)" aria-label="Dézoomer : revenir à la vue de départ">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4"/><path d="m6.5 16 3.5-5.5 2.5 3.5 1.8-2.3L17.5 16z"/></svg></button></div>
+  <div id="map"></div>
 </div>
 <dialog class="warn" id="warn" aria-labelledby="warnTitle">
   <!-- a mountain and a danger level in a diamond, in the spirit of the avalanche bulletin (BERA) pictograms -->
@@ -1119,13 +1124,14 @@ function epoHover(e) {
     if (hit) { document.querySelector(`.tpin-wrap[data-id="${CSS.escape(h.id)}"]`)?.classList.add('lit'); map3d.getCanvas().style.cursor = 'pointer'; }
     else pin.title = ''; // the label says it
     const sub = [s === 'closed' && h.portal !== 'MANUAL' ? 'Fermé cette nuit' : '', more ? `et ${more} autre${more > 1 ? 's' : ''} refuge${more > 1 ? 's' : ''} par ici` : ''].filter(Boolean).join(' · ');
-    epo.tip.innerHTML = `${esc(shortName(h))}${sub ? `<small>${sub}</small>` : ''}<b>${epoRoute(h) ? 'Voir le trajet' : 'Voir le refuge'} →</b>`;
+    epo.tip.innerHTML = `${esc(shortName(h))}${sub ? `<small>${sub}</small>` : ''}<b>${!pin && epoRoute(h) ? 'Voir le trajet' : 'Voir le refuge'} →</b>`;
     epo.tip.hidden = false;
     const { clientWidth:w, clientHeight:H } = map3d.getContainer(), { offsetWidth:tw, offsetHeight:th } = epo.tip, { x, y } = e.point;
     epo.tip.style.transform = `translate(${x + 16 + tw > w - 8 ? x - 16 - tw : x + 16}px, ${Math.max(8, Math.min(H - th - 8, y + 14))}px)`;
   });
 }
 function epoClick(e) {
+  if (epo.hut) { if (!map.getContainer().classList.contains('epo-fiche')) epoFold(true); return; } // on the map: the ticket makes room
   const hit = epoAt(e.point, matchMedia('(hover: hover)').matches ? 6 : 14);
   if (hit) { epoUnaim(); epoHut(hit.rows[0].h); }
 }
@@ -1155,10 +1161,12 @@ async function epoEnter(btn) {
     for (const k of ['pointerdown', 'wheel']) map.getContainer().addEventListener(k, e => { epo.fit = null; if (epo.on && !luck.contains(e.target)) epo.aff.classList.add('off'); }, { capture:true, passive:true });
     epo.back.type = 'button'; epo.back.textContent = '← Tous les trajets'; epo.back.onclick = epoAll;
     new ResizeObserver(() => { map.getContainer().style.setProperty('--bil', `${epo.card.offsetHeight}px`); epoKnob(); epoNames(); }).observe(epo.card);
-    epo.card.onclick = e => { const b = e.target.closest('button'); if (!b) return;
+    onFlick(epo.card, '.epo-a', epoFold);
+    epo.card.onclick = e => { const b = e.target.closest('button'); if (!b) { if (e.target.closest('.epo-a')) epoFold(); return; }
       if (b.dataset.dep) epoDep(+b.dataset.dep);
       else if (b.dataset.way) { epo.way = b.dataset.way; epoDraw(); epoFit(); epo.card.querySelector(`[data-way=${epo.way}]`)?.focus({ preventScroll:true }); }
       else if (b.dataset.card) epoFiche();
+      else if (b.dataset.trip || b.classList.contains('fold')) epoFold();
       else if (b.dataset.play && !drag?.moved) { if (epo.run) epoStop(); else epoPlay(); } };
     // the cursor: a click plays or pauses, a drag (or a click on a profile, or the arrow keys) moves along the way
     let drag = null;
@@ -1205,9 +1213,16 @@ function epoHut(h) {
   epoCredits(false);
   epo.aff.classList.add('off');
   epoStop(); popup3d?.remove();
+  epo.card.classList.remove('folded');
   epo.hut = h; epo.k = 0; state.active = h.id; highlight();
   epo.way = epoRoute(h) ? epoFirst(h) : null;
   epoDraw(); epoFit();
+}
+// a phone: the ticket down to its name, or back; the map doesn't move
+function epoFold(on = !epo.card.classList.contains('folded')) {
+  if (map.getContainer().classList.contains('epo-fiche')) { if (!on) { popup3d.remove(); setFold(epo.card, false); } return; } // the ticket in place of the card
+  if (!isMobile()) return;
+  setFold(epo.card, on); requestAnimationFrame(epoPlaces);
 }
 function epoAll() {
   epoStop(); popup3d?.remove(); epo.hut = null; state.active = null; highlight(); epoDraw();
@@ -1302,7 +1317,7 @@ function epoPlaces() {
   }
 }
 function epoCard(h) {
-  const t = h.transit, box = (from, more = '') => `<div class="epo-bil"><div class="epo-a"><h3>${esc(shortName(h))}</h3><div>${from}<button type="button" data-card="1">Voir la fiche</button></div></div>${more}</div>`;
+  const t = h.transit, box = (from, more = '') => `<div class="epo-bil"><div class="epo-a">${foldBtn(epo.card.classList.contains('folded'))}<div><h3>${esc(shortName(h))}</h3><button type="button" data-card="1" title="Voir la fiche" aria-label="Voir la fiche du refuge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 11V9.2L12 6.5l4 2.7V11zM8 14.5h8M8 17.5h5"/></svg></button><button type="button" data-trip="1" title="Voir le trajet" aria-label="Voir le trajet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><path d="M8.5 18.5H16a3.2 3.2 0 0 0 0-6.4H8a3.3 3.3 0 0 1 0-6.6h7.5"/></svg></button></div>${from && `<div>${from}</div>`}</div>${more}</div>`;
   if (!t || !epo.way) return box('<p>Pas de trajet sans voiture connu.</p>');
   // the departures, when there are several, above the steps
   const deps = epoDeps(epo.hut), pick = deps.length < 2 ? '' : `<div class="epo-deps" role="group" aria-label="Départ"><span>Départ</span>${deps.map((d, k) =>
@@ -1325,16 +1340,24 @@ function epoCard(h) {
   const steps = ways.map((s, k) => { const [icon, label, sub] = step(s), from = k ? epoEnd(h, ways[k - 1]) : t.station || '', walk = s.kind === 'walk';
     return `<div class="epo-step ${s.kind}"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg><div class="epo-mode"${walk ? ' tabindex="0" aria-describedby="epo-warn"' : ''}><b>${icon}<span>${esc(label)}</span></b><small>${sub}</small></div><div class="epo-name">${!k && from ? TC_ICON.train : ''}${esc(from)}<small></small></div><i class="epo-node" hidden></i>${k === ways.length - 1 ? '<i class="epo-node dep" hidden></i>' : ''}${walk ? '<span class="epo-warn" id="epo-warn" role="tooltip">Marche tracée sur les sentiers d\'été : à vérifier l\'hiver.</span>' : ''}</div>`; }).join('')
     + (last ? `<div class="epo-end">${TC_ICON.ski}${esc(t.dep.name)}<small>${t.dep.ele ? `${tcNum(t.dep.ele)} m` : ''}</small>${stop && stop !== t.dep.name ? `<small>arrêt ${esc(stop)}</small>` : ''}</div>` : '');
-  return box(!t.mode ? '<span></span>' : t.station ? `<div class="epo-from">${TC_ICON.train}${esc(t.station)}</div>` : '<p>Pas de gare proche : en car.</p>', (steps ? `<div class="epo-b">${pick}<div class="epo-steps${ways.length > 2 ? ' many' : ''}" style="grid-template-columns:${cols}">${steps}
+  return box(!t.mode ? '' : t.station ? `<div class="epo-from">${TC_ICON.train}${esc(t.station)}</div>` : '<p>Pas de gare proche : en car.</p>', (steps ? `<div class="epo-b">${pick}<div class="epo-steps${ways.length > 2 ? ' many' : ''}" style="grid-template-columns:${cols}">${steps}
     <span class="epo-pc" hidden></span><button type="button" class="epo-knob" data-play="1" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="p" d="M7 4.2v15.6a1 1 0 0 0 1.5.9l12.6-7.8a1 1 0 0 0 0-1.8L8.5 3.3A1 1 0 0 0 7 4.2z"/><path class="s" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button></div></div>` : pick && `<div class="epo-b">${pick}</div>`)
     + `<div class="epo-w">${opts}<div class="epo-info">${info}</div></div>`);
 }
-// the hut's card in place of the ticket, the hut low on the screen to leave it room; closed, the ticket is back
+// a click on a pin: the hut's card at once, its way drawn underneath
+function epoPin(h) {
+  if (epo.hut === h && map.getContainer().classList.contains('epo-fiche')) return;
+  if (epo.hut !== h) epoHut(h);
+  epoFiche();
+}
+// the hut's card, the ticket folded to its head under it; the hut low on the screen to leave it room. Closed, the ticket
+// unfolds (not on a phone, where it takes half of the screen)
 function epoFiche() {
-  const h = epo.hut; epoStop();
-  open3dCard(h, true); map.getContainer().classList.add('epo-fiche');
-  map3d.easeTo({ center:[h.lon, h.lat], offset:[isMobile() ? -28 : 0, map3d.getContainer().clientHeight / 2 - 60], duration:epoMotion() ? 800 : 0 });
-  popup3d.on('close', () => { map.getContainer().classList.remove('epo-fiche');
+  const h = epo.hut; epoStop(); epo.fit = null;
+  open3dCard(h, true); map.getContainer().classList.add('epo-fiche'); setFold(epo.card, true);
+  map3d.easeTo({ center:[h.lon, h.lat], offset:[isMobile() ? -28 : 0, map3d.getContainer().clientHeight / 2 - epo.card.offsetHeight - (isMobile() ? 52 : 62)], duration:epoMotion() ? 800 : 0 });
+  map3d.once('moveend', () => { if (popup3d?.isOpen()) cardInView(); });
+  popup3d.on('close', () => { map.getContainer().classList.remove('epo-fiche'); if (!isMobile()) setFold(epo.card, false);
     setTimeout(() => { if (map3d && epo.on && epo.hut === h && !epo.run) epoFit(); }); });
 }
 // the parts of the way up to the departure, on the ticket and in the playing
@@ -1526,12 +1549,22 @@ function draw3dMarkers() {
     el.className = 'tpin-wrap'; el.style.width = el.style.height = '0'; el.title = shortName(h); el.dataset.id = h.id;
     el.innerHTML = pinHtml(pin(r), n, r.few, !r.match);
     el.firstElementChild.classList.toggle('active', h.id === state.active);
-    el.addEventListener('click', e => { e.stopPropagation(); open3dCard(h); });
+    el.addEventListener('click', e => { e.stopPropagation(); epo.on ? epoPin(h) : open3dCard(h); });
     const m = new maplibregl.Marker({ element:el, anchor:'center' }).setLngLat([h.lon, h.lat]);
     m.checkRelief = m._updateOpacity; m._updateOpacity = () => {}; // see checkPins
     markers3d.push(m.addTo(map3d));
   });
   checkPins();
+}
+// a phone: a touch on the top of the ticket (or a flick down, then up) folds it to its name, and unfolds it
+const foldBtn = (on = false) => `<button type="button" class="fold" aria-expanded="${!on}" aria-label="Replier ou déplier"></button>`;
+function setFold(box, on) { box.classList.toggle('folded', on); box.querySelector('.fold')?.setAttribute('aria-expanded', !on); }
+function onFlick(root, top, fold) { // the finger's way on the top part; the click that may follow is dropped
+  let from = null;
+  root.addEventListener('pointerdown', e => { const t = e.target.closest(top); from = isMobile() && t ? { y:e.clientY, id:e.pointerId } : null; }, true);
+  addEventListener('pointerup', e => { const f = from; from = null; if (!f || f.id !== e.pointerId || Math.abs(e.clientY - f.y) < 16) return;
+    fold(e.clientY > f.y);
+    const drop = c => { c.stopPropagation(); c.preventDefault(); }; addEventListener('click', drop, { capture:true, once:true }); setTimeout(() => removeEventListener('click', drop, true), 50); });
 }
 function open3dCard(h, card = false) {
   if (epo.on && !card) { epoHut(h); return; }
@@ -1540,6 +1573,24 @@ function open3dCard(h, card = false) {
   popup3d = new maplibregl.Popup({ anchor:'bottom', offset:[0, -30], maxWidth:'320px', focusAfterOpen:false })
     .setLngLat([h.lon, h.lat]).setHTML(popup(h)).addTo(map3d);
   popup3d.on('close', () => { if (state.active === h.id && epo.hut !== h) { state.active = null; highlight(); } });
+  if (!card) cardInView();
+}
+// a phone, or « mode épopée »: the map moves until the 3D card is whole on the screen, above the ticket's head and left of the toolbar (a few times: the relief shifts
+// where the hut ends up), unless the screen is touched meanwhile
+function cardInView() {
+  if (!isMobile() && !epo.on) return;
+  const m = map3d, card = popup3d, area = m.getContainer().getBoundingClientRect(); let left = 5;
+  addEventListener('pointerdown', () => { left = 0; }, { capture:true, once:true });
+  const step = () => { if (map3d !== m || popup3d !== card || !card.isOpen() || m.isMoving() || left-- <= 0) return;
+    const r = card.getElement().getBoundingClientRect(), end = area.bottom - (epo.on ? epo.card.offsetHeight + (isMobile() ? 8 : 18) : 78) - 40; // the pin under it, then the ticket or the folded sheet
+    const dx = r.right > area.right - 60 ? area.right - 60 - r.right : r.left < area.left + 6 ? area.left + 6 - r.left : 0, dy = r.bottom > end ? end - r.bottom : r.top < 10 ? 10 - r.top : 0;
+    if (Math.abs(dx) < 3 && Math.abs(dy) < 3) return;
+    // screen pixels to ground ones, in front of the centre: tilted, the far ones count for more
+    const H = innerHeight, tilt = m.getPitch() * Math.PI / 180, D = H / 2 / Math.tan(m.getVerticalFieldOfView() * Math.PI / 360), ground = y => { const u = H / 2 - y; return u * D / Math.max(D / 5, D * Math.cos(tilt) - u * Math.sin(tilt)); };
+    const y = r.bottom + 30, on = ground(y) - ground(y + dy), side = -dx * (D + ground(y + dy) * Math.sin(tilt)) / D, turn = m.getBearing() * Math.PI / 180, c = m.getCenter(), px = 360 / (512 * 2 ** m.getZoom());
+    const center = [c.lng + px * (on * Math.sin(turn) + side * Math.cos(turn)), c.lat + px * Math.cos(c.lat * Math.PI / 180) * (on * Math.cos(turn) - side * Math.sin(turn))];
+    m.once('moveend', () => setTimeout(step)); m.easeTo({ center, duration:epoMotion() ? 400 : 0 }); };
+  setTimeout(step);
 }
 // the Leaflet map underneath takes the area seen in 3D (the tilted view's outline), so that the list counts its huts
 function sync2d() { if (epo.run) return; const b = map3d.getBounds(); map.fitBounds([[b.getSouth(), b.getWest()], [b.getNorth(), b.getEast()]], { animate:false, padding:[0, 0] }); }
@@ -1681,19 +1732,16 @@ const isMobile = () => window.innerWidth <= 760;
 const startPad = () => (isMobile() ? [0, 120] : [0, 0]); // phone: leave room for the folded sheet
 if (isMobile()) document.getElementById('sheet').classList.add('collapsed');
 map.fitBounds(ALPS, { paddingBottomRight: startPad() });
-// « Dézoomer » (map button + link at the end of the list, see renderList): shown while the map is zoomed in past
+// « Dézoomer » (toolbar button + link at the end of the list, see renderList): usable while the map is zoomed in past
 // the starting view, flies back to it (the sheet stays as it is)
-const unzoomEl = document.getElementById('unzoom');
-L.DomEvent.disableClickPropagation(unzoomEl);
 const homeZoom = () => map.getBoundsZoom(ALPS, false, L.point(startPad()));
 // the same view in 3D: the one the relief opens on (enter3d)
 const home3d = () => { const c = ALPS.getCenter(); return { center:[c.lng, c.lat], zoom:Math.max(homeZoom() - 1, 9), pitch:62, bearing:-15, offset:[0, -startPad()[1] / 2] }; };
 const zoomedIn = () => map3d ? map3d.getZoom() > home3d().zoom + 0.1 : map.getZoom() > homeZoom() + 0.1;
 const updateUnzoom = () => {
-  unzoomEl.hidden = !zoomedIn();
-  mapbar.getContainer().querySelector('[data-act=home]').disabled = unzoomEl.hidden;
-  const row = document.getElementById('unzoomRow');
-  if (row) row.hidden = unzoomEl.hidden;
+  const home = !zoomedIn(), row = document.getElementById('unzoomRow');
+  mapbar.getContainer().querySelector('[data-act=home]').disabled = home;
+  if (row) row.hidden = home;
 };
 const unzoom = () => {
   if (map3d) {
@@ -1703,7 +1751,6 @@ const unzoom = () => {
   }
   map.closePopup(); map.flyToBounds(ALPS, { paddingBottomRight: startPad(), duration: .8 });
 };
-unzoomEl.onclick = unzoom;
 map.on('zoomend', updateUnzoom);
 window.addEventListener('resize', updateUnzoom);
 
@@ -1972,8 +2019,8 @@ function tcTile(h) {
       <button type="button" class="tc-trip" aria-expanded="false" onclick="tcToggle(this)"><span class="tc-h">Y aller sans voiture</span>${tcStrip(h.transit)}${tcDepLine(h.transit)}</button>
       <div class="tc-acc" inert><div class="tc-body">${tcDetail(h)}</div></div></div>`;
 }
-// unfold the detail in the room of the nights above the band and of the links below it (both fold by the same height:
-// the card keeps its size), or fold it back
+// unfold the band and the detail in the room of the nights above and of the links below (both fold by the same height:
+// the card keeps its size), or fold them back
 function tcToggle(btn, focus) {
   const tc = btn.closest('.tc'), acc = tc.querySelector('.tc-acc'), body = tc.closest('.card-body');
   const above = body.querySelector('.tc-above'), below = body.querySelector('.tc-below');
@@ -1983,16 +2030,20 @@ function tcToggle(btn, focus) {
   const hi = el => el ? el.getBoundingClientRect().height : 0;
   // the nights' and the links' own heights: measured when opening, kept for closing
   if (open) { tc.dataset.above = hi(above); tc.dataset.below = hi(below); }
-  const a = +tc.dataset.above, b = +tc.dataset.below, room = a + 12 + b; // 12: the band's top margin, gone when open
+  const a = +tc.dataset.above, b = +tc.dataset.below, was = hi(acc), before = hi(btn);
   const set = (x, y, z) => { above.style.height = `${x}px`; if (below) below.style.height = `${y}px`; acc.style.height = `${z}px`; };
-  if (open) set(a, b, 0); else set(0, 0, hi(acc));
   acc.classList.remove('ready', 'more'); acc.scrollTop = 0;
-  void acc.offsetHeight; // start from these heights
-  const band = hi(btn);
   tc.classList.toggle('open', open); above.classList.toggle('folded', open); below?.classList.toggle('folded', open);
-  if (open) set(0, 0, room - (hi(btn) - band)); else set(a, b, 0); // the departure's line, shown when open
-  acc.inert = !open; above.inert = open; if (below) below.inert = open; btn.setAttribute('aria-expanded', open);
-  if (focus) btn.focus();
+  // the band comes and goes at once: its height is taken from the nights, or given to the detail, so that the card doesn't jump
+  const band = (open ? hi(btn) : before) + 8; // 8: its margins and rules
+  acc.style.transition = 'none';
+  if (open) set(Math.max(0, a - band), b, 0); else set(0, 0, was + band);
+  void acc.offsetHeight; // start from these heights
+  acc.style.transition = '';
+  if (open) set(0, 0, a + b - band); else set(a, b, 0);
+  const go = body.querySelector('.tc-btn');
+  acc.inert = !open; above.inert = open; if (below) below.inert = open; for (const x of [btn, go]) x?.setAttribute('aria-expanded', open);
+  if (focus) (open ? btn : go)?.focus({ preventScroll:true });
   const done = e => {
     if (e && e.propertyName !== 'height') return;
     acc.removeEventListener('transitionend', done);
@@ -2042,6 +2093,7 @@ function popup(h) {
         <span class="break"></span>
         ${h.c2c ? `<a class="ghost" href="${esc(h.c2c)}" target="_blank" rel="noopener">Camptocamp</a>` : ''}
         ${h.skitour ? `<a class="ghost" href="${esc(h.skitour)}" target="_blank" rel="noopener">Skitour</a>` : ''}
+        ${h.transit ? `<button type="button" class="tc-btn" title="Y aller sans voiture" aria-label="Y aller sans voiture" aria-expanded="false" onclick="tcToggle(this.closest('.card-body').querySelector('.tc-trip'), true)">${h.transit.station ? TC_ICON.train : TC_ICON.bus}</button>` : ''}
       </div></div>
     </div>`;
 }
@@ -2224,7 +2276,7 @@ function render() {
   visible.sort((a, b) => order[pin(a)] - order[pin(b)]).forEach(r => {
     const { h, n, s } = r, ps = pin(r);
     const m = L.marker([h.lat, h.lon], { icon: icon(h, ps, n, r.few, !r.match), zIndexOffset: order[ps] * 1000 - (r.match ? 0 : 10000), riseOnHover: true, alt: shortName(h) })
-      .bindPopup(() => popup(h), { maxWidth: 320, minWidth: 300, autoPanPaddingTopLeft: [20, 20], autoPanPaddingBottomRight: [20, isMobile() ? 90 : 20] })
+      .bindPopup(() => popup(h), { maxWidth: 320, minWidth: 300, autoPanPaddingTopLeft: [isMobile() ? 8 : 20, 20], autoPanPaddingBottomRight: isMobile() ? [62, 90] : [20, 20] })
       .bindTooltip(`<b>${esc(shortName(h))}</b><br>${n?.unguarded ? 'Non gardé · ' : ''}${s === 'closed' ? (OPENING[n?.opening] || STATUS.closed) : s === 'request' ? `Sur demande · ${REQUEST[n.booking]}` : s === 'full' ? `Complet${n.capacity ? ` (${n.capacity} pl.)` : ''}` : `${n.free}${n.capacity != null ? ` / ${n.capacity}` : ''} places`}`,
         { direction: 'top', offset: [0, ps === 'closed' ? -6 : -30] })
       .on('click', () => { state.active = h.id; highlight(); })
