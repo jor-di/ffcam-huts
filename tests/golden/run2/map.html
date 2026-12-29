@@ -393,8 +393,8 @@
   .mapbar .tools button:hover { background:rgba(36,73,58,.07); }
   .mapbar .tools button[hidden] { display:none; }
   .mapbar [data-act=home]:disabled { cursor:default; background:none; } .mapbar [data-act=home]:disabled svg { opacity:.3; }
-  /* a phone: in 3D or in « mode épopée », the other of the two switches makes room */
-  @media (max-width:760px) { .is3d:not(.epo) .mapbar [data-act=epo], .epo .mapbar [data-act="3d"] { display:none; } }
+  /* a phone: in 3D, « Épopée » makes room (the mode itself keeps both: « 3D » lays its map flat, epoFlat) */
+  @media (max-width:760px) { .is3d:not(.epo) .mapbar [data-act=epo] { display:none; } }
   .mapbar button:focus-visible { outline:2px solid var(--glow); outline-offset:-3px; }
   .mapbar svg { width:20px; height:20px; display:block; }
   .mapbar .d3 { font:700 12px/1 var(--mono); }
@@ -516,6 +516,8 @@
   .epo-via.dep { width:22px; height:22px; border:0; background:none; } .epo-via.dep svg { display:block; } /* the departure: the climber's icon */
   .epo-via.dep span { left:26px; } .epo-via.dep.w span { left:auto; right:26px; } .epo-via.dep.s span { left:50%; top:26px; } .epo-via.dep.n span { left:50%; top:auto; bottom:26px; }
   .epo-via svg { box-sizing:border-box; width:22px; height:22px; padding:3px; border-radius:50%; background:#63f0ff; color:#12200a; box-shadow:0 0 0 1.5px #0b1f1b; }
+  /* the station: a train where it stands, in the railway's colour, its name under it */
+  .epo-gare { width:24px; height:24px; box-sizing:border-box; padding:4px; border-radius:7px; background:#c3a6ff; color:#12200a; box-shadow:0 0 0 1.5px #0b1f1b; pointer-events:none; } .epo-gare svg { display:block; width:16px; height:16px; }
   .epo-b:has(.epo-deps) { display:flex; flex-direction:column; gap:10px; } .epo-b:has(.epo-deps) .epo-steps { flex:1; height:auto; }
   /* the ticket's line of departures (the map shows the chosen one only): slides sideways when too long, faded at the edges */
   .epo-deps { display:flex; align-items:center; gap:18px; overflow-x:auto; scrollbar-width:none; margin:-8px -14px 0; padding:0 14px; scroll-padding-inline:32px;
@@ -546,6 +548,7 @@
     .epo-one .epo-card { left:8px; right:8px; bottom:8px; max-width:none; } .epo-back { left:8px; top:8px; }
     .leaflet-bottom .leaflet-control-scale { margin-bottom:68px; } /* above the board, folded */
     .is3d :is(.maplibregl-ctrl-bottom-right, .maplibregl-ctrl-bottom-left) { bottom:80px; } .epo-one :is(.maplibregl-ctrl-bottom-right, .maplibregl-ctrl-bottom-left) { bottom:calc(var(--bil, 280px) + 10px); }
+    .epo-one .maplibregl-ctrl-bottom-right { right:54px; } /* beside the toolbar, which a tall ticket brings close */
     /* the list makes room for the ticket, « Tous les trajets » brings it back */
     .app:has(.epo-one) aside { transform:translateY(100%); visibility:hidden; }
   }
@@ -1146,7 +1149,8 @@ async function epoEnter(btn) {
     const m = map3d; await m.ready;
     if (map3d !== m) return; // the 3D view was left meanwhile
   } catch { alert('Le mode épopée n\'a pas pu se charger.'); return; } finally { btn.disabled = false; }
-  epo.on = true; epo.hut = null; popup3d?.remove();
+  epo.on = true; epo.hut = null; popup3d?.remove(); epoFlatMark(false);
+  map3d.on('pitchend', epoTilted);
   btn.setAttribute('aria-pressed', true); map.getContainer().classList.add('epo'); document.documentElement.classList.add('epo-on');
   epoPaint(true); epoLayers(); epoVector(epo.vector);
   // the credits: open on arrival on a computer, folded behind their « i » on a phone and once a hut is chosen (epoHut)
@@ -1195,6 +1199,8 @@ function epoOff() {
   epoSkiShow();
   for (const s of ['epo', 'epo-rail', 'epo-ski']) if (map3d.getSource(s)) map3d.removeSource(s);
   map3d.off('idle', epoSettle); map3d.off('dragstart', epoStop); map3d.off('wheel', epoStop);
+  map3d.off('pitchend', epoTilted); epo.flat = false;
+  { const b = mapbar.getContainer().querySelector('[data-act="3d"]'); b.setAttribute('aria-pressed', true); b.title = 'Revenir à la carte à plat'; }
   popup3d?.remove(); document.documentElement.classList.remove('epo-on');
   epoPaint(false); map.getContainer().classList.remove('epo', 'epo-one', 'epo-fiche', 'epo-dot-on');
   epo.card.hidden = epo.back.hidden = epo.live.hidden = epo.aff.hidden = true;
@@ -1202,7 +1208,21 @@ function epoOff() {
   drawLayerList();
   state.active = null; highlight();
 }
-const epoLeave = () => epo.was3d ? epoOff() : exit3d(mapbar.getContainer().querySelector('[data-act="3d"]'));
+const epoLeave = () => epo.was3d ? (epo.flat && map3d.easeTo({ pitch:62, bearing:-15, duration:epoMotion() ? 600 : 0 }), epoOff()) : exit3d(mapbar.getContainer().querySelector('[data-act="3d"]'));
+// « 3D » in this mode: the map flat, north up, the lines and the ticket staying; or tilted again
+const epoView = (pitch, bearing = -15) => epo.flat ? { pitch:0, bearing:0 } : { pitch, bearing };
+function epoFlatMark(on) {
+  epo.flat = on; const b = mapbar.getContainer().querySelector('[data-act="3d"]');
+  b.setAttribute('aria-pressed', !on); b.title = on ? 'Vue en relief (3D)' : 'Vue à plat, le nord en haut';
+}
+function epoFlat(on) {
+  epoStop(); epoFlatMark(on);
+  if (map.getContainer().classList.contains('epo-fiche')) epoAim();
+  else if (epo.hut) epoFit();
+  else map3d.easeTo({ ...epoView(58), duration:epoMotion() ? 900 : 0 });
+}
+// tilted by hand (two fingers, right button): the button follows
+const epoTilted = e => { if (e.originalEvent && epo.on) epoFlatMark(map3d.getPitch() < 5); };
 // « Partir au hasard »: a hut among those of the filters, with beds that night when there are any
 function epoLuck() {
   const all = (state.visible || []).filter(r => r.match && r.h.portal !== 'MANUAL' && epoRoute(r.h)), free = all.filter(r => r.ds === 'ok' || r.ds === 'low'), from = free.length ? free : all;
@@ -1226,15 +1246,15 @@ function epoFold(on = !epo.card.classList.contains('folded')) {
 }
 function epoAll() {
   epoStop(); popup3d?.remove(); epo.hut = null; state.active = null; highlight(); epoDraw();
-  map3d.easeTo({ zoom:Math.min(map3d.getZoom(), 9.5), pitch:58, bearing:-15, duration:epoMotion() ? 1200 : 0 });
+  map3d.easeTo({ zoom:Math.min(map3d.getZoom(), 9.5), ...epoView(58), duration:epoMotion() ? 1200 : 0 });
 }
 // the hut's way in the free part of the screen (above the ticket), seen from the station: the way goes up
 // the screen to the hut. MapLibre fits the bounds as seen from above; the tilt then leaves room to come closer.
 const EPO_NEAR = 11.8; // no closer, even for a hut right above its station: the massif and the villages around stay in sight
 function epoFit() {
   const hut = [epo.hut.lon, epo.hut.lat], pts = [...epo.segs.flatMap(s => s.pts), hut], from = pts[0], w = map3d.getContainer().clientWidth;
-  const far = epoKm(from, hut) > 1, bearing = far ? Math.atan2((hut[0] - from[0]) * Math.cos(hut[1] * Math.PI / 180), hut[1] - from[1]) * 180 / Math.PI : -15;
-  const pad = { top:isMobile() ? 100 : 90, bottom:epo.card.offsetHeight + (isMobile() ? 45 : 60), left:isMobile() ? 30 : 60, right:isMobile() ? 70 : 90 };
+  const far = epoKm(from, hut) > 1, bearing = epo.flat ? 0 : far ? Math.atan2((hut[0] - from[0]) * Math.cos(hut[1] * Math.PI / 180), hut[1] - from[1]) * 180 / Math.PI : -15;
+  const pad = { top:isMobile() ? 100 : 90, bottom:epo.card.offsetHeight + (isMobile() ? 68 : 76), left:isMobile() ? 30 : 60, right:isMobile() ? 105 : 115 };
   const cam = map3d.cameraForBounds(pts.reduce((b, p) => b.extend(p), new maplibregl.LngLatBounds(from, from)), { bearing, maxZoom:epo.segs.length ? EPO_NEAR : 11, padding:pad });
   if (!cam) return;
   const segs = epo.segs, m = map3d, ms = epoMotion() ? 1 : 0;
@@ -1253,7 +1273,7 @@ function epoFit() {
   };
   const again = () => { if (map3d !== m || epo.fit !== mine) return; fix(); if (--left) m.once('idle', again); };
   m.once('moveend', () => setTimeout(again, 0));
-  m.easeTo({ ...cam, pitch:55, duration:1400 * ms });
+  m.easeTo({ ...cam, ...epoView(55, bearing), duration:1400 * ms });
 }
 function epoDraw() {
   epoStop(); epo.head = null; epo.at = 0; epo.path = null; epo.live.hidden = true;
@@ -1271,8 +1291,11 @@ function epoDraw() {
   epoTowns(h?.transit?.dep?.name); epo.vias = [];
   if (!h || !epo.segs.length) return;
   const tag = (text, p, cls = '', anchor = 'top') => { const e = document.createElement('div'); e.className = `epo-tag ${cls}`; e.textContent = text;
-    epo.tags.push(new maplibregl.Marker({ element:e, anchor, offset:[0, anchor === 'top' ? 8 : 0] }).setLngLat(p).addTo(map3d)); };
-  const from = h.transit.station; if (from) tag(/^gare\b/i.test(from) ? from : `Gare ${/^[AEIOUÉÈ]/i.test(from) ? 'd’' : 'de '}${from}`, epo.segs[0].kind === 'arc' ? epoRoute(h).station || epoRoute(h).dep : epo.segs[0].pts[0]);
+    epo.tags.push(new maplibregl.Marker({ element:e, anchor, offset:[0, anchor === 'top' ? 16 : 0] }).setLngLat(p).addTo(map3d)); };
+  const from = h.transit.station, gare = from && epoRoute(h).station;
+  if (from) tag(/^gare\b/i.test(from) ? from : `Gare ${/^[AEIOUÉÈ]/i.test(from) ? 'd’' : 'de '}${from}`, gare || epo.segs[0].pts[0], 'gare');
+  if (gare) { const e = document.createElement('div'); e.className = 'epo-gare'; e.innerHTML = TC_ICON.train;
+    epo.tags.push(new maplibregl.Marker({ element:e, opacityWhenCovered:'1' }).setLngLat(gare).addTo(map3d)); }
   epo.segs.filter(s => s.kind === 'bus').forEach(s => tag(s.label, s.pts[s.pts.length >> 1], 'bus', 'center'));
   // where each step ends; an arc alone (no known access, or a coach without a line) is named at its foot, unless the station's name is there
   const ends = epo.segs[0].kind !== 'arc' || h.transit.mode === 'train' ? epo.segs.slice(0, -1).map((s, i, a) => [s.pts[s.pts.length - 1], epoEnd(h, s), i === a.length - 1]) : [[epo.segs[0].pts[0], h.transit.dep.name, true]];
@@ -1301,6 +1324,9 @@ const epoEnd = (h, s) => s.kind === 'bus' ? (s.to || '').replace(/^[^,]+, /, '')
 function epoPlaces() {
   if (!epo.on || !epo.hut || epo.run || !epo.vias?.length) return;
   const box = e => e.getBoundingClientRect(), pin = document.querySelector(`.tpin-wrap[data-id="${CSS.escape(epo.hut.id)}"]`), area = box(map3d.getContainer());
+  // the station's name: under its icon, or above when the ticket is in the way
+  const name = epo.tags.find(t => t.getElement().classList.contains('gare'));
+  if (name) { name.setOffset([0, 16]); const b = box(name.getElement()); if (b.bottom > box(epo.card).top - 4) name.setOffset([0, -16 - b.height]); }
   const taken = [...epo.tags.map(t => t.getElement()).filter(e => !e.classList.contains('epo-via')), ...epo.vias, pin, epo.card, epo.back, document.querySelector('.epo-one .leaflet-top.leaflet-right')].filter(Boolean).map(e => [e, box(e)]);
   for (const t of epo.tags.filter(t => t.getElement().classList.contains('bus'))) {
     const e = t.getElement(), { x, y } = t.getOffset(), b = box(e), w = b.width / 2 + 16;
@@ -1350,13 +1376,17 @@ function epoPin(h) {
   if (epo.hut !== h) epoHut(h);
   epoFiche();
 }
+function epoAim() { // the chosen hut low on the screen, under its card
+  const h = epo.hut;
+  map3d.easeTo({ center:[h.lon, h.lat], ...(epo.flat || map3d.getPitch() < 5 ? epoView(58) : {}), offset:[isMobile() ? -28 : 0, map3d.getContainer().clientHeight / 2 - epo.card.offsetHeight - (isMobile() ? 52 : 62)], duration:epoMotion() ? 800 : 0 });
+  map3d.once('moveend', () => { if (popup3d?.isOpen()) cardInView(); });
+}
 // the hut's card, the ticket folded to its head under it; the hut low on the screen to leave it room. Closed, the ticket
 // unfolds (not on a phone, where it takes half of the screen)
 function epoFiche() {
   const h = epo.hut; epoStop(); epo.fit = null;
   open3dCard(h, true); map.getContainer().classList.add('epo-fiche'); setFold(epo.card, true);
-  map3d.easeTo({ center:[h.lon, h.lat], offset:[isMobile() ? -28 : 0, map3d.getContainer().clientHeight / 2 - epo.card.offsetHeight - (isMobile() ? 52 : 62)], duration:epoMotion() ? 800 : 0 });
-  map3d.once('moveend', () => { if (popup3d?.isOpen()) cardInView(); });
+  epoAim();
   popup3d.on('close', () => { map.getContainer().classList.remove('epo-fiche'); if (!isMobile()) setFold(epo.card, false);
     setTimeout(() => { if (map3d && epo.on && epo.hut === h && !epo.run) epoFit(); }); });
 }
@@ -1454,7 +1484,7 @@ function epoPlay() {
       epoShow(segs.slice(0, a.k + 1).map((s, k) => k < a.k ? s : { ...s, pts:[...s.pts.slice(0, a.i), p] })); }
     epoKnob(epo.head);
     const ease = rate => 1 - Math.exp(-rate * (now - (last ?? now)) / 1000); // the same pace whatever the frame rate
-    if (move) { const e = ease(2.5); at = at.map((v, j) => v + (p[j] - v) * e); zoom += (12.3 - zoom) * ease(1.2); map3d.jumpTo({ center:at, zoom, pitch:60, bearing:turn + 30 * (f - from) }); }
+    if (move) { const e = ease(2.5); at = at.map((v, j) => v + (p[j] - v) * e); zoom += (12.3 - zoom) * ease(1.2); map3d.jumpTo({ center:at, zoom, ...epoView(60, turn + 30 * (f - from)) }); }
     last = now;
     if (f < 1) epo.run = requestAnimationFrame(step);
     else { epoStop(); epo.at = 0; epo.head = null; epo.live.hidden = true; epoKnob(); if (epo.on && epo.hut) epoFit(); }
@@ -1713,7 +1743,7 @@ mapbar.onAdd = () => {
     else if (act === 'out') map3d ? map3d.zoomOut() : map.zoomOut();
     else if (act === 'home') unzoom();
     else if (act === 'north') map3d?.easeTo({ bearing:0, duration:500 });
-    else if (act === '3d') map3d ? exit3d(b) : enter3d(b);
+    else if (act === '3d') epo.on ? epoFlat(!epo.flat) : map3d ? exit3d(b) : enter3d(b);
     else if (act === 'epo') epo.on ? epoLeave() : epoEnter(b);
     else if (act === 'layers') toggleLayers();
     else if (b.dataset.epo) epoVector(epo.vector = true);
@@ -1736,7 +1766,7 @@ map.fitBounds(ALPS, { paddingBottomRight: startPad() });
 // the starting view, flies back to it (the sheet stays as it is)
 const homeZoom = () => map.getBoundsZoom(ALPS, false, L.point(startPad()));
 // the same view in 3D: the one the relief opens on (enter3d)
-const home3d = () => { const c = ALPS.getCenter(); return { center:[c.lng, c.lat], zoom:Math.max(homeZoom() - 1, 9), pitch:62, bearing:-15, offset:[0, -startPad()[1] / 2] }; };
+const home3d = () => { const c = ALPS.getCenter(); return { center:[c.lng, c.lat], zoom:epo.flat ? homeZoom() - 1 : Math.max(homeZoom() - 1, 9), ...epoView(62), offset:[0, -startPad()[1] / 2] }; };
 const zoomedIn = () => map3d ? map3d.getZoom() > home3d().zoom + 0.1 : map.getZoom() > homeZoom() + 0.1;
 const updateUnzoom = () => {
   const home = !zoomedIn(), row = document.getElementById('unzoomRow');
