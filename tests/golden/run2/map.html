@@ -188,7 +188,8 @@
   .note { margin:10px 0 0; padding:7px 10px; border-radius:6px; background:#fbf3e6; color:#8a5414; font-size:12px; line-height:1.4; }
   .cpin { position:absolute; left:0; top:0; width:10px; height:10px; transform:translate(-50%,-50%); border-radius:50%;
     background:var(--closed); border:1.5px solid var(--paper); box-shadow:0 1px 3px rgba(0,0,0,.3); }
-  .cpin { cursor:pointer; transition:transform .15s; }
+  .tpin, .cpin { cursor:pointer; } /* MapLibre's hand would say « drag » */
+  .cpin { transition:transform .15s; }
   .cpin::before { content:""; position:absolute; inset:-8px; border-radius:50%; } /* easier to reach than its 10 px */
   .cpin:hover, .cpin.active { transform:translate(-50%,-50%) scale(1.5); z-index:1000; }
   .cpin:hover { background:var(--ink-2); box-shadow:0 0 0 3px rgba(255,255,255,.55), 0 1px 3px rgba(0,0,0,.3); }
@@ -957,7 +958,7 @@ const epoLayer = {
 // The mode's own ground, by default: the relief shaded in dark green, with the IGN's vector map (Plan IGN, no key) for the
 // contour lines, the water and the names. The base maps are pictures, their names lie flat on the slopes; these are
 // drawn by MapLibre, upright whatever the bearing, and make way for each other. txt_typo and symbo: the IGN's classes.
-const EPO_NAME = 'Relief et noms (IGN)';
+const EPO_NAME = 'Épopée';
 const EPO_THUMB = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"><path fill="#12302b" d="M0 0h30v30H0z"/><path fill="none" stroke="#7fb5a6" d="M-1 24q9-15 16-6t16-7M-1 18q9-15 16-6t16-7M-1 30q9-15 16-6t16-7"/></svg>');
 const IGN_GLYPHS = 'https://data.geopf.fr/annexes/ressources/vectorTiles/fonts/{fontstack}/{range}.pbf';
 const epoGround = (() => {
@@ -1128,7 +1129,7 @@ function epoHover(e) {
     if (hit) { document.querySelector(`.tpin-wrap[data-id="${CSS.escape(h.id)}"]`)?.classList.add('lit'); map3d.getCanvas().style.cursor = 'pointer'; }
     else pin.title = ''; // the label says it
     const sub = [s === 'closed' && h.portal !== 'MANUAL' ? 'Fermé cette nuit' : '', more ? `et ${more} autre${more > 1 ? 's' : ''} refuge${more > 1 ? 's' : ''} par ici` : ''].filter(Boolean).join(' · ');
-    epo.tip.innerHTML = `${esc(shortName(h))}${sub ? `<small>${sub}</small>` : ''}<b>${!pin && epoRoute(h) ? 'Voir le trajet' : 'Voir le refuge'} →</b>`;
+    epo.tip.innerHTML = `${esc(shortName(h))}${sub ? `<small>${sub}</small>` : ''}${pin ? '' : '<b>Voir le trajet →</b>'}`; // a pin: its name is enough
     epo.tip.hidden = false;
     const { clientWidth:w, clientHeight:H } = map3d.getContainer(), { offsetWidth:tw, offsetHeight:th } = epo.tip, { x, y } = e.point;
     epo.tip.style.transform = `translate(${x + 16 + tw > w - 8 ? x - 16 - tw : x + 16}px, ${Math.max(8, Math.min(H - th - 8, y + 14))}px)`;
@@ -1627,6 +1628,14 @@ function cardInView() {
 function sync2d() { if (epo.run) return; const b = map3d.getBounds(); map.fitBounds([[b.getSouth(), b.getWest()], [b.getNorth(), b.getEast()]], { animate:false, padding:[0, 0] }); }
 // on « 3D » off: back to the flat view around the 3D centre (MapLibre zooms count 512 px tiles: one less than Leaflet's)
 function back2d() { const c = map3d.getCenter(); map.setView([c.lat, c.lng], map3d.getZoom() + 1, { animate:false }); }
+// a phone: the credits stay behind their « i » until it is touched (they would cover the scale). MapLibre unfolds them
+// again each time a source loads, hence the watch
+function creditsOnDemand(box) {
+  let asked = false; const shown = () => box.classList.contains('maplibregl-compact-show');
+  box.querySelector('.maplibregl-ctrl-attrib-button').addEventListener('click', () => { asked = !shown(); }, true);
+  const fold = () => { if (!shown()) asked = false; else if (!asked && isMobile()) box.classList.remove('maplibregl-compact-show'); };
+  new MutationObserver(fold).observe(box, { attributes:true, attributeFilter:['class'] }); fold();
+}
 async function enter3d(btn) {
   btn.disabled = true;
   try { await load3d(); } catch { btn.disabled = false; alert('La vue 3D n\'a pas pu se charger.'); return; }
@@ -1640,7 +1649,7 @@ async function enter3d(btn) {
   map3d = new maplibregl.Map({ container:el, style:style3d(name), center:[c.lng, c.lat], zoom:map.getZoom() - 1,
     pitch:0, maxPitch:80, attributionControl:{ compact:true } });
   map3d.addControl(new maplibregl.ScaleControl({ maxWidth:100 }), 'bottom-left'); // tilted, a scale holds only at the middle of the map: that is where it measures
-  if (isMobile()) for (const e of ['style.load', 'idle']) map3d.once(e, ({ target }) => map3d === target && epoCredits(false)); // they would cover the scale
+  creditsOnDemand(el.querySelector('.maplibregl-ctrl-attrib'));
   map3d.ready = new Promise(ok => map3d.once('style.load', ok));
   map3d.once('style.load', e => quickElevation(e.target)); // before the pins listen to « move »
   map3d.on('rotate', () => { needle.style.transform = `rotate(${-map3d.getBearing()}deg)`; });
