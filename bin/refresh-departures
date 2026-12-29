@@ -33,6 +33,11 @@ def get_json(url, headers = {})
   end
 end
 
+# A name as Skitour and Camptocamp write it, without its HTML entities (« Refuge d'Ambin&nbsp; »).
+def clean_name(s)
+  CGI.unescapeHTML(s.to_s.gsub("&nbsp;", " ")).tr("\u00a0", " ").strip
+end
+
 # Skitour departures of a refuge: [{name, lat, lon, ele, topos, source}], most topos first.
 def skitour_departures(id, key)
   topos = get_json(format(SKITOUR_TOPOS, id: id), "cle" => key)
@@ -41,7 +46,7 @@ def skitour_departures(id, key)
   Array(topos).each do |t|
     d = t.is_a?(Hash) && t["depart"]
     next unless d.is_a?(Hash) && d["id"] && d["latlon"].is_a?(Array) && d["latlon"].size >= 2
-    e = deps[d["id"]] ||= { "name" => d["nom"].to_s.strip, "lat" => Float(d["latlon"][0]), "lon" => Float(d["latlon"][1]),
+    e = deps[d["id"]] ||= { "name" => clean_name(d["nom"]), "lat" => Float(d["latlon"][0]), "lon" => Float(d["latlon"][1]),
                             "ele" => Py.either(d["altitude"], nil)&.to_i, "topos" => 0, "source" => "skitour" }
     e["topos"] += 1
   rescue ArgumentError, TypeError
@@ -56,7 +61,7 @@ def skitour_parking(url, departs)
   Transit.skitour_parking_ids(html).filter_map do |id|
     d = departs[id]
     next unless d && Array(d["latlon"]).size >= 2
-    { "name" => CGI.unescapeHTML(d["depart"].to_s).strip, "lat" => Float(d["latlon"][0]), "lon" => Float(d["latlon"][1]),
+    { "name" => clean_name(d["depart"]), "lat" => Float(d["latlon"][0]), "lon" => Float(d["latlon"][1]),
       "ele" => Py.either(d["altitude"], nil)&.to_i, "source" => "skitour" }.compact
   end
 end
@@ -72,7 +77,7 @@ def c2c_departures(id)
     next unless a["waypoint_type"] == "access" && a.dig("geometry", "geom")
     lat, lon = from_mercator(*JSON.parse(a["geometry"]["geom"])["coordinates"][0, 2])
     title = Array(a["locales"]).find { |l| l["lang"] == "fr" } || Array(a["locales"]).first || {}
-    { "name" => title["title"].to_s.strip, "lat" => lat.round(6), "lon" => lon.round(6), "ele" => a["elevation"], "source" => "c2c" }.compact
+    { "name" => clean_name(title["title"]), "lat" => lat.round(6), "lon" => lon.round(6), "ele" => a["elevation"], "source" => "c2c" }.compact
   end
 end
 

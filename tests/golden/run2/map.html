@@ -451,9 +451,9 @@
   .epo-a button { min-height:32px; margin:-4px 0; border:0; background:none; padding:0; font:600 13px var(--body); color:var(--pine); text-decoration:underline; text-underline-offset:3px; white-space:nowrap; cursor:pointer; }
   /* one column per step: how one travels above the curve, the place it starts from under it; the departure on the right */
   .epo-steps { position:relative; display:grid; grid-template-rows:auto 46px auto; row-gap:9px; align-content:center; height:100%; touch-action:pan-y; cursor:pointer; user-select:none; -webkit-user-select:none; }
-  .epo-step { position:relative; min-width:0; grid-row:1 / -1; display:grid; grid-template-rows:subgrid; grid-template-columns:minmax(0,1fr); font-size:13px; line-height:1.25; }
+  .epo-step { position:relative; min-width:0; grid-row:1 / -1; display:grid; grid-template-rows:subgrid; grid-template-columns:minmax(auto,1fr); font-size:13px; line-height:1.25; }
   .epo-step > svg { grid-row:2; display:block; width:100%; height:100%; overflow:visible; }
-  .epo-mode { grid-row:1; align-self:end; justify-self:start; max-width:100%; padding-right:8px; display:flex; flex-wrap:wrap; column-gap:5px; }
+  .epo-mode { grid-row:1; align-self:end; contain:inline-size; /* the places set the columns' widths, not this */ padding-right:8px; display:flex; flex-wrap:wrap; column-gap:5px; }
   .epo-mode b { display:flex; gap:4px; align-items:center; min-width:0; } .epo-mode b span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .epo-mode b svg { width:16px; height:16px; flex:none; color:var(--bus); }
   .epo-mode small { font-size:13px; color:var(--ink-2); white-space:nowrap; }
@@ -1287,6 +1287,13 @@ function epoPlaces() {
   if (!epo.on || !epo.hut || epo.run || !epo.vias?.length) return;
   const box = e => e.getBoundingClientRect(), pin = document.querySelector(`.tpin-wrap[data-id="${CSS.escape(epo.hut.id)}"]`), area = box(map3d.getContainer());
   const taken = [...epo.tags.map(t => t.getElement()).filter(e => !e.classList.contains('epo-via')), ...epo.vias, pin, epo.card, epo.back, document.querySelector('.epo-one .leaflet-top.leaflet-right')].filter(Boolean).map(e => [e, box(e)]);
+  for (const t of epo.tags.filter(t => t.getElement().classList.contains('bus'))) {
+    const e = t.getElement(), { x, y } = t.getOffset(), b = box(e), w = b.width / 2 + 16;
+    const at = ([dx, dy]) => ({ left:b.left - x + dx, right:b.right - x + dx, top:b.top - y + dy, bottom:b.bottom - y + dy });
+    const side = [[0, 0], [w, 0], [-w, 0], [0, -26], [0, 26], [w, 26], [-w, 26], [w, -26], [-w, -26]].find(o => { const a = at(o);
+      return a.left > area.left + 4 && a.right < area.right - 4 && !taken.some(([o2, c]) => o2 !== e && a.left < c.right && c.left < a.right && a.top < c.bottom && c.top < a.bottom); }) || [0, 0];
+    t.setOffset(side); taken.find(([o]) => o === e)[1] = at(side);
+  }
   for (const e of [...epo.vias].reverse()) { // the start of the climb first
     const free = ['', 'w', 's', 'n'].find(side => { e.classList.remove('w', 's', 'n', 'no'); if (side) e.classList.add(side);
       const a = box(e.lastChild);
@@ -1314,7 +1321,7 @@ function epoCard(h) {
     : s.kind === 'road' ? [TC_ICON.car, 'Stop', r ? tcDur(r.min) : ''] : s.kind === 'bike' ? [TC_ICON.bike, 'Vélo', r ? `<span class="epo-far">${tcKm(r.bike.m)} · </span>${tcNum(r.bike.up)} D+` + (r.bike.profile?.length > 1 ? `<span class="epo-grade" aria-hidden="true">${EPO_GRADE.map(([, c]) => `<i style="background:${c}"></i>`).join('')}</span>0 à 12%` : '') : '']
     : [TC_ICON.walk, 'À pied', t.walk ? tcKm(t.walk.m) : ''];
   // the way to the departure only: the climb to the hut is on the map, we know no route for it
-  const ways = epoWays(), last = ways[ways.length - 1], stop = last?.kind === 'bus' ? epoEnd(h, last) : '', cols = [...ways.map(s => `minmax(0,${s.kind === 'walk' && ways.length > 1 ? isMobile() ? .8 : .6 : 1}fr)`), isMobile() ? '92px' : '150px'].join(' ');
+  const ways = epoWays(), last = ways[ways.length - 1], stop = last?.kind === 'bus' ? epoEnd(h, last) : '', cols = [...ways.map(s => `minmax(min-content,${s.kind === 'walk' && ways.length > 1 ? isMobile() ? .8 : .6 : 1}fr)`), isMobile() ? 'minmax(92px, min-content)' : '150px'].join(' ');
   const steps = ways.map((s, k) => { const [icon, label, sub] = step(s), from = k ? epoEnd(h, ways[k - 1]) : t.station || '', walk = s.kind === 'walk';
     return `<div class="epo-step ${s.kind}"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg><div class="epo-mode"${walk ? ' tabindex="0" aria-describedby="epo-warn"' : ''}><b>${icon}<span>${esc(label)}</span></b><small>${sub}</small></div><div class="epo-name">${!k && from ? TC_ICON.train : ''}${esc(from)}<small></small></div><i class="epo-node" hidden></i>${k === ways.length - 1 ? '<i class="epo-node dep" hidden></i>' : ''}${walk ? '<span class="epo-warn" id="epo-warn" role="tooltip">Marche tracée sur les sentiers d\'été : à vérifier l\'hiver.</span>' : ''}</div>`; }).join('')
     + (last ? `<div class="epo-end">${TC_ICON.ski}${esc(t.dep.name)}<small>${t.dep.ele ? `${tcNum(t.dep.ele)} m` : ''}</small>${stop && stop !== t.dep.name ? `<small>arrêt ${esc(stop)}</small>` : ''}</div>` : '');
