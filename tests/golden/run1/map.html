@@ -799,21 +799,22 @@ const eleActive = () => state.ele[0] > ELE_MIN || state.ele[1] < ELE_MAX;
 const eleOk = h => !eleActive() || (h.ele && h.ele >= state.ele[0] && h.ele <= state.ele[1]);
 
 /* ---------- map ---------- */
+// in the order of the toolbar's list
 const layers = {
-  'Relief (OpenTopoMap)': L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom:17,
-    attribution:'&copy; OpenStreetMap, SRTM | &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)' }),
   'Topo clair (Esri)': L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom:19,
     attribution:'Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors' }),
-  'Satellite (Esri)': L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom:18,
-    attribution:'Imagery &copy; Esri, Maxar, Earthstar Geographics' }),
-  // IGN aerial photos (BD ORTHO, about 20 cm a pixel in France): much sharper than Esri in the mountains, France only
-  'Photo aérienne IGN': L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM_0_19&FORMAT=image/jpeg&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
-    { maxZoom:19, attribution:'&copy; <a href="https://www.ign.fr">IGN</a> Géoplateforme, BD ORTHO' }),
   'Plan IGN': L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&TILEMATRIXSET=PM_0_19&FORMAT=image/png&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
     { maxZoom:19, attribution:'&copy; <a href="https://www.ign.fr">IGN</a> Géoplateforme' }),
   // OSM France tiles: tile.openstreetmap.org blocks pages opened from file:// (no Referer header)
   'OpenStreetMap France': L.tileLayer('https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', { maxZoom:20, subdomains:'abc',
     attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> | tuiles <a href="https://www.openstreetmap.fr">OSM France</a>' }),
+  'Relief (OpenTopoMap)': L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom:17,
+    attribution:'&copy; OpenStreetMap, SRTM | &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)' }),
+  // IGN aerial photos (BD ORTHO, about 20 cm a pixel in France): much sharper than Esri in the mountains, France only
+  'Photo aérienne IGN': L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM_0_19&FORMAT=image/jpeg&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
+    { maxZoom:19, attribution:'&copy; <a href="https://www.ign.fr">IGN</a> Géoplateforme, BD ORTHO' }),
+  'Satellite (Esri)': L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom:18,
+    attribution:'Imagery &copy; Esri, Maxar, Earthstar Geographics' }),
 };
 // IGN SCAN 25 (the paper 1:25 000 maps) needs a personal IGN API key: bin/build-site --ign-key KEY
 if (DATA.ignKey) layers['IGN SCAN 25'] = L.tileLayer(
@@ -1710,9 +1711,9 @@ let pop, layersBtn, northBtn, needle;
 function drawLayerList() {
   if (!pop?.classList.contains('open')) return; // drawn when opened: the thumbnails load then
   const own = epo.on && epo.vector;
-  pop.innerHTML = (epo.on ? `<button type="button" class="row" data-epo="1" aria-pressed="${own}"><img src="${EPO_THUMB}" alt="">${EPO_NAME}</button>` : '')
-    + Object.keys(layers).map(n => `<button type="button" class="row" data-base="${esc(n)}" aria-pressed="${n === base && !own}"><img src="${esc(thumb(n))}" alt="" loading="lazy">${esc(shortBase(n))}</button>`).join('')
-    + '<div class="sep"></div>' + Object.entries(OVL).map(([k, o]) => `<button type="button" class="row" data-ovl="${k}" role="menuitemcheckbox" aria-checked="${ovlOn(k)}"><img src="${esc(thumb(o.name))}" alt="" loading="lazy" style="background:#e8ece4">${o.label}${k === 'ski' && epo.on ? ' (de près)' : ''}<span class="chk">${ovlOn(k) ? '✓' : ''}</span></button>`
+  pop.innerHTML = Object.keys(layers).map(n => `<button type="button" class="row" data-base="${esc(n)}" aria-pressed="${n === base && !own}"><img src="${esc(thumb(n))}" alt="" loading="lazy">${esc(shortBase(n))}</button>`).join('')
+    + (epo.on ? `<button type="button" class="row" data-epo="1" aria-pressed="${own}"><img src="${EPO_THUMB}" alt="">${EPO_NAME}</button>` : '')
+    + '<div class="sep"></div>' + Object.entries(OVL).map(([k, o]) => `<button type="button" class="row" data-ovl="${k}" role="menuitemcheckbox" aria-checked="${ovlOn(k)}"><img src="${esc(thumb(o.name))}" alt="" loading="lazy" style="background:#e8ece4">${o.label}<span class="chk">${ovlOn(k) ? '✓' : ''}</span></button>`
       + (k === 'slope' && o.on ? `<div class="ovl-opt"><div class="legend">${SLOPE_LEGEND.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>
         <label>Opacité <input type="range" min="20" max="100" step="5" value="${Math.round(slopeOp * 100)}" aria-label="Opacité des pentes"><output>${Math.round(slopeOp * 100)} %</output></label></div>` : '')).join('');
   pop.querySelector('.ovl-opt input')?.addEventListener('input', e => { setSlopeOpacity(e.target.value / 100); e.target.nextElementSibling.textContent = `${e.target.value} %`; });
