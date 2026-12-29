@@ -198,7 +198,7 @@
   .leaflet-popup-content-wrapper { border-radius:var(--radius); box-shadow:var(--shadow); background:var(--paper); color:var(--ink); padding:0; overflow:hidden; border:1px solid var(--rule); }
   .leaflet-popup-tip { background:var(--paper); }
   .leaflet-popup-content { margin:0; width:300px !important; font:inherit; }
-  /* a card never taller than the screen (the transit detail unfolds inside it): it scrolls instead */
+  /* a card never taller than the screen: it scrolls instead */
   .leaflet-popup-content { max-height:calc(100dvh - 60px); overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; }
   @media (max-width:760px) { .leaflet-popup-content { max-height:calc(100dvh - 130px); } }
   .leaflet-container a.leaflet-popup-close-button { color:var(--ink-2); top:8px; right:8px; font-size:20px; }
@@ -254,125 +254,27 @@
   .actions a.primary { flex:2; background:var(--pine); color:#fff !important; }
   .actions a.resa { background:var(--paper); color:var(--pine) !important; border:1.5px solid var(--pine); flex:0 0 auto; padding:8px 12px; }
   .actions a.resa .ico { width:16px; height:16px; vertical-align:-3px; }
-  .actions .tc-btn { flex:0 0 auto; display:grid; place-items:center; padding:6px 12px; border-radius:8px; border:1.5px solid var(--bus); background:var(--paper); color:var(--bus); font:600 13px/1.2 var(--body); cursor:pointer; }
-  .actions .tc-btn svg { width:17px; height:17px; } .actions .tc-btn:focus-visible { outline:2px solid var(--glow); outline-offset:2px; }
   .actions .break { flex-basis:100%; height:0; }
   .actions a.ghost { background:var(--ground); color:var(--ink) !important; border:1px solid var(--rule); }
   /* « Y aller sans voiture » (hut.transit, bin/refresh-transit). In the list: a small coach after the altitude when
      trains and coaches reach the departure */
   .tc-mark { display:inline-flex; color:var(--bus); opacity:.8; vertical-align:-2px; }
   .tc-mark svg { width:13px; height:13px; }
-  /* in the card: a train among the links opens the detail under a band (the ways there as icons); a click on the
-     band or Escape closes it. Inter: Leaflet sets Helvetica on its popups */
-  .tc { font-family:var(--body); }
-  .tc.open { border-top:1px solid transparent; border-bottom:1px dashed var(--rule); }
-  .tc:not(.open) .tc-trip { display:none; }
-  .tc-trip { display:grid; grid-template-columns:1fr auto; width:calc(100% + 16px); margin:3px -8px; align-items:center; gap:4px 8px; text-align:left; border:0; background:transparent; color:inherit; font:inherit; padding:8px 10px; border-radius:8px; cursor:pointer; min-height:44px; transition:background-color .18s ease; }
-  /* hover: a soft tint under the band and the chevron nudged towards where it leads */
-  @media (hover:hover) { /* not on touch screens, where :hover sticks after a tap */
-    .tc-trip:hover { background:color-mix(in srgb, var(--bus) 8%, transparent); }
-    .tc-trip:hover .go { transform:translateX(3px); }
-    .tc.open .tc-trip:hover .go { transform:rotate(90deg) translateX(3px); }
-  }
-  .tc-trip:active { background:color-mix(in srgb, var(--bus) 14%, transparent); }
-  .tc-trip:focus-visible { outline:2px solid var(--glow); outline-offset:2px; }
-  .tc-d { grid-column:1 / -1; display:flex; gap:5px; align-items:center; min-width:0; font:500 12.5px/1.25 var(--body); color:var(--ink-2); }
-  .tc-d > span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .tc-d b { font-weight:600; color:var(--ink); }
-  .tc-d svg { width:14px; height:14px; color:var(--bus); flex:none; }
-  .tc-strip { flex:none; }
   /* only in « mode épopée » */
-  :root:not(.epo-on) :is(.tc, .tc-btn, .tc-in-list) { display:none; }
-  .tc-h { font:700 12px/1.2 var(--body); color:var(--bus); text-transform:uppercase; letter-spacing:.04em; white-space:nowrap; }
-  .tc-strip { display:flex; align-items:center; gap:6px; color:var(--bus); }
-  .tc-strip .st { display:inline-flex; align-items:center; }
-  .tc-strip svg { width:18px; height:18px; flex:none; }
-  .tc-strip svg + svg { margin-left:2px; }
-  .tc-strip .arr { color:var(--ink-2); font-weight:700; }
-  .tc-strip .go { font-weight:700; margin-left:4px; }
-  /* the detail and its band unfold while what is above (the nights) and below (the links) folds by the same height: the
-     card keeps its size. Heights are set by tcToggle; the detail scrolls if longer */
-  .tc-above, .tc-below, .tc-acc { overflow:hidden; transition:height .34s cubic-bezier(.3,.7,.2,1), opacity .25s ease; }
-  .tc-acc { height:0; opacity:0; }
-  .tc.open .tc-acc { opacity:1; }
-  .tc-acc.ready { overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; }
-  .tc-acc.more { -webkit-mask-image:linear-gradient(#000 calc(100% - 28px), transparent); mask-image:linear-gradient(#000 calc(100% - 28px), transparent); } /* more below: fade out */
-  .tc-above.folded, .tc-below.folded { opacity:0; }
-  .tc-body { padding:2px 2px 12px; font-size:13.5px; line-height:1.55; color:var(--ink); }
-  .tc-strip .go { display:inline-block; transition:transform .25s cubic-bezier(.3,.7,.2,1); }
-  .tc.open .tc-strip .go { transform:rotate(90deg); }
-  .tc-strip .st, .tc-strip .arr { transition:opacity .2s ease; }
-  .tc.open .tc-strip .st, .tc.open .tc-strip .arr { opacity:.45; }
-  .tc-pane:not([hidden]) { animation:tc-in .22s ease-out; }
-  @keyframes tc-in { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
-  @media (prefers-reduced-motion:reduce) { .tc-above, .tc-below, .tc-acc, .tc-strip .go, .tc-opt { transition:none; } .tc-pane:not([hidden]) { animation:none; } }
-  /* the detail: the station, three equal ways up, the departure */
-  .tc-route { position:relative; padding-left:26px; }
-  .tc-station { position:relative; }
-  .tc-station::before { content:""; position:absolute; left:-18px; top:10px; bottom:-11px; width:2px; background:var(--bus); border-radius:2px; } /* from the station to « puis » */
-  .tc-route .node { position:absolute; left:0; top:4px; width:18px; height:18px; border-radius:50%; background:var(--bus); color:#fff; display:grid; place-items:center; }
-  .tc-route .node svg { width:11px; height:11px; }
-  .tc-station small { display:block; font:500 11.5px/1.2 var(--body); color:var(--ink-2); }
-  .tc-station b { font:700 16px/1.25 var(--body); color:var(--ink); }
-  .tc-then { position:relative; margin:9px 0 5px; font:600 12px/1.2 var(--body); color:var(--bus); }
-  .tc-then::before { content:""; position:absolute; left:-22px; top:2px; width:10px; height:10px; border-radius:50%; background:var(--paper); border:2px solid var(--bus); }
+  :root:not(.epo-on) .tc-in-list { display:none; }
   .tc-line { display:inline-block; background:var(--bus); color:#fff; font:700 11.5px/1.5 var(--body); padding:0 6px; border-radius:5px; white-space:nowrap; vertical-align:1px; }
+  /* the ways to the departure, three equal buttons (the ticket of « mode épopée ») */
   .tc-opts { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:5px; }
   .tc-opt { transition:background-color .15s ease, border-color .15s ease, box-shadow .15s ease; background:var(--bus-soft); border:1px solid transparent; border-radius:8px; padding:7px; display:grid; gap:2px; align-content:start; text-align:left; font:inherit; color:inherit; cursor:pointer; }
   .tc-opt:hover { border-color:color-mix(in srgb, var(--bus) 35%, transparent); }
-  .tc-opt[aria-selected="true"] { background:var(--paper); border-color:var(--bus); box-shadow:0 1px 3px rgba(0,0,0,.08); }
   .tc-opt:focus-visible { outline:2px solid var(--bus); outline-offset:1px; }
   .tc-opt:disabled { cursor:default; }
-  .tc-pane { margin-top:6px; padding:8px 10px; background:var(--paper); border:1px solid color-mix(in srgb, var(--bus) 25%, transparent); border-radius:8px; font-size:13px; }
-  .tc-pane p { margin:0; }
-  /* the coach part, as a small line map */
-  .tc-ride { list-style:none; margin:0; padding:0 0 0 18px; position:relative; font-size:13px; line-height:1.35; }
-  .tc-ride li { position:relative; }
-  .tc-ride li::before { content:""; position:absolute; left:-13px; top:-2px; bottom:-2px; width:2px; background:var(--bus); }
-  .tc-ride .seg { padding:5px 0; }
-  .tc-ride .seg:first-child::before { top:0; }
-  .tc-ride .dur { color:var(--ink-2); font-size:12px; }
-  .tc-ride .book { font:600 11px/1.4 var(--body); color:#8a5414; background:#f6e7cf; border-radius:4px; padding:0 5px; }
-  .tc-ride .stop { padding:2px 0; font-weight:600; }
-  .tc-ride .stop::after { content:""; position:absolute; left:-17px; top:5px; width:10px; height:10px; border-radius:50%; background:var(--paper); border:2px solid var(--bus); box-sizing:border-box; }
-  .tc-ride .walk { padding:5px 0; color:var(--ink-2); display:flex; gap:4px; align-items:center; }
-  .tc-ride .walk svg, .tc-ride .end svg { width:14px; height:14px; color:var(--bus); flex:none; }
-  .tc-ride .walk::before { background:none; border-left:2px dotted var(--bus); width:0; }
-  .tc-ride .end { padding:2px 0 0; display:flex; gap:5px; align-items:center; }
-  .tc-ride .end::before { display:none; }
-  .tc-ride .end svg { position:absolute; left:-19px; top:2px; width:14px; height:14px; }
-  .tc-ride .end b { font-weight:600; }
-  .tc-ride .stop:has(+ .end)::before { bottom:50%; }
-  .tc-pane .tc-alt { margin-top:6px; padding-top:6px; border-top:1px dashed var(--rule); color:var(--ink-2); }
   .tc-opt .t { display:flex; gap:4px; align-items:center; font:600 12px/1.2 var(--body); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .tc-opt .t svg { width:15px; height:15px; color:var(--bus); flex:none; }
   .tc-opt .v { font:700 14px/1.2 var(--body); color:var(--bus); }
-  .tc-opt .s { font:500 11px/1.3 var(--body); color:var(--ink-2); }
   .tc-opt.no, .tc-opt.no:hover { background:transparent; border:1px dashed color-mix(in srgb, var(--bus) 35%, transparent); }
   .tc-opt.no .t { color:var(--ink-2); }
-  .tc-prof { display:block; width:100%; height:auto; margin-top:8px; overflow:visible; }
-  .tc-prof .area { fill:var(--bus-soft); }
-  .tc-prof .line { fill:none; stroke:var(--bus); stroke-width:1.5; stroke-linejoin:round; }
-  .tc-prof text { font:500 10.5px var(--body); fill:var(--ink-2); }
-  .tc-note { margin:10px 0 0; color:#8a5414; font-size:12.5px; }
-  .tc-src { margin-top:8px; font-size:11.5px; color:var(--ink-2); }
-  .tc-src a { color:var(--bus); text-decoration:none; }
-  @media (hover:hover) { .tc-src a:hover { text-decoration:underline; text-underline-offset:2px; } }
-  /* « Autres départs »: one row each (name, altitude, what reaches it), the row a button to show that departure */
-  .tc-others { margin-top:12px; padding-top:8px; border-top:1px dashed var(--rule); }
-  .tc-others h5 { margin:0 0 3px; font:700 11px/1.2 var(--body); color:var(--ink-2); text-transform:uppercase; letter-spacing:.05em; }
-  .tc-others ul { list-style:none; margin:0; padding:0; }
-  .tc-others button, .tc-others .none { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:8px; width:calc(100% + 12px); margin:0 -6px; padding:5px 6px; border:0; border-radius:6px; background:transparent; color:var(--ink); font:500 13px/1.3 var(--body); text-align:left; }
-  .tc-others button { cursor:pointer; min-height:32px; transition:background-color .18s ease; }
-  .tc-others b { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .tc-others .ele { color:var(--ink-2); font-size:12px; font-variant-numeric:tabular-nums; }
-  .tc-others .ways { display:inline-flex; gap:2px; color:var(--bus); }
-  .tc-others .ways svg { width:15px; height:15px; }
-  .tc-others .none { color:var(--ink-2); }
-  .tc-others .none b { font-weight:500; }
-  .tc-others .none .ways { color:var(--ink-2); font-size:11.5px; }
-  @media (hover:hover) { .tc-others button:hover { background:color-mix(in srgb, var(--bus) 8%, transparent); } }
-  .tc-others button:active { background:color-mix(in srgb, var(--bus) 14%, transparent); }
+  @media (prefers-reduced-motion:reduce) { .tc-opt { transition:none; } }
 
   .leaflet-control-layers, .leaflet-bar { border:1px solid var(--rule) !important; border-radius:10px !important; box-shadow:var(--shadow) !important; overflow:hidden; }
   .leaflet-bar a { background:var(--paper); color:var(--ink); border-color:var(--rule); }
@@ -1935,25 +1837,6 @@ const tcVehShort = legs => { const [icon, name] = tcVeh(legs); return [icon, nam
 // the list: a small coach after the altitude when train and coach (or the train alone) reach the departure; not when
 // only the road goes on from the station
 const tcMark = t => t && t.mode !== 'road' ? `<span class="tc-in-list"> · <span class="tc-mark" title="Accessible en transports en commun" aria-label="accessible en transports en commun">${TC_ICON.bus}</span></span>` : '';
-// closed tile: the ways there as icon badges (train › coach(es); or train › car and bike)
-function tcStrip(t) {
-  const st = (icons, label) => `<span class="st" title="${label}">${icons}</span>`;
-  const steps = [];
-  if (t.station) steps.push(st(TC_ICON.train, 'train'));
-  if (t.mode === 'road') steps.push(st(TC_ICON.car + TC_ICON.bike, 'stop, taxi ou vélo'));
-  else (t.legs || []).forEach(l => steps.push(st(tcVeh([l])[0], tcVeh([l])[1].toLowerCase())));
-  return `<span class="tc-strip" aria-hidden="true">${steps.join('<span class="arr">›</span>')}<span class="go">›</span></span>`;
-}
-// the bike's altitude profile: an area over distance, the lowest and highest altitudes marked on the left
-function tcProfile(p) {
-  const W = 260, H = 44, km = p[p.length - 1][0] || 1;
-  const zs = p.map(q => q[1]), lo = Math.min(...zs), hi = Math.max(...zs), span = Math.max(hi - lo, 100);
-  const x = d => 30 + (d / km) * (W - 30), y = z => 4 + (1 - (z - lo) / span) * (H - 8);
-  const pts = p.map(q => `${x(q[0]).toFixed(1)},${y(q[1]).toFixed(1)}`).join(' ');
-  return `<svg class="tc-prof" viewBox="0 0 ${W} ${H}" role="img" aria-label="Profil : de ${tcNum(zs[0])} à ${tcNum(zs[zs.length - 1])} m, point haut ${tcNum(hi)} m">
-<polygon class="area" points="${x(0)},${H} ${pts} ${x(km)},${H}"/><polyline class="line" points="${pts}" vector-effect="non-scaling-stroke"/>
-<text x="0" y="${y(hi) + 4}">${tcNum(hi)}</text><text x="0" y="${y(lo)}">${tcNum(lo)}</text></svg>`;
-}
 // a taxi fare, one way by day (tarif C: the taxi drives back empty), as a range: pick-up 3 to 4.50 €, 2.30 to 2.60 €
 // a km (Savoie 2024: 2.30 €; national maximum 2026: 1.30 € a km at tarif A, so 2.60 € at C), rounded to 5 €
 function tcTaxi(m) {
@@ -1975,125 +1858,6 @@ function tcSlopes(p) {
   return ` Pente : ${Math.round(100 * up / run)} % (max ${Math.round(100 * max)} %).`;
 }
 const tcDur = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`;
-// the detail (variant A of the mockups): the station, three equal ways up from it, the departure, then the coach route
-// where the timetables come from: under the coach's line map, and in train mode (the walk and road come from the IGN,
-// credited on « À propos »)
-const TC_SRC = '<div class="tc-src">Horaires : <a href="https://transport.data.gouv.fr/" target="_blank" rel="noopener">transport.data.gouv.fr</a></div>';
-// the coach part as a line map: each line on a solid segment (its badge, ride time, booking), the stop where it is left
-// (hollow dot), the walk on a dotted segment, the departure at the end
-function tcRide(t) {
-  const legs = t.legs || [], rows = [];
-  legs.forEach((l, i) => {
-    rows.push(`<li class="seg"><span class="tc-line">${esc(l.line)}</span>${l.min ? ` <span class="dur">${tcDur(l.min)}</span>` : ''}${l.booking ? ' <span class="book">sur réservation</span>' : ''}</li>`);
-    rows.push(`<li class="stop${i < legs.length - 1 ? ' change' : ''}">${esc(l.to || '')}${i < legs.length - 1 ? ' <span class="dur">correspondance</span>' : ''}</li>`);
-  });
-  if (t.walk && t.walk.m >= 50) rows.push(`<li class="walk">${TC_ICON.walk}à pied, ${tcWalk(t.walk)} · <span class="dur">${tcDur(tcWalkMin(t.walk))}</span></li>`);
-  rows.push(`<li class="end">${TC_ICON.ski}<b>${esc(t.dep.name)}</b></li>`);
-  const own = legs.find(l => l.source)?.source; // a line written by hand (catalog/manual/transit_lines.json): its operator's page
-  return `<ol class="tc-ride">${rows.join('')}</ol>${own ? `<div class="tc-src">Horaires : <a href="${esc(own)}" target="_blank" rel="noopener">${esc(new URL(own).hostname.replace(/^www\./, ''))}</a></div>` : TC_SRC}`;
-}
-// the hut's departures, each with its way there: the one chosen by bin/refresh-transit first, then "others"
-const tcDeps = h => [h.transit, ...(h.transit.others || [])];
-// « Autres départs »: every departure but the one shown (k), with what reaches it; a click shows that one instead
-function tcOthers(h, k) {
-  const all = tcDeps(h);
-  if (all.length < 2) return '';
-  const ways = t => t.mode === 'bus' ? tcVeh(t.legs)[0] : t.mode === 'road' ? TC_ICON.car + TC_ICON.bike : t.mode === 'train' ? TC_ICON.train : '';
-  const label = t => t.mode === 'bus' ? `en ${tcVeh(t.legs)[1].toLowerCase()}` : t.mode === 'road' ? 'en stop ou à vélo' : t.mode === 'train' ? 'en train' : '';
-  const items = all.map((t, i) => i === k ? '' : `<li>${t.mode
-    ? `<button type="button" onclick="event.stopPropagation(); tcDep(this, ${i})" title="Voir le trajet jusqu'à ${esc(t.dep.name)}"><b>${esc(t.dep.name)}</b>${t.dep.ele ? `<span class="ele">${tcNum(t.dep.ele)}\u00a0m</span>` : ''}<span class="ways" aria-label="${label(t)}">${ways(t)}</span></button>`
-    : `<span class="none"><b>${esc(t.dep.name)}</b>${t.dep.ele ? `<span class="ele">${tcNum(t.dep.ele)}\u00a0m</span>` : ''}<span class="ways">pas d'accès</span></span>`}</li>`).join('');
-  return `<div class="tc-others"><h5>Autres départs</h5><ul>${items}</ul></div>`;
-}
-// show another departure (k in tcDeps): the band's strip and departure, and the detail, scrolled back to its top. The
-// click must not reach the map: its button is gone from the page by then, and Leaflet would take it for a click on the
-// map and close the card
-function tcDep(btn, k) {
-  const tc = btn.closest('.tc'), h = DATA.huts.find(x => x.id === tc.dataset.hut), t = tcDeps(h)[k];
-  const trip = tc.querySelector('.tc-trip'), acc = tc.querySelector('.tc-acc');
-  trip.querySelector('.tc-strip').outerHTML = tcStrip(t);
-  trip.querySelector('.tc-d').outerHTML = tcDepLine(t);
-  tc.querySelector('.tc-body').innerHTML = tcDetail(h, k);
-  acc.scrollTop = 0; acc.onscroll?.();
-  trip.focus({ preventScroll: true });
-}
-const tcDepLine = t => { const ele = t.dep.ele ? ` · ${tcNum(t.dep.ele)}\u00a0m` : '';
-  return `<span class="tc-d" title="Départ : ${esc(t.dep.name)}${ele}">${TC_ICON.ski}<span>Départ <b>${esc(t.dep.name)}</b>${ele}</span></span>`; };
-// the detail of departure k (in tcDeps): the station, the ways up as tabs (coach, taxi or stop, bike: each opens its
-// pane below), the departure, then the other departures
-function tcDetail(h, k = 0) {
-  const t = tcDeps(h)[k], dep = t.dep;
-  // the journey line: the station (filled node), then the way up (hollow node) — as on a line map
-  const station = t.station ? `<span class="node">${TC_ICON.train}</span><div class="tc-station"><small>Train jusqu'à la gare de</small><b>${esc(t.station)}</b></div>`
-    : `<span class="node">${TC_ICON.bus}</span><div class="tc-station"><small>Pas de gare proche : en car</small>${(t.legs || []).map(l => `<span class="tc-line">${esc(l.line)}</span>`).join(' + ')}</div>`;
-  const legs = t.legs || [];
-  const walk = t.walk && t.walk.m >= 50 ? `puis ${tcWalk(t.walk)} à pied` : 'au départ';
-  const ways = []; // [icon, title, value, sub, pane or null]
-  if (t.mode === 'bus') {
-    const route = tcRide(t);
-    // the coach ride and the walk to the departure (the wait at a change is not counted)
-    const total = t.ride_min ? t.ride_min + tcWalkMin(t.walk) : 0;
-    ways.push([...tcVehShort(legs), total ? tcDur(total) : '', total ? '' : walk, route]);
-  } else if (t.mode === 'road') ways.push([TC_ICON.bus, 'Car', '', 'aucune desserte', null]);
-  if (t.mode !== 'train') {
-    const r = t.road;
-    ways.push(r ? [TC_ICON.car, 'Stop', `${r.min} min`, '', `<p>Trajet de ${tcDur(r.min)}, ${tcKm(r.m)}.</p><p class="tc-alt">En taxi : ${tcTaxi(r.m)}</p>`] : [TC_ICON.car, 'Stop', '', '–', null]);
-    ways.push(r ? [TC_ICON.bike, 'Vélo', `${tcNum(r.bike.up)} D+`, '', `<p>${tcKm(r.bike.m)}.${tcSlopes(r.bike.profile)}</p>${r.bike.profile && r.bike.profile.length > 1 ? tcProfile(r.bike.profile) : ''}`] : [TC_ICON.bike, 'Vélo', '', '–', null]);
-  }
-  const on = ways.findIndex(w => w[4]);
-  const tabs = ways.length ? `<div class="tc-then">puis jusqu'au départ :</div><div class="tc-opts" role="tablist">${ways.map((w, i) => `<button type="button" role="tab" class="tc-opt${w[4] ? '' : ' no'}" aria-selected="${i === on}"${w[4] ? '' : ' disabled'} onclick="tcTab(this, ${i})"><span class="t">${w[0]}${w[1]}</span>${w[2] ? `<span class="v">${w[2]}</span>` : ''}${w[3] ? `<span class="s">${w[3]}</span>` : ''}</button>`).join('')}</div>
-    ${ways.map((w, i) => w[4] ? `<div class="tc-pane" role="tabpanel" data-i="${i}"${i === on ? '' : ' hidden'}>${w[4]}</div>` : '').join('')}` : '';
-  const note = t.mode === 'road' ? '' : t.stale ? '<p class="tc-note">Horaires de l\'hiver dernier : à confirmer auprès de l\'exploitant.</p>' : '';
-  const walkOnly = t.mode === 'train' ? `<div class="tc-then">${t.walk.m >= 50 ? `puis à pied jusqu'au départ : ${tcWalk(t.walk)}` : 'le départ est à la gare'}</div>` : '';
-  return `<div class="tc-route">${station}${tabs}${walkOnly}</div>${t.mode === 'train' ? TC_SRC : ''}${note}${tcOthers(h, k)}`;
-}
-function tcTab(btn, i) {
-  const box = btn.closest('.tc-body');
-  box.querySelectorAll('.tc-opt').forEach((b, j) => b.setAttribute('aria-selected', j === i));
-  box.querySelectorAll('.tc-pane').forEach(p => { p.hidden = +p.dataset.i !== i; });
-  box.closest('.tc-acc')?.onscroll?.(); // the fade at the bottom follows the new pane's length
-}
-function tcTile(h) {
-  if (!h.transit) return '';
-  return `<div class="tc" data-hut="${esc(h.id)}" onkeydown="if (event.key === 'Escape' && this.classList.contains('open')) { event.stopPropagation(); tcToggle(this.querySelector('.tc-trip'), true); }">
-      <button type="button" class="tc-trip" aria-expanded="false" onclick="tcToggle(this)"><span class="tc-h">Y aller sans voiture</span>${tcStrip(h.transit)}${tcDepLine(h.transit)}</button>
-      <div class="tc-acc" inert><div class="tc-body">${tcDetail(h)}</div></div></div>`;
-}
-// unfold the band and the detail in the room of the nights above and of the links below (both fold by the same height:
-// the card keeps its size), or fold them back
-function tcToggle(btn, focus) {
-  const tc = btn.closest('.tc'), acc = tc.querySelector('.tc-acc'), body = tc.closest('.card-body');
-  const above = body.querySelector('.tc-above'), below = body.querySelector('.tc-below');
-  const open = !tc.classList.contains('open');
-  const fade = () => acc.classList.toggle('more', acc.scrollTop + acc.clientHeight < acc.scrollHeight - 4);
-  acc.onscroll = fade;
-  const hi = el => el ? el.getBoundingClientRect().height : 0;
-  // the nights' and the links' own heights: measured when opening, kept for closing
-  if (open) { tc.dataset.above = hi(above); tc.dataset.below = hi(below); }
-  const a = +tc.dataset.above, b = +tc.dataset.below, was = hi(acc), before = hi(btn);
-  const set = (x, y, z) => { above.style.height = `${x}px`; if (below) below.style.height = `${y}px`; acc.style.height = `${z}px`; };
-  acc.classList.remove('ready', 'more'); acc.scrollTop = 0;
-  tc.classList.toggle('open', open); above.classList.toggle('folded', open); below?.classList.toggle('folded', open);
-  // the band comes and goes at once: its height is taken from the nights, or given to the detail, so that the card doesn't jump
-  const band = (open ? hi(btn) : before) + 8; // 8: its margins and rules
-  acc.style.transition = 'none';
-  if (open) set(Math.max(0, a - band), b, 0); else set(0, 0, was + band);
-  void acc.offsetHeight; // start from these heights
-  acc.style.transition = '';
-  if (open) set(0, 0, a + b - band); else set(a, b, 0);
-  const go = body.querySelector('.tc-btn');
-  acc.inert = !open; above.inert = open; if (below) below.inert = open; for (const x of [btn, go]) x?.setAttribute('aria-expanded', open);
-  if (focus) (open ? btn : go)?.focus({ preventScroll:true });
-  const done = e => {
-    if (e && e.propertyName !== 'height') return;
-    acc.removeEventListener('transitionend', done);
-    if (open) { acc.classList.add('ready'); fade(); }
-    else { above.style.height = ''; if (below) below.style.height = ''; } // closed: they take their own height again
-  };
-  acc.addEventListener('transitionend', done);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) done();
-}
-
 function popup(h) {
   const cur = night(h, state.night), s = status(cur);
   // the selected night shows the winter room (« Non gardé »): book that one
@@ -2124,17 +1888,15 @@ function popup(h) {
         ${h.ele ? `<span class="chip">▲ ${h.ele} m</span>` : ''}
         ${h.maxPax ? `<span class="chip">max ${h.maxPax} pers./résa</span>` : ''}</div></div>
     </div>
-    <div class="card-body"><div class="tc-above">${nights}
-      ${(CENTRALE.includes(h.portal) || h.portal === 'OPENSYSTEM') && (h.type === 'refuge_non_garde' || ung.some(x => x.opening !== 'UNGUARDED')) ? '<p class="note"><b>Non gardé</b> : réservation conseillée, lit non garanti.</p>' : ''}${freeNote}</div>
-      ${tcTile(h)}
-      <div class="tc-below"><div class="actions">
+    <div class="card-body">${nights}
+      ${(CENTRALE.includes(h.portal) || h.portal === 'OPENSYSTEM') && (h.type === 'refuge_non_garde' || ung.some(x => x.opening !== 'UNGUARDED')) ? '<p class="note"><b>Non gardé</b> : réservation conseillée, lit non garanti.</p>' : ''}${freeNote}
+      <div class="actions">
         ${h.site ? `<a class="primary" href="${esc(h.site)}" target="_blank" rel="noopener">Site du refuge</a>` : ''}
         ${resa ? `<a class="resa" href="${esc(resa)}" target="_blank" rel="noopener" title="Page de réservation" aria-label="Page de réservation"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/></svg></a>` : ''}
         <span class="break"></span>
         ${h.c2c ? `<a class="ghost" href="${esc(h.c2c)}" target="_blank" rel="noopener">Camptocamp</a>` : ''}
         ${h.skitour ? `<a class="ghost" href="${esc(h.skitour)}" target="_blank" rel="noopener">Skitour</a>` : ''}
-        ${h.transit ? `<button type="button" class="tc-btn" title="Y aller sans voiture" aria-label="Y aller sans voiture" aria-expanded="false" onclick="tcToggle(this.closest('.card-body').querySelector('.tc-trip'), true)">${h.transit.station ? TC_ICON.train : TC_ICON.bus}</button>` : ''}
-      </div></div>
+      </div>
     </div>`;
 }
 
