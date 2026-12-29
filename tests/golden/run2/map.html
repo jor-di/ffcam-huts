@@ -182,13 +182,16 @@
   .tpin.few:hover, .tpin.few.active { opacity:1; }
   /* during a name search, the huts that don't match: kept on the map, see-through (like a pin behind a mountain in 3D) */
   .tpin.other, .cpin.other { opacity:.55; }
-  .tpin.other:hover, .tpin.other.active, .cpin.other.active { opacity:1; }
+  .tpin.other:hover, .tpin.other.active, .cpin.other:hover, .cpin.other.active { opacity:1; }
   .tpin.req span:first-child { color:#6b5ca5; }
   .tpin svg { display:block; width:12px; height:12px; }
   .note { margin:10px 0 0; padding:7px 10px; border-radius:6px; background:#fbf3e6; color:#8a5414; font-size:12px; line-height:1.4; }
   .cpin { position:absolute; left:0; top:0; width:10px; height:10px; transform:translate(-50%,-50%); border-radius:50%;
     background:var(--closed); border:1.5px solid var(--paper); box-shadow:0 1px 3px rgba(0,0,0,.3); }
-  .cpin.active { transform:translate(-50%,-50%) scale(1.5); }
+  .cpin { cursor:pointer; transition:transform .15s; }
+  .cpin::before { content:""; position:absolute; inset:-8px; border-radius:50%; } /* easier to reach than its 10 px */
+  .cpin:hover, .cpin.active { transform:translate(-50%,-50%) scale(1.5); z-index:1000; }
+  .cpin:hover { background:var(--ink-2); box-shadow:0 0 0 3px rgba(255,255,255,.55), 0 1px 3px rgba(0,0,0,.3); }
 
   /* ---------- popup: a larger ticket ---------- */
   .leaflet-popup-content-wrapper { border-radius:var(--radius); box-shadow:var(--shadow); background:var(--paper); color:var(--ink); padding:0; overflow:hidden; border:1px solid var(--rule); }
@@ -267,6 +270,8 @@
   .tc-d b { font-weight:600; color:var(--ink); }
   .tc-d svg { width:14px; height:14px; color:var(--bus); flex:none; }
   .tc-strip { flex:none; }
+  /* only in « mode épopée »; folded, the band says no more than how one gets there */
+  :root:not(.epo-on) :is(.tc, .tc-in-list), .tc:not(.open) .tc-d { display:none; }
   .tc-h { font:700 12px/1.2 var(--body); color:var(--bus); text-transform:uppercase; letter-spacing:.04em; white-space:nowrap; }
   .tc-strip { display:flex; align-items:center; gap:6px; color:var(--bus); }
   .tc-strip .st { display:inline-flex; align-items:center; }
@@ -366,6 +371,7 @@
   #map3d { position:absolute; inset:0; z-index:900; background:#e9ede4; }
   .is3d .leaflet-control:not(.ctl3d) { display:none; }
   #map3d .maplibregl-ctrl-scale { margin:0 0 10px 12px; padding:0 5px 1px; border:2px solid #fff; border-top:0; background:rgba(16,35,30,.6); color:#fff; font:600 11px/1.3 var(--body); }
+  #map3d .maplibregl-ctrl-attrib-button { top:auto; bottom:0; } /* the credits unfold upwards: their « i » stays under the pointer */
   /* the map's toolbar (top right, 2D and 3D): zoom, compass (3D), 3D switch, base maps; frosted paper */
   .mapbar { position:relative; }
   .mapbar .tools, .mapbar .pop { background:color-mix(in srgb, var(--paper) 84%, transparent); -webkit-backdrop-filter:blur(10px) saturate(1.4); backdrop-filter:blur(10px) saturate(1.4);
@@ -375,6 +381,8 @@
   .mapbar .tools button + button { border-top:1px solid rgba(36,73,58,.12); }
   .mapbar .tools button:hover { background:rgba(36,73,58,.07); }
   .mapbar .tools button[hidden] { display:none; }
+  .mapbar [data-act=home]:disabled { cursor:default; background:none; } .mapbar [data-act=home]:disabled svg { opacity:.3; }
+  @media (max-width:760px) { .mapbar .tools [data-act=home] { display:none; } } /* .unzoom, near the thumb */
   .mapbar button:focus-visible { outline:2px solid var(--glow); outline-offset:-3px; }
   .mapbar svg { width:20px; height:20px; display:block; }
   .mapbar .d3 { font:700 12px/1 var(--mono); }
@@ -423,8 +431,8 @@
   @media (prefers-reduced-motion:no-preference) { .epo-aff:not(.off) > div > * { animation:epo-up .7s cubic-bezier(.2,.8,.3,1) backwards; } .epo-aff p { animation-delay:.12s !important; } .epo-aff button { animation-delay:.24s !important; } }
   @media (prefers-reduced-motion:reduce) { .epo-aff { transition:none; } }
   @keyframes epo-up { from { opacity:0; transform:translateY(24px); } }
-  .epo-from { display:flex; gap:6px; align-items:center; margin:3px 0 0; color:var(--ink-2); font-size:13px; }
-  .epo-from svg { width:16px; height:16px; flex:none; }
+  .epo-from { display:flex; gap:7px; align-items:center; margin:5px 0 2px; min-width:0; color:var(--ink); font-size:17px; font-weight:600; line-height:1.2; }
+  .epo-from svg { width:20px; height:20px; flex:none; }
   .epo-card .tc-opt { min-height:48px; cursor:pointer; color:inherit; }
   .epo-card .tc-opt[aria-pressed=true] { background:var(--paper); border-color:var(--bus); box-shadow:inset 0 -4px var(--c); }
   .epo-card .tc-opt:disabled { cursor:default; }
@@ -441,17 +449,29 @@
   .epo-a { grid-area:a; } .epo-b { grid-area:b; } .epo-w { grid-area:w; }
   .epo-a > div { display:flex; justify-content:space-between; align-items:center; gap:10px; }
   .epo-a button { min-height:32px; margin:-4px 0; border:0; background:none; padding:0; font:600 13px var(--body); color:var(--pine); text-decoration:underline; text-underline-offset:3px; white-space:nowrap; cursor:pointer; }
-  .epo-steps { position:relative; display:flex; height:100%; touch-action:pan-y; cursor:pointer; user-select:none; -webkit-user-select:none; }
-  .epo-step { flex:1.25 1 0; min-width:0; padding:0 7px; border-left:1px solid var(--rule); display:flex; flex-direction:column; justify-content:flex-end; font-size:13px; line-height:1.3; }
-  .epo-step:first-child { border:0; padding-left:0; } .epo-step:nth-last-child(2) { padding-right:0; } .epo-step.arc { flex-grow:1; }
-  .epo-step > svg { display:block; width:100%; height:46px; overflow:visible; }
-  .epo-step b { display:flex; gap:4px; align-items:center; margin-top:14px; } .epo-step b span, .epo-step small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .epo-step b svg { width:16px; height:16px; flex:none; color:var(--bus); }
-  .epo-step small { font-size:13px; color:var(--ink-2); }
-  .epo-step { position:relative; }
-  .epo-name { display:none; position:absolute; font:600 12px/1.2 var(--body); text-align:right; overflow:hidden; pointer-events:none; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
+  /* one column per step: how one travels above the curve, the place it starts from under it; the departure on the right */
+  .epo-steps { position:relative; display:grid; grid-template-rows:auto 46px auto; row-gap:9px; align-content:center; height:100%; touch-action:pan-y; cursor:pointer; user-select:none; -webkit-user-select:none; }
+  .epo-step { position:relative; min-width:0; grid-row:1 / -1; display:grid; grid-template-rows:subgrid; grid-template-columns:minmax(0,1fr); font-size:13px; line-height:1.25; }
+  .epo-step > svg { grid-row:2; display:block; width:100%; height:100%; overflow:visible; }
+  .epo-mode { grid-row:1; align-self:end; justify-self:start; max-width:100%; padding-right:8px; display:flex; flex-wrap:wrap; column-gap:5px; }
+  .epo-mode b { display:flex; gap:4px; align-items:center; min-width:0; } .epo-mode b span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .epo-mode b svg { width:16px; height:16px; flex:none; color:var(--bus); }
+  .epo-mode small { font-size:13px; color:var(--ink-2); white-space:nowrap; }
+  .epo-name { grid-row:3; padding:5px 8px 0 0; font-weight:600; overflow-wrap:break-word; }
+  .epo-name svg { width:16px; height:16px; margin-right:4px; vertical-align:-3px; }
+  .epo-name small, .epo-end small { display:block; font-size:13px; font-weight:400; color:var(--ink-2); }
+  .epo-node { position:absolute; width:12px; height:12px; margin:-6px 0 0 -6px; border-radius:50%; border:2.5px solid var(--pine); background:var(--paper); pointer-events:none; } .epo-node.dep { background:var(--pine); }
+  .epo-end { grid-row:1 / -1; align-self:center; min-width:0; padding-left:14px; font-size:14px; line-height:1.25; font-weight:700; overflow-wrap:break-word; }
+  .epo-end svg { display:block; width:20px; height:20px; margin-bottom:3px; color:var(--pine); }
   .epo-grade { display:inline-flex; gap:1px; margin:0 5px 0 10px; } .epo-grade i { width:9px; height:9px; }
-  .epo-step.on { background:linear-gradient(transparent 60%, #eef6cf); }
+  /* the walk's warning, in a bubble just above « À pied », when that label is pointed at */
+  .epo-warn { position:absolute; left:-4px; top:-9px; transform:translateY(-100%); z-index:3; width:max-content; max-width:185px; padding:8px 10px; border-radius:8px; background:var(--ink); color:#fff; font-size:12.5px; line-height:1.35; pointer-events:none; opacity:0; visibility:hidden; transition:opacity .15s; }
+  .epo-warn::after { content:""; position:absolute; left:8px; bottom:-4px; width:9px; height:9px; background:inherit; transform:rotate(45deg); }
+  .epo-mode:hover ~ .epo-warn, .epo-mode:focus-visible ~ .epo-warn { opacity:1; visibility:visible; }
+  .epo-step.on .epo-mode b { color:var(--bus); }
+  /* by bike, the slope where the cursor is, in its shade */
+  .epo-pc { position:absolute; transform:translate(-50%, calc(-100% - 19px)); z-index:2; padding:4px 7px; border-radius:6px; border:1.5px solid var(--paper); box-shadow:0 1px 4px rgba(0,0,0,.35); font:700 13px/1 var(--body); font-variant-numeric:tabular-nums; white-space:nowrap; pointer-events:none; }
+  .epo-pc[hidden] { display:none; }
   .epo-knob { position:absolute; width:44px; height:44px; margin:-22px 0 0 -22px; padding:0; border:0; background:none; display:grid; place-items:center; touch-action:none; cursor:grab; }
   .epo-knob[hidden] { display:none; }
   .epo-knob::before { content:""; grid-area:1/1; width:26px; height:26px; border-radius:50%; border:2px solid var(--paper); background:var(--pine); box-shadow:0 1px 4px rgba(0,0,0,.4); }
@@ -459,14 +479,14 @@
   .epo-knob .s, .epo-knob.on .p { display:none; } .epo-knob.on .s { display:inline; }
   .epo-card button:focus-visible, .epo-back:focus-visible { outline:2px solid var(--glow); outline-offset:2px; } .epo-card .epo-knob:focus-visible { outline-offset:-6px; border-radius:50%; }
   .epo-card[hidden], .epo-back[hidden], .epo-fiche .epo-card { display:none; }
-  @container (max-width:639.9px) { .epo-steps.many b svg { display:none; } } /* no room */
+  @container (max-width:639.9px) { .epo-steps.many .epo-mode b span, .epo-far { display:none; } .epo-name, .epo-end, .epo-name small, .epo-end small { font-size:12px; } .epo-name { padding-right:5px; } .epo-end { padding-left:12px; } .epo-warn { max-width:150px; } } /* no room (the distance is under the ways too) */
   @container (min-width:640px) {
     .epo-bil { grid-template:"a b" auto "w b" 1fr / 300px minmax(0,1fr); }
     .epo-bil > div:first-child { border-radius:12px 0 0 0; padding-bottom:0; } .epo-bil > div.epo-w { border-top:0; padding-top:8px; border-radius:0 0 0 12px; }
     .epo-bil > .epo-b { border-top:0; border-left:2px dashed var(--rule); border-radius:0 12px 12px 0; }
     .epo-bil:has(> div:nth-child(2):last-child) { grid-template:"a" "w" / 340px; }
     .epo-bil > div:only-child { border-radius:12px; padding-bottom:12px; } .epo-bil:has(> div:only-child) { grid-template:"a" / 340px; }
-    .epo-step > svg { height:84px; margin-top:26px; } .epo-name { display:-webkit-box; }
+    .epo-steps { grid-template-rows:auto 84px auto; }
   }
   /* the altitude above the moving dot, placed by epoLayer */
   .epo-live { position:absolute; left:0; top:0; z-index:900; font:700 15px/1 var(--body); padding:6px 9px; border-radius:7px; background:#d6ff3d; color:#12200a; white-space:nowrap; pointer-events:none; font-variant-numeric:tabular-nums; }
@@ -489,8 +509,20 @@
   .epo-deps button b { font-weight:500; } .epo-deps button small { font-size:12px; } .epo-deps button:hover { color:var(--ink); border-color:var(--rule); }
   .epo-deps button[aria-pressed=true] { color:var(--ink); border-color:#0891a5; } .epo-deps button[aria-pressed=true] b { font-weight:600; }
   .epo-tag.bus { background:#d6ff3d; color:#12200a; } .epo-dot-on .epo-tag.bus { visibility:hidden; } /* they would hide the dot; its step is lit in the ticket */
-  .epo-one .tpin-wrap > :not(.active) { opacity:.45; }
-  .epo .maplibregl-ctrl-bottom-right { bottom:4px; } .epo-one :is(.maplibregl-ctrl-bottom-right, .maplibregl-ctrl-bottom-left) { bottom:calc(var(--bil, 160px) + 20px); }
+  .epo-one .tpin-wrap > :not(.active, :hover) { opacity:.45; }
+  /* what a click would open, beside the pointer; the hut of the line pointed at stands out */
+  .epo-tip { position:absolute; left:0; top:0; z-index:930; pointer-events:none; max-width:270px; padding:8px 11px; border-radius:8px; background:var(--paper); color:var(--ink); box-shadow:0 4px 14px rgba(0,0,0,.4); font:600 13px/1.3 var(--body); }
+  .epo-tip[hidden] { display:none; } .epo-tip small { display:block; font-weight:500; font-size:12px; color:var(--ink-2); } .epo-tip b { display:block; margin-top:3px; color:var(--pine); font-weight:700; font-size:12px; }
+  .tpin-wrap.lit { z-index:2; } .tpin-wrap.lit .tpin { transform:translate(-50%, calc(-100% - 6px)) scale(1.2); } .tpin-wrap.lit .cpin { transform:translate(-50%,-50%) scale(1.5); box-shadow:0 0 0 3px rgba(255,255,255,.55); }
+  .epo .maplibregl-ctrl-bottom-right { bottom:4px; }
+  /* the scale and the credits keep the corners, level with the foot of the ticket between them; on a narrower screen the
+     ticket takes the whole width and they sit on it */
+  @media (max-width:1559px) { .epo-one :is(.maplibregl-ctrl-bottom-right, .maplibregl-ctrl-bottom-left) { bottom:calc(var(--bil, 160px) + 20px); } }
+  @media (min-width:1560px) {
+    .epo .maplibregl-ctrl-bottom-right, .epo .maplibregl-ctrl-bottom-left { bottom:8px; }
+    .epo-one .epo-card { left:132px; right:132px; }
+    .epo-one .maplibregl-ctrl-attrib.maplibregl-compact-show { max-width:112px; box-sizing:border-box; }
+  }
   @media (max-width:760px) {
     .epo-card { left:8px; top:8px; max-width:calc(100% - 72px); padding:10px 12px; }
     .epo-one .epo-card { left:8px; right:8px; bottom:8px; max-width:none; } .epo-back { left:8px; top:8px; }
@@ -511,6 +543,9 @@
   .unzoom:focus-visible { outline:2px solid var(--glow); outline-offset:2px; }
   .unzoom svg { width:18px; height:18px; }
   .unzoom[hidden] { display:none; }
+  .is3d .unzoom { z-index:940; } /* over the 3D map */
+  @media (min-width:761px) { .unzoom { display:none; } } /* a computer has it in the toolbar */
+  @media (max-width:760px) { .is3d .unzoom { bottom:124px; } .is3d.epo-one .unzoom { bottom:calc(var(--bil, 280px) + 54px); } }
   /* "Psst…" bubble from the logo (showPsst): fixed on the page so that the sheet's overflow doesn't clip it; under the
      logo on a computer, above it on a phone (the folded sheet leaves no room below) */
   .psst { position:fixed; z-index:2000; display:flex; align-items:center; background:var(--pine); color:#fff; border-radius:10px; box-shadow:var(--shadow);
@@ -793,7 +828,7 @@ L.control.scale({ imperial:false, position:'bottomright' }).addTo(map);
    line on the ground would pass for one. A hut picked on the map or in the list is shown alone, with its ways as on its
    card, its profile, and a play button that follows the way up. MapLibre drapes its lines on the ground, so the arcs
    (and the dot that moves) are a small WebGL layer of their own. */
-const epo = { on:false, vector:true, was3d:false, hut:null, k:0, way:null, segs:[], tags:[], run:0, at:0, path:null, arcs:[], head:null }; // k: the departure chosen (epoDeps), at: where the cursor is, 0 to 1
+const epo = { ski:true, on:false, vector:true, was3d:false, hut:null, k:0, way:null, segs:[], tags:[], run:0, at:0, path:null, arcs:[], head:null }; // k: the departure chosen (epoDeps), at: where the cursor is, 0 to 1
 const EPO_RAIL = '#c3a6ff';
 const EPO_COLOR = { bus:'#d6ff3d', road:'#ff5fae', bike:'#ffa63d', walk:'#63f0ff', arc:'#63f0ff' };
 const EPO_INK = { bus:'#7d9e00', road:'#d42c80', bike:'#c56a00', walk:'#0891a5', arc:'#0891a5' }; // the same on paper
@@ -990,14 +1025,41 @@ function epoPics() {
     img.src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56"><circle cx="28" cy="28" r="25" fill="${color}" stroke="#10231e" stroke-width="5"/>${svg}</svg>`);
   }
 }
+/* The ski-touring traces, on by default here: in the arc's colour (what is walked or skied), fainter than the ways. Only
+   from close or around the chosen hut: over the whole range they would cover the ways. IGN serves them in blue, as
+   images: the « epo-ski: » protocol recolours each tile. */
+const EPO_SKI_FAR = 10;
+function epoSkiAdd() {
+  if (!epo.tinted) {
+    epo.tinted = true;
+    maplibregl.addProtocol('epo-ski', async ({ url }, { signal }) => {
+      const r = await fetch(url.replace('epo-ski:', 'https:'), { signal }), c = document.createElement('canvas'), x = c.getContext('2d');
+      c.width = c.height = 256;
+      if (r.ok) { x.drawImage(await createImageBitmap(await r.blob()), 0, 0, 256, 256); x.globalCompositeOperation = 'source-in'; x.fillStyle = EPO_COLOR.arc; x.fillRect(0, 0, 256, 256); }
+      else if (r.status !== 404) throw new Error(`traces de ski : ${r.status}`); // 404: no trace in that tile
+      return { data:await createImageBitmap(c) };
+    });
+  }
+  const src = rasterSource(OVL.ski.name);
+  map3d.addSource('epo-ski', { ...src, tiles:src.tiles.map(t => t.replace('https:', 'epo-ski:')), minzoom:OVL.ski.minzoom, maxzoom:16 });
+  map3d.addLayer({ id:'epo-ski', type:'raster', source:'epo-ski', layout:{ visibility:'none' }, paint:{ 'raster-opacity':0, 'raster-opacity-transition':{ duration:600 } } });
+}
+function epoSkiShow() {
+  if (map3d.getLayer('ski')) map3d.setLayoutProperty('ski', 'visibility', epo.on ? 'none' : 'visible'); // the blue ones, ticked outside this mode
+  if (!map3d.getLayer('epo-ski')) return;
+  map3d.setLayoutProperty('epo-ski', 'visibility', epo.ski ? 'visible' : 'none');
+  map3d.setLayerZoomRange('epo-ski', epo.hut ? OVL.ski.minzoom : EPO_SKI_FAR, 24); // hidden: not even loaded
+  map3d.setPaintProperty('epo-ski', 'raster-opacity', epo.hut ? .45 : ['interpolate', ['linear'], ['zoom'], EPO_SKI_FAR, 0, EPO_SKI_FAR + 1, .45]);
+}
 function epoLayers() {
   map3d.addLayer({ id:'epo-tint', type:'background', paint:{ 'background-color':'#0f3a34', 'background-opacity':.36 } });
+  epoSkiAdd();
   // the railway lines with trains this winter (lib/rail.rb), under the ways: the network they start from
   map3d.addSource('epo-rail', { type:'geojson', attribution:'Voies ferrées : SNCF Réseau', data:{ type:'Feature', properties:{}, geometry:{ type:'MultiLineString', coordinates:(window.DC_ROUTES.rail || []).map(epoDecode) } } });
   const rail = (id, paint) => map3d.addLayer({ id, type:'line', source:'epo-rail', layout:{ 'line-cap':'round', 'line-join':'round' }, paint:{ 'line-color':EPO_RAIL, ...paint } });
   rail('epo-rail-halo', { 'line-width':['interpolate', ['linear'], ['zoom'], 7, 3, 11, 9, 14, 14], 'line-blur':['interpolate', ['linear'], ['zoom'], 7, 2, 14, 9], 'line-opacity':.3 });
   rail('epo-rail', { 'line-width':['interpolate', ['linear'], ['zoom'], 7, 1.1, 11, 2.4, 14, 3.4] });
-  map3d.addSource('epo', { type:'geojson', data:{ type:'FeatureCollection', features:[] } });
+  map3d.addSource('epo', { type:'geojson', promoteId:'key', data:{ type:'FeatureCollection', features:[] } });
   const color = ['match', ['get', 'kind'], ...Object.entries(EPO_COLOR).filter(([k]) => k !== 'arc').flat(), '#fff'];
   const width = f => ['interpolate', ['linear'], ['zoom'], 7, 1.6 * f, 11, 3.6 * f, 14, 5 * f];
   const line = (id, filter, paint, cap) => map3d.addLayer({ id, type:'line', source:'epo', filter, layout:{ 'line-cap':cap, 'line-join':'round' }, paint:{ 'line-color':color, ...paint } });
@@ -1005,6 +1067,8 @@ function epoLayers() {
   line('epo-bus', ['==', ['get', 'kind'], 'bus'], { 'line-width':width(1) }, 'round');
   line('epo-dash', ['in', ['get', 'kind'], ['literal', ['road', 'bike']]], { 'line-width':width(1), 'line-dasharray':[2.4, 1.3] }, 'butt');
   line('epo-dot', ['==', ['get', 'kind'], 'walk'], { 'line-width':width(1), 'line-dasharray':[1, 1] }, 'butt');
+  // the line pointed at, lighter (epoAim)
+  map3d.addLayer({ id:'epo-aim', type:'line', source:'epo', filter:['has', 'key'], layout:{ 'line-cap':'round', 'line-join':'round' }, paint:{ 'line-color':'#fff', 'line-width':width(1.5), 'line-opacity':['case', ['boolean', ['feature-state', 'aim'], false], .85, 0] } });
   epoPics();
   const pic = (id, source, filter, placement, image) => map3d.addLayer({ id, type:'symbol', source, ...(filter && { filter }), layout:{ 'symbol-placement':placement, 'symbol-spacing':320, 'icon-image':image, 'icon-size':['interpolate', ['linear'], ['zoom'], 7, .75, 10, 1], 'icon-rotation-alignment':'viewport', 'icon-pitch-alignment':'viewport', 'icon-padding':26 } });
   const image = ['concat', 'epo-pic-', ['get', 'kind']];
@@ -1014,10 +1078,57 @@ function epoLayers() {
   map3d.addLayer(epoLayer);
 }
 const epoShow = segs => {
-  const line = s => ({ type:'Feature', properties:{ kind:s.kind }, geometry:{ type:'LineString', coordinates:s.pts } }), start = s => ({ type:'Feature', properties:{ kind:'arc' }, geometry:{ type:'Point', coordinates:s.pts[0] } });
+  const line = s => ({ type:'Feature', properties:{ kind:s.kind, key:s.kind + s.id }, geometry:{ type:'LineString', coordinates:s.pts } }), start = s => ({ type:'Feature', properties:{ kind:'arc' }, geometry:{ type:'Point', coordinates:s.pts[0] } });
   map3d.getSource('epo').setData({ type:'FeatureCollection', features:[...segs.filter(s => s.kind !== 'arc' && s.pts.length > 1).map(line), ...(epo.hut ? [] : segs.filter(s => s.kind === 'arc').map(start))] });
   epo.arcs = segs.filter(s => s.kind === 'arc'); map3d.triggerRepaint();
 };
+
+/* A line leads to its hut: a click opens it. Shared by several, to one with room that night first, then to the nearest to
+   the click. Under a mouse, a label says which, for the pins too. */
+const EPO_RANK = { ok:0, low:0, request:1, full:2, closed:3 };
+function epoAt(point, pad) { // the line there: {key, rows (the best hut first)}
+  if (epo.hut || epo.run) return null;
+  const { x, y } = point, on = map3d.queryRenderedFeatures([[x - pad, y - pad], [x + pad, y + pad]], { layers:['epo-bus', 'epo-dash', 'epo-dot'] });
+  // several lines often share the road: the huts of them all, the coaches' before the other ways
+  const bus = on.filter(f => f.properties.kind === 'bus'), of = new Map();
+  for (const f of bus.length ? bus : on) for (const r of epo.users?.get(f.properties.key) || []) if (!of.has(r)) of.set(r, f.properties.key);
+  if (!of.size) return null;
+  const at = map3d.unproject(point).toArray(), far = r => epoKm(at, [r.h.lon, r.h.lat]);
+  const rows = [...of.keys()].sort((a, b) => (EPO_RANK[a.ds] ?? 3) - (EPO_RANK[b.ds] ?? 3) || far(a) - far(b));
+  return { key:of.get(rows[0]), rows };
+}
+function epoUnaim() {
+  cancelAnimationFrame(epo.aimFrame);
+  if (epo.aim && map3d?.getSource('epo')) map3d.removeFeatureState({ source:'epo', id:epo.aim });
+  epo.aim = null; document.querySelectorAll('.tpin-wrap.lit').forEach(e => e.classList.remove('lit'));
+  if (epo.tip) epo.tip.hidden = true;
+  if (map3d) map3d.getCanvas().style.cursor = '';
+}
+function epoHover(e) {
+  if (!matchMedia('(hover: hover)').matches || e.originalEvent.buttons) return;
+  cancelAnimationFrame(epo.aimFrame);
+  epo.aimFrame = requestAnimationFrame(() => {
+    if (!map3d || !epo.on || map3d.isMoving() || epo.run) return;
+    const el = e.originalEvent.target, pin = el.closest?.('.tpin-wrap'), hit = !pin && el === map3d.getCanvas() ? epoAt(e.point, 6) : null;
+    const rows = pin ? (state.visible || []).filter(r => r.h.id === pin.dataset.id) : hit?.rows;
+    if (!rows?.length || pin && epo.hut === rows[0].h) { epoUnaim(); return; }
+    const { h, s } = rows[0], more = rows.length - 1;
+    if (hit?.key !== epo.aim || pin) epoUnaim();
+    if (hit && epo.aim !== hit.key) { epo.aim = hit.key; map3d.setFeatureState({ source:'epo', id:hit.key }, { aim:true }); }
+    document.querySelectorAll('.tpin-wrap.lit').forEach(x => x.classList.toggle('lit', x.dataset.id === h.id));
+    if (hit) { document.querySelector(`.tpin-wrap[data-id="${CSS.escape(h.id)}"]`)?.classList.add('lit'); map3d.getCanvas().style.cursor = 'pointer'; }
+    else pin.title = ''; // the label says it
+    const sub = [s === 'closed' && h.portal !== 'MANUAL' ? 'Fermé cette nuit' : '', more ? `et ${more} autre${more > 1 ? 's' : ''} refuge${more > 1 ? 's' : ''} par ici` : ''].filter(Boolean).join(' · ');
+    epo.tip.innerHTML = `${esc(shortName(h))}${sub ? `<small>${sub}</small>` : ''}<b>${epoRoute(h) ? 'Voir le trajet' : 'Voir le refuge'} →</b>`;
+    epo.tip.hidden = false;
+    const { clientWidth:w, clientHeight:H } = map3d.getContainer(), { offsetWidth:tw, offsetHeight:th } = epo.tip, { x, y } = e.point;
+    epo.tip.style.transform = `translate(${x + 16 + tw > w - 8 ? x - 16 - tw : x + 16}px, ${Math.max(8, Math.min(H - th - 8, y + 14))}px)`;
+  });
+}
+function epoClick(e) {
+  const hit = epoAt(e.point, matchMedia('(hover: hover)').matches ? 6 : 14);
+  if (hit) { epoUnaim(); epoHut(hit.rows[0].h); }
+}
 
 async function epoEnter(btn) {
   btn.disabled = true;
@@ -1030,15 +1141,16 @@ async function epoEnter(btn) {
     if (map3d !== m) return; // the 3D view was left meanwhile
   } catch { alert('Le mode épopée n\'a pas pu se charger.'); return; } finally { btn.disabled = false; }
   epo.on = true; epo.hut = null; popup3d?.remove();
-  btn.setAttribute('aria-pressed', true); map.getContainer().classList.add('epo');
+  btn.setAttribute('aria-pressed', true); map.getContainer().classList.add('epo'); document.documentElement.classList.add('epo-on');
   epoPaint(true); epoLayers(); epoVector(epo.vector);
   // the credits: open on arrival on a computer, folded behind their « i » on a phone and once a hut is chosen (epoHut)
   const m = map3d; epoCredits(!isMobile()); m.once('idle', () => { if (map3d === m && (isMobile() || epo.hut)) epoCredits(false); }); // MapLibre opens them once the sources are loaded
   if (!epo.card) {
     const el = (tag, cls) => { const e = L.DomUtil.create(tag, cls, map.getContainer()); L.DomEvent.disableClickPropagation(e); L.DomEvent.disableScrollPropagation(e); return e; };
     epo.card = el('div', 'epo-card'); epo.back = el('button', 'epo-back'); epo.live = el('div', 'epo-live'); epo.live.hidden = true;
+    epo.tip = el('div', 'epo-tip'); epo.tip.hidden = true;
     epo.aff = L.DomUtil.create('div', 'epo-aff', map.getContainer());
-    epo.aff.innerHTML = `<div><h2>Mode<br>épopée</h2><p>Une aventure est toujours plus mémorable sans voiture\u00a0!</p><button type="button"><svg viewBox="0 0 24 24" ${TC_SVG}><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01" stroke-width="2.8"/></svg>Partir au hasard</button></div>`;
+    epo.aff.innerHTML = `<div><h2>Mode<br>épopée</h2><p>Une aventure est toujours plus mémorable sans voiture…</p><button type="button"><svg viewBox="0 0 24 24" ${TC_SVG}><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01" stroke-width="2.8"/></svg>Partir au hasard</button></div>`;
     const luck = epo.aff.querySelector('button'); L.DomEvent.disableClickPropagation(luck); luck.onclick = epoLuck;
     for (const k of ['pointerdown', 'wheel']) map.getContainer().addEventListener(k, e => { epo.fit = null; if (epo.on && !luck.contains(e.target)) epo.aff.classList.add('off'); }, { capture:true, passive:true });
     epo.back.type = 'button'; epo.back.textContent = '← Tous les trajets'; epo.back.onclick = epoAll;
@@ -1061,17 +1173,21 @@ async function epoEnter(btn) {
   }
   map3d.on('dragstart', epoStop); map3d.on('wheel', epoStop); map3d.on('moveend', () => requestAnimationFrame(epoPlaces)); map3d.on('idle', epoPlaces);
   map3d.on('idle', epoSettle);
+  map3d.on('mousemove', epoHover); map3d.on('mouseout', epoUnaim); map3d.on('movestart', epoUnaim); map3d.on('click', epoClick);
   epo.aff.hidden = false; epo.aff.classList.remove('off');
   epoDraw();
 }
 // the lines and the look off, the map staying in 3D
 function epoOff() {
+  epoUnaim(); map3d.off('mousemove', epoHover); map3d.off('mouseout', epoUnaim); map3d.off('movestart', epoUnaim); map3d.off('click', epoClick);
   epoStop(); epo.on = false; epo.hut = null; epo.arcs = []; epo.head = null;
   epo.tags.forEach(t => t.remove()); epo.tags = [];
   epoVector(false);
-  ['epo-arcs', 'epo-pic-way', 'epo-pic-arc', 'epo-pic-rail', 'epo-dot', 'epo-dash', 'epo-bus', 'epo-halo', 'epo-rail', 'epo-rail-halo', 'epo-tint'].forEach(l => map3d.getLayer(l) && map3d.removeLayer(l));
-  for (const s of ['epo', 'epo-rail']) if (map3d.getSource(s)) map3d.removeSource(s);
+  ['epo-arcs', 'epo-pic-way', 'epo-pic-arc', 'epo-pic-rail', 'epo-aim', 'epo-dot', 'epo-dash', 'epo-bus', 'epo-halo', 'epo-rail', 'epo-rail-halo', 'epo-ski', 'epo-tint'].forEach(l => map3d.getLayer(l) && map3d.removeLayer(l));
+  epoSkiShow();
+  for (const s of ['epo', 'epo-rail', 'epo-ski']) if (map3d.getSource(s)) map3d.removeSource(s);
   map3d.off('idle', epoSettle); map3d.off('dragstart', epoStop); map3d.off('wheel', epoStop);
+  popup3d?.remove(); document.documentElement.classList.remove('epo-on');
   epoPaint(false); map.getContainer().classList.remove('epo', 'epo-one', 'epo-fiche', 'epo-dot-on');
   epo.card.hidden = epo.back.hidden = epo.live.hidden = epo.aff.hidden = true;
   mapbar.getContainer().querySelector('[data-act=epo]').setAttribute('aria-pressed', false);
@@ -1099,11 +1215,12 @@ function epoAll() {
 }
 // the hut's way in the free part of the screen (above the ticket), seen from the station: the way goes up
 // the screen to the hut. MapLibre fits the bounds as seen from above; the tilt then leaves room to come closer.
+const EPO_NEAR = 11.8; // no closer, even for a hut right above its station: the massif and the villages around stay in sight
 function epoFit() {
   const hut = [epo.hut.lon, epo.hut.lat], pts = [...epo.segs.flatMap(s => s.pts), hut], from = pts[0], w = map3d.getContainer().clientWidth;
   const far = epoKm(from, hut) > 1, bearing = far ? Math.atan2((hut[0] - from[0]) * Math.cos(hut[1] * Math.PI / 180), hut[1] - from[1]) * 180 / Math.PI : -15;
   const pad = { top:isMobile() ? 100 : 90, bottom:epo.card.offsetHeight + (isMobile() ? 45 : 60), left:isMobile() ? 30 : 60, right:isMobile() ? 70 : 90 };
-  const cam = map3d.cameraForBounds(pts.reduce((b, p) => b.extend(p), new maplibregl.LngLatBounds(from, from)), { bearing, maxZoom:epo.segs.length ? 13 : 11, padding:pad });
+  const cam = map3d.cameraForBounds(pts.reduce((b, p) => b.extend(p), new maplibregl.LngLatBounds(from, from)), { bearing, maxZoom:epo.segs.length ? EPO_NEAR : 11, padding:pad });
   if (!cam) return;
   const segs = epo.segs, m = map3d, ms = epoMotion() ? 1 : 0;
   // then corrected once there, and again (5 times at most) as the relief loads, unless the map was touched: the relief lifts
@@ -1121,7 +1238,7 @@ function epoFit() {
   };
   const again = () => { if (map3d !== m || epo.fit !== mine) return; fix(); if (--left) m.once('idle', again); };
   m.once('moveend', () => setTimeout(again, 0));
-  m.easeTo({ ...cam, zoom:Math.min(13, cam.zoom + (isMobile() ? 0 : .3)), pitch:55, duration:1400 * ms });
+  m.easeTo({ ...cam, pitch:55, duration:1400 * ms });
 }
 function epoDraw() {
   epoStop(); epo.head = null; epo.at = 0; epo.path = null; epo.live.hidden = true;
@@ -1131,9 +1248,10 @@ function epoDraw() {
   epo.card.hidden = epo.back.hidden = !h;
   for (const id of ['epo-pic-rail', 'epo-pic-arc', 'epo-pic-way']) map3d.setLayoutProperty(id, 'visibility', h ? 'none' : 'visible'); // one hut: its lines have their names
   if (h) epo.segs = epo.way ? epoSegs(h, epo.way) : [];
-  else { const seen = new Set(); // a line shared by several huts once
-    epo.segs = (state.visible || []).filter(r => r.match).flatMap(({ h }) => epoRoute(h) ? epoSegs(h, epoFirst(h)) : []).filter(s => { const k = s.id == null ? s : s.kind + s.id; return !seen.has(k) && seen.add(k); }); }
-  epoShow(epo.segs);
+  else { const seen = epo.users = new Map(); // a line shared by several huts once; whose it is, for the click
+    epo.segs = (state.visible || []).filter(r => r.match).flatMap(r => epoRoute(r.h) ? epoSegs(r.h, epoFirst(r.h)).map(s => [s, r]) : []).filter(([s, r]) => { const k = s.id == null ? s : s.kind + s.id, had = seen.get(k); if (had) had.push(r); else seen.set(k, [r]); return !had; }).map(([s]) => s); }
+  epoUnaim();
+  epoShow(epo.segs); epoSkiShow();
   epo.card.innerHTML = h ? epoCard(h) : '';
   epoTowns(h?.transit?.dep?.name); epo.vias = [];
   if (!h || !epo.segs.length) return;
@@ -1187,18 +1305,21 @@ function epoCard(h) {
     ['car', ...tcVehShort(legs), legs.length ? (total ? tcDur(total) : 'oui') : 'aucun', legs.length, EPO_COLOR.bus],
     ['stop', TC_ICON.car, 'Stop', r ? tcDur(r.min) : '–', r, EPO_COLOR.road], ['velo', TC_ICON.bike, 'Vélo', r ? `${tcNum(r.bike.up)} D+` : '–', r, EPO_COLOR.bike]]
     .map(([k, icon, label, v, ok, c]) => `<button type="button" class="tc-opt${ok ? '' : ' no'}" data-way="${k}" style="--c:${c}" aria-pressed="${k === epo.way}"${ok ? '' : ' disabled'}><span class="t">${icon}${label}</span><span class="v">${v}</span></button>`).join('')}</div>`;
-  const walk = t.walk && t.walk.m >= 50 ? `${tcWalk(t.walk)} à pied jusqu'au départ` : '', summer = epoRoute(h).walk != null ? '<em>Marche tracée sur les sentiers d\'été : à vérifier l\'hiver.</em>' : '';
-  const info = !t.mode ? 'Pas d\'accès sans voiture connu pour ce départ.' : epo.way === 'car' ? legs.map(l => `<span class="tc-line">${esc(l.line)}</span>${l.min ? ` ${tcDur(l.min)}` : ''}${l.booking ? ' (sur réservation)' : ''}`).join(' puis ') + (walk && `, puis ${walk}`) + summer
+  const walk = t.walk && t.walk.m >= 50 ? `${tcWalk(t.walk)} à pied jusqu'au départ` : '';
+  const info = !t.mode ? 'Pas d\'accès sans voiture connu pour ce départ.' : epo.way === 'car' ? legs.map(l => `<span class="tc-line">${esc(l.line)}</span>${l.min ? ` ${tcDur(l.min)}` : ''}${l.booking ? ' (sur réservation)' : ''}`).join(' puis ') + (walk && `, puis ${walk}`)
       + (t.stale ? '<em>Horaires de l\'hiver dernier : à confirmer auprès de l\'exploitant.</em>' : '') + ((epoRoute(h).legs || []).some(i => i != null) ? '' : '<em>Trajet du car non dessiné : aucune gare proche.</em>')
-    : epo.way === 'stop' ? `${tcKm(r.m)} de route. En taxi : ${tcTaxi(r.m)}` : epo.way === 'velo' ? `${tcKm(r.bike.m)}.${tcSlopes(r.bike.profile)}` : (walk || 'Le départ est à la gare.') + summer;
+    : epo.way === 'stop' ? `${tcKm(r.m)} de route. En taxi : ${tcTaxi(r.m)}` : epo.way === 'velo' ? `${tcKm(r.bike.m)}.${tcSlopes(r.bike.profile)}` : (walk || 'Le départ est à la gare.');
   // one step per part drawn, each with its piece of the profile (epoProfile)
-  const rise = s => Math.round((s.zb - s.za) / 10) * 10;
   const step = s => s.kind === 'bus' ? [tcVeh([{ kind:s.veh }])[0], /^[A-Z]{0,2}\d+$/.test(s.label) ? `Car ${s.label}` : s.label || 'Car', s.min ? tcDur(s.min) : '']
-    : s.kind === 'road' ? [TC_ICON.car, 'Stop', r ? tcDur(r.min) : ''] : s.kind === 'bike' ? [TC_ICON.bike, 'Vélo', r ? tcKm(r.bike.m) + (r.bike.profile?.length > 1 ? `<span class="epo-grade" aria-hidden="true">${EPO_GRADE.map(([, c]) => `<i style="background:${c}"></i>`).join('')}</span>0 à 12 %+` : '') : '']
-    : s.kind === 'walk' ? [TC_ICON.walk, 'À pied', t.walk ? tcKm(t.walk.m) : ''] : [TC_ICON.ski, rise(s) > 0 ? 'Montée' : 'Refuge', rise(s) > 0 ? `+ ${tcNum(rise(s))} m` : 'arrivée'];
-  const steps = epo.segs.map((s, k) => { const [icon, label, sub] = step(s), name = k < epo.segs.length - 1 ? epoEnd(h, s) : ''; return `<div class="epo-step ${s.kind}"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg>${name ? `<span class="epo-name" title="${esc(name)}">${esc(name)}</span>` : ''}<b>${icon}<span>${esc(label)}</span></b><small>${sub || '&nbsp;'}</small></div>`; }).join('');
-  return box(!t.mode ? '<span></span>' : t.station ? `<div class="epo-from">${TC_ICON.train}${esc(t.station)}</div>` : '<p>Pas de gare proche : en car.</p>', (steps ? `<div class="epo-b">${pick}<div class="epo-steps${epo.segs.length > 3 ? ' many' : ''}">${steps}
-    <button type="button" class="epo-knob" data-play="1" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="p" d="M7 4.2v15.6a1 1 0 0 0 1.5.9l12.6-7.8a1 1 0 0 0 0-1.8L8.5 3.3A1 1 0 0 0 7 4.2z"/><path class="s" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button></div></div>` : '')
+    : s.kind === 'road' ? [TC_ICON.car, 'Stop', r ? tcDur(r.min) : ''] : s.kind === 'bike' ? [TC_ICON.bike, 'Vélo', r ? `<span class="epo-far">${tcKm(r.bike.m)} · </span>${tcNum(r.bike.up)} D+` + (r.bike.profile?.length > 1 ? `<span class="epo-grade" aria-hidden="true">${EPO_GRADE.map(([, c]) => `<i style="background:${c}"></i>`).join('')}</span>0 à 12%` : '') : '']
+    : [TC_ICON.walk, 'À pied', t.walk ? tcKm(t.walk.m) : ''];
+  // the way to the departure only: the climb to the hut is on the map, we know no route for it
+  const ways = epoWays(), last = ways[ways.length - 1], stop = last?.kind === 'bus' ? epoEnd(h, last) : '', cols = [...ways.map(s => `minmax(0,${s.kind === 'walk' && ways.length > 1 ? isMobile() ? .8 : .6 : 1}fr)`), isMobile() ? '92px' : '150px'].join(' ');
+  const steps = ways.map((s, k) => { const [icon, label, sub] = step(s), from = k ? epoEnd(h, ways[k - 1]) : t.station || '', walk = s.kind === 'walk';
+    return `<div class="epo-step ${s.kind}"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg><div class="epo-mode"${walk ? ' tabindex="0" aria-describedby="epo-warn"' : ''}><b>${icon}<span>${esc(label)}</span></b><small>${sub}</small></div><div class="epo-name">${!k && from ? TC_ICON.train : ''}${esc(from)}<small></small></div><i class="epo-node" hidden></i>${k === ways.length - 1 ? '<i class="epo-node dep" hidden></i>' : ''}${walk ? '<span class="epo-warn" id="epo-warn" role="tooltip">Marche tracée sur les sentiers d\'été : à vérifier l\'hiver.</span>' : ''}</div>`; }).join('')
+    + (last ? `<div class="epo-end">${TC_ICON.ski}${esc(t.dep.name)}<small>${t.dep.ele ? `${tcNum(t.dep.ele)} m` : ''}</small>${stop && stop !== t.dep.name ? `<small>arrêt ${esc(stop)}</small>` : ''}</div>` : '');
+  return box(!t.mode ? '<span></span>' : t.station ? `<div class="epo-from">${TC_ICON.train}${esc(t.station)}</div>` : '<p>Pas de gare proche : en car.</p>', (steps ? `<div class="epo-b">${pick}<div class="epo-steps${ways.length > 2 ? ' many' : ''}" style="grid-template-columns:${cols}">${steps}
+    <span class="epo-pc" hidden></span><button type="button" class="epo-knob" data-play="1" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="p" d="M7 4.2v15.6a1 1 0 0 0 1.5.9l12.6-7.8a1 1 0 0 0 0-1.8L8.5 3.3A1 1 0 0 0 7 4.2z"/><path class="s" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button></div></div>` : pick && `<div class="epo-b">${pick}</div>`)
     + `<div class="epo-w">${opts}<div class="epo-info">${info}</div></div>`);
 }
 // the hut's card in place of the ticket, the hut low on the screen to leave it room; closed, the ticket is back
@@ -1209,45 +1330,48 @@ function epoFiche() {
   popup3d.on('close', () => { map.getContainer().classList.remove('epo-fiche');
     setTimeout(() => { if (map3d && epo.on && epo.hut === h && !epo.run) epoFit(); }); });
 }
+// the parts of the way up to the departure, on the ticket and in the playing
+const epoWays = () => epo.segs.filter(s => s.kind !== 'arc');
 // the way as points with their distance (km) and altitude, and its profile
 async function epoProfile() {
-  const segs = epo.segs, path = [], parts = [];
+  const all = epo.segs, segs = epoWays(), path = [], parts = [];
+  if (!segs.length) return;
   let km = 0;
   segs.forEach((s, k) => { const start = km; s.pts.forEach((p, i) => { // a point every 150 m at least, so that the dot stays on the ground
-    const q = i ? s.pts[i - 1] : null, d = q ? epoKm(q, p) : 0, n = s.kind === 'arc' || !q ? 1 : Math.max(1, Math.ceil(d / .15));
-    for (let j = 1; j <= n; j++) path.push({ p:q ? [q[0] + (p[0] - q[0]) * j / n, q[1] + (p[1] - q[1]) * j / n] : p, k, i, km:km + d * j / n, f:i / (s.pts.length - 1) });
+    const q = i ? s.pts[i - 1] : null, d = q ? epoKm(q, p) : 0, n = !q ? 1 : Math.max(1, Math.ceil(d / .15));
+    for (let j = 1; j <= n; j++) path.push({ p:q ? [q[0] + (p[0] - q[0]) * j / n, q[1] + (p[1] - q[1]) * j / n] : p, k, i, km:km + d * j / n });
     km += d;
   }); parts.push([start, km]); });
   const z = await epoAlt(path.map(x => x.p));
-  if (segs !== epo.segs || !epo.on) return; // another way was picked meanwhile
-  path.forEach((x, i) => { const s = segs[x.k]; // smoothed: a road in a gorge would jump
-    if (s.kind === 'arc') { x.z = epoArcZ(s, x.f); x.g = s.za + (s.zb - s.za) * x.f; return; }
+  if (all !== epo.segs || !epo.on) return; // another way was picked meanwhile
+  path.forEach((x, i) => { // smoothed: a road in a gorge would jump
     const near = z.slice(Math.max(0, i - 2), i + 3).filter(v => v != null); x.z = x.g = near.length ? near.reduce((a, b) => a + b, 0) / near.length : 0; });
   // by bike, the altitudes measured along the road (lib/transit.rb), finer than the relief's: the slopes come from them
   const road = epo.way === 'velo' && epoVia(epo.hut, epo.k).transit.road?.bike?.profile, bike = segs.findIndex(s => s.kind === 'bike'), grade = road?.length > 1 && bike >= 0 ? road.map(([d, z]) => [parts[bike][0] + d / road[road.length - 1][0] * (parts[bike][1] - parts[bike][0]), z]) : null;
   if (grade) path.forEach(x => { if (x.k !== bike) return; const j = Math.max(1, grade.findIndex(q => q[0] >= x.km)), [a, b] = [grade[j - 1], grade[j]]; x.g = a[1] + (b[1] - a[1]) * Math.min(1, Math.max(0, (x.km - a[0]) / (b[0] - a[0] || 1))); });
   const zs = path.map(x => x.g), lo = Math.min(...zs), span = Math.max(300, Math.max(...zs) - lo), Y = v => 96 - (v - lo) / span * 88;
-  epo.path = Object.assign(path, { km, parts, Y });
+  // the slope of each piece of that road: {to (km), pc, col}
+  const slopes = grade?.slice(1).map(([to], i) => { const d = road[i + 1][0] - road[i][0], pc = d > 0 ? (road[i + 1][1] - road[i][1]) / d / 10 : 0; return { to, pc, col:EPO_GRADE.find(([max]) => pc < max)[1] }; });
+  epo.path = Object.assign(path, { km, parts, Y, slopes });
   epo.card.querySelectorAll('.epo-step > svg').forEach((svg, k) => {
     const [a, b] = parts[k], on = path.filter(x => x.k === k), pts = on.map(x => `${((x.km - a) / (b - a || 1) * 1000).toFixed(1)},${Y(x.g).toFixed(1)}`).join(' '), kind = segs[k].kind, c = EPO_INK[kind];
     let fill = `<polygon points="0,100 ${pts} 1000,100" fill="${c}" opacity=".25"/>`;
     if (grade && k === bike) { // neighbours of the same shade in one piece
-      const runs = []; for (let i = 1; i < road.length; i++) { const d = road[i][0] - road[i - 1][0], pc = d > 0 ? (road[i][1] - road[i - 1][1]) / d / 10 : 0, col = EPO_GRADE.find(([max]) => pc < max)[1];
+      const runs = []; for (let i = 1; i < road.length; i++) { const { col } = slopes[i - 1];
         const at = q => `${((q[0] - a) / (b - a || 1) * 1000).toFixed(1)},${Y(q[1]).toFixed(1)}`, last = runs[runs.length - 1];
         if (last?.col === col) last.pts.push(at(grade[i])); else runs.push({ col, pts:[at(grade[i - 1]), at(grade[i])] }); }
       fill = runs.map(({ col, pts }) => `<polygon points="${pts[0].split(',')[0]},100 ${pts.join(' ')} ${pts[pts.length - 1].split(',')[0]},100" fill="${col}"/>`).join(''); }
-    svg.innerHTML = `${fill}<polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2.5" vector-effect="non-scaling-stroke"${kind === 'bus' || grade && k === bike ? '' : ` stroke-dasharray="${kind === 'walk' || kind === 'arc' ? '2.5 3' : '7 4'}"`}/>`; });
+    svg.innerHTML = `${fill}<polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2.5" vector-effect="non-scaling-stroke"${kind === 'bus' || grade && k === bike ? '' : ` stroke-dasharray="${kind === 'walk' ? '2.5 3' : '7 4'}"`}/>`; });
   epoButton(false); epoKnob(); epoNames();
 }
-// the name of a stop above the end of its step, clear of the curve under it
+// the points of the places on the curve, and their altitudes (from the relief, so to the nearest 10 m)
 function epoNames() {
   if (!epo.path) return;
   epo.card.querySelectorAll('.epo-step').forEach((cell, k) => {
-    const name = cell.querySelector('.epo-name'), svg = cell.firstElementChild; if (!name || !name.offsetParent) return;
-    const box = svg.getBoundingClientRect(), o = cell.getBoundingClientRect(), [a, b] = epo.path.parts[k];
-    name.style.maxWidth = `${box.width}px`; name.style.right = `${o.right - box.right}px`;
-    const left = 1 - (name.offsetWidth + 6) / box.width, top = Math.min(...epo.path.filter(x => x.k === k && (x.km - a) / (b - a || 1) >= left).map(x => epo.path.Y(x.g)));
-    name.style.top = `${box.top - o.top + top / 100 * box.height - name.offsetHeight - 5}px`;
+    const svg = cell.firstElementChild, on = epo.path.filter(x => x.k === k), name = cell.querySelector('.epo-name');
+    cell.querySelectorAll('.epo-node').forEach(n => { const end = n.classList.contains('dep'); n.hidden = false;
+      n.style.left = end ? '100%' : '0'; n.style.top = `${svg.getBoundingClientRect().top - cell.getBoundingClientRect().top + epo.path.Y(on[end ? on.length - 1 : 0].g) / 100 * svg.getBoundingClientRect().height}px`; });
+    if (name.childNodes.length > 1) name.lastChild.textContent = `${tcNum(Math.round(on[0].g / 10) * 10)} m`;
   });
 }
 const epoButton = on => { const b = epo.card?.querySelector('.epo-knob'); if (!b) return; b.classList.toggle('on', on); b.title = on ? 'Pause' : 'Lire le trajet, ou glisser pour le parcourir'; b.setAttribute('aria-label', b.title); };
@@ -1265,6 +1389,9 @@ function epoKnob(at = epo.path && epoPoint(epo.at)) {
   knob.style.left = `${box.left - o.left + (epo.at * epo.path.km - a) / (b - a || 1) * box.width}px`; knob.style.top = `${box.top - o.top + epo.path.Y(at.g) / 100 * box.height}px`;
   cells.forEach((c, k) => c.classList.toggle('on', !!epo.head && k === at.k));
   map.getContainer().classList.toggle('epo-dot-on', !!epo.head);
+  const km = epo.at * epo.path.km, slope = epo.head && epo.path.slopes && (epo.path.slopes.find(x => km < x.to) || epo.path.slopes[epo.path.slopes.length - 1]), pc = epo.card.querySelector('.epo-pc');
+  pc.hidden = !slope;
+  if (slope) { pc.textContent = `${Math.round(slope.pc) || 0} %`.replace('-', '−'); pc.style.left = knob.style.left; pc.style.top = knob.style.top; pc.style.background = slope.col; pc.style.color = EPO_GRADE.findIndex(([, c]) => c === slope.col) > 2 ? '#fff' : 'var(--ink)'; }
   epo.live.textContent = `${tcNum(Math.round(at.g))} m`;
 }
 // to the share f of the way, the camera only following a dot about to leave the screen
@@ -1294,7 +1421,7 @@ function epoPlay() {
     t0 ??= now - from * time;
     const f = epo.at = Math.min(1, (now - t0) / time), { p, a } = epo.head = epoPoint(f);
     if (now - drawn > 60 || f === 1) { drawn = now; // the draped lines are costly to redraw: about 15 times a second
-      epoShow(segs.slice(0, a.k + 1).map((s, k) => k < a.k ? s : s.kind === 'arc' ? Object.assign(s, { to:a.f }) : { ...s, pts:[...s.pts.slice(0, a.i), p] })); }
+      epoShow(segs.slice(0, a.k + 1).map((s, k) => k < a.k ? s : { ...s, pts:[...s.pts.slice(0, a.i), p] })); }
     epoKnob(epo.head);
     const ease = rate => 1 - Math.exp(-rate * (now - (last ?? now)) / 1000); // the same pace whatever the frame rate
     if (move) { const e = ease(2.5); at = at.map((v, j) => v + (p[j] - v) * e); zoom += (12.3 - zoom) * ease(1.2); map3d.jumpTo({ center:at, zoom, pitch:60, bearing:turn + 30 * (f - from) }); }
@@ -1430,7 +1557,7 @@ async function enter3d(btn) {
   map3d.on('rotate', () => { needle.style.transform = `rotate(${-map3d.getBearing()}deg)`; });
   map3d.once('style.load', () => Object.keys(OVL).forEach(k => OVL[k].on && addOverlay3d(k)));
   map3d.easeTo({ pitch:62, bearing:-15, zoom:Math.max(map3d.getZoom(), 9), duration:1500 }); // tilt in: the relief rises
-  map3d.on('moveend', sync2d);
+  map3d.on('moveend', sync2d); map3d.on('moveend', updateUnzoom);
   map3d.on('move', checkPins); map3d.on('idle', checkPins); // idle: the relief has finished loading
   draw3dMarkers();
   map.getContainer().classList.add('is3d');
@@ -1444,6 +1571,7 @@ function exit3d(btn) {
   map.getContainer().classList.remove('is3d');
   northBtn.hidden = true;
   btn.setAttribute('aria-pressed', false); btn.title = 'Vue en relief (3D)';
+  updateUnzoom();
 }
 // base map / overlay, on the Leaflet map and on the 3D one when shown
 function setBase(name) {
@@ -1462,7 +1590,10 @@ function addOverlay3d(k) {
   const above = [...Object.keys(OVL).slice(Object.keys(OVL).indexOf(k) + 1), 'epo-tint'].find(o => map3d.getLayer(o)); // keep OVL's order
   map3d.addLayer({ id:k, type:'raster', source:k, paint:{ 'raster-opacity':ovlOpacity(k) } }, above);
 }
+// in « mode épopée » the traces are its own (epoSkiAdd), ticked apart
+const ovlOn = k => k === 'ski' && epo.on ? epo.ski : OVL[k].on;
 function setOverlay(k, on) {
+  if (k === 'ski' && epo.on) { epo.ski = on; epoSkiShow(); drawLayerList(); return; }
   OVL[k].on = on;
   map[on ? 'addLayer' : 'removeLayer'](overlays[OVL[k].name]);
   if (map3d) { if (on) addOverlay3d(k); else { map3d.removeLayer(k); map3d.removeSource(k); } }
@@ -1481,6 +1612,7 @@ const shortBase = name => name.replace(/ \(.*\)$/, '');
 const ICONS = {
   in:'<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
   out:'<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>',
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4"/><path d="m6.5 16 3.5-5.5 2.5 3.5 1.8-2.3L17.5 16z"/></svg>',
   north:'<svg viewBox="0 0 24 24" class="needle"><path d="M12 3 16 12h-8z" fill="#c8473d"/><path d="M12 21 8 12h8z" fill="#9aa29c"/></svg>',
   epo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 18 7-11 4 6 2.5-3.5L22 18"/><path d="M6 21.5h.01M10 20h.01M14 21.5h.01M18 20h.01"/></svg>',
   layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>',
@@ -1492,7 +1624,7 @@ function drawLayerList() {
   const own = epo.on && epo.vector;
   pop.innerHTML = (epo.on ? `<button type="button" class="row" data-epo="1" aria-pressed="${own}"><img src="${EPO_THUMB}" alt="">${EPO_NAME}</button>` : '')
     + Object.keys(layers).map(n => `<button type="button" class="row" data-base="${esc(n)}" aria-pressed="${n === base && !own}"><img src="${esc(thumb(n))}" alt="" loading="lazy">${esc(shortBase(n))}</button>`).join('')
-    + '<div class="sep"></div>' + Object.entries(OVL).map(([k, o]) => `<button type="button" class="row" data-ovl="${k}" role="menuitemcheckbox" aria-checked="${o.on}"><img src="${esc(thumb(o.name))}" alt="" loading="lazy" style="background:#e8ece4">${o.label}<span class="chk">${o.on ? '✓' : ''}</span></button>`
+    + '<div class="sep"></div>' + Object.entries(OVL).map(([k, o]) => `<button type="button" class="row" data-ovl="${k}" role="menuitemcheckbox" aria-checked="${ovlOn(k)}"><img src="${esc(thumb(o.name))}" alt="" loading="lazy" style="background:#e8ece4">${o.label}${k === 'ski' && epo.on ? ' (de près)' : ''}<span class="chk">${ovlOn(k) ? '✓' : ''}</span></button>`
       + (k === 'slope' && o.on ? `<div class="ovl-opt"><div class="legend">${SLOPE_LEGEND.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>
         <label>Opacité <input type="range" min="20" max="100" step="5" value="${Math.round(slopeOp * 100)}" aria-label="Opacité des pentes"><output>${Math.round(slopeOp * 100)} %</output></label></div>` : '')).join('');
   pop.querySelector('.ovl-opt input')?.addEventListener('input', e => { setSlopeOpacity(e.target.value / 100); e.target.nextElementSibling.textContent = `${e.target.value} %`; });
@@ -1507,6 +1639,7 @@ mapbar.onAdd = () => {
   box.innerHTML = `<div class="tools">
       <button type="button" data-act="in" title="Zoomer" aria-label="Zoomer">${ICONS.in}</button>
       <button type="button" data-act="out" title="Dézoomer" aria-label="Dézoomer">${ICONS.out}</button>
+      <button type="button" data-act="home" title="Revenir à la vue de départ (toutes les Alpes)" aria-label="Revenir à la vue de départ" disabled>${ICONS.home}</button>
       <button type="button" data-act="north" title="Remettre le nord en haut" aria-label="Remettre le nord en haut" hidden>${ICONS.north}</button>
       ${has3d ? '<button type="button" data-act="3d" class="d3" aria-pressed="false" title="Vue en relief (3D)">3D</button>' : ''}
       ${has3d && DATA.routes ? `<button type="button" data-act="epo" class="epo-btn" aria-pressed="false" title="Mode épopée : les trajets sans voiture, en relief">${ICONS.epo}Épopée</button>` : ''}
@@ -1520,13 +1653,14 @@ mapbar.onAdd = () => {
     const act = b.dataset.act;
     if (act === 'in') map3d ? map3d.zoomIn() : map.zoomIn();
     else if (act === 'out') map3d ? map3d.zoomOut() : map.zoomOut();
+    else if (act === 'home') unzoom();
     else if (act === 'north') map3d?.easeTo({ bearing:0, duration:500 });
     else if (act === '3d') map3d ? exit3d(b) : enter3d(b);
     else if (act === 'epo') epo.on ? epoLeave() : epoEnter(b);
     else if (act === 'layers') toggleLayers();
     else if (b.dataset.epo) epoVector(epo.vector = true);
     else if (b.dataset.base) { if (epo.on) epoVector(epo.vector = false); setBase(b.dataset.base); }
-    else if (b.dataset.ovl) setOverlay(b.dataset.ovl, !OVL[b.dataset.ovl].on);
+    else if (b.dataset.ovl) setOverlay(b.dataset.ovl, !ovlOn(b.dataset.ovl));
   });
   return box;
 };
@@ -1544,13 +1678,24 @@ map.fitBounds(ALPS, { paddingBottomRight: startPad() });
 // the starting view, flies back to it (the sheet stays as it is)
 const unzoomEl = document.getElementById('unzoom');
 L.DomEvent.disableClickPropagation(unzoomEl);
-const zoomedIn = () => map.getZoom() > map.getBoundsZoom(ALPS, false, L.point(startPad())) + 0.1;
+const homeZoom = () => map.getBoundsZoom(ALPS, false, L.point(startPad()));
+// the same view in 3D: the one the relief opens on (enter3d)
+const home3d = () => { const c = ALPS.getCenter(); return { center:[c.lng, c.lat], zoom:Math.max(homeZoom() - 1, 9), pitch:62, bearing:-15, offset:[0, -startPad()[1] / 2] }; };
+const zoomedIn = () => map3d ? map3d.getZoom() > home3d().zoom + 0.1 : map.getZoom() > homeZoom() + 0.1;
 const updateUnzoom = () => {
   unzoomEl.hidden = !zoomedIn();
+  mapbar.getContainer().querySelector('[data-act=home]').disabled = unzoomEl.hidden;
   const row = document.getElementById('unzoomRow');
   if (row) row.hidden = unzoomEl.hidden;
 };
-const unzoom = () => { map.closePopup(); map.flyToBounds(ALPS, { paddingBottomRight: startPad(), duration: .8 }); };
+const unzoom = () => {
+  if (map3d) {
+    if (epo.on) { epo.fit = null; epoStop(); if (epo.hut) epoAll(); }
+    popup3d?.remove(); map3d.flyTo({ ...home3d(), duration:1200 });
+    return;
+  }
+  map.closePopup(); map.flyToBounds(ALPS, { paddingBottomRight: startPad(), duration: .8 });
+};
 unzoomEl.onclick = unzoom;
 map.on('zoomend', updateUnzoom);
 window.addEventListener('resize', updateUnzoom);
@@ -1695,7 +1840,7 @@ const tcVeh = legs => (legs?.length && legs.every(l => l.kind === legs[0].kind) 
 const tcVehShort = legs => { const [icon, name] = tcVeh(legs); return [icon, name === 'Téléphérique' ? 'Téléph.' : name]; }; // in a third of the card
 // the list: a small coach after the altitude when train and coach (or the train alone) reach the departure; not when
 // only the road goes on from the station
-const tcMark = t => t && t.mode !== 'road' ? ` · <span class="tc-mark" title="Accessible en transports en commun" aria-label="accessible en transports en commun">${TC_ICON.bus}</span>` : '';
+const tcMark = t => t && t.mode !== 'road' ? `<span class="tc-in-list"> · <span class="tc-mark" title="Accessible en transports en commun" aria-label="accessible en transports en commun">${TC_ICON.bus}</span></span>` : '';
 // closed tile: the ways there as icon badges (train › coach(es); or train › car and bike)
 function tcStrip(t) {
   const st = (icons, label) => `<span class="st" title="${label}">${icons}</span>`;
@@ -1720,7 +1865,7 @@ function tcProfile(p) {
 function tcTaxi(m) {
   const km = m / 1000, five = x => Math.round(x / 5) * 5;
   const lo = five(3 + 2.3 * km), hi = Math.max(five(4.5 + 2.6 * km), lo + 5);
-  return `environ ${lo} à ${hi} € (estimation).`;
+  return `environ ${lo} à ${hi} €.`;
 }
 // average and steepest grade of the bike's climbs, from the profile (41 points: steps of distance / 40, so the steepest
 // grade is over ~500 m on a 20 km road)
@@ -1836,8 +1981,9 @@ function tcToggle(btn, focus) {
   if (open) set(a, b, 0); else set(0, 0, hi(acc));
   acc.classList.remove('ready', 'more'); acc.scrollTop = 0;
   void acc.offsetHeight; // start from these heights
+  const band = hi(btn);
   tc.classList.toggle('open', open); above.classList.toggle('folded', open); below?.classList.toggle('folded', open);
-  if (open) set(0, 0, room); else set(a, b, 0);
+  if (open) set(0, 0, room - (hi(btn) - band)); else set(a, b, 0); // the departure's line, shown when open
   acc.inert = !open; above.inert = open; if (below) below.inert = open; btn.setAttribute('aria-expanded', open);
   if (focus) btn.focus();
   const done = e => {
