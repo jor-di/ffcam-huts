@@ -1,11 +1,11 @@
 {
- "at": "2026-12-28T14:31:19",
- "checked": 347,
+ "at": "2026-12-29T12:25:21",
+ "checked": 349,
  "counts": {
-  "ok": 338,
+  "ok": 339,
   "info": 8,
   "warn": 0,
-  "err": 1
+  "err": 2
  },
  "problems": [
   {
@@ -79,6 +79,14 @@
    "url": "https://refugesclareethabor.com/refuges/refuge-du-chardonnet",
    "state": "info",
    "msg": "le site refuse les robots (HTTP Error 403), lien vérifié à la main le 01/12/2026 (exception jusqu'au 01/03/2027)"
+  },
+  {
+   "id": "page:map",
+   "name": "Page « Carte »",
+   "kind": "page",
+   "url": "https://www.openstreetmap.fr",
+   "state": "err",
+   "msg": "TimeoutError: The read operation timed out"
   }
  ],
  "seasons": [
