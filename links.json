@@ -1,11 +1,11 @@
 {
- "at": "2026-12-29T15:56:46",
- "checked": 349,
+ "at": "2026-12-29T17:37:06",
+ "checked": 348,
  "counts": {
-  "ok": 339,
+  "ok": 333,
   "info": 8,
   "warn": 0,
-  "err": 2
+  "err": 7
  },
  "problems": [
   {
@@ -23,6 +23,22 @@
    "url": "https://refugesclareethabor.com/",
    "state": "info",
    "msg": "le site refuse les robots (HTTP Error 403), lien vérifié à la main le 01/12/2026 (exception jusqu'au 01/03/2027)"
+  },
+  {
+   "id": "OPRF-65730",
+   "name": "Refuge d'En Beys",
+   "kind": "site",
+   "url": "https://refuge-enbeys.com/",
+   "state": "err",
+   "msg": "URLError: <urlopen error timed out>"
+  },
+  {
+   "id": "OPRF-65730",
+   "name": "Refuge d'En Beys",
+   "kind": "booking",
+   "url": "https://refuge-enbeys.com/fr/le-refuge-mode-d-emploi/reserver.html",
+   "state": "err",
+   "msg": "URLError: <urlopen error timed out>"
   },
   {
    "id": "OPRF-128664",
@@ -79,6 +95,30 @@
    "url": "https://refugesclareethabor.com/refuges/refuge-du-chardonnet",
    "state": "info",
    "msg": "le site refuse les robots (HTTP Error 403), lien vérifié à la main le 01/12/2026 (exception jusqu'au 01/03/2027)"
+  },
+  {
+   "id": "OPRF-70785",
+   "name": "Refuge du Grenairon",
+   "kind": "site",
+   "url": "http://grenairon.com/",
+   "state": "err",
+   "msg": "TimeoutError: The read operation timed out"
+  },
+  {
+   "id": "OPRF-70785",
+   "name": "Refuge du Grenairon",
+   "kind": "booking",
+   "url": "http://grenairon.com/tarifs-et-reservation/",
+   "state": "err",
+   "msg": "TimeoutError: The read operation timed out"
+  },
+  {
+   "id": "BK_STRUCTURE:5a1njyztnljl",
+   "name": "Refuge du Roc",
+   "kind": "site",
+   "url": "https://www.refugeduroc.com/",
+   "state": "err",
+   "msg": "HTTPError: HTTP Error 503: Service Temporarily Unavailable"
   },
   {
    "id": "page:map",
