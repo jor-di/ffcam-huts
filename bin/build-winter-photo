@@ -1,0 +1,205 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["numpy", "pillow", "rasterio"]
+# ///
+"""Make the « Photo d'hiver » base map: the French Alps under snow, as map tiles (WebP, zooms 7 to 14).
+
+No free sharp winter photo exists (IGN, Esri... pick images without snow): this one is made from Sentinel-2, 10 m a
+pixel, one pass on one clear day, so that the light is the same everywhere.
+
+  1. The scenes of DAY (Copernicus Sentinel-2, level L1C) are read from Google's public archive, without a key: about
+     5 GB, 5 to 20 minutes. L1C and not L2A: L2A corrects the light of each slope, which washes out the shadows and
+     puts shiny rims along the ridges (snow looks like plastic).
+  2. They are put together in web Mercator (cache/winter-mosaic.dat, 4 GB, to delete afterwards), with an exposure
+     made for snow (the ready-made TCI image burns it) and a light grain.
+  3. The tiles are cut in cache/hiver/ (about 200 MB), the valleys brightened and the edges faded: about a minute.
+
+Run once, or again to change the day (then also WINTER_DAY in templates/map.html): the photo does not follow the snow
+of the moment. How to publish the tiles: HANDOVER.md, « Photo d'hiver ».
+
+Usage:
+  bin/build-winter-photo                 # everything
+  bin/build-winter-photo --tiles-only    # step 3, from the mosaic already there
+"""
+import argparse, json, os, time, urllib.parse, urllib.request
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageFilter
+
+DAY, SATELLITE = "20260319", "S2B"
+# in the order they are laid: the first one wins where two overlap
+SCENES = ["31TGM", "31TGL", "31TGK", "31TGJ", "32TLS", "32TLR", "32TLQ", "32TLP", "31TFM", "31TFL", "31TFK", "31TFJ"]
+X0, Y0, X1, Y1 = 8432, 5792, 8544, 5984  # tiles of zoom 14, whole tiles of zoom 10: WINTER_BOUNDS in templates/map.html
+W, H = (X1 - X0) * 256, (Y1 - Y0) * 256
+EARTH = 20037508.342789244
+PX = 2 * EARTH / 2**14 / 256  # metres (Mercator) a pixel
+LEFT, TOP = -EARTH + X0 * 256 * PX, EARTH - Y0 * 256 * PX
+
+CACHE = Path(__file__).resolve().parent.parent / "cache"
+ARCHIVE = "gcp-public-data-sentinel-2"
+
+# red, green, blue, in reflectance x 10000: the haze taken off, and what is white
+HAZE = np.array([330, 440, 820], "float32")
+WHITE = np.array([14300, 13500, 14000], "float32")
+L1C_OFFSET = 1000  # added to every value since 2022
+GRAIN = 0.022
+VALLEYS = 0.72  # under 1: the power that brightens the dark ground
+
+
+def expose(a, grain):
+    """Reflectance to 8 bits: one curve on the brightness, so that the colours follow and the snow keeps its detail."""
+    y = np.clip((a - HAZE) / (WHITE - HAZE), 0, 1.2)
+    m = y.mean(-1, keepdims=True)
+    t = np.where(m < 0.75, m, 0.75 + 0.25 * np.tanh((m - 0.75) / 0.25 * 0.9) / 0.9)
+    c = y * (t**0.56 / np.maximum(m, 1e-4))
+    g = c.mean(-1, keepdims=True)
+    c = g + (c - g) * 0.85 + grain[..., None] * (0.25 + 0.75 * np.clip(g, 0, 1))
+    return (np.clip(c, 0, 1) * 252).astype("uint8")
+
+
+def brighten_valleys(a):
+    """The ground without snow, too dark next to the Esri photo around; sunlit snow and its blue shadows hardly change."""
+    f = a.astype("float32") / 255
+    m = f.mean(-1, keepdims=True)
+    w = np.clip((0.52 - m) / 0.27, 0, 1)
+    w = w * w * (3 - 2 * w)
+    blue = np.clip((f[..., 2:3] - f[..., 0:1] * 1.12) / 0.06, 0, 1) * np.clip((m - 0.18) / 0.08, 0, 1)
+    return (np.clip(f + (f**VALLEYS - f) * w * (1 - 0.75 * blue), 0, 1) * 255 + 0.5).astype("uint8")
+
+
+# ---------- the mosaic ----------
+def listing(prefix, **more):
+    q = urllib.parse.urlencode({"prefix": prefix, "maxResults": 1000, **more})
+    with urllib.request.urlopen(f"https://storage.googleapis.com/storage/v1/b/{ARCHIVE}/o?{q}", timeout=30) as r:
+        return json.load(r)
+
+
+def read_scene(tile):
+    """[(pixels, transform, crs, bounds)] of the red, green and blue bands."""
+    import rasterio
+    for attempt in range(3):
+        try:
+            folders = listing(f"tiles/{tile[:2]}/{tile[2]}/{tile[3:]}/{SATELLITE}_MSIL1C_{DAY}", delimiter="/").get("prefixes")
+            if not folders:
+                raise SystemExit(f"{tile}: no {SATELLITE} image on {DAY}")
+            names = [i["name"] for i in listing(folders[-1] + "GRANULE/")["items"] if "IMG_DATA" in i["name"]]
+
+            def band(b):
+                name = next(n for n in names if n.endswith(f"{b}.jp2"))
+                with rasterio.open(f"/vsicurl/https://storage.googleapis.com/{ARCHIVE}/{name}") as f:
+                    return f.read(1), f.transform, f.crs, f.bounds
+
+            with ThreadPoolExecutor(3) as ex:
+                return list(ex.map(band, ("B04", "B03", "B02")))
+        except (OSError, rasterio.errors.RasterioError) as e:
+            if attempt == 2:
+                raise
+            print(f"{tile}: {e}, again", flush=True)
+
+
+def lay_scene(mosaic, bands):
+    import rasterio
+    from rasterio.warp import Resampling, reproject, transform_bounds
+    west, south, east, north = transform_bounds(bands[0][2], "EPSG:3857", *bands[0][3])
+    c0, c1 = max(0, int((west - LEFT) / PX)), min(W, int((east - LEFT) / PX) + 1)
+    r0, r1 = max(0, int((TOP - north) / PX)), min(H, int((TOP - south) / PX) + 1)
+    for a in range(r0, r1, 2048):
+        b = min(r1, a + 2048)
+        out = np.zeros((3, b - a, c1 - c0), "uint16")
+        for (pixels, transform, crs, _), o in zip(bands, out):
+            reproject(pixels, o, src_transform=transform, src_crs=crs, src_nodata=0, dst_nodata=0, dst_crs="EPSG:3857",
+                      dst_transform=rasterio.transform.from_origin(LEFT + c0 * PX, TOP - a * PX, PX, PX), resampling=Resampling.bilinear, num_threads=6)
+        ok = out.min(0) > 0
+        for _ in range(6):  # the edge of a scene is dirty
+            ok[:, 1:-1] &= ok[:, 2:] & ok[:, :-2]
+        part = mosaic[a:b, c0:c1]
+        ok &= part.max(2) == 0
+        if ok.any():
+            grain = np.random.default_rng(a + c0).normal(0, GRAIN, ok.shape).astype("float32")
+            values = np.clip(np.moveaxis(out, 0, 2).astype("float32") - L1C_OFFSET, 0, None)
+            part[ok] = np.maximum(expose(values, grain), 1)[ok]  # 0: nothing there
+
+
+def build_mosaic(path, scenes):
+    os.environ.update(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", GDAL_HTTP_MAX_RETRY="5", GDAL_HTTP_RETRY_DELAY="2",
+                      CPL_VSIL_CURL_CHUNK_SIZE="2097152", GDAL_CACHEMAX="1000")
+    mosaic, start = np.memmap(path, "uint8", "w+", shape=(H, W, 3)), time.time()
+    for i in range(0, len(scenes), 2):  # two at a time: 0.7 GB each in memory
+        with ThreadPoolExecutor(2) as ex:
+            for tile, bands in zip(scenes[i:i + 2], ex.map(read_scene, scenes[i:i + 2])):
+                lay_scene(mosaic, bands)
+                print(f"{tile} laid, {time.time() - start:.0f} s", flush=True)
+    mosaic.flush()
+
+
+# ---------- the tiles ----------
+def fade(mosaic):
+    """The opacity, a pixel for 32: down to 0 at the edges, over the Esri photo shown underneath."""
+    there = np.array(mosaic[::32, ::32]).max(2) > 0
+    a = np.pad((there * 255).astype("uint8"), 20)
+    i = Image.fromarray(a).filter(ImageFilter.MinFilter(19)).filter(ImageFilter.GaussianBlur(5))
+    return i.crop((20, 20, 20 + there.shape[1], 20 + there.shape[0]))
+
+
+def save_tiles(im, out, z, x, y):
+    """Cut an image whose top left corner is the tile x, y; the bytes written. Empty tiles too: no 404 on the map."""
+    size = 0
+    for i in range(im.width // 256):
+        (out / str(z) / str(x + i)).mkdir(parents=True, exist_ok=True)
+        for j in range(im.height // 256):
+            t = im.crop((i * 256, j * 256, i * 256 + 256, j * 256 + 256))
+            if t.getchannel("A").getextrema()[0] > 250:
+                t = t.convert("RGB")
+            path = out / str(z) / str(x + i) / f"{y + j}.webp"
+            t.save(path, quality=78, method=4)
+            size += path.stat().st_size
+    return size
+
+
+def cut_block(job):
+    """A tile of zoom 10 and all those under it; their size, and the image for the zooms above."""
+    path, out, bx, by, opacity = job
+    mosaic = np.memmap(path, "uint8", "r", shape=(H, W, 3))
+    im = Image.fromarray(brighten_valleys(np.array(mosaic[by * 4096:by * 4096 + 4096, bx * 4096:bx * 4096 + 4096])))
+    im.putalpha(opacity.resize((4096, 4096), Image.BILINEAR))
+    size = 0
+    for z in range(14, 9, -1):
+        k = 2 ** (14 - z)
+        size += save_tiles(im if k == 1 else im.reduce(k), out, z, (X0 + bx * 16) // k, (Y0 + by * 16) // k)
+    return size, im.reduce(16)
+
+
+def build_tiles(path, out):
+    opacity = fade(np.memmap(path, "uint8", "r", shape=(H, W, 3)))
+    blocks = [(a, b) for a in range((X1 - X0) // 16) for b in range((Y1 - Y0) // 16)]
+    jobs = [(path, out, a, b, opacity.crop((a * 128, b * 128, a * 128 + 128, b * 128 + 128))) for a, b in blocks]
+    with ProcessPoolExecutor(min(6, os.cpu_count() or 1)) as ex:
+        done = list(ex.map(cut_block, jobs))
+    # zooms 7 to 9, on whole tiles of zoom 7
+    x, y = X0 // 16, Y0 // 16
+    gx, gy = x // 8 * 8, y // 8 * 8
+    far = Image.new("RGBA", ((-(-X1 // 128) * 8 - gx) * 256, (-(-Y1 // 128) * 8 - gy) * 256))
+    for (a, b), (_, im) in zip(blocks, done):
+        far.paste(im, ((x + a - gx) * 256, (y + b - gy) * 256))
+    size = sum(s for s, _ in done) + sum(save_tiles(far.reduce(2 ** (10 - z)), out, z, gx >> (10 - z), gy >> (10 - z)) for z in (9, 8, 7))
+    print(f"Wrote {out}: {sum(1 for _ in out.rglob('*.webp'))} tiles, {size / 1e6:.0f} MB")
+
+
+def main():
+    p = argparse.ArgumentParser(description="Make the winter photo's tiles (cache/hiver/).")
+    p.add_argument("--tiles-only", action="store_true", help="cut the tiles again from the mosaic already there")
+    p.add_argument("--mosaic", type=Path, default=CACHE / "winter-mosaic.dat")
+    p.add_argument("--output", type=Path, default=CACHE / "hiver")
+    p.add_argument("--scenes", help="only these scenes (comma-separated), for a trial")
+    args = p.parse_args()
+    args.mosaic.parent.mkdir(parents=True, exist_ok=True)
+    if not args.tiles_only:
+        build_mosaic(args.mosaic, args.scenes.split(",") if args.scenes else SCENES)
+    build_tiles(args.mosaic, args.output)
+
+
+if __name__ == "__main__":
+    main()

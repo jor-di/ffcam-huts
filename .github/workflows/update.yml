@@ -78,6 +78,8 @@ jobs:
           key: latest-csv-${{ github.run_id }}
 
       - name: Build the map
+        env:
+          WINTER_TILES: https://jor-di.github.io/winter-alps-tiles/2026-03-19/ # « Photo d'hiver », see HANDOVER.md
         run: bin/build-site data/latest.csv -o site/index.html
 
       - name: Commit history changes

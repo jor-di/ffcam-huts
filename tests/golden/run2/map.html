@@ -377,6 +377,7 @@
   .epo-name svg { width:16px; height:16px; margin-right:4px; vertical-align:-3px; }
   .epo-name small, .epo-end small { display:block; font-size:13px; font-weight:400; color:var(--ink-2); }
   .epo-node { position:absolute; width:12px; height:12px; margin:-6px 0 0 -6px; border-radius:50%; border:2.5px solid var(--pine); background:var(--paper); pointer-events:none; } .epo-node.dep { background:var(--pine); }
+  .epo-com { display:block; font-size:12px; font-weight:400; line-height:1.2; color:var(--ink-2); }
   .epo-end { grid-row:1 / -1; align-self:center; min-width:0; padding-left:14px; font-size:14px; line-height:1.25; font-weight:700; overflow-wrap:break-word; }
   .epo-end svg { display:block; width:20px; height:20px; margin-bottom:3px; color:var(--pine); }
   .epo-grade { display:inline-flex; gap:1px; margin:0 5px 0 10px; } .epo-grade i { width:9px; height:9px; }
@@ -408,6 +409,7 @@
   /* folded: its head alone */
   .epo-card.folded .epo-bil { display:block; max-width:380px; margin:0 auto; } .epo-card.folded .epo-bil > :not(.epo-a) { display:none; }
   .epo-card.folded .epo-bil > .epo-a { border-radius:12px; padding-bottom:12px; }
+  .epo-card.folded .epo-then { display:none; } /* ", puis": nothing follows it there */
   /* the altitude above the moving dot, placed by epoLayer */
   .epo-live { position:absolute; left:0; top:0; z-index:900; font:700 15px/1 var(--body); padding:6px 9px; border-radius:7px; background:#d6ff3d; color:#12200a; white-space:nowrap; pointer-events:none; font-variant-numeric:tabular-nums; }
   .epo-live[hidden] { display:none; }
@@ -702,6 +704,26 @@ const eleActive = () => state.ele[0] > ELE_MIN || state.ele[1] < ELE_MAX;
 const eleOk = h => !eleActive() || (h.ele && h.ele >= state.ele[0] && h.ele <= state.ele[1]);
 
 /* ---------- map ---------- */
+const ESRI_PHOTO = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+const ESRI_PHOTO_BY = 'Imagery &copy; Esri, Maxar, Earthstar Geographics';
+// The Alps under snow (Sentinel-2, 10 m a pixel): our own tiles, made by bin/build-winter-photo. In the list only when
+// bin/build-site is told where they are (--winter-tiles). The Esri photo is shown under it: further out, and around the Alps.
+const WINTER = 'Photo d’hiver', WINTER_DAY = '19 mars 2026';
+const WINTER_BOUNDS = [[43.5805, 5.2736], [46.5588, 7.7343]]; // its tiles' edge, a hair inside: no request beyond
+// a photo laid on the Esri one, which shows where it stops (Switzerland, Italy)
+function overEsri(l) {
+  const under = L.tileLayer(ESRI_PHOTO, { maxZoom:18, zIndex:0, attribution:ESRI_PHOTO_BY });
+  l.beforeAdd = m => { under.addTo(m); L.TileLayer.prototype.beforeAdd.call(l, m); }; // first: the map keeps its far zooms
+  return l.on('remove', () => under.remove());
+}
+function winterLayer(base) {
+  const l = overEsri(L.tileLayer(new URL(base, location.href).href.replace(/\/?$/, '/') + '{z}/{x}/{y}.webp',
+    { minZoom:7, maxNativeZoom:14, maxZoom:18, bounds:WINTER_BOUNDS, attribution:'Copernicus' }));
+  // the names, from the IGN (white, edged in black; its roads would be thick red lines): the 3D view draws its own (epoVector)
+  const names = L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALNAMES.NAMES&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/png&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
+    { minZoom:13, maxZoom:18, zIndex:4, bounds:WINTER_BOUNDS, attribution:'&copy; <a href="https://www.ign.fr">IGN</a>' });
+  return l.on('add', () => names.addTo(l._map)).on('remove', () => names.remove());
+}
 // in the order of the toolbar's list
 const layers = {
   'Topo clair (Esri)': L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom:19,
@@ -714,10 +736,9 @@ const layers = {
   'Relief (OpenTopoMap)': L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom:17,
     attribution:'&copy; OpenStreetMap, SRTM | &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)' }),
   // IGN aerial photos (BD ORTHO, about 20 cm a pixel in France): much sharper than Esri in the mountains, France only
-  'Photo aérienne IGN': L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM_0_19&FORMAT=image/jpeg&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
-    { maxZoom:19, attribution:'&copy; <a href="https://www.ign.fr">IGN</a> Géoplateforme, BD ORTHO' }),
-  'Satellite (Esri)': L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom:18,
-    attribution:'Imagery &copy; Esri, Maxar, Earthstar Geographics' }),
+  'Photo aérienne IGN': overEsri(L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM_0_19&FORMAT=image/jpeg&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
+    { maxZoom:19, attribution:'&copy; <a href="https://www.ign.fr">IGN</a> Géoplateforme, BD ORTHO' })),
+  ...(DATA.winterTiles ? { [WINTER]:winterLayer(DATA.winterTiles) } : {}),
 };
 // IGN SCAN 25 (the paper 1:25 000 maps) needs a personal IGN API key: bin/build-site --ign-key KEY
 if (DATA.ignKey) layers['IGN SCAN 25'] = L.tileLayer(
@@ -834,12 +855,16 @@ const epoLayer = {
     const first = epo.head?.p || epo.arcs[0]?.pts[0]; if (!first) return;
     const o = xyz(first, 0), out = [], quad = (a, b, d0, d1) => { for (const [e, s] of [[0, -1], [1, -1], [1, 1], [0, -1], [1, 1], [0, 1]]) out.push(...a, ...b, e, s, e ? d1 : d0); };
     const rel = (p, z) => xyz(p, z).map((x, i) => x - o[i]);
-    epo.arcs.forEach(s => { const pts = s.pts.map((p, i) => rel(p, epoArcZ(s, i / 60)));
-      for (let i = 0; i < 60 * (s.to ?? 1); i++) quad(pts[i], pts[i + 1], i / 60, (i + 1) / 60); });
+    let lit = null; // where the arc pointed at starts (epoHover), drawn again on top
+    const arc = s => { const pts = s.pts.map((p, i) => rel(p, epoArcZ(s, i / 60)));
+      for (let i = 0; i < 60 * (s.to ?? 1); i++) quad(pts[i], pts[i + 1], i / 60, (i + 1) / 60); };
+    epo.arcs.forEach(arc); const all = out.length / 9;
+    if (epo.arcs.includes(epo.aim)) { lit = all; arc(epo.aim); }
     const n = out.length / 9;
     if (epo.head) { const p = rel(epo.head.p, epo.head.z); quad(p, p, 0, 0); }
     const m = Float32Array.from(M); // M · translation(o), in 64 bits
     for (let i = 0; i < 4; i++) m[12 + i] = M[i] * o[0] + M[4 + i] * o[1] + M[8 + i] * o[2] + M[12 + i];
+    this.toClip = (p, z) => { const q = rel(p, z); return [0, 1, 3].map(i => m[i] * q[0] + m[4 + i] * q[1] + m[8 + i] * q[2] + m[12 + i]); }; // for epoArcAt
     if (epo.head && epo.live) { // the altitude follows the dot
       const z = rel(epo.head.p, epo.head.z)[2], c = [0, 1, 3].map(i => m[8 + i] * z + m[12 + i]), box = epo.live.parentNode;
       epo.live.hidden = c[2] <= 0;
@@ -851,7 +876,8 @@ const epoLayer = {
     gl.uniformMatrix4fv(u('m'), false, m); gl.uniform2f(u('size'), gl.drawingBufferWidth, gl.drawingBufferHeight);
     gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.enable(gl.DEPTH_TEST); gl.depthMask(false);
     gl.uniform1f(u('head'), 0); gl.uniform1f(u('dots'), epo.hut ? 40 : 20);
-    for (const [w, a] of epo.hut ? [[9, .22], [3.2, 1]] : [[2, .95]]) { gl.uniform1f(u('w'), w * px); gl.uniform4f(u('col'), .39, .94, 1, a); gl.drawArrays(gl.TRIANGLES, 0, n); }
+    for (const [w, a] of epo.hut ? [[9, .22], [3.2, 1]] : [[2, .95]]) { gl.uniform1f(u('w'), w * px); gl.uniform4f(u('col'), .39, .94, 1, a); gl.drawArrays(gl.TRIANGLES, 0, all); }
+    if (lit != null) for (const [w, a, white] of [[10, .35, 0], [4, 1, 1]]) { gl.uniform1f(u('w'), w * px); gl.uniform4f(u('col'), white || .39, white || .94, 1, a); gl.drawArrays(gl.TRIANGLES, lit, n - lit); }
     if (epo.head) { gl.disable(gl.DEPTH_TEST); gl.uniform1f(u('head'), 1); gl.uniform1f(u('w'), 18 * px); gl.drawArrays(gl.TRIANGLES, n, 6); }
     gl.bindVertexArray(null);
   },
@@ -901,28 +927,90 @@ const epoGround = (() => {
       name('epo-n-town', 'toponyme_localite_ponc', t(...TOWN), '#ffe9c2', 14, 6, 'Bold')],
   };
 })();
-const epoGroundIds = Object.values(epoGround).flat().map(l => l.id);
-// that ground, or the base map darkened (picked in the toolbar's list)
-function epoVector(on) {
-  if (on === !!map3d.getLayer('epo-ground')) return;
-  if (on) {
-    map3d.addSource('epo-dem', style3d(base).sources.dem);
-    map3d.addSource('epo-ign', { type:'vector', tiles:['https://data.geopf.fr/tms/1.0.0/PLAN.IGN/{z}/{x}/{y}.pbf'], maxzoom:16, attribution:'&copy; <a href="https://www.ign.fr">IGN</a> Plan IGN' });
-    const under = [...Object.keys(OVL), 'epo-tint'].find(k => map3d.getLayer(k));
-    epoGround.below.forEach(l => map3d.addLayer(l, under));
-    epoGround.lines.forEach(l => map3d.addLayer(l, 'epo-rail-halo'));
-    epoGround.names.forEach(l => map3d.addLayer(l, 'epo-pic-rail')); // under: the pictograms are placed first
-  } else {
-    epoGroundIds.forEach(id => map3d.removeLayer(id)); map3d.removeSource('epo-dem'); map3d.removeSource('epo-ign');
+/* The snow of the winter photo laid on that ground, when its tiles are there. Only the snow is kept of the photo, told by its
+   colour (bright in the sun, blue in the shade) and redrawn from night blue to ice, fainter from close up, where the names
+   and the traces are read; the rest is left clear, and the snow fades out at the photo's edge. Each tile is redrawn here (« epo-snow: »). */
+const EPO_SNOW_RAMP = [[12, 42, 60], [40, 102, 124], [196, 234, 238]];
+function epoSnowSource() {
+  if (!epo.snowed) {
+    epo.snowed = true;
+    const step = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const [[south, west], [north, east]] = WINTER_BOUNDS, X = lon => (lon + 180) / 360, Y = lat => (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2, FADE = .15 / 360;
+    const [x0, x1, y0, y1] = [X(west), X(east), Y(north), Y(south)];
+    maplibregl.addProtocol('epo-snow', async ({ url }, { signal }) => {
+      const r = await fetch(url.slice('epo-snow://'.length), { signal }), c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently:true });
+      c.width = c.height = 256;
+      if (r.ok) {
+        x.drawImage(await createImageBitmap(await r.blob()), 0, 0, 256, 256);
+        const [tz, tx, ty] = url.match(/(\d+)\/(\d+)\/(\d+)\.\w+$/).slice(1).map(Number), edge = (t, a, b) => Array.from({ length:256 }, (_, i) => { const v = (t + i / 256) / 2 ** tz; return step(0, FADE, Math.min(v - a, b - v)); });
+        const across = edge(tx, x0, x1), down = edge(ty, y0, y1), img = x.getImageData(0, 0, 256, 256), d = img.data, [lo, mid, hi] = EPO_SNOW_RAMP;
+        for (let i = 0; i < d.length; i += 4) {
+          const R = d[i], G = d[i + 1], B = d[i + 2], lum = .3 * R + .59 * G + .11 * B, blue = (B - R) / (lum + 12);
+          const snow = Math.max(step(95, 165, lum) * step(-.22, -.08, blue), step(.1, .32, blue) * step(35, 75, lum) * step(-6, 8, B - G));
+          const t = Math.min(1, lum / 240) ** 1.25 * 2, a = t < 1 ? lo : mid, b = t < 1 ? mid : hi, f = t < 1 ? t : t - 1;
+          for (let k = 0; k < 3; k++) d[i + k] = a[k] + (b[k] - a[k]) * f;
+          d[i + 3] *= snow * across[i / 4 % 256] * down[i / 4 >> 8];
+        }
+        x.putImageData(img, 0, 0);
+      } else if (r.status !== 404) throw new Error(`photo d'hiver : ${r.status}`);
+      return { data:await createImageBitmap(c) };
+    });
   }
+  const src = rasterSource(WINTER);
+  return { ...src, tiles:src.tiles.map(t => 'epo-snow://' + t) };
+}
+const roadCases = color => epoGround.lines.filter(l => l.id.startsWith('epo-road')).map(l => ({ ...l, id:`${l.id}-case`, paint:{ ...l.paint, 'line-color':color,
+  'line-width':l.paint['line-width'].map((v, i) => (i > 3 && i % 2 === 0 ? v + 1.8 : v)) } })); // ['interpolate', ['linear'], ['zoom'], zoom, width, ...]
+const snowGround = () => ({ ...epoGround,
+  below: [...epoGround.below, { id:'epo-snow', type:'raster', source:'epo-snow', paint:{ 'raster-opacity':['interpolate', ['linear'], ['zoom'], 9, .95, 12.5, .66] } }],
+  lines: [...roadCases('#0b1f1b'), ...epoGround.lines.map(l => (/^epo-c\d$/.test(l.id) ? { ...l, paint:{ ...l.paint, 'line-color':'#d6fbff' } } : l))] });
+/* Over the winter photo, its roads and names alone, to find one's way: « dark » in the mode (its own colours, under the
+   ways), « light » out of it (dark names on the snow). The roads are cased, to be seen on the snow and in the valleys. */
+const groundMarks = look => {
+  const light = look === 'light', roads = epoGround.lines.filter(l => l.id.startsWith('epo-road'));
+  const paint = (l, more) => ({ ...l, paint:{ ...l.paint, ...more } });
+  return {
+    below: [],
+    lines: [...roadCases(light ? '#4b4232' : '#0b1f1b'),
+      ...roads.map(l => (light ? paint(l, { 'line-color':'#ffe7a3' }) : l))],
+    names: epoGround.names.filter(l => l.id !== 'epo-n-alt').map(l => (light ? paint(l, { 'text-color':l.id === 'epo-n-water' ? '#0d4a73' : '#14231f', 'text-halo-color':'#fff', 'text-halo-width':2 }) : l)),
+  };
+};
+// What is drawn of it: « full » (that ground, `on`), its marks over the winter photo, or nothing (the other base maps, in
+// the toolbar's list). To call again whenever the base map or the mode changes. The state is kept on the map: it goes with it.
+function epoVector(on) {
+  if (epo.on) epoSkiShow(); // their colour goes with the ground
+  const want = on ? 'full' : base !== WINTER ? '' : epo.on ? 'dark' : 'light', had = map3d.ground?.look || '';
+  if (want === had) return;
+  if (had) {
+    map3d.ground.ids.forEach(id => map3d.removeLayer(id));
+    for (const id of ['epo-dem', 'epo-ign', 'epo-snow']) if (map3d.getSource(id)) map3d.removeSource(id);
+  }
+  map3d.ground = null;
+  if (want) {
+    const snow = on && !!layers[WINTER], g = snow ? snowGround() : on ? epoGround : groundMarks(want), before = id => (map3d.getLayer(id) ? id : undefined), under = aboveBase();
+    if (on) map3d.addSource('epo-dem', style3d(base).sources.dem);
+    if (snow) map3d.addSource('epo-snow', epoSnowSource());
+    map3d.addSource('epo-ign', { type:'vector', tiles:['https://data.geopf.fr/tms/1.0.0/PLAN.IGN/{z}/{x}/{y}.pbf'], maxzoom:16, attribution:`&copy; <a href="https://www.ign.fr">IGN</a>${on ? ' Plan IGN' : ''}` });
+    g.below.forEach(l => map3d.addLayer(l, under));
+    g.lines.forEach(l => map3d.addLayer(l, before('epo-rail-halo')));
+    g.names.forEach(l => map3d.addLayer(l, before('epo-pic-rail'))); // under: the pictograms are placed first
+    map3d.ground = { look:want, ids:Object.values(g).flat().map(l => l.id) };
+  }
+  if (on === (had === 'full')) return;
   map3d.setLayoutProperty('base', 'visibility', on ? 'none' : 'visible'); // not even loaded
   map3d.setLayoutProperty('under', 'visibility', on ? 'none' : underVis(base));
   map3d.setLayoutProperty('epo-tint', 'visibility', on ? 'none' : 'visible');
   drawLayerList();
 }
-// the map's look: base map darkened under a green veil, night sky; and back
+// the lowest layer over the base map
+const aboveBase = () => [...Object.keys(OVL), 'epo-tint', map3d.ground?.ids[0]].find(k => k && map3d.getLayer(k));
+// the map's look: base map darkened under a green veil, night sky; and back. The winter photo less: its snow stays white.
+const epoTint = () => (base === WINTER ? .12 : .36);
 function epoPaint(on) {
-  for (const id of ['base', 'under']) for (const [k, v] of [['raster-saturation', -.75], ['raster-brightness-max', .8], ['raster-contrast', .15]]) map3d.setPaintProperty(id, k, on ? v : undefined);
+  const [sat, max, con] = base === WINTER ? [-.2, .94, .05] : [-.75, .8, .15];
+  for (const id of ['base', 'under']) for (const [k, v] of [['raster-saturation', sat], ['raster-brightness-max', max], ['raster-contrast', con]]) map3d.setPaintProperty(id, k, on ? v : undefined);
+  if (map3d.getLayer('epo-tint')) map3d.setPaintProperty('epo-tint', 'background-opacity', epoTint());
   map3d.setSky(on ? { 'sky-color':'#0c1a17', 'horizon-color':'#1d3a34', 'fog-color':'#16302a', 'sky-horizon-blend':.6, 'horizon-fog-blend':.5, 'fog-ground-blend':.4 } : style3d(base).sky);
 }
 // what runs on each line, drawn on it: a chip in the line's colour (no legend). Skis where the arc takes off.
@@ -961,10 +1049,13 @@ function epoSkiShow() {
   if (!map3d.getLayer('epo-ski')) return;
   map3d.setLayoutProperty('epo-ski', 'visibility', epo.ski ? 'visible' : 'none');
   map3d.setLayerZoomRange('epo-ski', epo.hut ? OVL.ski.minzoom : EPO_SKI_FAR, 24); // hidden: not even loaded
-  map3d.setPaintProperty('epo-ski', 'raster-opacity', epo.hut ? .45 : ['interpolate', ['linear'], ['zoom'], EPO_SKI_FAR, 0, EPO_SKI_FAR + 1, .45]);
+  // on the winter photo, ink blue: cyan is lost on the snow, and there it is the colour of the walks and the arcs
+  const ink = base === WINTER && !epo.vector, full = ink ? .7 : .45;
+  map3d.setPaintProperty('epo-ski', 'raster-hue-rotate', ink ? 35 : 0); map3d.setPaintProperty('epo-ski', 'raster-brightness-max', ink ? .3 : 1);
+  map3d.setPaintProperty('epo-ski', 'raster-opacity', epo.hut ? full : ['interpolate', ['linear'], ['zoom'], EPO_SKI_FAR, 0, EPO_SKI_FAR + 1, full]);
 }
 function epoLayers() {
-  map3d.addLayer({ id:'epo-tint', type:'background', paint:{ 'background-color':'#0f3a34', 'background-opacity':.36 } });
+  map3d.addLayer({ id:'epo-tint', type:'background', paint:{ 'background-color':'#0f3a34', 'background-opacity':epoTint() } });
   epoSkiAdd();
   // the railway lines with trains this winter (lib/rail.rb), under the ways: the network they start from
   map3d.addSource('epo-rail', { type:'geojson', attribution:'Voies ferrées : SNCF Réseau', data:{ type:'Feature', properties:{}, geometry:{ type:'MultiLineString', coordinates:(window.DC_ROUTES.rail || []).map(epoDecode) } } });
@@ -997,10 +1088,34 @@ const epoShow = segs => {
 
 /* A line leads to its hut: a click opens it. Shared by several, to one with room that night first, then to the nearest to
    the click. Under a mouse, a label says which, for the pins too. */
+// the arc within `pad` pixels of a point of the screen: [distance, arc]. They are out of MapLibre's reach (epoLayer), so
+// each is put on the screen again; a part behind the relief does not count.
+function epoArcAt({ x, y }, pad) {
+  if (!epoLayer.toClip) return null;
+  const { clientWidth:w, clientHeight:h } = map3d.getContainer(); let best = null, near = pad, at = null;
+  for (const s of epo.arcs) {
+    let a = null;
+    s.pts.forEach((p, i) => {
+      const z = epoArcZ(s, i / 60), c = epoLayer.toClip(p, z), b = c[2] > 0 ? [(c[0] / c[2] + 1) / 2 * w, (1 - c[1] / c[2]) / 2 * h] : null;
+      if (a && b) {
+        const dx = b[0] - a[0], dy = b[1] - a[1], f = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1))), d = Math.hypot(x - a[0] - f * dx, y - a[1] - f * dy);
+        if (d <= near) { // hidden when the ground under the pointer is nearer to the eye
+          at ||= map3d.unproject([x, y]).toArray();
+          if (epoLayer.toClip(at, z)[2] > c[2] * .985) { near = d; best = s; }
+        }
+      }
+      a = b;
+    });
+  }
+  return best && [near, best];
+}
 const EPO_RANK = { ok:0, low:0, request:1, full:2, closed:3 };
 function epoAt(point, pad) { // the line there: {key, rows (the best hut first)}
   if (epo.hut || epo.run) return null;
   const { x, y } = point, on = map3d.queryRenderedFeatures([[x - pad, y - pad], [x + pad, y + pad]], { layers:['epo-bus', 'epo-dash', 'epo-dot'] });
+  // an arc leads to one hut: first when pointed at exactly, else after the lines on the ground
+  const arc = epoArcAt(point, pad);
+  if (arc && (arc[0] <= 3 || !on.length)) return { key:arc[1], rows:epo.users.get(arc[1]) };
   // several lines often share the road: the huts of them all, the coaches' before the other ways
   const bus = on.filter(f => f.properties.kind === 'bus'), of = new Map();
   for (const f of bus.length ? bus : on) for (const r of epo.users?.get(f.properties.key) || []) if (!of.has(r)) of.set(r, f.properties.key);
@@ -1011,8 +1126,10 @@ function epoAt(point, pad) { // the line there: {key, rows (the best hut first)}
 }
 function epoUnaim() {
   cancelAnimationFrame(epo.aimFrame);
-  if (epo.aim && map3d?.getSource('epo')) map3d.removeFeatureState({ source:'epo', id:epo.aim });
-  epo.aim = null; document.querySelectorAll('.tpin-wrap.lit').forEach(e => e.classList.remove('lit'));
+  const was = epo.aim; epo.aim = null;
+  if (was?.pts) map3d?.triggerRepaint(); // an arc
+  else if (was && map3d?.getSource('epo')) map3d.removeFeatureState({ source:'epo', id:was });
+  document.querySelectorAll('.tpin-wrap.lit').forEach(e => e.classList.remove('lit'));
   if (epo.tip) epo.tip.hidden = true;
   if (map3d) map3d.getCanvas().style.cursor = '';
 }
@@ -1026,7 +1143,7 @@ function epoHover(e) {
     if (!rows?.length || pin && epo.hut === rows[0].h) { epoUnaim(); return; }
     const { h, s } = rows[0], more = rows.length - 1;
     if (hit?.key !== epo.aim || pin) epoUnaim();
-    if (hit && epo.aim !== hit.key) { epo.aim = hit.key; map3d.setFeatureState({ source:'epo', id:hit.key }, { aim:true }); }
+    if (hit && epo.aim !== hit.key) { epo.aim = hit.key; if (hit.key.pts) map3d.triggerRepaint(); else map3d.setFeatureState({ source:'epo', id:hit.key }, { aim:true }); }
     document.querySelectorAll('.tpin-wrap.lit').forEach(x => x.classList.toggle('lit', x.dataset.id === h.id));
     if (hit) { document.querySelector(`.tpin-wrap[data-id="${CSS.escape(h.id)}"]`)?.classList.add('lit'); map3d.getCanvas().style.cursor = 'pointer'; }
     else pin.title = ''; // the label says it
@@ -1127,9 +1244,11 @@ function epoFlat(on) {
 }
 // tilted by hand (two fingers, right button): the button follows
 const epoTilted = e => { if (e.originalEvent && epo.on) epoFlatMark(map3d.getPitch() < 5); };
-// « Partir au hasard »: a hut among those of the filters, with beds that night when there are any
+// the Alps: the winter photo's area, less the Jura in its north-west corner
+const inAlps = ({ lat, lon }) => { const [[s, w], [n, e]] = WINTER_BOUNDS; return lat > s && lat < n && lon > w && lon < e && !(lat > 46.2 && lon < 6.3); };
+// « Partir au hasard »: a hut of the Alps among those of the filters, with beds that night when there are any
 function epoLuck() {
-  const all = (state.visible || []).filter(r => r.match && r.h.portal !== 'MANUAL' && epoRoute(r.h)), free = all.filter(r => r.ds === 'ok' || r.ds === 'low'), from = free.length ? free : all;
+  const all = (state.visible || []).filter(r => r.match && r.h.portal !== 'MANUAL' && inAlps(r.h) && epoRoute(r.h)), free = all.filter(r => r.ds === 'ok' || r.ds === 'low'), from = free.length ? free : all;
   if (from.length) epoHut(from[Math.floor(Math.random() * from.length)].h); else epo.aff.classList.add('off');
 }
 const epoCredits = open => map3d.getContainer().querySelector('.maplibregl-ctrl-attrib')?.classList.toggle('maplibregl-compact-show', open);
@@ -1224,6 +1343,8 @@ function epoDep(k) {
 }
 // where a step ends (« Bourg-Saint-Maurice, Arc 1600 » : the stop alone), on the map and, when there is room, on the profile
 const epoEnd = (h, s) => s.kind === 'bus' ? (s.to || '').replace(/^[^,]+, /, '') : h.transit.dep?.name || '';
+// its commune, on the ticket only: lib/transit.rb puts it in front when the stop's own name does not hold it
+const epoCommune = s => (s?.kind === 'bus' && (s.to || '').match(/^([^,]+), /)?.[1]) || '';
 // each place's name on the first side that covers nothing (right, left, below, above); none free: the ring alone
 function epoPlaces() {
   if (!epo.on || !epo.hut || epo.run || !epo.vias?.length) return;
@@ -1258,9 +1379,10 @@ function epoCard(h) {
     ['stop', TC_ICON.car, 'Stop', r ? tcDur(r.min) : '–', r, EPO_COLOR.road], ['velo', TC_ICON.bike, 'Vélo', r ? `${tcNum(r.bike.up)} D+` : '–', r, EPO_COLOR.bike]]
     .map(([k, icon, label, v, ok, c]) => `<button type="button" class="tc-opt${ok ? '' : ' no'}" data-way="${k}" style="--c:${c}" aria-pressed="${k === epo.way}"${ok ? '' : ' disabled'}><span class="t">${icon}${label}</span><span class="v">${v}</span></button>`).join('')}</div>`;
   const walk = t.walk && t.walk.m >= 50 ? `${tcWalk(t.walk)} à pied jusqu'au départ` : '';
-  const info = !t.mode ? 'Pas d\'accès sans voiture connu pour ce départ.' : epo.way === 'car' ? legs.map(l => `<span class="tc-line">${esc(l.line)}</span>${l.min ? ` ${tcDur(l.min)}` : ''}${l.booking ? ' (sur réservation)' : ''}`).join(' puis ') + (walk && `, puis ${walk}`)
+  const from = t.station ? 'De la gare, ' : '';
+  const info = !t.mode ? 'Pas d\'accès sans voiture connu pour ce départ.' : epo.way === 'car' ? from + legs.map(l => `<span class="tc-line">${esc(l.line)}</span>${l.min ? ` ${tcDur(l.min)}` : ''}${l.booking ? ' (sur réservation)' : ''}`).join(' puis ') + (walk && `, puis ${walk}`)
       + (t.stale ? '<em>Horaires de l\'hiver dernier : à confirmer auprès de l\'exploitant.</em>' : '') + ((epoRoute(h).legs || []).some(i => i != null) ? '' : '<em>Trajet du car non dessiné : aucune gare proche.</em>')
-    : epo.way === 'stop' ? `${tcKm(r.m)} de route. En taxi : ${tcTaxi(r.m)}` : epo.way === 'velo' ? `${tcKm(r.bike.m)}.${tcSlopes(r.bike.profile)}` : (walk || 'Le départ est à la gare.');
+    : epo.way === 'stop' ? `${from}${tcKm(r.m)} de route. En taxi : ${tcTaxi(r.m)}` : epo.way === 'velo' ? `${from}${tcKm(r.bike.m)}.${tcSlopes(r.bike.profile)}` : (walk ? from + walk : 'Le départ est à la gare.');
   // one step per part drawn, each with its piece of the profile (epoProfile)
   const step = s => s.kind === 'bus' ? [tcVeh([{ kind:s.veh }])[0], /^[A-Z]{0,2}\d+$/.test(s.label) ? `Car ${s.label}` : s.label || 'Car', s.min ? tcDur(s.min) : '']
     : s.kind === 'road' ? [TC_ICON.car, 'Stop', r ? tcDur(r.min) : ''] : s.kind === 'bike' ? [TC_ICON.bike, 'Vélo', r ? `<span class="epo-far">${tcKm(r.bike.m)} · </span>${tcNum(r.bike.up)} D+` + (r.bike.profile?.length > 1 ? `<span class="epo-grade" aria-hidden="true">${EPO_GRADE.map(([, c]) => `<i style="background:${c}"></i>`).join('')}</span>0 à 12%` : '') : '']
@@ -1268,9 +1390,9 @@ function epoCard(h) {
   // the way to the departure only: the climb to the hut is on the map, we know no route for it
   const ways = epoWays(), last = ways[ways.length - 1], stop = last?.kind === 'bus' ? epoEnd(h, last) : '', cols = [...ways.map(s => `minmax(min-content,${s.kind === 'walk' && ways.length > 1 ? isMobile() ? .8 : .6 : 1}fr)`), isMobile() ? 'minmax(92px, min-content)' : '150px'].join(' ');
   const steps = ways.map((s, k) => { const [icon, label, sub] = step(s), from = k ? epoEnd(h, ways[k - 1]) : t.station || '', walk = s.kind === 'walk';
-    return `<div class="epo-step ${s.kind}"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg><div class="epo-mode"${walk ? ' tabindex="0" aria-describedby="epo-warn"' : ''}><b>${icon}<span>${esc(label)}</span></b><small>${sub}</small></div><div class="epo-name">${!k && from ? TC_ICON.train : ''}${esc(from)}<small></small></div><i class="epo-node" hidden></i>${k === ways.length - 1 ? '<i class="epo-node dep" hidden></i>' : ''}${walk ? '<span class="epo-warn" id="epo-warn" role="tooltip">Marche tracée sur les sentiers d\'été : à vérifier l\'hiver.</span>' : ''}</div>`; }).join('')
-    + (last ? `<div class="epo-end">${TC_ICON.ski}${esc(t.dep.name)}<small>${t.dep.ele ? `${tcNum(t.dep.ele)} m` : ''}</small>${stop && stop !== t.dep.name ? `<small>arrêt ${esc(stop)}</small>` : ''}</div>` : '');
-  return box(!t.mode ? '' : t.station ? `<div class="epo-from">${TC_ICON.train}${esc(t.station)}</div>` : '<p>Pas de gare proche : en car.</p>', (steps ? `<div class="epo-b">${pick}<div class="epo-steps${ways.length > 2 ? ' many' : ''}" style="grid-template-columns:${cols}">${steps}
+    return `<div class="epo-step ${s.kind}"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg><div class="epo-mode"${walk ? ' tabindex="0" aria-describedby="epo-warn"' : ''}><b>${icon}<span>${esc(label)}</span></b><small>${sub}</small></div><div class="epo-name">${!k && from ? TC_ICON.train : ''}${esc(from)}${k && epoCommune(ways[k - 1]) ? `<span class="epo-com">${esc(epoCommune(ways[k - 1]))}</span>` : ''}<small></small></div><i class="epo-node" hidden></i>${k === ways.length - 1 ? '<i class="epo-node dep" hidden></i>' : ''}${walk ? '<span class="epo-warn" id="epo-warn" role="tooltip">Marche tracée sur les sentiers d\'été : à vérifier l\'hiver.</span>' : ''}</div>`; }).join('')
+    + (last ? `<div class="epo-end">${TC_ICON.ski}${esc(t.dep.name)}<small>${t.dep.ele ? `${tcNum(t.dep.ele)} m` : ''}</small>${stop && stop !== t.dep.name ? `<small>arrêt ${esc(stop)}${epoCommune(last) ? `<span class="epo-com">${esc(epoCommune(last))}</span>` : ''}</small>` : ''}</div>` : '');
+  return box(!t.mode ? '' : t.station ? `<div class="epo-from">${TC_ICON.train}<span>${esc(t.station)}${opts || walk ? '<span class="epo-then">, puis</span>' : ''}</span></div>` : '<p>Pas de gare proche : en car.</p>', (steps ? `<div class="epo-b">${pick}<div class="epo-steps${ways.length > 2 ? ' many' : ''}" style="grid-template-columns:${cols}">${steps}
     <span class="epo-pc" hidden></span><button type="button" class="epo-knob" data-play="1" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="p" d="M7 4.2v15.6a1 1 0 0 0 1.5.9l12.6-7.8a1 1 0 0 0 0-1.8L8.5 3.3A1 1 0 0 0 7 4.2z"/><path class="s" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button></div></div>` : pick && `<div class="epo-b">${pick}</div>`)
     + `<div class="epo-w">${opts}<div class="epo-info">${info}</div></div>`);
 }
@@ -1425,13 +1547,15 @@ const load3d = () => loading3d ||= new Promise((ok, ko) => {
 function rasterSource(name) {
   const l = layers[name] || overlays[name], subs = l.options.subdomains || 'abc';
   const tiles = l._url.includes('{s}') ? [...subs].map(d => l._url.replace('{s}', d)) : [l._url];
-  return { type:'raster', tiles, tileSize:256, maxzoom:l.options.maxZoom || 19, attribution:l.getAttribution() };
+  const o = l.options, b = o.bounds && L.latLngBounds(o.bounds);
+  return { type:'raster', tiles, tileSize:256, maxzoom:o.maxNativeZoom || o.maxZoom || 19, attribution:l.getAttribution(),
+    ...(b ? { minzoom:o.minZoom, bounds:[b.getWest(), b.getSouth(), b.getEast(), b.getNorth()] } : {}) };
 }
-const underVis = name => (name === 'Photo aérienne IGN' ? 'visible' : 'none');
+const underVis = name => (name === 'Photo aérienne IGN' || name === WINTER ? 'visible' : 'none');
 function style3d(name) {
   return { version:8, glyphs:IGN_GLYPHS, // the names of « mode épopée »
-    // under: Esri imagery, seen where the IGN photos stop (Switzerland, Italy)
-    sources: { base:rasterSource(name), under:rasterSource('Satellite (Esri)'),
+    // under: Esri imagery, seen where the IGN photos stop (Switzerland, Italy), and around the winter one
+    sources: { base:rasterSource(name), under:{ type:'raster', tiles:[ESRI_PHOTO], tileSize:256, maxzoom:18, attribution:ESRI_PHOTO_BY },
       // elevation: Terrain Tiles (Mapzen / AWS open data), about 30 m in the Alps, no key
       dem: { type:'raster-dem', tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], encoding:'terrarium',
              tileSize:256, maxzoom:14, attribution:'Relief : Terrain Tiles (Mapzen, AWS)' } },
@@ -1555,7 +1679,7 @@ async function enter3d(btn) {
   map3d.ready = new Promise(ok => map3d.once('style.load', ok));
   map3d.once('style.load', e => quickElevation(e.target)); // before the pins listen to « move »
   map3d.on('rotate', () => { needle.style.transform = `rotate(${-map3d.getBearing()}deg)`; });
-  map3d.once('style.load', () => Object.keys(OVL).forEach(k => OVL[k].on && addOverlay3d(k)));
+  map3d.once('style.load', () => { Object.keys(OVL).forEach(k => OVL[k].on && addOverlay3d(k)); epoVector(false); });
   map3d.easeTo({ pitch:62, bearing:-15, zoom:Math.max(map3d.getZoom(), 9), duration:1500 }); // tilt in: the relief rises
   map3d.on('moveend', sync2d); map3d.on('moveend', updateUnzoom);
   map3d.on('move', checkPins); map3d.on('idle', checkPins); // idle: the relief has finished loading
@@ -1579,15 +1703,16 @@ function setBase(name) {
   map.removeLayer(layers[base]); map.addLayer(layers[name]); base = name;
   if (map3d) {
     map3d.removeLayer('base'); map3d.removeSource('base');
-    map3d.addSource('base', rasterSource(name)); map3d.addLayer({ id:'base', type:'raster', source:'base' }, [...Object.keys(OVL), 'epo-tint'].find(k => map3d.getLayer(k)));
+    map3d.addSource('base', rasterSource(name)); map3d.addLayer({ id:'base', type:'raster', source:'base' }, aboveBase());
     if (epo.on) epoPaint(true);
+    epoVector(epo.on && epo.vector);
     map3d.setLayoutProperty('under', 'visibility', underVis(name));
   }
   drawLayerList();
 }
 function addOverlay3d(k) {
   map3d.addSource(k, { ...rasterSource(OVL[k].name), minzoom:OVL[k].minzoom, maxzoom:16 });
-  const above = [...Object.keys(OVL).slice(Object.keys(OVL).indexOf(k) + 1), 'epo-tint'].find(o => map3d.getLayer(o)); // keep OVL's order
+  const above = [...Object.keys(OVL).slice(Object.keys(OVL).indexOf(k) + 1), 'epo-tint', map3d.ground?.ids[0]].find(o => o && map3d.getLayer(o)); // keep OVL's order
   map3d.addLayer({ id:k, type:'raster', source:k, paint:{ 'raster-opacity':ovlOpacity(k) } }, above);
 }
 // in « mode épopée » the traces are its own (epoSkiAdd), ticked apart
@@ -1622,7 +1747,7 @@ let pop, layersBtn, northBtn, needle;
 function drawLayerList() {
   if (!pop?.classList.contains('open')) return; // drawn when opened: the thumbnails load then
   const own = epo.on && epo.vector;
-  pop.innerHTML = Object.keys(layers).map(n => `<button type="button" class="row" data-base="${esc(n)}" aria-pressed="${n === base && !own}"><img src="${esc(thumb(n))}" alt="" loading="lazy">${esc(shortBase(n))}</button>`).join('')
+  pop.innerHTML = Object.keys(layers).map(n => `<button type="button" class="row" data-base="${esc(n)}"${n === WINTER ? ` title="Image satellite du ${WINTER_DAY}"` : ''} aria-pressed="${n === base && !own}"><img src="${esc(thumb(n))}" alt="" loading="lazy">${esc(shortBase(n))}</button>`).join('')
     + (epo.on ? `<button type="button" class="row" data-epo="1" aria-pressed="${own}"><img src="${EPO_THUMB}" alt="">${EPO_NAME}</button>` : '')
     + '<div class="sep"></div>' + Object.entries(OVL).map(([k, o]) => `<button type="button" class="row" data-ovl="${k}" role="menuitemcheckbox" aria-checked="${ovlOn(k)}"><img src="${esc(thumb(o.name))}" alt="" loading="lazy" style="background:#e8ece4">${o.label}<span class="chk">${ovlOn(k) ? '✓' : ''}</span></button>`
       + (k === 'slope' && o.on ? `<div class="ovl-opt"><div class="legend">${SLOPE_LEGEND.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>

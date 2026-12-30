@@ -5,6 +5,7 @@
 # Usage:
 #   bin/build-site                          # latest availability_*.csv in this folder
 #   bin/build-site availability_2026-11-21.csv -o weekend.html
+#   bin/build-site --winter-tiles hiver/    # with the « Photo d'hiver » base map (tiles of bin/build-winter-photo)
 #
 # Open the HTML file in a browser (it needs internet access for the map tiles).
 
@@ -27,11 +28,12 @@ def script_json(data)
 end
 
 def main
-  args = { output: File.join(Couchette::ROOT, "map.html"), ign_key: Couchette.secret("IGN_API_KEY"), log: FetchLog::LOG_FILE }
+  args = { output: File.join(Couchette::ROOT, "map.html"), ign_key: Couchette.secret("IGN_API_KEY"), winter: Py.either(ENV["WINTER_TILES"], nil), log: FetchLog::LOG_FILE }
   parser = OptionParser.new do |o|
-    o.banner = "Usage: bin/build-site [csv] [-o OUTPUT] [--ign-key KEY] [--log LOG] [--log-output PATH]"
+    o.banner = "Usage: bin/build-site [csv] [-o OUTPUT] [--ign-key KEY] [--winter-tiles URL] [--log LOG] [--log-output PATH]"
     o.on("-o", "--output OUTPUT") { |v| args[:output] = v }
     o.on("--ign-key KEY", "IGN API key to add the SCAN 25 layer (default: secrets.env or env IGN_API_KEY); it ends up in the HTML") { |v| args[:ign_key] = v }
+    o.on("--winter-tiles URL", "address of the winter photo's tiles, from the page or absolute (default: env WINTER_TILES); without it, that base map is not offered") { |v| args[:winter] = v }
     o.on("--log LOG", "fetch log to show (default: history/fetch_log.json)") { |v| args[:log] = v }
     o.on("--log-output PATH", "fetch log page (default: releves/index.html next to the map)") { |v| args[:log_output] = v }
   end
@@ -77,6 +79,7 @@ def main
   peaks = MapData.night_peaks(File.dirname(args[:log]), keys, fetched_at)
   data = { "dates" => dates.sort, "fetchedAt" => fetched_at, "source" => File.basename(path), "huts" => huts.values,
            "history" => history, "historyPeaks" => peaks, "historyDays" => 14, "ignKey" => args[:ign_key], "fetchOk" => fetch_ok(args[:log], fetched_at, huts.values) }
+  data["winterTiles"] = args[:winter] if args[:winter]
   routes = write_routes(File.dirname(args[:output]))
   data["routes"] = routes if routes
   template = File.read(File.join(Couchette::TEMPLATES_DIR, "map.html"), encoding: "UTF-8")
