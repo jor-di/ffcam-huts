@@ -1,8 +1,8 @@
 {
   "_comment": "Made by bin/refresh-transit (lib/transit.rb): how to reach each hut's ski departure by train and coach this winter. mode bus: legs from the station to the stop, then walk to the departure; train: the station is at the departure; road: no coach, the road from the nearest station (taxi time, bike D+). others: the other departures, each with its own way (or none).",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "winter": [
-    "2026-12-28",
+    "2026-12-29",
     "2027-04-15"
   ],
   "feeds": [
@@ -10,8 +10,8 @@
       "slug": "horaires-sncf",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/9ae758ec-cd7a-40cd-a890-bb3963224942",
       "title": "Réseau SNCF TGV, Intercités et TER",
-      "updated": "2026-12-26",
-      "stops": 4148
+      "updated": "2026-12-27",
+      "stops": 4151
     },
     {
       "slug": "trains-zou-en-provence-alpes-cote-dazur",
@@ -45,7 +45,7 @@
       "slug": "reseau-interurbain-cars-region-haute-savoie-74",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/71926816-92f8-4620-8b8f-e1804f645e26",
       "title": "Réseau interurbain - Haute-Savoie (74)",
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "stops": 726
     },
     {
@@ -80,22 +80,22 @@
       "slug": "lignes-des-reseaux-transport-zou-provence-alpes-cote-d-azur-express-3-3",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/1164d75b-4a9f-4c5a-b765-31d861b34fda",
       "title": "Réseau interurbain Express ZOU !",
-      "updated": "2026-12-27",
+      "updated": "2026-12-28",
       "stops": 705
     },
     {
       "slug": "lignes-des-reseaux-transport-zou-provence-alpes-cote-d-azur-proximite-3-3",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/9c8116cb-2f1a-4045-b149-c5bf6cae6bef",
       "title": "Réseau interurbain bus Proximité ZOU !",
-      "updated": "2026-12-27",
+      "updated": "2026-12-28",
       "stops": 3450
     },
     {
       "slug": "donnees-statiques-et-dynamiques-du-reseau-de-transport-lignes-dazur",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/f5678ab2-c863-4b48-ba1f-9021c7d97634",
       "title": "Réseau urbain Lignes d'Azur",
-      "updated": "2026-12-26",
-      "stops": 2577
+      "updated": "2026-12-27",
+      "stops": 300
     },
     {
       "slug": "donnees-de-transport-en-commun-reseau-altigo-communaute-de-communes-du-brianconnais-format-gtfs",
@@ -108,7 +108,7 @@
       "slug": "reseau-lio-occitanie",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/d747fe79-2915-4cdd-8cc5-51a810baaca5",
       "title": "Réseau interurbain liO Occitanie",
-      "updated": "2026-12-27",
+      "updated": "2026-12-28",
       "stops": 4612
     },
     {
@@ -123,7 +123,7 @@
       "url": "https://transport.data.gouv.fr/resources/83635/download",
       "title": "Réseau interurbain Fluo Grand-Est",
       "updated": "2026-12-24",
-      "stops": 3979
+      "stops": 3980
     },
     {
       "slug": "reseau-de-transport-interurbain-mobigo-en-bourgogne-franche-comte",
@@ -171,7 +171,7 @@
       "slug": "reseau-de-transport-interurbain-mobigo-en-bourgogne-franche-comte",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/6f4787d8-30d8-4a75-845a-1e1dfb71c15a",
       "title": "Réseau interurbain Mobigo (Données du réseau Mobigo dans la Nièvre - 58)",
-      "updated": "2026-12-16",
+      "updated": "2026-12-22",
       "stops": 211
     },
     {
@@ -234,7 +234,7 @@
       "slug": "skibus-courchevel-hiver",
       "url": "https://www.data.gouv.fr/api/1/datasets/r/cefefa57-65ca-4f9e-94be-c1fd3dc5551a",
       "title": "Navettes hivernales Skibus Courchevel",
-      "updated": "2026-12-26",
+      "updated": "2026-12-29",
       "stops": 85
     },
     {
@@ -5133,10 +5133,10 @@
         "count": 2,
         "source": "skitour"
       },
-      "stop": "Le Barattet",
+      "stop": "Pont des Loyers",
       "walk": {
-        "m": 382,
-        "up": 29,
+        "m": 688,
+        "up": 35,
         "down": 0
       },
       "mode": "bus",
@@ -5144,9 +5144,9 @@
         {
           "line": "Y84",
           "kind": "car",
-          "to": "Les Contamines-Montjoie, Le Barattet",
+          "to": "Les Contamines-Montjoie, Pont des Loyers",
           "booking": true,
-          "min": 36
+          "min": 32
         }
       ],
       "station": "Saint-Gervais-les-Bains-Le Fayet",
@@ -5332,20 +5332,20 @@
             "name": "Les Contamines (Notre Dame de la Gorge)",
             "ele": 1200
           },
-          "stop": "Le Barattet",
+          "stop": "Le Lay Télécabine",
           "walk": {
-            "m": 1807,
-            "up": 32,
-            "down": 0
+            "m": 1983,
+            "up": 26,
+            "down": 11
           },
           "mode": "bus",
           "legs": [
             {
               "line": "Y84",
               "kind": "car",
-              "to": "Les Contamines-Montjoie, Le Barattet",
+              "to": "Les Contamines-Montjoie, Le Lay Télécabine",
               "booking": true,
-              "min": 36
+              "min": 35
             }
           ],
           "station": "Saint-Gervais-les-Bains-Le Fayet",
@@ -5525,10 +5525,10 @@
             },
             "from": "Saint-Gervais-les-Bains-Le Fayet"
           },
-          "ride_min": 36
+          "ride_min": 35
         }
       ],
-      "ride_min": 36
+      "ride_min": 32
     },
     "BK_STRUCTURE:36": {
       "mode": "road",
@@ -12857,7 +12857,7 @@
             "name": "Pont de l'Alpe",
             "ele": 1710
           },
-          "stop": "Le Lauzet (Direction Grenoble)",
+          "stop": "Le Lauzet",
           "walk": {
             "m": 86,
             "up": 4,
@@ -12868,7 +12868,7 @@
             {
               "line": "55",
               "kind": "car",
-              "to": "Le Monêtier-les-Bains, Le Lauzet (Direction Grenoble)",
+              "to": "Le Monêtier-les-Bains, Le Lauzet",
               "min": 50
             }
           ],
@@ -40485,7 +40485,7 @@
             "name": "Pont de l'Alpe",
             "ele": 1710
           },
-          "stop": "Le Lauzet (Direction Grenoble)",
+          "stop": "Le Lauzet",
           "walk": {
             "m": 86,
             "up": 4,
@@ -40496,7 +40496,7 @@
             {
               "line": "55",
               "kind": "car",
-              "to": "Le Monêtier-les-Bains, Le Lauzet (Direction Grenoble)",
+              "to": "Le Monêtier-les-Bains, Le Lauzet",
               "min": 50
             }
           ],
@@ -41898,18 +41898,18 @@
         "count": 2,
         "source": "c2c"
       },
-      "stop": "Le Lauzet (Direction Briançon)",
+      "stop": "Le Lauzet",
       "walk": {
-        "m": 56,
+        "m": 603,
         "up": 0,
-        "down": 3
+        "down": 28
       },
       "mode": "bus",
       "legs": [
         {
           "line": "55",
           "kind": "car",
-          "to": "Le Monêtier-les-Bains, Le Lauzet (Direction Briançon)",
+          "to": "Le Monêtier-les-Bains, Le Lauzet",
           "min": 50
         }
       ],
@@ -42096,7 +42096,7 @@
             "name": "le Pont de l'Alpe",
             "ele": 1710
           },
-          "stop": "Le Lauzet (Direction Grenoble)",
+          "stop": "Le Lauzet",
           "walk": {
             "m": 70,
             "up": 0,
@@ -42107,7 +42107,7 @@
             {
               "line": "55",
               "kind": "car",
-              "to": "Le Monêtier-les-Bains, Le Lauzet (Direction Grenoble)",
+              "to": "Le Monêtier-les-Bains, Le Lauzet",
               "min": 50
             }
           ],
@@ -42690,7 +42690,7 @@
             "name": "Pont de l'Alpe",
             "ele": 1710
           },
-          "stop": "Le Lauzet (Direction Grenoble)",
+          "stop": "Le Lauzet",
           "walk": {
             "m": 86,
             "up": 4,
@@ -42701,7 +42701,7 @@
             {
               "line": "55",
               "kind": "car",
-              "to": "Le Monêtier-les-Bains, Le Lauzet (Direction Grenoble)",
+              "to": "Le Monêtier-les-Bains, Le Lauzet",
               "min": 50
             }
           ],

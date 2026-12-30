@@ -106,6 +106,7 @@ class TestTransit < Minitest::Test
     assert_equal "Le Bourget Mairie", Transit.tidy("LE BOURGET Mairie")
     assert_equal "Luz-Saint-Sauveur - Place 8 Mai 1945", Transit.tidy("LUZ-SAINT-SAUVEUR - Place 8 Mai 1945")
     assert_equal "Saint-Girons - PEM (ancienne Gare)", Transit.tidy("SAINT-GIRONS - PEM (ancienne Gare)")
+    assert_equal "Le Lauzet", Transit.tidy("Le Lauzet (Direction Briançon)")
   end
 
   def test_active_services_and_winter_stops
@@ -352,6 +353,34 @@ class TestTransit < Minitest::Test
       assert_equal ["f:4"], net.from_station(net.stops["f:DOWN"], [45.59, 6.7])[1]
       wanted = ["4", ["LOW"], ["DOWN"]]
       assert_equal({ wanted => 20 }, Transit.ride_minutes(dir, [wanted], from: WINTER[0], to: WINTER[1]))
+    end
+  end
+
+  # Le Lauzet: two stops 500 m apart, one per direction. The one by the departure is served on the way back only.
+  def test_the_stop_is_the_one_served_on_the_way_there
+    Dir.mktmpdir do |dir|
+      { "calendar.txt" => "service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date\nW,1,1,1,1,1,1,1,20261201,20270420\n",
+        "routes.txt" => "route_id,route_short_name,route_long_name,route_type\nT,,Train,2\n55,55,Briançon - Grenoble,3\n",
+        "trips.txt" => "route_id,service_id,trip_id\nT,W,t\n55,W,there\n55,W,back\n",
+        "stop_times.txt" => <<~CSV,
+          trip_id,arrival_time,departure_time,stop_id,stop_sequence
+          t,08:00:00,08:00:00,BRI,1
+          there,09:00:00,09:00:00,GR,1
+          there,09:50:00,09:50:00,UP,2
+          there,10:00:00,10:00:00,COL,3
+          back,17:00:00,17:00:00,COL,1
+          back,17:10:00,17:10:00,DOWN,2
+          back,18:00:00,18:00:00,GR,3
+        CSV
+        "stops.txt" => "stop_id,stop_name,stop_lat,stop_lon\nBRI,Briançon,44.8890,6.6330\nGR,Gare,44.8892,6.6332\nUP,Le Lauzet (Direction Grenoble),45.01847,6.46571\nDOWN,Le Lauzet (Direction Briançon),45.01412,6.46734\nCOL,Col du Lautaret,45.0350,6.4050\n"
+      }.each { |name, body| File.write(File.join(dir, name), body) }
+      net = Transit::Network.new.add(Transit.read_feed(dir, feed: "f", from: WINTER[0], to: WINTER[1]), kind: "car")
+      walked = []
+      p = Transit.plan([{ "name" => "Le Lauzet", "lat" => 45.0140, "lon" => 6.4675, "topos" => 4 }], net, walker: ->(a, b) { walked << a; WALK.call(a, b) }, roader: ROAD)
+      assert_equal [[45.01847, 6.46571]], walked, "the walk starts where the coach stops on the way there"
+      assert_equal "Le Lauzet", p["stop"]
+      assert_equal ["f:55", ["f:GR"], ["f:UP"]], p["legs"][0]["ride"]
+      assert_equal net.stops["f:DOWN"], net.set_down("f:55", "f:COL", net.stops["f:DOWN"], [45.0140, 6.4675]), "from the pass, it is the right one"
     end
   end
 

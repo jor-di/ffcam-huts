@@ -36,6 +36,7 @@ module Transit
   WALK_MAX_M = 5000       # IGN walk from the stop to the departure: beyond, the stop does not count
   STATION_NEAR_M = 600    # a coach stop this close to a station is « at the station » (gare routière next to the SNCF, Bourg-Saint-Maurice funicular)
   CHANGE_M = 250          # two stops this close make a change between two lines
+  TWIN_M = 1500           # a stop served on the way back only: the one of the way there is looked for this far
   ROAD_MAX_M = 40_000     # without a coach, the road from the station is shown up to this distance
   ROAD_MIN_M = 3000       # « sans attendre le car »: not worth showing for a station this close
   STATION_EDGE_M = 300    # a station at most this much further than the nearest stop is taken instead (train mode)
@@ -132,7 +133,7 @@ module Transit
   # OT », « LE BOURGET Mairie » → « Le Bourget Mairie », « LUZ-SAINT-SAUVEUR - Place » → « Luz-Saint-Sauveur - Place ».
   # Words with lower case letters are kept; codes (with digits) and ACRONYMS stay in capitals.
   def tidy(name)
-    name = name.to_s.squeeze(" ").strip.gsub(/\s*-\s+|\s+-\s*/, " - ")
+    name = name.to_s.gsub(/\s*\((?:direction|dir\.|sens)\s[^)]*\)/i, "").squeeze(" ").strip.gsub(/\s*-\s+|\s+-\s*/, " - ")
     name.split(" ").each_with_index.map do |w, i|
       if w.match?(/\d|\p{Ll}/) || ACRONYMS.include?(w) || w.scan(/\p{L}/).size < 2 then w
       elsif i.positive? && SMALL_WORDS.include?(w.downcase) then w.downcase
@@ -408,6 +409,21 @@ module Transit
       end
     end
 
+    # Does a trip of `line` set people down at stop `to` (or its twin across the road) after `from`?
+    def arrives?(line, from, to)
+      pa, pb = platforms(line, from).to_set, platforms(line, to).to_set
+      @lines[line]["runs"].any? { |ids, _| (i = ids.index { |s| pa.include?(s) }) && ids.rindex { |s| pb.include?(s) }.to_i > i }
+    end
+
+    # Where `line`, taken at `from`, sets people down for `stop`: that stop, or when it is served on the way back only
+    # (Le Lauzet, whose two stops are 500 m apart), the nearest one to `toward` ([lat, lon]) served on the way there.
+    def set_down(line, from, stop, toward)
+      return stop if arrives?(line, from, stop["id"])
+      @lines[line]["stops"].filter_map { |id| @stops[id] }
+                           .select { |s| Transit.distance_m(s["lat"], s["lon"], stop["lat"], stop["lon"]) <= TWIN_M && arrives?(line, from, s["id"]) }
+                           .min_by { |s| Transit.distance_m(s["lat"], s["lon"], *toward) } || stop
+    end
+
     # The station from which `line` brings people to stop `to` (one of its stops within STATION_NEAR_M of a station):
     # [station, that stop], nil if none. When there are several, the one nearest to `toward` ([lat, lon]), taken at the
     # stop nearest to it.
@@ -623,6 +639,13 @@ module Transit
       [s["by_hand"] && d_ <= BY_HAND_NEAR_M ? 0 : d_, d, s]
     end.sort_by { |d_, d, _| [d_, -d["topos"].to_i] }
     cands.each do |d_, dep, stop|
+      unless stop["rail"]
+        station, lines, boards = net.from_station(stop, [dep["lat"], dep["lon"]])
+        if boards
+          stop = net.set_down(lines.last, boards.last[0], stop, [dep["lat"], dep["lon"]])
+          boards = [*boards[0..-2], [boards.last[0], stop["id"]]]
+        end
+      end
       w = d_.zero? && stop["by_hand"] ? { "m" => 0, "up" => 0, "down" => 0 } : walker.call([stop["lat"], stop["lon"]], [dep["lat"], dep["lon"]])
       next if w["m"] > WALK_MAX_M
       # "at": the ends' [lat, lon], read by bin/refresh-transit for the lines to draw, then dropped
@@ -631,7 +654,6 @@ module Transit
         out.merge!("mode" => "train", "station" => stop["name"], "legs" => [])
         out["at"]["station"] = pos(stop)
       else
-        station, lines, boards = net.from_station(stop, [dep["lat"], dep["lon"]])
         line = lines&.last || stop["lines"].find { |l| !net.lines[l]["rail"] }
         legs = (lines || [line]).each_with_index.map do |l, i|
           info = net.lines[l]
