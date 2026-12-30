@@ -1,9 +1,9 @@
 {
- "at": "2026-12-29T18:43:56",
+ "at": "2026-12-30T23:51:32",
  "checked": 48,
  "counts": {
-  "ok": 47,
-  "warn": 1,
+  "ok": 46,
+  "warn": 2,
   "err": 0
  },
  "huts": [
@@ -334,8 +334,8 @@
    "reason": "refuge d'hiver fermé pendant les travaux (2026-2028)",
    "beds": 19,
    "season": "30 mai 2026 au 28 juin 2026 Après le 28 juin 2026 voir les encarts travaux sur les pages du site",
-   "state": "ok",
-   "msg": ""
+   "state": "warn",
+   "msg": "nouveau : « Période de gardiennage 30 mai 2026 au 28 juin 2026 Après le 28 juin 2026 voir les encarts travaux sur les pages du site meteoblue.com REFUGE DES CORTALETS (FFCAM) Information du 01/10/2026 Le refuge d'hiver (Coderche) pe » ; nouveau : « Pour les réservations 2027 Suite à une rénovation future du refuge des Cortalets pour les années 2026-2027-2028 le propriétaire (FFCAM) a déposé une demande de travaux. » ; nouveau : « Le refuge reste toutefois ouvert pendant les travaux réservation uniquement par e-mail à partir de mars 2027 tomdulac@hotmail.com Réservations jusqu'au 17 octobre 2027 Vous serez hébergé dans une tente (Barnum de 20 plac » ; disparu : « Période de gardiennage 30 mai 2026 au 28 juin 2026 Après le 28 juin 2026 voir les encarts travaux sur les pages du site meteoblue.com REFUGE DES CORTALETS (FFCAM) Information du 01/10/2026 Le refuge d'hiver des Cortalets » ; disparu : « Pour les réservations 2026 Suite à une rénovation future du refuge des Cortalets pour les années 2026-2027-2028 le propriétaire (FFCAM) a déposé une demande de travaux. » ; disparu : « Le refuge reste toutefois ouvert pendant les travaux réservation uniquement par e-mail tomdulac@hotmail.com Réservations jusqu'au 17 octobre 2026 Vous serez hébergé dans une tente (Barnum de 20 places). »"
   },
   {
    "id": "BK_STRUCTURE:59",
